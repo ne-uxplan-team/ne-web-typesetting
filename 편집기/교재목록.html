@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>교재</title>
+<!-- 옛 주소 (2026-11-16 저녁) — '교재 목록' 은 교재 › 칸 (시리즈 · 권) 화면으로 옮김. ?칸= 은 그대로 넘김 -->
+<script>const 칸 = new URLSearchParams(location.search).get("칸"); location.replace(칸 ? "시리즈.html?칸=" + encodeURIComponent(칸) : "교재.html");</script>
+<meta http-equiv="refresh" content="0; url=교재.html">
+</head>
+<body><a href="교재.html">교재 화면으로</a></body>
+</html>

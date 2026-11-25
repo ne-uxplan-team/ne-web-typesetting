@@ -1,0 +1,926 @@
+{
+ "_": "만들기/template_build.py 가 만듦",
+ "고른세트": "B",
+ "세트": [
+  {
+   "id": "A",
+   "이름": "A SYNC 원본",
+   "상태": "비교 기준 (임시)",
+   "라이선스": "상용 — 이 맥 설치본으로 비교만. ⚠ 이 세트로 찍은 PDF 는 공유 금지 (서체 사용권 · 임베딩 범위 확인 전)",
+   "공유": false,
+   "파일": "A_SYNC원본.json",
+   "서체": {
+    "영문 본문 보통": "Times New Roman.ttf",
+    "영문 본문 가늘게": "Times New Roman.ttf",
+    "영문 본문 굵게": "Times New Roman Bold.ttf",
+    "영문 본문 기울임": "Times New Roman Italic.ttf",
+    "영문 본문 굵은기울임": "Times New Roman Bold.ttf",
+    "한글 명조 보통": "NotoSerifKR-Light.ttf",
+    "한글 명조 가늘게": "MaruBuri-Regular.otf",
+    "한글 명조 굵게": "NotoSerifKR-Light.ttf",
+    "한글 명조 기울임": "NotoSerifKR-Light.ttf",
+    "한글 명조 굵은기울임": "NotoSerifKR-Light.ttf",
+    "한글 고딕 보통": "NotoSansKR-Regular.ttf",
+    "한글 고딕 가늘게": "GothicA1-Regular.ttf",
+    "한글 고딕 굵게": "NotoSansKR-Medium.ttf",
+    "한글 고딕 기울임": "GothicA1-Regular.ttf",
+    "한글 고딕 굵은기울임": "NotoSansKR-Medium.ttf",
+    "원문자 보통": "NotoSerifKR-Light.ttf",
+    "원문자 가늘게": "NotoSerifKR-Light.ttf",
+    "원문자 굵게": "NotoSerifKR-Light.ttf",
+    "원문자 기울임": "NotoSerifKR-Light.ttf",
+    "원문자 굵은기울임": "NotoSerifKR-Light.ttf",
+    "기호 보통": "Times New Roman.ttf",
+    "기호 가늘게": "Times New Roman.ttf",
+    "기호 굵게": "Times New Roman.ttf",
+    "기호 기울임": "Times New Roman.ttf",
+    "기호 굵은기울임": "Times New Roman.ttf",
+    "번호 보통": "DINPro.otf",
+    "번호 가늘게": "DINPro.otf",
+    "번호 굵게": "DINPro-Bold.otf",
+    "번호 기울임": "DINPro.otf",
+    "번호 굵은기울임": "DINPro.otf",
+    "제목 보통": "a타이틀고딕3.otf",
+    "제목 가늘게": "0d16b295eff7b2968e4430c39e0f8617.otf",
+    "제목 굵게": "C9E87D85-15CA-F209-7DDC-DAC5160BE2BD.OTF",
+    "제목 기울임": "a타이틀고딕3.otf",
+    "제목 굵은기울임": "a타이틀고딕3.otf",
+    "영문 고딕 보통": "UniversLTStd.otf",
+    "영문 고딕 가늘게": "UniversLTStd-Light.otf",
+    "영문 고딕 굵게": "HelveticaNeueLTStd-Bd.otf",
+    "영문 고딕 기울임": "UniversLTStd.otf",
+    "영문 고딕 굵은기울임": "UniversLTStd-BoldObl.otf"
+   },
+   "피그마": {
+    "영문 본문 보통": {
+     "family": "Times New Roman",
+     "style": "Regular"
+    },
+    "영문 본문 가늘게": {
+     "family": "Times New Roman",
+     "style": "Regular"
+    },
+    "영문 본문 굵게": {
+     "family": "Times New Roman",
+     "style": "Bold"
+    },
+    "영문 본문 기울임": {
+     "family": "Times New Roman",
+     "style": "Italic"
+    },
+    "영문 본문 굵은기울임": {
+     "family": "Times New Roman",
+     "style": "Bold"
+    },
+    "한글 명조 보통": {
+     "family": "Yoon YoonMyungjo500",
+     "style": "20"
+    },
+    "한글 명조 가늘게": {
+     "family": "Yoon YoonMyungjo100",
+     "style": "30"
+    },
+    "한글 명조 굵게": {
+     "family": "Yoon YoonMyungjo500",
+     "style": "20"
+    },
+    "한글 명조 기울임": {
+     "family": "Yoon YoonMyungjo500",
+     "style": "20"
+    },
+    "한글 명조 굵은기울임": {
+     "family": "Yoon YoonMyungjo500",
+     "style": "20"
+    },
+    "한글 고딕 보통": {
+     "family": "Yoon YoonGothic500",
+     "style": "30"
+    },
+    "한글 고딕 가늘게": {
+     "family": "Yoon YoonGothic100",
+     "style": "20"
+    },
+    "한글 고딕 굵게": {
+     "family": "Yoon YoonGothic500",
+     "style": "40"
+    },
+    "한글 고딕 기울임": {
+     "family": "Yoon YoonGothic100",
+     "style": "20"
+    },
+    "한글 고딕 굵은기울임": {
+     "family": "Yoon YoonGothic500",
+     "style": "40"
+    },
+    "원문자 보통": {
+     "family": "Yoon YoonMyungjo500",
+     "style": "20"
+    },
+    "원문자 가늘게": {
+     "family": "Yoon YoonMyungjo500",
+     "style": "20"
+    },
+    "원문자 굵게": {
+     "family": "Yoon YoonMyungjo500",
+     "style": "20"
+    },
+    "원문자 기울임": {
+     "family": "Yoon YoonMyungjo500",
+     "style": "20"
+    },
+    "원문자 굵은기울임": {
+     "family": "Yoon YoonMyungjo500",
+     "style": "20"
+    },
+    "기호 보통": {
+     "family": "Times New Roman",
+     "style": "Regular"
+    },
+    "기호 가늘게": {
+     "family": "Times New Roman",
+     "style": "Regular"
+    },
+    "기호 굵게": {
+     "family": "Times New Roman",
+     "style": "Regular"
+    },
+    "기호 기울임": {
+     "family": "Times New Roman",
+     "style": "Regular"
+    },
+    "기호 굵은기울임": {
+     "family": "Times New Roman",
+     "style": "Regular"
+    },
+    "번호 보통": {
+     "family": "DIN Pro",
+     "style": "Regular"
+    },
+    "번호 가늘게": {
+     "family": "DIN Pro",
+     "style": "Regular"
+    },
+    "번호 굵게": {
+     "family": "DIN Pro",
+     "style": "Bold"
+    },
+    "번호 기울임": {
+     "family": "DIN Pro",
+     "style": "Regular"
+    },
+    "번호 굵은기울임": {
+     "family": "DIN Pro",
+     "style": "Regular"
+    },
+    "제목 보통": {
+     "family": "KoreanTITGD3R",
+     "style": "Regular"
+    },
+    "제목 가늘게": {
+     "family": "Elice DX Neolli OTF",
+     "style": "Light"
+    },
+    "제목 굵게": {
+     "family": "PyeongChang",
+     "style": "Bold"
+    },
+    "제목 기울임": {
+     "family": "KoreanTITGD3R",
+     "style": "Regular"
+    },
+    "제목 굵은기울임": {
+     "family": "KoreanTITGD3R",
+     "style": "Regular"
+    },
+    "영문 고딕 보통": {
+     "family": "Univers LT Std",
+     "style": "55 Roman"
+    },
+    "영문 고딕 가늘게": {
+     "family": "Univers LT Std",
+     "style": "45 Light"
+    },
+    "영문 고딕 굵게": {
+     "family": "Helvetica Neue LT Std",
+     "style": "75 Bold"
+    },
+    "영문 고딕 기울임": {
+     "family": "Univers LT Std",
+     "style": "55 Roman"
+    },
+    "영문 고딕 굵은기울임": {
+     "family": "Univers LT Std",
+     "style": "65 Bold Oblique"
+    }
+   },
+   "빠진굵기": [
+    "영문 본문 가늘게 → 보통",
+    "한글 명조 기울임 → 보통",
+    "한글 명조 굵은기울임 → 보통",
+    "원문자 가늘게 → 보통",
+    "원문자 굵게 → 보통",
+    "원문자 기울임 → 보통",
+    "원문자 굵은기울임 → 보통",
+    "기호 가늘게 → 보통",
+    "기호 굵게 → 보통",
+    "기호 기울임 → 보통",
+    "기호 굵은기울임 → 보통",
+    "번호 가늘게 → 보통",
+    "번호 기울임 → 보통",
+    "번호 굵은기울임 → 보통",
+    "제목 기울임 → 보통",
+    "제목 굵은기울임 → 보통"
+   ]
+  },
+  {
+   "id": "B",
+   "이름": "B SYNC 유사 · 무료",
+   "상태": "지금 임시 기본 (2026-11-12)",
+   "라이선스": "모두 SIL OFL 1.1 (서체 파일 이름표 확인) — 상업 사용 · 서버 설치 · PDF 넣기 허용",
+   "공유": true,
+   "파일": "B_SYNC유사_무료.json",
+   "서체": {
+    "영문 본문 보통": "Tinos-Regular.ttf",
+    "영문 본문 가늘게": "Tinos-Regular.ttf",
+    "영문 본문 굵게": "Tinos-Bold.ttf",
+    "영문 본문 기울임": "Tinos-Italic.ttf",
+    "영문 본문 굵은기울임": "Tinos-BoldItalic.ttf",
+    "한글 명조 보통": "NotoSerifKR-Regular.otf",
+    "한글 명조 가늘게": "NotoSerifKR-Regular.otf",
+    "한글 명조 굵게": "NotoSerifCJKkr-Bold.otf",
+    "한글 명조 기울임": "NotoSerifKR-Regular.otf",
+    "한글 명조 굵은기울임": "NotoSerifKR-Regular.otf",
+    "한글 고딕 보통": "NotoSansKR-Medium.otf",
+    "한글 고딕 가늘게": "NotoSansKR-DemiLight.otf",
+    "한글 고딕 굵게": "NotoSansKR-Bold.otf",
+    "한글 고딕 기울임": "NotoSansKR-DemiLight.otf",
+    "한글 고딕 굵은기울임": "NotoSansKR-Bold.otf",
+    "원문자 보통": "NotoSerifKR-Regular.otf",
+    "원문자 가늘게": "NotoSerifKR-Regular.otf",
+    "원문자 굵게": "NotoSerifKR-Regular.otf",
+    "원문자 기울임": "NotoSerifKR-Regular.otf",
+    "원문자 굵은기울임": "NotoSerifKR-Regular.otf",
+    "기호 보통": "Tinos-Regular.ttf",
+    "기호 가늘게": "Tinos-Regular.ttf",
+    "기호 굵게": "Tinos-Regular.ttf",
+    "기호 기울임": "Tinos-Regular.ttf",
+    "기호 굵은기울임": "Tinos-Regular.ttf",
+    "번호 보통": "Roboto-Regular.ttf",
+    "번호 가늘게": "Roboto-Regular.ttf",
+    "번호 굵게": "Roboto-Bold.ttf",
+    "번호 기울임": "Roboto-Regular.ttf",
+    "번호 굵은기울임": "Roboto-Regular.ttf",
+    "제목 보통": "NotoSansKR-Medium.otf",
+    "제목 가늘게": "NotoSansKR-Light.otf",
+    "제목 굵게": "NotoSansKR-Bold.otf",
+    "제목 기울임": "NotoSansKR-Medium.otf",
+    "제목 굵은기울임": "NotoSansKR-Medium.otf",
+    "영문 고딕 보통": "Roboto-Regular.ttf",
+    "영문 고딕 가늘게": "Roboto-Light.ttf",
+    "영문 고딕 굵게": "Roboto-Bold.ttf",
+    "영문 고딕 기울임": "Roboto-Italic.ttf",
+    "영문 고딕 굵은기울임": "Roboto-BoldItalic.ttf"
+   },
+   "피그마": {
+    "영문 본문 보통": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "영문 본문 가늘게": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "영문 본문 굵게": {
+     "family": "Tinos",
+     "style": "Bold"
+    },
+    "영문 본문 기울임": {
+     "family": "Tinos",
+     "style": "Italic"
+    },
+    "영문 본문 굵은기울임": {
+     "family": "Tinos",
+     "style": "Bold Italic"
+    },
+    "한글 명조 보통": {
+     "family": "Noto Serif KR",
+     "style": "Regular"
+    },
+    "한글 명조 가늘게": {
+     "family": "Noto Serif KR",
+     "style": "Regular"
+    },
+    "한글 명조 굵게": {
+     "family": "Noto Serif CJK KR",
+     "style": "Bold"
+    },
+    "한글 명조 기울임": {
+     "family": "Noto Serif KR",
+     "style": "Regular"
+    },
+    "한글 명조 굵은기울임": {
+     "family": "Noto Serif KR",
+     "style": "Regular"
+    },
+    "한글 고딕 보통": {
+     "family": "Noto Sans KR",
+     "style": "Medium"
+    },
+    "한글 고딕 가늘게": {
+     "family": "Noto Sans KR",
+     "style": "DemiLight"
+    },
+    "한글 고딕 굵게": {
+     "family": "Noto Sans KR",
+     "style": "Bold"
+    },
+    "한글 고딕 기울임": {
+     "family": "Noto Sans KR",
+     "style": "DemiLight"
+    },
+    "한글 고딕 굵은기울임": {
+     "family": "Noto Sans KR",
+     "style": "Bold"
+    },
+    "원문자 보통": {
+     "family": "Noto Serif KR",
+     "style": "Regular"
+    },
+    "원문자 가늘게": {
+     "family": "Noto Serif KR",
+     "style": "Regular"
+    },
+    "원문자 굵게": {
+     "family": "Noto Serif KR",
+     "style": "Regular"
+    },
+    "원문자 기울임": {
+     "family": "Noto Serif KR",
+     "style": "Regular"
+    },
+    "원문자 굵은기울임": {
+     "family": "Noto Serif KR",
+     "style": "Regular"
+    },
+    "기호 보통": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "기호 가늘게": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "기호 굵게": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "기호 기울임": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "기호 굵은기울임": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "번호 보통": {
+     "family": "Roboto",
+     "style": "Regular"
+    },
+    "번호 가늘게": {
+     "family": "Roboto",
+     "style": "Regular"
+    },
+    "번호 굵게": {
+     "family": "Roboto",
+     "style": "Bold"
+    },
+    "번호 기울임": {
+     "family": "Roboto",
+     "style": "Regular"
+    },
+    "번호 굵은기울임": {
+     "family": "Roboto",
+     "style": "Regular"
+    },
+    "제목 보통": {
+     "family": "Noto Sans KR",
+     "style": "Medium"
+    },
+    "제목 가늘게": {
+     "family": "Noto Sans KR",
+     "style": "Light"
+    },
+    "제목 굵게": {
+     "family": "Noto Sans KR",
+     "style": "Bold"
+    },
+    "제목 기울임": {
+     "family": "Noto Sans KR",
+     "style": "Medium"
+    },
+    "제목 굵은기울임": {
+     "family": "Noto Sans KR",
+     "style": "Medium"
+    },
+    "영문 고딕 보통": {
+     "family": "Roboto",
+     "style": "Regular"
+    },
+    "영문 고딕 가늘게": {
+     "family": "Roboto",
+     "style": "Light"
+    },
+    "영문 고딕 굵게": {
+     "family": "Roboto",
+     "style": "Bold"
+    },
+    "영문 고딕 기울임": {
+     "family": "Roboto",
+     "style": "Italic"
+    },
+    "영문 고딕 굵은기울임": {
+     "family": "Roboto",
+     "style": "Bold Italic"
+    }
+   },
+   "빠진굵기": [
+    "영문 본문 가늘게 → 보통",
+    "한글 명조 기울임 → 보통",
+    "한글 명조 굵은기울임 → 보통",
+    "원문자 가늘게 → 보통",
+    "원문자 굵게 → 보통",
+    "원문자 기울임 → 보통",
+    "원문자 굵은기울임 → 보통",
+    "기호 가늘게 → 보통",
+    "기호 굵게 → 보통",
+    "기호 기울임 → 보통",
+    "기호 굵은기울임 → 보통",
+    "번호 가늘게 → 보통",
+    "번호 기울임 → 보통",
+    "번호 굵은기울임 → 보통",
+    "제목 기울임 → 보통",
+    "제목 굵은기울임 → 보통"
+   ]
+  },
+  {
+   "id": "C",
+   "이름": "C 수능 시험지 유사 · 무료",
+   "상태": "초안 (임시)",
+   "라이선스": "Tinos · Noto Sans KR · Roboto = SIL OFL 1.1 (파일 이름표) · 마루부리 = 파일에 이름표 없음 — 산돌구름 요약 '나눔 글꼴과 같은 라이선스 · 웹 · 서버 · 전자책 임베딩 허용', PDF 넣기 직접 문구는 못 찾음 → 네이버 공식 문구 확인 필요 (2026-11-12)",
+   "공유": true,
+   "파일": "C_수능유사_무료.json",
+   "서체": {
+    "영문 본문 보통": "Tinos-Regular.ttf",
+    "영문 본문 가늘게": "Tinos-Regular.ttf",
+    "영문 본문 굵게": "Tinos-Bold.ttf",
+    "영문 본문 기울임": "Tinos-Italic.ttf",
+    "영문 본문 굵은기울임": "Tinos-BoldItalic.ttf",
+    "한글 명조 보통": "MaruBuri-Regular.otf",
+    "한글 명조 가늘게": "MaruBuri-Light.otf",
+    "한글 명조 굵게": "MaruBuri-Bold.otf",
+    "한글 명조 기울임": "MaruBuri-Regular.otf",
+    "한글 명조 굵은기울임": "MaruBuri-Regular.otf",
+    "한글 고딕 보통": "NotoSansKR-Medium.otf",
+    "한글 고딕 가늘게": "NotoSansKR-DemiLight.otf",
+    "한글 고딕 굵게": "NotoSansKR-Bold.otf",
+    "한글 고딕 기울임": "NotoSansKR-DemiLight.otf",
+    "한글 고딕 굵은기울임": "NotoSansKR-Bold.otf",
+    "원문자 보통": "MaruBuri-Regular.otf",
+    "원문자 가늘게": "MaruBuri-Regular.otf",
+    "원문자 굵게": "MaruBuri-Regular.otf",
+    "원문자 기울임": "MaruBuri-Regular.otf",
+    "원문자 굵은기울임": "MaruBuri-Regular.otf",
+    "기호 보통": "Tinos-Regular.ttf",
+    "기호 가늘게": "Tinos-Regular.ttf",
+    "기호 굵게": "Tinos-Regular.ttf",
+    "기호 기울임": "Tinos-Regular.ttf",
+    "기호 굵은기울임": "Tinos-Regular.ttf",
+    "번호 보통": "Tinos-Regular.ttf",
+    "번호 가늘게": "Tinos-Regular.ttf",
+    "번호 굵게": "Tinos-Bold.ttf",
+    "번호 기울임": "Tinos-Regular.ttf",
+    "번호 굵은기울임": "Tinos-Regular.ttf",
+    "제목 보통": "NotoSansKR-Medium.otf",
+    "제목 가늘게": "NotoSansKR-Light.otf",
+    "제목 굵게": "NotoSansKR-Bold.otf",
+    "제목 기울임": "NotoSansKR-Medium.otf",
+    "제목 굵은기울임": "NotoSansKR-Medium.otf",
+    "영문 고딕 보통": "Roboto-Regular.ttf",
+    "영문 고딕 가늘게": "Roboto-Light.ttf",
+    "영문 고딕 굵게": "Roboto-Bold.ttf",
+    "영문 고딕 기울임": "Roboto-Italic.ttf",
+    "영문 고딕 굵은기울임": "Roboto-BoldItalic.ttf"
+   },
+   "피그마": {
+    "영문 본문 보통": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "영문 본문 가늘게": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "영문 본문 굵게": {
+     "family": "Tinos",
+     "style": "Bold"
+    },
+    "영문 본문 기울임": {
+     "family": "Tinos",
+     "style": "Italic"
+    },
+    "영문 본문 굵은기울임": {
+     "family": "Tinos",
+     "style": "Bold Italic"
+    },
+    "한글 명조 보통": {
+     "family": "MaruBuriOTF",
+     "style": "Regular"
+    },
+    "한글 명조 가늘게": {
+     "family": "MaruBuriOTF",
+     "style": "Light"
+    },
+    "한글 명조 굵게": {
+     "family": "MaruBuriOTF",
+     "style": "Bold"
+    },
+    "한글 명조 기울임": {
+     "family": "MaruBuriOTF",
+     "style": "Regular"
+    },
+    "한글 명조 굵은기울임": {
+     "family": "MaruBuriOTF",
+     "style": "Regular"
+    },
+    "한글 고딕 보통": {
+     "family": "Noto Sans KR",
+     "style": "Medium"
+    },
+    "한글 고딕 가늘게": {
+     "family": "Noto Sans KR",
+     "style": "DemiLight"
+    },
+    "한글 고딕 굵게": {
+     "family": "Noto Sans KR",
+     "style": "Bold"
+    },
+    "한글 고딕 기울임": {
+     "family": "Noto Sans KR",
+     "style": "DemiLight"
+    },
+    "한글 고딕 굵은기울임": {
+     "family": "Noto Sans KR",
+     "style": "Bold"
+    },
+    "원문자 보통": {
+     "family": "MaruBuriOTF",
+     "style": "Regular"
+    },
+    "원문자 가늘게": {
+     "family": "MaruBuriOTF",
+     "style": "Regular"
+    },
+    "원문자 굵게": {
+     "family": "MaruBuriOTF",
+     "style": "Regular"
+    },
+    "원문자 기울임": {
+     "family": "MaruBuriOTF",
+     "style": "Regular"
+    },
+    "원문자 굵은기울임": {
+     "family": "MaruBuriOTF",
+     "style": "Regular"
+    },
+    "기호 보통": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "기호 가늘게": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "기호 굵게": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "기호 기울임": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "기호 굵은기울임": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "번호 보통": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "번호 가늘게": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "번호 굵게": {
+     "family": "Tinos",
+     "style": "Bold"
+    },
+    "번호 기울임": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "번호 굵은기울임": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "제목 보통": {
+     "family": "Noto Sans KR",
+     "style": "Medium"
+    },
+    "제목 가늘게": {
+     "family": "Noto Sans KR",
+     "style": "Light"
+    },
+    "제목 굵게": {
+     "family": "Noto Sans KR",
+     "style": "Bold"
+    },
+    "제목 기울임": {
+     "family": "Noto Sans KR",
+     "style": "Medium"
+    },
+    "제목 굵은기울임": {
+     "family": "Noto Sans KR",
+     "style": "Medium"
+    },
+    "영문 고딕 보통": {
+     "family": "Roboto",
+     "style": "Regular"
+    },
+    "영문 고딕 가늘게": {
+     "family": "Roboto",
+     "style": "Light"
+    },
+    "영문 고딕 굵게": {
+     "family": "Roboto",
+     "style": "Bold"
+    },
+    "영문 고딕 기울임": {
+     "family": "Roboto",
+     "style": "Italic"
+    },
+    "영문 고딕 굵은기울임": {
+     "family": "Roboto",
+     "style": "Bold Italic"
+    }
+   },
+   "빠진굵기": [
+    "영문 본문 가늘게 → 보통",
+    "한글 명조 기울임 → 보통",
+    "한글 명조 굵은기울임 → 보통",
+    "원문자 가늘게 → 보통",
+    "원문자 굵게 → 보통",
+    "원문자 기울임 → 보통",
+    "원문자 굵은기울임 → 보통",
+    "기호 가늘게 → 보통",
+    "기호 굵게 → 보통",
+    "기호 기울임 → 보통",
+    "기호 굵은기울임 → 보통",
+    "번호 가늘게 → 보통",
+    "번호 기울임 → 보통",
+    "번호 굵은기울임 → 보통",
+    "제목 기울임 → 보통",
+    "제목 굵은기울임 → 보통"
+   ]
+  },
+  {
+   "id": "D",
+   "이름": "D 파이널 디자인틀 1차 · 트루타입",
+   "상태": "디자인틀 1차 (2026-11-17)",
+   "라이선스": "Tinos · Noto Sans/Serif KR · 나눔명조 · Roboto · STIX Two Text = SIL OFL 1.1 — 모두 트루타입 (PDF 에 Type3 안 생김)",
+   "공유": true,
+   "파일": "D_파이널1차.json",
+   "서체": {
+    "영문 본문 보통": "Tinos-Regular.ttf",
+    "영문 본문 가늘게": "Tinos-Regular.ttf",
+    "영문 본문 굵게": "Tinos-Bold.ttf",
+    "영문 본문 기울임": "STIXTwoText-Italic.ttf",
+    "영문 본문 굵은기울임": "Tinos-BoldItalic.ttf",
+    "한글 명조 보통": "NotoSerifKR-Regular.ttf",
+    "한글 명조 가늘게": "NotoSerifKR-Light.ttf",
+    "한글 명조 굵게": "NotoSerifKR-Bold.ttf",
+    "한글 명조 기울임": "NotoSerifKR-Regular.ttf",
+    "한글 명조 굵은기울임": "NotoSerifKR-Regular.ttf",
+    "한글 고딕 보통": "NotoSansKR-Medium.ttf",
+    "한글 고딕 가늘게": "NotoSansKR-Light.ttf",
+    "한글 고딕 굵게": "NotoSansKR-Bold.ttf",
+    "한글 고딕 기울임": "NotoSansKR-Light.ttf",
+    "한글 고딕 굵은기울임": "NotoSansKR-Bold.ttf",
+    "원문자 보통": "NanumMyeongjo.ttf",
+    "원문자 가늘게": "NanumMyeongjo.ttf",
+    "원문자 굵게": "NanumMyeongjo.ttf",
+    "원문자 기울임": "NanumMyeongjo.ttf",
+    "원문자 굵은기울임": "NanumMyeongjo.ttf",
+    "기호 보통": "Tinos-Regular.ttf",
+    "기호 가늘게": "Tinos-Regular.ttf",
+    "기호 굵게": "Tinos-Regular.ttf",
+    "기호 기울임": "Tinos-Regular.ttf",
+    "기호 굵은기울임": "Tinos-Regular.ttf",
+    "번호 보통": "Roboto-Regular.ttf",
+    "번호 가늘게": "Roboto-Regular.ttf",
+    "번호 굵게": "Roboto-Bold.ttf",
+    "번호 기울임": "Roboto-Regular.ttf",
+    "번호 굵은기울임": "Roboto-Regular.ttf",
+    "제목 보통": "NotoSansKR-Medium.ttf",
+    "제목 가늘게": "NotoSansKR-Light.ttf",
+    "제목 굵게": "NotoSansKR-Bold.ttf",
+    "제목 기울임": "NotoSansKR-Medium.ttf",
+    "제목 굵은기울임": "NotoSansKR-Medium.ttf",
+    "영문 고딕 보통": "Roboto-Regular.ttf",
+    "영문 고딕 가늘게": "Roboto-Light.ttf",
+    "영문 고딕 굵게": "Roboto-Bold.ttf",
+    "영문 고딕 기울임": "Roboto-Italic.ttf",
+    "영문 고딕 굵은기울임": "Roboto-BoldItalic.ttf"
+   },
+   "피그마": {
+    "영문 본문 보통": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "영문 본문 가늘게": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "영문 본문 굵게": {
+     "family": "Tinos",
+     "style": "Bold"
+    },
+    "영문 본문 기울임": {
+     "family": "STIX Two Text",
+     "style": "Italic"
+    },
+    "영문 본문 굵은기울임": {
+     "family": "Tinos",
+     "style": "Bold Italic"
+    },
+    "한글 명조 보통": {
+     "family": "Noto Serif KR",
+     "style": "Regular"
+    },
+    "한글 명조 가늘게": {
+     "family": "Noto Serif KR",
+     "style": "Light"
+    },
+    "한글 명조 굵게": {
+     "family": "Noto Serif KR",
+     "style": "Bold"
+    },
+    "한글 명조 기울임": {
+     "family": "Noto Serif KR",
+     "style": "Regular"
+    },
+    "한글 명조 굵은기울임": {
+     "family": "Noto Serif KR",
+     "style": "Regular"
+    },
+    "한글 고딕 보통": {
+     "family": "Noto Sans KR",
+     "style": "Medium"
+    },
+    "한글 고딕 가늘게": {
+     "family": "Noto Sans KR",
+     "style": "Light"
+    },
+    "한글 고딕 굵게": {
+     "family": "Noto Sans KR",
+     "style": "Bold"
+    },
+    "한글 고딕 기울임": {
+     "family": "Noto Sans KR",
+     "style": "Light"
+    },
+    "한글 고딕 굵은기울임": {
+     "family": "Noto Sans KR",
+     "style": "Bold"
+    },
+    "원문자 보통": {
+     "family": "NanumMyeongjo",
+     "style": "Regular"
+    },
+    "원문자 가늘게": {
+     "family": "NanumMyeongjo",
+     "style": "Regular"
+    },
+    "원문자 굵게": {
+     "family": "NanumMyeongjo",
+     "style": "Regular"
+    },
+    "원문자 기울임": {
+     "family": "NanumMyeongjo",
+     "style": "Regular"
+    },
+    "원문자 굵은기울임": {
+     "family": "NanumMyeongjo",
+     "style": "Regular"
+    },
+    "기호 보통": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "기호 가늘게": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "기호 굵게": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "기호 기울임": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "기호 굵은기울임": {
+     "family": "Tinos",
+     "style": "Regular"
+    },
+    "번호 보통": {
+     "family": "Roboto",
+     "style": "Regular"
+    },
+    "번호 가늘게": {
+     "family": "Roboto",
+     "style": "Regular"
+    },
+    "번호 굵게": {
+     "family": "Roboto",
+     "style": "Bold"
+    },
+    "번호 기울임": {
+     "family": "Roboto",
+     "style": "Regular"
+    },
+    "번호 굵은기울임": {
+     "family": "Roboto",
+     "style": "Regular"
+    },
+    "제목 보통": {
+     "family": "Noto Sans KR",
+     "style": "Medium"
+    },
+    "제목 가늘게": {
+     "family": "Noto Sans KR",
+     "style": "Light"
+    },
+    "제목 굵게": {
+     "family": "Noto Sans KR",
+     "style": "Bold"
+    },
+    "제목 기울임": {
+     "family": "Noto Sans KR",
+     "style": "Medium"
+    },
+    "제목 굵은기울임": {
+     "family": "Noto Sans KR",
+     "style": "Medium"
+    },
+    "영문 고딕 보통": {
+     "family": "Roboto",
+     "style": "Regular"
+    },
+    "영문 고딕 가늘게": {
+     "family": "Roboto",
+     "style": "Light"
+    },
+    "영문 고딕 굵게": {
+     "family": "Roboto",
+     "style": "Bold"
+    },
+    "영문 고딕 기울임": {
+     "family": "Roboto",
+     "style": "Italic"
+    },
+    "영문 고딕 굵은기울임": {
+     "family": "Roboto",
+     "style": "Bold Italic"
+    }
+   },
+   "빠진굵기": [
+    "영문 본문 가늘게 → 보통",
+    "한글 명조 기울임 → 보통",
+    "한글 명조 굵은기울임 → 보통",
+    "원문자 가늘게 → 보통",
+    "원문자 굵게 → 보통",
+    "원문자 기울임 → 보통",
+    "원문자 굵은기울임 → 보통",
+    "기호 가늘게 → 보통",
+    "기호 굵게 → 보통",
+    "기호 기울임 → 보통",
+    "기호 굵은기울임 → 보통",
+    "번호 가늘게 → 보통",
+    "번호 기울임 → 보통",
+    "번호 굵은기울임 → 보통",
+    "제목 기울임 → 보통",
+    "제목 굵은기울임 → 보통"
+   ]
+  }
+ ]
+}

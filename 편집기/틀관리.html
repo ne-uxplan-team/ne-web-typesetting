@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교재 시스템</title>
+<link rel="stylesheet" href="ui/ne.css">
+<style>
+/* 교재 시스템 (2026-11-16 저녁 — 세 틀을 한곳에 · 11/17 책 안으로 옮김, 책 띠 아래). 위 탭 셋: 디자인틀 (= 시스템시트.html 따로 한 화면, 2026-11-17 안 틀 없앰) · 책조립틀 (권 설정 · 회 구성 · 회 틀) · 콘텐츠틀 (원고 꼴 · 문항 유형).
+   맨 위 띠 '보기만 — 수정은 PM · 팀장 · 디자이너'. 편집은 잠금 (권한 기능은 자리만). 검정 + 실버 바탕, 빨강은 포인트만 */
+body{background:var(--쪽바탕);}
+.띠{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;margin-bottom:20px;border-radius:999px;background:var(--먹);color:#fff;font-size:14px;font-weight:500;}   /* 수정은 PM · 팀장 · 디자이너 (권한 기능은 나중) */
+.띠 svg{color:var(--금);}
+.띠 b{font-weight:700;}
+.탭줄{display:flex;gap:4px;border-bottom:1px solid var(--선);margin:20px 0 24px;}
+.탭줄 button{min-height:52px;padding:0 20px;border:0;background:none;border-bottom:3px solid transparent;font-size:16px;font-weight:500;color:var(--보조);cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;}
+.탭줄 button small{font-size:12px;color:var(--보조);font-weight:400;}
+.탭줄 button.on{color:var(--제목);font-weight:700;border-bottom-color:var(--빨강);}
+.탭줄 button:hover{color:var(--제목);}
+.칸들{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:16px 0 32px;}
+.작은칸{background:var(--띠);border-radius:12px;padding:16px 18px;}
+.작은칸 small{display:block;font-size:13px;color:var(--보조);margin-bottom:4px;}
+.작은칸 b{font-size:20px;color:var(--제목);font-weight:700;letter-spacing:-.4px;}
+.카드 + .카드{margin-top:32px;}
+.본문틀 > section#책조립틀,.본문틀 > section#콘텐츠틀{margin-top:24px;}
+.카드 .구역제목{margin-bottom:6px;}
+.카드 > .보조{margin-bottom:16px;font-size:14px;}
+table.표 td b{color:var(--제목);}
+table.표 td .배지{height:22px;font-size:12px;}
+.쪽틀표 td{white-space:nowrap;}
+.칩{display:inline-flex;align-items:center;height:28px;padding:0 10px;margin:2px;border-radius:8px;background:var(--띠);font-size:14px;font-weight:700;color:var(--제목);}
+.칩.묶음{background:var(--바탕);box-shadow:inset 0 0 0 1px var(--선);color:var(--보조);font-weight:500;}
+.칩.임시{box-shadow:inset 0 0 0 1.5px var(--금);}
+code{font:13px ui-monospace,Menlo,monospace;color:var(--보조);}
+</style>
+</head>
+<body class="둘러보기">
+<header class="머리" data-on="교재 조판"></header>
+<nav class="책띠" data-on="설정"></nav>
+<div class="띠머리" style="min-height:0;padding-top:32px;padding-bottom:0"><div class="안" style="flex-direction:column;align-items:stretch">
+  <div class="제목줄"><h1 class="화면제목">교재 시스템</h1><a class="단추 조판으로" id="조판으로" href="권편집기.html"><svg class="ic" viewBox="0 0 20 20"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>조판으로 돌아가기</a></div>
+  <div class="탭줄" role="tablist" style="margin:20px 0 0;border-bottom:0">
+    <button data-t="디자인틀" role="tab">디자인 시스템</button>
+    <button data-t="책조립틀" role="tab">교재 페이지 구성</button>
+    <button data-t="콘텐츠틀" role="tab">콘텐츠 BB</button>
+  </div>
+</div></div>
+<main class="본문틀" style="padding-top:32px">
+  <div class="띠"><svg class="ic" viewBox="0 0 20 20"><rect x="4.5" y="9" width="11" height="8" rx="1.5"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg><span id="띠말"><b>보기만</b></span></div>
+  <section id="책조립틀" hidden></section>
+  <section id="콘텐츠틀" hidden></section>
+</main>
+<script src="ui/머리.js"></script>
+<script src="ui/책띠.js"></script>
+<script>window.책.then(B => { const w = 조판위치.읽기(B.권); document.getElementById("조판으로").href = `권편집기.html?권=${encodeURIComponent(B.권)}${w.회 ? `&회=${w.회}` : ""}${w.문항 ? `&문항=${w.문항}` : ""}`; });   // 마지막에 보던 회 · 문항으로</script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const json = u => fetch(u, {cache: "no-store"}).then(r => r.ok ? r.json() : null);
+if((window.내정보 || {}).역할 === "관리자") $("#띠말").innerHTML = "<b>편집 가능</b> · 관리자";   // 권한 자리 (진짜 권한은 나중 백엔드)
+const 권q = new URLSearchParams(location.search).get("권"), 권뒤 = 권q ? "&권=" + encodeURIComponent(권q) : "";   // 책 = 주소 ?권= (책 띠)
+let 탭 = new URLSearchParams(location.search).get("탭") || "디자인틀";
+function 고르기(t){
+  탭 = t; history.replaceState(null, "", "?탭=" + encodeURIComponent(t) + 권뒤);
+  $$(".탭줄 button").forEach(b => { b.classList.toggle("on", b.dataset.t === t); b.setAttribute("aria-selected", b.dataset.t === t); });
+  ["책조립틀", "콘텐츠틀"].forEach(k => $("#" + k).hidden = k !== t);
+  if(t === "디자인틀"){ location.replace("시스템시트.html" + 권뒤.replace("&", "?")); return; }        // 디자인 시스템 = 따로 한 화면 (2026-11-17 — 안 틀 스크롤 없앰)
+  if(t === "책조립틀" && !$("#책조립틀").innerHTML) 책조립틀();
+  if(t === "콘텐츠틀" && !$("#콘텐츠틀").innerHTML) 콘텐츠틀();
+}
+$$(".탭줄 button").forEach(b => b.onclick = () => b.dataset.t === "디자인틀" ? location.href = "시스템시트.html" + 권뒤.replace("&", "?") : 고르기(b.dataset.t));
+
+async function 책조립틀(){                                                // 권 설정 (원고/권_<권>.json) + 회 틀 (조립표)
+  const K = (await window.책).K, T = await json("../" + K.조립표), B = K.책_쪽;
+  const 쪽 = K.회.map(r => r.시작쪽);
+  $("#책조립틀").innerHTML = `
+    <div class="카드"><h2 class="구역제목">권 설정</h2>
+      <div class="칸들">
+        <div class="작은칸"><small>교재명</small><b>${esc(K.교재명)}</b></div>
+        <div class="작은칸"><small>디자인 시스템</small><b>${esc(K.포맷)}</b></div>
+        <div class="작은칸"><small>회</small><b>${B.회_수}회 · 회당 ${B.회당_쪽수}쪽</b></div>
+        <div class="작은칸"><small>본책</small><b>${B.앞부속_쪽수 + B.회당_쪽수 * B.회_수}쪽</b></div>
+      </div>
+      <table class="표"><tr><th>자리</th><th>쪽</th><th>내용</th></tr>
+        ${K.앞부속.map(a => `<tr><td><b>${esc(a.이름)}</b></td><td>${a.쪽[0]}~${a.쪽[1]}</td><td>차례 ${a.차례쪽}쪽</td></tr>`).join("")}
+        <tr><td><b>회</b></td><td>${쪽.join(" · ")}</td><td>표지 1 + 시험지 13</td></tr>
+        <tr><td><b>정답 및 해설</b></td><td>1~</td><td>${esc(K.해설.꼴)}</td></tr>
+      </table></div>
+    <div class="카드"><h2 class="구역제목">회 구성</h2>
+      <table class="표"><tr><th>회</th><th>회차</th><th>시작 쪽</th><th>원고</th></tr>
+        ${K.회.map(r => `<tr><td><b>${r.회}회</b></td><td>${esc(r.회차)}</td><td>${r.시작쪽}</td><td>${r.원고 ? `<span class="배지 성공">v${r.버전 || 1}${r.받은날 ? ` · ${r.받은날.slice(5).replace("-", "/")}` : ""}</span>` : '<span class="배지">원고 없음</span>'}</td></tr>`).join("")}
+      </table></div>
+    <div class="카드"><h2 class="구역제목">회 틀 — 쪽마다 문항 자리</h2>
+      <table class="표 쪽틀표"><tr><th>회안 쪽</th><th>왼단</th><th>오른단</th><th>묶음</th></tr>
+        ${T.회틀.쪽.map(p => `<tr><td><b>${p.회안쪽}</b></td><td>${p.왼.map(x => `<span class="칩${p._임시 ? " 임시" : ""}">${esc(x)}</span>`).join("")}</td><td>${p.오른.map(x => `<span class="칩${p._임시 ? " 임시" : ""}">${esc(x)}</span>`).join("")}</td><td>${(p.묶음 || []).map(x => `<span class="칩 묶음">${esc(x)}</span>`).join("")}</td></tr>`).join("")}
+      </table></div>`;
+}
+
+async function 콘텐츠틀(){                                                 // 원고 꼴 (문서/입력약속_suneung-1.0.md) · 문항 유형 18~45 (1회 원고 기준)
+  const 첫회 = ((await window.책).K.회 || []).find(r => r.엔진입력), B = 첫회 ? await json("../" + 첫회.엔진입력) : null;   // 문항 유형 = 원고가 있는 첫 회
+  const 칸 = [["본문 문항", "번호 · 발문 · 지문 [{구분, 내용}] · 선지 · 각주 · 배점 · 도표 {이미지} · 묶음 지시문 · (장문) 공통 발문 · 문항"],
+    ["지문 구분", "본문 · 주어진 글 · (A)~(C) · 주어진 문장(상자) · 요약문(↓ 아래 상자)"],
+    ["해설 문항", "머리 {번호, 정답, 유형} · 코너 [문제 해설 · 해석 · 구문 해설 · 어휘 · 오답 분석 · 배경지식]"],
+    ["표시", "<b> 굵게 · <i> 기울임 · <u> 밑줄 · <br> 줄바꿈 · <mark> 하이라이트"]];
+  $("#콘텐츠틀").innerHTML = `
+    <div class="카드"><h2 class="구역제목">원고 꼴</h2>
+      <table class="표">${칸.map(([a, b]) => `<tr><td style="width:160px"><b>${a}</b></td><td>${esc(b)}</td></tr>`).join("")}</table></div>
+    <div class="카드"><h2 class="구역제목">문항 유형 18~45</h2>
+      ${B ? `<table class="표"><tr><th>번호</th><th>유형</th><th>코드</th><th>배점 (1회)</th></tr>${B.items.map(o => `<tr><td><b>${o.q_number}</b></td><td>${esc(o.type_tag)}</td><td><code>${esc(o.유형코드)}</code></td><td>${o.points === 3 ? '<span class="배지 옅은빨강">3점</span>' : "2점"}</td></tr>`).join("")}</table>` : '<div class="보조">1회 원고가 아직 없어요</div>'}</div>`;
+}
+고르기(["디자인틀", "책조립틀", "콘텐츠틀"].includes(탭) ? 탭 : "디자인틀");
+</script>
+</body>
+</html>

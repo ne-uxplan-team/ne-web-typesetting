@@ -1,0 +1,222 @@
+{
+ "권": "파이널",
+ "회": "01",
+ "회차": "FINAL-01",
+ "전체쪽": 30,
+ "단계": [
+  {
+   "이름": "1교",
+   "상태": "확정",
+   "누가": "김명진",
+   "날": "2026-11-20"
+  },
+  {
+   "이름": "2교",
+   "상태": "확정",
+   "누가": "김명진",
+   "날": "2026-11-24"
+  },
+  {
+   "이름": "3교",
+   "상태": "진행 중"
+  },
+  {
+   "이름": "최종",
+   "상태": "남음"
+  }
+ ],
+ "팀원": {
+  "이OO": {
+   "상태": "제출함",
+   "본쪽": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ],
+   "마지막": "어제",
+   "제출": "어제"
+  },
+  "김OO": {
+   "상태": "제출함",
+   "본쪽": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ],
+   "마지막": "10분 전",
+   "제출": "10분 전"
+  },
+  "박OO": {
+   "상태": "보는 중",
+   "본쪽": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "마지막": "1시간 전"
+  }
+ },
+ "교정": [
+  {
+   "id": "c1",
+   "누가": "이OO",
+   "문항": 19,
+   "칸이름": "지문",
+   "종류": "글",
+   "전": "had sent",
+   "후": "had already sent",
+   "판": "본문",
+   "상태": "대기",
+   "시각": "어제",
+   "경로": [
+    "본문",
+    1,
+    "passage"
+   ],
+   "전체전": "The ferry to Gull Isle was supposed to arrive at six, but a storm had delayed it by more than an hour. Nadia's grandmother had promised to meet her at the dock. Nadia had sent her a message about the delay, but the signal kept cutting out. Standing at the rail, she checked her phone again. The message still showed \"Not delivered.\" What if Grandma had given up and gone home? Nadia's fingers tightened around the strap of her bag. When the ferry finally pulled in, she was the first to step onto the ramp. In the yellow light from the ticket booth, a small figure in a familiar red scarf was waving both arms. Nadia's shoulders dropped. She let out a long breath and hurried down the ramp into her grandmother's arms.",
+   "전체후": "The ferry to Gull Isle was supposed to arrive at six, but a storm had delayed it by more than an hour. Nadia's grandmother had promised to meet her at the dock. Nadia had already sent her a message about the delay, but the signal kept cutting out. Standing at the rail, she checked her phone again. The message still showed \"Not delivered.\" What if Grandma had given up and gone home? Nadia's fingers tightened around the strap of her bag. When the ferry finally pulled in, she was the first to step onto the ramp. In the yellow light from the ticket booth, a small figure in a familiar red scarf was waving both arms. Nadia's shoulders dropped. She let out a long breath and hurried down the ramp into her grandmother's arms.",
+   "제출": true
+  },
+  {
+   "id": "c2",
+   "누가": "이OO",
+   "문항": 24,
+   "칸이름": "해설",
+   "종류": "글",
+   "전": "할수",
+   "후": "할 수",
+   "판": "해설",
+   "상태": "대기",
+   "시각": "어제",
+   "경로": [
+    "해설",
+    6,
+    "interpretation"
+   ],
+   "전체전": "Robert Siegler(로버트 시글러)와 그의 동료 Eric Jenkins(에릭 젠킨스)는 네 살과 다섯 살인 같은 아이들이 약 11주에 걸쳐 덧셈 문제를 푸는 동안 그들을 추적하면서, 단순히 답이 맞았는지 틀렸는지를 표시하기보다 각 아이가 어떻게 답에 도달했는지를 기록했다. 한 아이는 어떤 문제에서는 1부터 세다가 다음 문제에서는 더 큰 수부터 세기 시작할수도 있었다. 더 효율적인 방법을 발견한 후에도 아이들은 그것을 일관되게 적용하지 않았다. 그들은 가끔 이전의 방법으로 되돌아갔고, 더 새로운 방식은 일련의 회차에 걸쳐 점진적으로만 더 널리 쓰이게 되었다. 새로운 방법이 나타나기 전에 한 번, 그리고 그것이 일상적인 것이 된 후에 다시 한 번, 단 두 번만 아이를 관찰한다고 상상해 보라. <mark>그 두 장면은 그 변화를 하나의 사고방식에서 다른 사고방식으로의 갑작스러운 도약처럼 보이게 할 수 있을 것이다.</mark> 그러나 그 사이의 회차들은 그 아이가 방법들 사이를 오가는 모습을 드러낼 것이다. <mark>따라서 발달상의 뚜렷한 단계처럼 보이는 것은 관찰자가 그 전환 과정을 우연히 얼마나 많이 목격하게 되는지에 부분적으로 달려 있을 수 있다.</mark>",
+   "전체후": "Robert Siegler(로버트 시글러)와 그의 동료 Eric Jenkins(에릭 젠킨스)는 네 살과 다섯 살인 같은 아이들이 약 11주에 걸쳐 덧셈 문제를 푸는 동안 그들을 추적하면서, 단순히 답이 맞았는지 틀렸는지를 표시하기보다 각 아이가 어떻게 답에 도달했는지를 기록했다. 한 아이는 어떤 문제에서는 1부터 세다가 다음 문제에서는 더 큰 수부터 세기 시작할 수도 있었다. 더 효율적인 방법을 발견한 후에도 아이들은 그것을 일관되게 적용하지 않았다. 그들은 가끔 이전의 방법으로 되돌아갔고, 더 새로운 방식은 일련의 회차에 걸쳐 점진적으로만 더 널리 쓰이게 되었다. 새로운 방법이 나타나기 전에 한 번, 그리고 그것이 일상적인 것이 된 후에 다시 한 번, 단 두 번만 아이를 관찰한다고 상상해 보라. <mark>그 두 장면은 그 변화를 하나의 사고방식에서 다른 사고방식으로의 갑작스러운 도약처럼 보이게 할 수 있을 것이다.</mark> 그러나 그 사이의 회차들은 그 아이가 방법들 사이를 오가는 모습을 드러낼 것이다. <mark>따라서 발달상의 뚜렷한 단계처럼 보이는 것은 관찰자가 그 전환 과정을 우연히 얼마나 많이 목격하게 되는지에 부분적으로 달려 있을 수 있다.</mark>",
+   "제출": true
+  },
+  {
+   "id": "c3",
+   "누가": "이OO",
+   "문항": 18,
+   "칸이름": "문제 교체",
+   "종류": "교체",
+   "전": "원래 문항",
+   "후": "2020년 11월 고1 · 18번",
+   "판": "본문",
+   "상태": "대기",
+   "시각": "어제",
+   "은행": "DX-f62dfdd1ddb7",
+   "제출": true
+  },
+  {
+   "id": "c4",
+   "누가": "김OO",
+   "문항": 18,
+   "칸이름": "선지 ②",
+   "종류": "글",
+   "전": "감사를",
+   "후": "감사의 뜻을",
+   "판": "본문",
+   "상태": "대기",
+   "시각": "10분 전",
+   "경로": [
+    "본문",
+    0,
+    "choices",
+    1
+   ],
+   "전체전": "모금에 동참한 후원자들에게 감사를 표하려고",
+   "전체후": "모금에 동참한 후원자들에게 감사의 뜻을 표하려고",
+   "제출": true
+  },
+  {
+   "id": "c5",
+   "누가": "김OO",
+   "문항": 21,
+   "칸이름": "발문",
+   "종류": "글",
+   "전": "의미하는",
+   "후": "의미하는 바로",
+   "판": "본문",
+   "상태": "대기",
+   "시각": "10분 전",
+   "경로": [
+    "본문",
+    3,
+    "stem"
+   ],
+   "전체전": "밑줄 친 <u>a piano with a single key</u>가 다음 글에서 의미하는 가장 적절한 것은?",
+   "전체후": "밑줄 친 <u>a piano with a single key</u>가 다음 글에서 의미하는 바로 가장 적절한 것은?",
+   "제출": true
+  }
+ ],
+ "반영기록": [],
+ "심은 교정 거리": [
+  "24번 · 해설 · 해석: '할 수' → '할수'",
+  "21번 · 본문 · 발문: '의미하는 바로' → '의미하는'"
+ ],
+ "만든 때": "2026-11-25 16:42:41"
+}

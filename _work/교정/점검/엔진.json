@@ -1,0 +1,15 @@
+{
+ "버전": "06ffe466",
+ "파일": {
+  "편집기/엔진/compose.js": "9c5d632238f3",
+  "편집기/엔진/draw.js": "d48153cf3733",
+  "편집기/엔진/frame.js": "5f963f2dfcd2",
+  "편집기/엔진/heullim.js": "a51f0b0a152e",
+  "편집기/엔진/style.js": "0cf8bebe58e4",
+  "편집기/조판.html": "32053328eb4f",
+  "만들기/pdf_chulgo.py": "1aff4a3217ce",
+  "만들기/template_build.py": "0d70bfb62907",
+  "만들기/gyojeong.py": "ff7cf195442a"
+ },
+ "시각": "2026-11-19T18:07:53"
+}
