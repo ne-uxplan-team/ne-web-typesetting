@@ -13,7 +13,6 @@
 |---|---|
 | `설치/` (파이썬 설치 파일 · 꾸러미) · `편집기 열기.bat/.command` | 윈도 · 맥 PC 용 |
 | 상용 서체 — DIN Pro · Helvetica Neue · Univers · Times New Roman · a타이틀고딕3 · 이름 없는 OTF 2개 | 라이선스 (웹 배포 불가). 비교용 A 세트 (SYNC 원본) 에만 쓰임 → A 세트를 고르면 다른 서체로 보임 |
-| 엘리스 DX널리체 · 평창체 | 라이선스 확인 중 (사내만). 지금 책 (D 세트) 의 해설 회 제목 · 회 숫자 → 다른 서체로 보임 |
 | Paperlogy · Pretendard | 어느 세트도 쓰지 않음 |
 
 남긴 서체 (무료 OFL / Apache): `서체_라이선스.md`.
