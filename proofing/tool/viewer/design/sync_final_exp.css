@@ -1,0 +1,157 @@
+/* =====================================================================
+   수능 SYNC 파이널 — 정답 및 해설 디자인
+   시안: 조판 디자인 샘플/수능파이널_v1_해설_인쇄용.pdf (재단 225×300mm, 2단)
+   - 툴의 PDF 모드 '정답·해설만'(body.pm-a)으로 인쇄할 때만 적용된다(화면은 그대로).
+   - 쪽 크기·여백·꼬리말(@page)은 회차 정보(DOC.typeset)가 들어가야 해서
+     뷰어가 인쇄 직전에 <style id="pageStyle">로 넣는다 — 아래 '쪽' 주석의 값과 같다.
+   - 글꼴은 ../fonts/ (fonts.css). 웹스택 조판에도 이 파일과 fonts/ 폴더를 같이 넘기면 된다.
+
+   시안에서 잰 값(mm, pt)
+     쪽: 재단 225×300 · 위 20 · 아래 23 · 안쪽(제본) 20 · 바깥 18 · 단 89.5 × 2 · 단 사이 8
+     꼬리말: 홀수쪽 오른쪽 "정답 및 해설 • N" / 짝수쪽 왼쪽 "N • 수능 SYNC 파이널 독해 모의고사"
+            글자 7pt(Elice DX Neolli), 쪽 번호 12pt(D-DIN Bold), 위에서 285.4mm
+     본문: 한글 Noto Sans KR 8pt · 영어 Inter 8.5pt · 행간 13pt(4.6mm) · 양쪽 정렬
+     색: 주색 #711d69 · 형광 #dccfdf · 상자 #e7dde9 / #ece4ed · 표 머리 #d3c2d6 · 회색 #6c6e70 · 글자 #231f20
+   ===================================================================== */
+
+/* 한 줄 안에서 한글 8pt · 영어 8.5pt · 원문자 8.5pt가 되도록, 같은 글꼴을 크기 보정(size-adjust)해 영역별로 나눠 쓴다 */
+@font-face { font-family: "SyncLatin";  src: url("../fonts/Inter-400.ttf") format("truetype");        font-weight: 400; font-style: normal; unicode-range: U+0020-007E, U+00A0-00FF, U+0100-024F, U+2013-2014; size-adjust: 106.25%; }
+@font-face { font-family: "SyncLatin";  src: url("../fonts/Inter-500.ttf") format("truetype");        font-weight: 500; font-style: normal; unicode-range: U+0020-007E, U+00A0-00FF, U+0100-024F, U+2013-2014; size-adjust: 106.25%; }
+@font-face { font-family: "SyncLatin";  src: url("../fonts/Inter-700.ttf") format("truetype");        font-weight: 600 900; font-style: normal; unicode-range: U+0020-007E, U+00A0-00FF, U+0100-024F, U+2013-2014; size-adjust: 106.25%; }
+@font-face { font-family: "SyncLatin";  src: url("../fonts/Inter-Italic-400.ttf") format("truetype"); font-weight: 400 500; font-style: italic; unicode-range: U+0020-007E, U+00A0-00FF, U+0100-024F, U+2013-2014; size-adjust: 106.25%; }
+@font-face { font-family: "SyncLatin";  src: url("../fonts/Inter-Italic-700.ttf") format("truetype"); font-weight: 600 900; font-style: italic; unicode-range: U+0020-007E, U+00A0-00FF, U+0100-024F, U+2013-2014; size-adjust: 106.25%; }
+/* 한글 7.5pt 칸(구문 해설·어휘·오답 분석) 안의 영어 8.5pt */
+@font-face { font-family: "SyncLatinS"; src: url("../fonts/Inter-400.ttf") format("truetype");        font-weight: 400; font-style: normal; unicode-range: U+0020-007E, U+00A0-00FF, U+0100-024F, U+2013-2014; size-adjust: 113.33%; }
+@font-face { font-family: "SyncLatinS"; src: url("../fonts/Inter-500.ttf") format("truetype");        font-weight: 500; font-style: normal; unicode-range: U+0020-007E, U+00A0-00FF, U+0100-024F, U+2013-2014; size-adjust: 113.33%; }
+@font-face { font-family: "SyncLatinS"; src: url("../fonts/Inter-700.ttf") format("truetype");        font-weight: 600 900; font-style: normal; unicode-range: U+0020-007E, U+00A0-00FF, U+0100-024F, U+2013-2014; size-adjust: 113.33%; }
+@font-face { font-family: "SyncLatinS"; src: url("../fonts/Inter-Italic-400.ttf") format("truetype"); font-weight: 400 500; font-style: italic; unicode-range: U+0020-007E, U+00A0-00FF, U+0100-024F, U+2013-2014; size-adjust: 113.33%; }
+@font-face { font-family: "SyncLatinS"; src: url("../fonts/Inter-Italic-700.ttf") format("truetype"); font-weight: 600 900; font-style: italic; unicode-range: U+0020-007E, U+00A0-00FF, U+0100-024F, U+2013-2014; size-adjust: 113.33%; }
+/* 원문자 ①~⑳ */
+@font-face { font-family: "SyncCircle"; src: url("../fonts/GothicA1-Regular.ttf") format("truetype"); font-weight: 100 900; unicode-range: U+2460-2473; size-adjust: 106.25%; }
+/* 숫자(문항 번호·정답표) */
+@font-face { font-family: "SyncNum"; src: url("../fonts/D-DIN-Bold.ttf") format("truetype"); font-weight: 100 900; unicode-range: U+0030-0039; }
+/* 꼬리말: 7pt 글자 안의 쪽 번호를 12pt로 */
+@font-face { font-family: "SyncFootNum"; src: url("../fonts/D-DIN-Bold.ttf") format("truetype"); font-weight: 100 900; unicode-range: U+0030-0039; size-adjust: 171.4%; }
+
+/* ---- 공통: 화면('교재 디자인' 켜기)과 인쇄('정답·해설만')에 같이 쓰는 요소 모양 — body.dz-a ---- */
+body.dz-a {
+    --sp: #711d69; --sp-mark: #dccfdf; --sp-box: #e7dde9; --sp-bg: #ece4ed; --sp-th: #d3c2d6; --sp-gray: #6c6e70; --sp-ink: #231f20;
+    --sp-ko: "SyncCircle", "SyncLatin", "Noto Sans KR", sans-serif;
+    --sp-ko-s: "SyncCircle", "SyncLatinS", "Noto Sans KR", sans-serif;
+}
+body.dz-a .col.a, body.dz-a .answers { font: 400 8pt/13pt var(--sp-ko); color: var(--sp-ink); -webkit-font-smoothing: antialiased; word-break: normal; line-break: auto; }
+body.dz-a .col.a p, body.dz-a .col.a div[data-path] { margin: 0; text-align: justify; }
+/* ---- 회차 머리(1쪽 왼단 위): 제목 상자 + 정답표 ---- */
+body.dz-a .answers .head { display: none; }
+body.dz-a .answers .ttl { display: flex; position: relative; align-items: center; height: 12.65mm; border: 2pt solid var(--sp); padding: 0 2.5mm 0 1.6mm; color: var(--sp); }
+body.dz-a .answers .ttl .rno { font: 700 25.7pt/1 "PyeongChang", "SyncNum", "Noto Sans KR"; letter-spacing: -.02em; }
+body.dz-a .answers .ttl .rhoe { font: 400 9.4pt/1 "PyeongChang", "Noto Sans KR"; margin: 3.2mm 0 0 .4mm; }
+body.dz-a .answers .ttl .rslash { width: 5.2mm; height: 8.3mm; margin-left: 1.5mm; background: linear-gradient(to top right, transparent calc(50% - .5pt), var(--sp) calc(50% - .5pt), var(--sp) calc(50% + .5pt), transparent calc(50% + .5pt)); }
+body.dz-a .answers .ttl .rtitle { margin-left: auto; font: 500 16.56pt/1 "Elice DX Neolli", "Noto Sans KR"; letter-spacing: -.03em; }
+body.dz-a .answers .ttl .rtitle b { font-weight: 300; }
+body.dz-a .answers .ttl .rpage { position: absolute; right: 2.5mm; bottom: -.2mm; font: 400 6.92pt/1 "SyncNum", "Noto Sans KR"; color: #58595b; }
+body.dz-a .answers .ttl .rpage:empty { display: none; }
+body.dz-a .answers .ansgrid { display: grid; grid-template-columns: 14.5mm 14.5mm 15mm 15mm 15mm 15mm; row-gap: 0; column-gap: 0;
+  margin-top: 2.5mm; padding: 3.8mm 0 4.2mm 3mm; background: var(--sp-box); font: 700 11.5pt/4.89mm "SyncNum", "SyncCircle", "Gothic A1", sans-serif; }
+body.dz-a .answers .ansgrid .n { color: var(--sp); font-weight: 700; margin-right: 1mm; }
+body.dz-a .answers .ansgrid > span { white-space: nowrap; font-family: "SyncNum", "Gothic A1", sans-serif; font-weight: 400; }
+body.dz-a .answers .ansgrid > span .n { font-weight: 700; }
+
+/* ---- 문항 머리: 번호(자주) 정답(원문자) ··· 유형(오른쪽) + 자주 1pt 선 ---- */
+body.dz-a .col.a .ahead { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1pt solid var(--sp); padding: 0 0 .5mm; margin: 0 0 3.2mm; }
+body.dz-a .col.a .anum { font: 400 12pt/1 "Gothic A1", sans-serif; color: var(--sp-ink); }
+body.dz-a .col.a .anum .n { font: 700 18pt/1 "SyncNum", "D-DIN", sans-serif; color: var(--sp); margin-right: .8mm; }
+body.dz-a .col.a .atype { font: 700 8.99pt/1 "Noto Sans KR"; color: var(--sp); padding-bottom: .4mm; }
+body.dz-a .col.a .anssel { font: 400 12pt/1 "Gothic A1", sans-serif; color: var(--sp-ink); padding: 0 .5mm; }
+@media print { body.dz-a .col.a .anssel { appearance: none; -webkit-appearance: none; border: none; background: none; padding: 0; } }
+
+/* ---- 칸 이름표(문제 해설·해석·구문 해설·어휘): 자주 바탕 흰 글자, 높이 4mm ---- */
+body.dz-a .col.a .pill { display: table; height: 4mm; padding: 0 .8mm; margin: 3.6mm 0 .8mm; background: var(--sp); color: #fff;
+  font: 600 7.5pt/4mm "Noto Sans KR"; letter-spacing: 0; }
+body.dz-a .col.a .ahead + .pill { margin-top: 0; }
+body.dz-a .col.a .pill.oa { background: var(--sp-gray); }
+body.dz-a .col.a .pill.bgpill { display: none; }
+body.dz-a .col.a .subq { font: 600 8.5pt/1 "Inter", sans-serif; color: var(--sp); margin-right: 1mm; }
+/* 세트 문제 해설: "41 AI 챗봇의 …" 번호를 문단 맨 앞에, 둘째 줄부터 번호 폭만큼 들여씀 */
+body.dz-a .col.a .sx { padding-left: 4.2mm; text-indent: -4.2mm; }
+body.dz-a .col.a .sx .subq { display: inline-block; min-width: 3.2mm; margin-right: 1mm; text-indent: 0; }
+body.dz-a .col.a .sx [data-path] { text-indent: 0; }
+
+/* ---- 해석: 첫 줄 들여쓰기 4mm, 근거 문장 형광 ---- */
+body.dz-a .col.a [data-path='["interpretation"]'] { text-indent: 4mm; }
+body.dz-a .col.a mark { background: var(--sp-mark); color: inherit; padding: 0; }
+body.dz-a .col.a .shown { margin-top: 1.4mm; }
+body.dz-a .col.a .shown .sh { display: inline-block; min-width: 32.6mm; padding-right: 1.5mm; text-indent: 0; }
+body.dz-a .col.a .ab-head { color: var(--sp-ink); font-size: 7.5pt; padding-left: 4mm; gap: 12mm; }
+body.dz-a .col.a .given { border: .25pt solid var(--sp-gray); border-radius: 0; padding: 1.5mm 2mm; margin: 1.5mm 0; }
+
+/* ---- 오답 분석: 2칸 표(왼쪽 선지 영어+해석 39.5mm / 오른쪽 → 설명) ---- */
+body.dz-a .col.a .oaitem { display: grid; grid-template-columns: 39.5mm 1fr; border: .25pt solid var(--sp-gray); border-top: none; font: 400 7.5pt/13pt var(--sp-ko-s); break-inside: avoid; }
+body.dz-a .col.a .pill.oa + .oaitem, body.dz-a .col.a .subq + .pill.oa + .oaitem { border-top: .25pt solid var(--sp-gray); }
+body.dz-a .col.a .oarow { margin: 0; padding: 1.2mm 1.5mm 1.4mm; text-indent: -3.5mm; padding-left: 5mm; }
+body.dz-a .col.a .oarow .ko { margin: .4mm 0 0; color: var(--sp-ink); text-indent: 0; }
+body.dz-a .col.a .oaarrow { margin: 0; padding: 1.2mm 1.5mm 1.4mm 2mm; color: var(--sp-ink); border-left: .5pt solid #b1b3b5; text-indent: 0; text-align: left; }
+body.dz-a .col.a .oaitem + p, body.dz-a .col.a .oaitem + .subq { margin-top: 1mm; }
+
+/* ---- 순서 표·삽입 표·흐름도 ---- */
+body.dz-a .col.a .ordtab { width: 100%; border-collapse: collapse; margin: 1mm 0 1.5mm; font: 400 8pt/13pt var(--sp-ko); table-layout: fixed; }
+body.dz-a .col.a .ordtab th, body.dz-a .col.a .ordtab td { border: .25pt solid var(--sp-gray); padding: .5mm 1.2mm; vertical-align: middle; }
+body.dz-a .col.a .ordtab th { background: var(--sp-th); font-weight: 400; text-align: center; padding: .5mm 1mm; }
+body.dz-a .col.a .ordtab th:first-child { width: 8.5mm; }
+body.dz-a .col.a .ordtab td:first-child { background: var(--sp-box); text-align: center; padding: .5mm 0; }
+body.dz-a .col.a .ordtab .clue { color: inherit; }
+body.dz-a .col.a .steptab { width: 100%; border-collapse: collapse; margin: 1mm 0 1.5mm; font: 400 8pt/13pt var(--sp-ko); }
+body.dz-a .col.a .steptab th { width: 16mm; background: var(--sp-mark); border: .25pt solid var(--sp-gray); font-weight: 400; font-size: 8pt; padding: .5mm 1mm; }
+body.dz-a .col.a .steptab td { border: .25pt solid var(--sp-gray); padding: .5mm 1.5mm; }
+body.dz-a .col.a .flowrow { border: .25pt solid var(--sp-gray); }
+body.dz-a .col.a .flowlab { width: 16mm; background: var(--sp-mark); font-size: 8pt; line-height: 13pt; padding: .5mm; border-right: .25pt solid var(--sp-gray); }
+body.dz-a .col.a .flowcell { padding: .3mm 1.5mm .5mm; }
+body.dz-a .col.a .flowarrow { color: var(--sp-gray); font-size: 5pt; line-height: 2.56mm; }
+
+/* ---- 구문 해설: 0행 표시(테두리 6.5×3.2mm) + 영어 8.5 / 한글 7.5 ---- */
+body.dz-a .col.a .syn { margin: 0; font: 400 7.5pt/13pt var(--sp-ko-s); text-align: justify; }
+body.dz-a .col.a .syn .line { display: inline-block; box-sizing: border-box; min-width: 6.5mm; padding: 0 .6mm !important; white-space: nowrap; height: 3.2mm; margin-right: .8mm; border: .3pt solid #221f1f; border-radius: 1.6mm;
+  font: 500 6.5pt/3mm var(--sp-ko-s); text-align: center; vertical-align: .1mm; padding: 0; }
+body.dz-a .col.a .syn .syncol { display: none; }
+
+/* ---- 어휘: □(3mm) 표제어 뜻 — 이어 붙이기 ---- */
+body.dz-a .col.a .vocablist { columns: auto; column-count: auto; margin: 0; padding: 0; font: 400 7.5pt/13pt var(--sp-ko-s); }
+body.dz-a .col.a .vocablist li { display: inline; margin-right: 1.4mm; white-space: nowrap; word-spacing: -.04em; }
+body.dz-a .col.a .vocablist .vbox { display: inline-block; width: 3mm; height: 3mm; border: .3pt solid #221f1f; font-size: 0; vertical-align: -.5mm; margin-right: -.35mm; }
+body.dz-a .col.a .vocablist .gone { text-decoration: none; color: inherit; }
+
+/* ---- 배경지식: 연보라 상자, 안에 [배경지식] 이름표 + 제목 ---- */
+body.dz-a .col.a .bg { background: var(--sp-bg); padding: 2.5mm; margin: 4mm 0 0; break-inside: avoid; }
+body.dz-a .col.a .bg .bgtitle { font: 700 8.5pt/13pt "Noto Sans KR"; color: var(--sp); margin-bottom: .6mm; }
+body.dz-a .col.a .bg .bglab { display: inline-block; border: .5pt solid var(--sp); padding: 0 .8mm; margin-right: 1.5mm; font: 700 7.5pt/3.6mm "Noto Sans KR"; vertical-align: .2mm; }
+
+/* ---- 도표(25): SVG를 단 폭에 ---- */
+body.dz-a .col.a .chartsvg, body.dz-a .col.a .chartimg { margin: 1.5mm 0; }
+
+/* ---- 인쇄 '정답·해설만'에서만: 쪽 흐름(2단)·간격·쪽 나눔 ---- */
+@media print {
+  body.pm-a {
+    --sp: #711d69; --sp-mark: #dccfdf; --sp-box: #e7dde9; --sp-bg: #ece4ed; --sp-th: #d3c2d6; --sp-gray: #6c6e70; --sp-ink: #231f20;
+    --sp-ko: "SyncCircle", "SyncLatin", "Noto Sans KR", sans-serif;
+    --sp-ko-s: "SyncCircle", "SyncLatinS", "Noto Sans KR", sans-serif;
+    font: 400 8pt/13pt var(--sp-ko); color: var(--sp-ink);
+    -webkit-font-smoothing: antialiased; word-break: normal; line-break: auto;
+  }
+  /* '함께'(문제 → 정답·해설)도 '교재 디자인'을 켜 두면 같은 판형·2단으로(body.pm-together.design-view) */
+  body.pm-together.design-view { font: 400 8pt/13pt "SyncCircle", "SyncLatin", "Noto Sans KR", sans-serif; color: #231f20; }
+  body.pm-a main { column-count: 2; column-gap: 8mm; column-rule: none; column-fill: auto; }
+  body.pm-split.pm-a main { break-before: page; }   /* 따로: 문제지 뒤 새 쪽부터 해설 */
+  :is(body.pm-a, body.pm-together.design-view) .card { margin: 8mm 0 0; padding: 0; font-size: inherit; column-count: auto; }
+  :is(body.pm-a, body.pm-together.design-view) .col.a { border: none; padding: 0; margin: 0; }
+  body.pm-together.design-view .col.q { border: none; padding: 0; margin: 0 0 7mm; }
+  /* '함께' + 교재 디자인: 문항(카드)마다 새 쪽에서 시작, 쪽 안은 2단(문제 → 정답·해설) */
+  body.pm-together.design-view main { column-count: auto; }
+  body.pm-together.design-view .card { column-count: 2; column-gap: 8mm; column-rule: none; column-fill: auto; margin: 0; }
+  body.pm-together.design-view .card + .card { break-before: page; }
+  body.pm-together.design-view .answers { width: 89.5mm; margin: 0 0 7mm; }
+  body.pm-a p, body.pm-a .col.a div[data-path] { margin: 0; text-align: justify; }
+  :is(body.pm-a, body.pm-together.design-view) .answers { column-span: none; margin: 0; padding: 0; border: none; background: none; }
+  /* 쪽 나눔: 머리·이름표 뒤에서 끊지 않기 */
+  :is(body.pm-a, body.pm-together.design-view) :is(.ahead, .pill, .stem) { break-after: avoid; }
+  :is(body.pm-a, body.pm-together.design-view) :is(.flowrow, .ordtab tr, .steptab tr, .oaitem, .choices li, .given) { break-inside: avoid; }
+}

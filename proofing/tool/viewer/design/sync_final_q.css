@@ -1,0 +1,150 @@
+/* =====================================================================
+   수능 SYNC 파이널 — 문제지(학생용) 디자인
+   시안: 조판 디자인 샘플/수능파이널_v1_학생용_인쇄용.pdf (재단 225×300mm, 수능 시험지 양식)
+   - 툴의 PDF 모드 '문제만 (교재 디자인)'(body.pm-q)에서 쓴다.
+   - 쪽은 뷰어가 직접 나눈다(#qbook > .qp 한 장 = 한 쪽). 문항을 단(.qcol)에 차례로 넣되,
+     문항이 단에 다 안 들어가면 다음 단으로 넘기고(수능식), 단보다 긴 문항만 문단 단위로 나눈다.
+     그래서 첫 쪽의 큰 머리, 쪽마다 시험지 쪽 번호(위)·교재 쪽 번호(아래)를 정확히 넣을 수 있다.
+   - 쪽 안 치수는 아래 변수(mm). 홀수 교재 쪽 = 오른쪽 쪽(제본 쪽이 왼쪽).
+
+   시안에서 잰 값
+     쪽: 225×300 · 제본 쪽 20 · 바깥 18 · 단 88.5 × 2 · 단 사이 10(가운데 세로줄 0.7pt)
+     머리: 보통 쪽 "영어 영역" 나눔고딕 Bold 25pt 가운데, 시험지 쪽 번호 나눔명조 ExtraBold 25pt 바깥쪽, 가로줄 y=27.6
+           첫 쪽 "2027학년도 …" 13pt + "영어 영역" 31pt + [제 3 교시] + [제 1 회], 가로줄 y=42.1
+     꼬리: "- 9 -" 나눔명조 ExtraBold 12pt, y=279.7 · 세로줄 끝 y=275
+     지문: Tinos 11.5pt / 행간 6.0mm · 첫 줄 들여쓰기 3.5mm · 양쪽 정렬
+     발문: 번호 나눔명조 ExtraBold 14pt + Noto Serif KR 9.7pt(영어 Tinos 11.4pt)
+     선지: 원문자 나눔명조 11.5pt · 한글 Noto Serif KR 9.3pt · 영어 Tinos 11pt · 행간 5.29mm
+     각주: 오른쪽 정렬 · 영어 Tinos 10.5pt · 한글 8.3pt
+   ===================================================================== */
+
+/* 한 줄 안에서 한글·영어·원문자 크기를 시안대로 맞추는 보정 글꼴 */
+@font-face { font-family: "QStemLatin"; src: url("../fonts/Tinos-Regular.ttf") format("truetype"); font-style: normal; unicode-range: U+0020-007E, U+00A0-024F, U+2013-2014, U+2018-201D; size-adjust: 117.5%; }
+@font-face { font-family: "QStemLatin"; src: url("../fonts/Tinos-Italic.ttf") format("truetype"); font-style: italic; unicode-range: U+0020-007E, U+00A0-024F, U+2013-2014, U+2018-201D; size-adjust: 117.5%; }
+@font-face { font-family: "QChLatin"; src: url("../fonts/Tinos-Regular.ttf") format("truetype"); font-style: normal; unicode-range: U+0020-007E, U+00A0-024F, U+2013-2014, U+2018-201D, U+2026; size-adjust: 118.3%; }
+@font-face { font-family: "QChLatin"; src: url("../fonts/Tinos-Italic.ttf") format("truetype"); font-style: italic; unicode-range: U+0020-007E, U+00A0-024F, U+2013-2014, U+2018-201D, U+2026; size-adjust: 118.3%; }
+@font-face { font-family: "QChCircle"; src: url("../fonts/NanumMyeongjo-Regular.ttf") format("truetype"); unicode-range: U+2460-2473; size-adjust: 123.7%; }
+@font-face { font-family: "QFnLatin"; src: url("../fonts/Tinos-Regular.ttf") format("truetype"); unicode-range: U+0020-007E, U+00A0-024F, U+2013-2014; size-adjust: 126.5%; }
+/* 지문 안 원문자(29·30·35·38번 등)는 나눔명조 */
+@font-face { font-family: "QPCircle"; src: url("../fonts/NanumMyeongjo-Regular.ttf") format("truetype"); unicode-range: U+2460-2473; }
+
+/* 화면에서는 안 보이게(쪽 나누기 계산만) — 인쇄 때만 보임 */
+#qbook { position: absolute; left: -100000px; top: 0; visibility: hidden; }
+#qmeasure { position: absolute; left: -100000px; top: 0; visibility: hidden; }
+
+#qbook, #qmeasure, .qpages {
+  --q-ink: #231f20;
+  --q-passage: "Tinos", "QPCircle", "Noto Serif KR", serif;
+  --q-stem: "QStemLatin", "Noto Serif KR", serif;
+  --q-choice: "QChCircle", "QChLatin", "Noto Serif KR", serif;
+  --q-num: "Nanum Myeongjo", serif;
+  color: var(--q-ink); -webkit-font-smoothing: antialiased;
+}
+#qbook *, #qmeasure *, .qpages * { box-sizing: border-box; }
+
+/* ---- 쪽 ---- */
+.qp { position: relative; width: 225mm; height: 299.9mm; overflow: hidden; background: #fff; break-after: page; page-break-after: always; }
+.qp:last-child { break-after: auto; page-break-after: auto; }
+.qp .qh-sub { position: absolute; left: 0; right: 0; top: 16.2mm; text-align: center; font: 700 13pt/1 "NanumGothic", sans-serif; }
+.qp .qh-title { position: absolute; left: 0; right: 0; text-align: center; font: 700 25pt/1 "NanumGothic", sans-serif; top: 16.4mm; letter-spacing: -.01em; }
+.qp.first .qh-title { font-size: 31pt; top: 24mm; }
+.qp .qh-no { position: absolute; top: 13.2mm; font: 800 25pt/1 "Nanum Myeongjo", serif; }
+.qp.right .qh-no { right: 18mm; } .qp.left .qh-no { left: 18mm; }
+.qp .qh-period { position: absolute; top: 26.2mm; width: 23mm; height: 8mm; border: .5pt solid #221f1f; border-radius: 4mm; font: 800 12pt/7.6mm "Nanum Myeongjo", serif; text-align: center; }
+.qp .qh-round { position: absolute; top: 25.7mm; width: 22mm; height: 9mm; border: .7pt solid #221f1f; border-radius: 1mm; font: 700 14pt/8.6mm "NanumGothic", sans-serif; text-align: center; }
+.qp .qh-rule { position: absolute; height: 0; border-top: .8pt solid #221f1f; top: 27.6mm; }
+.qp.first .qh-rule { top: 42.1mm; }
+.qp .qcol { position: absolute; width: 88.5mm; top: 31.5mm; height: 243.5mm; }
+.qp.first .qcol { top: 45.9mm; height: 229.1mm; }
+.qp .qmid { position: absolute; width: 0; border-left: .7pt solid #221f1f; top: 27.6mm; height: 247.4mm; }
+.qp.first .qmid { top: 42.1mm; height: 232.9mm; }
+.qp .qfoot { position: absolute; left: 0; right: 0; top: 279.8mm; text-align: center; font: 800 12pt/1 "Nanum Myeongjo", serif; }
+/* 오른쪽 쪽(홀수 교재 쪽): 제본 20 · 바깥 18 / 왼쪽 쪽: 반대 */
+.qp.right .qh-rule { left: 20mm; right: 18mm; } .qp.left .qh-rule { left: 18mm; right: 20mm; }
+.qp.right .qc1 { left: 20mm; } .qp.right .qc2 { left: 118.5mm; } .qp.right .qmid { left: 113.5mm; }
+.qp.left .qc1 { left: 18mm; } .qp.left .qc2 { left: 116.5mm; } .qp.left .qmid { left: 111.5mm; }
+.qp.right .qh-period { left: 20mm; } .qp.right .qh-round { right: 18mm; }
+.qp.left .qh-period { left: 18mm; } .qp.left .qh-round { right: 20mm; }
+.qp.first.right .qh-round, .qp.first.left .qh-round { top: 25.7mm; }
+.qp.first .qh-no { top: 13.2mm; }
+
+/* ---- 표지 ---- */
+.qp.cover .cv-period { position: absolute; left: 23mm; top: 22.1mm; width: 30mm; height: 11mm; border: .5pt solid #221f1f; border-radius: 5.5mm; font: 800 17pt/10.4mm "Nanum Myeongjo", serif; text-align: center; }
+.qp.cover .cv-sub { position: absolute; left: 0; right: 0; top: 53.4mm; text-align: center; font: 700 20pt/1 "NanumGothic", sans-serif; }
+.qp.cover .cv-title { position: absolute; left: 0; right: 0; top: 63mm; text-align: center; font: 800 46pt/1 "NanumGothic", sans-serif; letter-spacing: -.01em; }
+.qp.cover .cv-round { position: absolute; left: 171mm; top: 68.1mm; width: 26mm; height: 15mm; border: .7pt solid #221f1f; border-radius: 1.2mm; font: 800 19.8pt/14.4mm "NanumGothic", sans-serif; text-align: center; }
+.qp.cover .cv-id { position: absolute; top: 100.1mm; height: 11mm; display: flex; font: 700 16.8pt/10.6mm "NanumGothic", sans-serif; }
+.qp.cover .cv-id .lab { border: .5pt solid #221f1f; text-align: center; }
+.qp.cover .cv-id .cell { border: .5pt solid #221f1f; border-left: none; position: relative; }
+.qp.cover .cv-id .dash { border: .5pt solid #221f1f; border-left: none; width: 6mm; text-align: center; font: 400 10pt/10.6mm "Tinos", serif; }
+.qp.cover .cv-id .ticks { position: absolute; inset: .6mm 0; background: repeating-linear-gradient(to right, transparent 0 5.87mm, #221f1f 5.87mm 6.13mm); background-position: 0 0; background-size: 6mm 100%; }
+.qp.cover .cv-box { position: absolute; left: 23mm; width: 174mm; top: 135mm; border: .5pt solid #221f1f; padding: 6.2mm 6mm 6mm 8mm; font: 400 13.9pt/9.17mm "Noto Sans KR", sans-serif; }
+.qp.cover .cv-box p { margin: 0 0 3mm; padding-left: 5mm; text-indent: -5mm; }
+.qp.cover .cv-box p::before { content: "○"; display: inline-block; width: 5mm; text-indent: 0; font: 700 9pt/1 "Gothic A1", sans-serif; vertical-align: .6mm; }
+.qp.cover .cv-hand { display: inline-block; margin: 0 0 3mm 5mm; padding: 0 3mm; background: #e6e7e8; border: .5pt solid #221f1f; font: 700 13.9pt/8mm "Noto Sans KR", sans-serif; }
+
+/* ---- 문항 ---- */
+.qq-chunk { display: flow-root; }
+.qgroup { font: 600 10.8pt/5.6mm "Gothic A1", sans-serif; margin: 0 0 3mm; }
+.qstem { font: 400 9.7pt/5.3mm var(--q-stem); padding-left: 6.1mm; text-indent: -6.1mm; margin: 0 0 1.8mm; }
+.qstem .no { font: 800 14pt/1 var(--q-num); display: inline-block; min-width: 6.1mm; margin-right: 1.2mm; text-indent: 0; letter-spacing: -.02em; }
+.qstem .pt { white-space: nowrap; }
+.qstem u, .qpass u, .qch u { text-decoration: underline; text-decoration-thickness: .4pt; text-underline-offset: .7mm; }
+.qnumonly { font: 800 14pt/6mm var(--q-num); margin: 0 0 2mm; }
+.qpass { font: 400 11.5pt/6mm var(--q-passage); text-align: justify; hyphens: none; letter-spacing: -.012em; word-spacing: -.02em; }
+.qpass p { margin: 0; text-indent: 3.5mm; }
+.qpass.lines p { text-indent: 0; margin-top: 0; } .qpass.lines p.gap { margin-top: 2mm; }
+.qpass .lab { display: block; text-align: center; text-indent: 0; margin: 1.5mm 0 .5mm; }
+.qpass .hang { padding-left: 7.5mm; text-indent: -7.5mm; margin-top: 2.2mm; }
+.qpass .hang:first-child { margin-top: 0; }
+.qpass .hang b { display: inline-block; width: 7.5mm; text-indent: 0; font-weight: 400; }
+.qbox { border: .5pt solid #221f1f; padding: 2.4mm 2.8mm 2.6mm; margin: 0 0 3mm; }
+.qbox.letter { padding-top: 0; }
+.qbox.letter .bar { height: 2.6mm; margin: 0 -2.8mm 2.6mm; background: #d1d3d4; border-bottom: .5pt solid #a7a9ac; position: relative; }
+.qbox.letter .bar::after { content: ""; position: absolute; right: 1.2mm; top: .4mm; width: 7.4mm; height: 1.8mm; background: repeating-linear-gradient(to right, #6c6e70 0 2.1mm, transparent 2.1mm 2.6mm); }
+.qbox.notice { padding: 2.8mm 3mm 4mm; }
+.qbox.notice .ntitle { text-align: center; font: 700 10pt/1.4 "Inter", sans-serif; letter-spacing: 0; text-indent: 0; margin: 0 0 2.6mm; }
+.qbox.notice p { text-indent: 0; }
+.qbox.notice .bul { padding-left: 2.5mm; text-indent: -2.5mm; }
+.qbox.notice .nh { font-weight: 700; }
+.qgraph { border: .5pt solid #221f1f; padding: 2mm; margin: 0 0 3mm; text-align: center; }
+.qgraph svg { width: 100%; height: auto; display: block; }
+/* 도표 SVG 글자는 Caladea로 지정돼 있으나 PC에 없어 대체 글꼴(Type3)로 박힘 → 시안처럼 Tinos로 */
+.qgraph svg text { font-family: "Tinos", serif !important; }
+.qgraph img { max-width: 100%; }
+.qsum-arrow { text-align: center; font: 400 11pt/6mm "Tinos", serif; margin: 1mm 0; }
+.qfn { text-align: right; font: 400 8.3pt/4.4mm "QFnLatin", "Noto Serif KR", serif; margin: 1.6mm 0 0; }
+.qfn span { margin-left: 3mm; white-space: nowrap; }
+.qch { list-style: none; padding: 0; margin: 3mm 0 0; font: 400 9.3pt/5.29mm var(--q-choice); }
+.qch li { padding-left: 4.4mm; text-indent: -4.4mm; }
+.qch.two { display: grid; grid-template-columns: 46.75mm 1fr; }
+.qch.ab { display: grid; grid-template-columns: 4.4mm 1fr 1fr; column-gap: 0; }
+.qch.ab li { padding: 0; text-indent: 0; display: contents; }
+.qch.ab .h { text-align: left; }
+.qch.ab span { display: block; }
+.qsetstem { margin-top: 5mm; }
+
+/* =====================================================================
+   교정 화면 '교재 디자인' 켜기(body.dz-q): 문제 칸(.col.q)을 문제지 모양으로 — 고치면서 실제 모양 확인
+   (쪽 나눔은 없음. 단 폭 88.5mm, 글꼴·크기·상자·선지 모양만 시안대로)
+   ===================================================================== */
+body.dz-q .col.q { font: 400 11.5pt/6mm "Tinos", "QPCircle", "Noto Serif KR", serif; color: #231f20; letter-spacing: -.012em; word-spacing: -.02em; }
+body.dz-q .col.q .stem { font: 400 9.7pt/5.3mm "QStemLatin", "Noto Serif KR", serif; letter-spacing: 0; word-spacing: 0; margin: 0 0 1.8mm; padding-left: 7.3mm; text-indent: -7.3mm; }
+body.dz-q .col.q .qno { background: none; color: inherit; border: none; padding: 0; margin: 0 1.2mm 0 0; min-width: 6.1mm; text-align: left; border-radius: 0;
+  font: 800 14pt/1 "Nanum Myeongjo", serif; letter-spacing: -.02em; vertical-align: baseline; text-indent: 0; }
+body.dz-q .col.q .qno::after { content: "."; }
+body.dz-q .col.q .stem:has(.qno.set) { font: 600 10.8pt/5.6mm "Gothic A1", sans-serif; padding-left: 0; text-indent: 0; margin-bottom: 3mm; }
+body.dz-q .col.q .qno.set { font: inherit; min-width: 0; margin-right: 1mm; }
+body.dz-q .col.q .qno.set::before { content: "["; } body.dz-q .col.q .qno.set::after { content: "]"; }
+body.dz-q .col.q .stem:has(.qno.sub) { margin-top: 5mm; }
+body.dz-q .col.q p { margin: 0; text-indent: 3.5mm; text-align: justify; }
+body.dz-q .col.q p > b:first-child { font-weight: 400; }
+body.dz-q .col.q .given { border: .5pt solid #221f1f; border-radius: 0; padding: 2.4mm 2.8mm 2.6mm; margin: 0 0 3mm; text-indent: 3.5mm; text-align: justify; }
+body.dz-q .col.q .arrow-down { color: #231f20; font: 400 11pt/6mm "Tinos", serif; }
+body.dz-q .col.q .footnote { text-align: right; color: #231f20; font: 400 8.3pt/4.4mm "QFnLatin", "Noto Serif KR", serif; letter-spacing: 0; margin-top: 1.6mm; }
+body.dz-q .col.q .choices { margin: 3mm 0 0; padding: 0; font: 400 9.3pt/5.29mm "QChCircle", "QChLatin", "Noto Serif KR", serif; letter-spacing: 0; word-spacing: 0; }
+body.dz-q .col.q .choices li { margin: 0; padding-left: 4.4mm; text-indent: -4.4mm; }
+body.dz-q .col.q .ab-head { color: #231f20; font: 400 9.3pt/5.29mm "QChLatin", serif; }
+body.dz-q .col.q .chartsvg { border: .5pt solid #221f1f; padding: 2mm; margin: 0 0 3mm; }
+body.dz-q .col.q .chartsvg svg text { font-family: "Tinos", serif !important; }
+body.dz-q .col.q u { text-decoration-thickness: .4pt; text-underline-offset: .7mm; }

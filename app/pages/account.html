@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/editor/">  <!-- 명진님 화면 부품 (ui/ · ../포맷/ · 머리 메뉴 링크) 이 그대로 풀리게. 우리 것은 /web/… · /login 처럼 절대 주소 -->
+<title>내 계정</title>
+<link rel="stylesheet" href="ui/ne.css">
+<link rel="stylesheet" href="/web/admin.css">
+<!-- 내 계정 (2026-12-01, dev-hr — 화면 시안). 이름 칩 차림 › 내 계정. 내 정보 · 책별 역할 보기 · 비밀번호 바꾸기 (처음 받은 임시 비밀번호를 본인이 바꿈 — AX 1130 B1) · 로그아웃.
+     역할은 여기서 못 바꿈 (관리 › 사용자 · 권한). 가짜 데이터 mock/accounts.json -->
+</head>
+<body class="둘러보기">
+<header class="머리"></header>
+<div class="띠머리"><div class="안"><h1 class="화면제목">내 계정</h1><button class="단추" id="나가기">로그아웃</button></div></div>
+<main class="본문틀" id="본문"></main>
+<div class="가림" id="가림" hidden><div class="창" role="dialog" aria-modal="true" aria-labelledby="창제목" id="창"></div></div>
+<script src="ui/header.js"></script>
+<script src="/web/header-addon.js"></script>
+<script src="/web/admin-common.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const {esc, J, 색, 책목록, 시안알림} = window.관리;
+$("#나가기").onclick = () => { try { localStorage.removeItem("사용자"); localStorage.removeItem("교정자"); } catch(e){} location.href = "/login"; };
+(async () => {
+  const 계정 = ((await J("/web/mock/accounts.json")) || {}).계정 || [], 책들 = await 책목록();
+  const 책이름 = 권 => (책들.find(b => b.권 === 권) || {}).이름 || 권;
+  const 나 = 계정.find(a => a.이름 === (window.내정보 || {}).이름) || 계정[0];
+  $("#본문").innerHTML = `
+    <div class="시안띠">화면 시안 — 가짜 데이터예요. 비밀번호를 바꿔도 저장되지 않아요.</div>
+    <section><h2 class="구역제목">내 정보</h2>
+      <div class="카드"><div class="사람" style="margin-bottom:20px"><div><b style="font-size:20px">${esc(나.이름)}</b><small>${esc(나.소속)} · ${esc(나.직급)}</small></div></div>
+        <table class="표"><tbody>
+          <tr><th style="width:180px">아이디 (회사 이메일)</th><td>${esc(나.아이디)}</td></tr>
+          <tr><th>역할</th><td><div class="역할칩들">${나.최고관리자 ? '<span class="역할칩"><b>최고관리자</b> 전체</span>' : ""}${나.책역할.map(r => `<span class="역할칩"><b>${esc(r.역할)}</b> ${esc(책이름(r.권))}</span>`).join("") || (나.최고관리자 ? "" : '<span class="보조">역할 없음</span>')}</div></td></tr>
+          <tr><th>비밀번호</th><td><div style="display:flex;align-items:center;gap:16px"><span aria-label="숨김">••••••••</span><button class="단추 작게 옅은" id="비번열기">비밀번호 바꾸기</button></div></td></tr>
+          <tr><th>마지막 로그인</th><td>${esc(나.마지막로그인 || "—")}</td></tr>
+        </tbody></table>
+        <p class="보조" style="margin-top:12px">역할을 바꾸려면 담당 PM/팀장이나 최고관리자에게 요청하세요</p>
+      </div>
+    </section>`;
+  $("#비번열기").onclick = 비번창;
+})();
+
+// 비밀번호 바꾸기 — 팝업 (창). 목업: 지금 비밀번호는 맞대지 않음 (로그인처럼 무엇이든 됨). 새 비밀번호 규칙은 시안 값
+function 창(html){ $("#창").innerHTML = html; $("#가림").hidden = false; document.querySelectorAll("#창 [data-닫기]").forEach(b => b.onclick = 닫기); const f = $("#창 input"); if(f) f.focus(); }
+function 닫기(){ $("#가림").hidden = true; $("#창").innerHTML = ""; $("#비번열기") && $("#비번열기").focus(); }
+$("#가림").onclick = e => { if(e.target.id === "가림") 닫기(); };
+document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("#가림").hidden) 닫기(); });
+function 비번창(){
+  창(`<form id="비번폼" novalidate style="display:contents">
+    <div class="창머리"><h2 id="창제목">비밀번호 바꾸기</h2></div>
+    <div class="창몸">
+      <div class="칸줄"><label for="지금">지금 비밀번호</label><input class="입력" id="지금" type="password" autocomplete="current-password"></div>
+      <div class="칸줄"><label for="새">새 비밀번호</label><input class="입력" id="새" type="password" autocomplete="new-password"><span class="보조">8자 이상 (규칙은 정할 것 — 시안 값)</span></div>
+      <div class="칸줄"><label for="다시">새 비밀번호 다시</label><input class="입력" id="다시" type="password" autocomplete="new-password"></div>
+      <div class="오류글" id="오류" role="alert"></div>
+      <p class="보조">바꾸면 다른 PC 에서 로그인한 것은 모두 로그아웃돼요</p>
+    </div>
+    <div class="창발"><button class="단추" type="button" data-닫기>닫기</button><button class="단추 먹" type="submit">바꾸기</button></div></form>`);
+  $("#비번폼").onsubmit = e => {
+    e.preventDefault();
+    const 지금 = $("#지금").value, 새 = $("#새").value, 다시 = $("#다시").value, 오류 = t => { $("#오류").textContent = t; };
+    if(!지금 || !새 || !다시) return 오류("세 칸을 모두 넣어 주세요");
+    if(새.length < 8) return 오류("새 비밀번호는 8자 이상이에요");
+    if(새 === 지금) return 오류("지금과 다른 비밀번호로 정해 주세요");
+    if(새 !== 다시) return 오류("새 비밀번호 두 칸이 서로 달라요");
+    닫기(); 시안알림("비밀번호를 바꿨어요");
+  };
+}
+</script>
+</body>
+</html>

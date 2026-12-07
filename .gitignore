@@ -1,0 +1,41 @@
+# 파이썬 캐시
+__pycache__/
+*.pyc
+
+# 작업 결과 · 자료 · 원고 내용 — 커밋 · 공유 금지
+# (이미 추적 중인 파일은 그대로 남음. Render 목업의 처음 상태로 main 에 들어가 있는 것)
+_work/
+data/assets/
+data/manuscripts/원고 */
+
+# 서체 파일 — 상용 서체는 외부 서버 금지.
+# 이미 추적 중인 무료 서체 (서체_라이선스.md) 는 그대로 남음. 무료 서체를 새로 더할 땐 git add -f
+*.otf
+*.ttf
+*.ttc
+
+# 출력 · 원본 디자인 파일
+*.pdf
+*.idml
+*.indd
+
+# 교정툴 (proofing/) — 원고 · 코멘트 · 내보낸 파일 · 샘플 (원고 내장) · 설명서 · 받은 zip
+proofing/data/
+proofing/샘플/
+*.pptx
+*.zip
+# 교정툴 참고 자료 중 출간 교재 · 원고 글이 든 것 (12/7) — 'Claude로 반영' (refresh.py) 이 읽음. 쓰려면 원본에서 따로 받기
+proofing/tool/references/textbook_round01.md
+proofing/tool/references/syntax_examples_sync15.md
+proofing/tool/references/final_format_1102.md
+
+# 개인 · 로컬
+CLAUDE.local.md
+.mcp.json
+.claude/settings.json
+# 기획 메모 · 회의 · 초안 — 이 PC 에만 (12/2). 기존판 대비 변경 목록만 공유 (12/7)
+docs/기획/*
+!docs/기획/기존판_대비_변경_1207.md
+.env
+.DS_Store
+Thumbs.db

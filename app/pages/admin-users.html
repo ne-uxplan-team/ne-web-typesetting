@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/editor/">  <!-- 명진님 화면 부품 (ui/ · ../포맷/ · 머리 메뉴 링크) 이 그대로 풀리게. 우리 것은 /web/… · /login 처럼 절대 주소 -->
+<title>관리 · 사용자 · 권한</title>
+<link rel="stylesheet" href="ui/ne.css">
+<link rel="stylesheet" href="/web/admin.css">
+<!-- 관리 › 사용자 · 권한 (2026-12-01 화면 시안 → 12/7 진짜 사용자). 사용자 = data/users.json '사용자들' (이름 칩 · 서버 권한 확인이 같이 읽는 파일).
+     로그인 전 임시 운영이라 이 화면에서는 보기만 — 사람 추가 · 역할 바꾸기는 users.json 을 고치고 서버를 다시 켬.
+     역할 · 할 수 있는 일 표는 정할 기준 (PRD · 12/1) 그대로 — admin-common.js. 지금 users.json 역할: 관리자 = PM/팀장 · 교정자 = 편집자 · 디자이너 -->
+</head>
+<body class="둘러보기">
+<header class="머리" data-on="관리"></header>
+<div class="띠머리"><div class="안"><h1 class="화면제목">관리</h1></div></div>
+<div id="탭자리"></div>
+<main class="본문틀" id="본문"></main>
+<script src="ui/header.js"></script>
+<script src="/web/header-addon.js"></script>
+<script src="/web/admin-common.js"></script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const {역할들, 권한표, esc, J, 탭, 막기} = window.관리;
+const 역할이름 = {관리자: "PM/팀장", 교정자: "편집자", 디자이너: "디자이너"};    // users.json 역할 → 화면 이름 (header.js 와 같게)
+const 나 = window.내정보 || {};
+let 사람들 = [], 고정 = "", 거르기 = {찾기: "", 역할: "모두"};
+
+(async () => {
+  if(나.역할 !== "관리자") return 막기("사용자 · 권한", "PM/팀장");
+  $("#탭자리").innerHTML = 탭("사용자 · 권한", 나);
+  const D = (await J("/editor/users.json")) || {};
+  사람들 = D.사용자들 || window.사용자들 || [];
+  고정 = D.고정 || "";
+  그리기();
+})();
+
+function 칸(v){
+  if(v === "o") return '<td class="칸 됨">✓</td>';
+  if(v === "-") return '<td class="칸 안됨">—</td>';
+  if(v === "책") return '<td class="칸 됨" title="담당 교재에서만">✓ <small class="보조">담당 교재</small></td>';
+  return `<td class="칸"><span class="배지 주의" title="${esc(v.slice(2))}">정할 것</span></td>`;
+}
+
+function 그리기(){
+  $("#본문").innerHTML = `
+    <section><h2 class="구역제목">사용자 <span class="보조" style="font-size:16px;font-weight:500" id="사람수"></span></h2>
+      <div class="범위띠"><span>로그인 전 임시 운영이에요. 각자 오른쪽 위 이름 칩에서 자기 이름을 고르거나, 켜기 파일로 PC 마다 이름을 정해 둬요.
+        사람을 더하거나 역할을 바꾸려면 <b>data/users.json</b> 을 고치고 서버를 다시 켜요 (공유 폴더를 쓰면 PC 마다 같은 파일이어야 해요).</span></div><!-- 12/7 span 으로 감쌈 — .범위띠 가 flex 라 <b> 가 따로 떨어져 정렬이 깨졌음 -->
+      <div class="카드">
+        <div class="도구줄">
+          <input class="입력 찾기칸" id="찾기" placeholder="이름 · 소속 찾기" aria-label="사용자 찾기" value="${esc(거르기.찾기)}">
+          <div class="마디" role="radiogroup" aria-label="역할 거르기">${["모두", ...Object.values(역할이름)].map(v => `<button role="radio" aria-checked="${v === 거르기.역할}" class="${v === 거르기.역할 ? "on" : ""}" data-역할="${esc(v)}">${esc(v)}</button>`).join("")}</div>
+        </div>
+        <table class="표"><thead><tr><th>이름</th><th>소속 · 직급</th><th>역할</th><th>책</th></tr></thead><tbody id="목록"></tbody></table>
+      </div>
+    </section>
+    <section><h2 class="구역제목">역할</h2>
+      <div class="역할들">${역할들.map(r => `<div class="역할카드"><h3>${esc(r.id)}${r.책마다 ? "" : ' <span class="배지 먹">전체</span>'}</h3><div class="누구">${esc(r.누구)}</div><p>${esc(r.설명)}</p></div>`).join("")}</div>
+      <p class="보조" style="margin-top:14px">정해 둔 기준이에요. 지금은 PM/팀장 · 편집자 · 디자이너 셋만 쓰고, 책과 상관없이 모든 책에 같은 역할이에요. 책마다 다른 역할 · 최고관리자는 로그인을 붙일 때.</p>
+    </section>
+    <section><h2 class="구역제목">할 수 있는 일</h2>
+      <div class="카드"><table class="표 권한"><thead><tr><th>일</th>${역할들.map(r => `<th class="칸">${esc(r.id)}</th>`).join("")}</tr></thead>
+        <tbody>${권한표.map(([일, ...c]) => `<tr><td>${esc(일)}</td>${c.map(칸).join("")}</tr>`).join("")}</tbody></table>
+        <div class="범례"><span><b class="됨">✓</b> 할 수 있음</span><span><b class="됨">✓</b> 담당 교재 = 그 교재에서 그 역할일 때만</span></div><!-- 12/7 '정할 것' 범례 뺌 — 권한표 정할 것 다섯 칸을 다 정함 -->
+      </div>
+    </section>`;
+  $("#찾기").oninput = e => { 거르기.찾기 = e.target.value; 목록(); };
+  $$("[data-역할]").forEach(b => b.onclick = () => { 거르기.역할 = b.dataset.역할; 그리기(); });
+  목록();
+}
+
+function 목록(){
+  const 보임 = 사람들.filter(a => (a.이름 + (a.소속 || "") + (a.직급 || "")).includes(거르기.찾기.trim())
+    && (거르기.역할 === "모두" || (역할이름[a.역할] || a.역할) === 거르기.역할));
+  $("#사람수").textContent = `${보임.length}명`;
+  $("#목록").innerHTML = 보임.length ? 보임.map(a => `<tr>
+      <td><div class="사람"><span class="동" style="background:${esc(a.색 || "#888")}">${esc(a.이름[0])}</span><div><b>${esc(a.이름)}</b>${a.이름 === 나.이름 ? ' <span class="배지">나</span>' : ""}${a.이름 === 고정 ? ' <span class="배지 먹" title="켜기 파일 (NE_USER) 로 이 PC 에 고정">이 PC</span>' : ""}</div></div></td>
+      <td>${esc([a.소속, a.직급].filter(Boolean).join(" · ") || "—")}</td>
+      <td><span class="역할칩"><b>${esc(역할이름[a.역할] || a.역할)}</b></span></td>
+      <td class="보조">모든 책</td></tr>`).join("") : '<tr><td colspan="4" class="빈칸">맞는 사용자가 없어요</td></tr>';
+}
+</script>
+</body>
+</html>

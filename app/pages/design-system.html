@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교재 시스템</title>
+<!-- 시스템 설정 › 디자인 시스템 탭 = 이 화면 (2026-11-17: 틀 관리 안 틀(iframe) 을 없앰 — 스크롤바가 둘이라 불편). 다른 두 탭은 templates.html -->
+<link rel="stylesheet" href="ui/ne.css">
+<style>
+/* 시스템 설정 › 디자인 시스템 — 공통 머리 + 띠 (제목 · 탭 셋) · 편집 잠금 (권한 기능은 자리만) */
+body.내장{background:var(--바탕);}
+body.내장 .틀{padding:32px var(--옆) 112px;}
+body.내장 .목차{top:96px;box-shadow:none;background:var(--띠);}
+.탭줄{display:flex;gap:4px;margin:20px 0 0;}
+.설정머리{min-height:0;padding-top:32px;padding-bottom:0;}   /* 책 띠 아래 — 교재 시스템 제목 + 세 탭 (2026-11-17) */
+.탭줄 a{min-height:52px;padding:0 20px;display:flex;align-items:center;border-bottom:3px solid transparent;font-size:16px;font-weight:500;color:var(--보조);}
+.탭줄 a.on{color:var(--제목);font-weight:700;border-bottom-color:var(--빨강);}
+.탭줄 a:hover{color:var(--제목);}
+.잠금상태{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;background:var(--먹);color:#fff;font-size:16px;font-weight:700;}   /* 잠금 상태 하나만 · 크게 (수정제안 v2 21번, 2026-11-19) */
+.잠금상태 svg{width:20px;height:20px;color:var(--금);}
+body.편집 .잠금상태{background:var(--빨강);}
+body.편집 .잠금상태 svg{color:#fff;}
+.잠금상태 small{font-size:13px;font-weight:500;opacity:.8;}
+body.내장 .목차 .길,body.내장 .목차 h1{display:none;}
+body:not(.편집) #apply,body:not(.편집) #되돌리기,body:not(.편집) #피그마넣기,body:not(.편집) #미리단추{display:none;}   /* 아래 막대 = 상태 하나 + [편집하기] 하나 — 편집 중일 때만 미리 보기 · 피그마 파일 넣기 · 되돌리기 · 적용 (수정제안 v2 22번). 편집하기는 관리자만 (진짜 권한은 나중 백엔드) */
+/* 꼭 필요한 것만 (2026-11-17) — 요약 띠 · 판형 줄 · 구역 설명 · 판 설명 · 재는 중 안내 숨김 */
+body.내장 .요약,body.내장 .땅,body.내장 section>.보조,body.내장 .판제목 span,body.내장 #colors>.요약{display:none!important;}
+body.내장 .막대{justify-content:flex-end;}
+body.내장 .색카드 .고치기,body.내장 .경고,body.내장 #jul,body.내장 #julout,body.내장 #setinfo,body.내장 .부품>.보조,body.내장 .꼬리표들{display:none!important;}
+body.내장 #fonts table:not(.스타일표) tr>:nth-child(3){display:none;}   /* 서체 파일 이름 · SYNC 비교 칸 숨김 */   /* 보기만 — 적용 단추 숨김 (빨강은 포인트만) */   /* 탭 이름과 겹침 · 자잘한 위치 글 뺌 */
+/* ④ 시스템 시트 — 정본(기본 세팅 파일)을 보여 주고 고치는 창. 목차 셋 (컬러 · 서체 · 디자인 요소) · 맨 위 요약 · 아래 고정 막대 (편집 잠금 풀기 · 미리 보기 · 적용 · 되돌리기).
+   기능은 11번 페이지 그대로 (쓰인 값만 · 토큰 밖 경고 · 미리 보기 · 적용 · 되돌리기 · 변경 기록), 화면 꼴만 NE Design System 으로. 사용법은 문서/시스템시트_안내.md */
+[hidden]{display:none!important;}
+body{padding-bottom:96px;background:var(--쪽바탕);}
+.틀{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(16px,1.6vw,32px);padding:24px var(--옆);}
+.틀.보기{grid-template-columns:200px minmax(0,1fr) minmax(360px,34vw);}
+.목차{position:sticky;top:96px;align-self:start;display:flex;flex-direction:column;gap:4px;background:var(--바탕);border-radius:var(--둥글-카드);box-shadow:var(--그림자);padding:20px 12px;}
+.목차 .길,.목차 h1{padding:0 8px;}
+.목차 .길{font-size:13px;color:var(--보조);margin-bottom:4px;}
+.목차 h1{font-size:26px;font-weight:700;color:var(--제목);margin-bottom:24px;letter-spacing:-.02em;}
+.목차 a{min-height:44px;display:flex;align-items:center;padding:0 16px;border-radius:var(--둥글-단추);font-weight:500;color:var(--본문);}
+.목차 a:hover{background:var(--회-옅음);color:var(--금-글);}
+.목차 a.on{background:var(--먹);color:#fff;font-weight:700;}
+.목차 .목차덩{display:flex;align-items:center;gap:10px;padding:20px 12px 8px;font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--제목);}   /* 왼쪽 목록 하나: 본문 (컬러 · 서체 · 디자인 요소) / 해설 (…) — 위 본문 | 해설 탭을 합침 (수정제안 v2 19번). 본문 · 해설 = 갈래 머리라 크게 (11/19 명진) */
+.목차 .목차덩::before{content:"";width:4px;height:20px;border-radius:2px;background:var(--선-진함);}
+.목차 .목차덩.지금::before{background:var(--빨강);}   /* 지금 보는 갈래 */
+.목차 .목차덩:first-child{padding-top:4px;}
+.목차 .목차덩 + a{margin-top:2px;}
+.목차 a + .목차덩{margin-top:12px;border-top:1px solid var(--선);}
+.목차 a{padding-left:26px;font-size:15px;}
+.요약{background:var(--바탕);box-shadow:var(--그림자);border-left:4px solid var(--금);font-family:var(--서체);font-weight:500;border-radius:var(--둥글-카드);padding:16px 20px;font-size:15px;color:var(--제목);margin-bottom:8px;}
+.땅{font-size:13px;color:var(--보조);margin-bottom:24px;}
+.경고{background:var(--주의-바탕);color:var(--주의);border-radius:var(--둥글-단추);padding:12px 16px;margin:8px 0 16px;white-space:pre-line;font-size:14px;}
+.경고:empty{display:none;}
+.결과{background:var(--성공-바탕);color:var(--성공);border-radius:var(--둥글-단추);padding:12px 16px;margin:8px 0 16px;font-size:14px;}
+.결과.위험{background:var(--위험-바탕);color:var(--위험);}
+.결과:empty{display:none;}
+section{scroll-margin-top:96px;margin-bottom:24px;background:var(--바탕);border-radius:var(--둥글-카드);box-shadow:var(--그림자);padding:28px;}
+section>h2{font-size:22px;font-weight:700;letter-spacing:-.4px;color:var(--제목);margin-bottom:4px;letter-spacing:-.02em;}
+section>.보조{margin-bottom:16px;}
+.판제목{display:flex;align-items:baseline;gap:10px;margin:24px 0 12px;}
+.판제목 b{font-size:18px;color:var(--제목);}
+.판제목 span{font-size:13px;color:var(--보조);}
+.색들{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;}
+.색카드{border:1px solid var(--선);border-radius:var(--둥글-카드);overflow:hidden;background:var(--바탕);}
+.색카드.고침{outline:2px solid var(--주의);outline-offset:-1px;}
+.색카드 .견본{height:72px;border-bottom:1px solid var(--선);}
+.색카드 .글{padding:12px 14px;display:flex;flex-direction:column;gap:4px;}
+.색카드 .글 b{color:var(--제목);font-size:15px;}
+.색카드 .글 small{color:var(--보조);font-size:13px;}
+.색카드 .고치기{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px;font-size:13px;}
+.색카드 input[type=number]{width:64px;min-height:36px;border:1px solid var(--선);border-radius:var(--둥글-단추);padding:0 6px;}
+.색카드 input[type=color]{width:44px;height:36px;border:1px solid var(--선);border-radius:var(--둥글-단추);padding:2px;background:var(--바탕);}
+.색카드 input[type=text]{width:100%;min-height:36px;border:1px solid var(--선);border-radius:var(--둥글-단추);padding:0 8px;}
+.표감싸개{overflow-x:auto;border:1px solid var(--선);border-radius:var(--둥글-카드);}
+table{width:100%;border-collapse:collapse;font-size:14px;}
+th,td{border-bottom:1px solid var(--선);padding:10px 12px;text-align:left;vertical-align:middle;}
+tr:last-child td{border-bottom:0;}
+th{color:var(--보조);font-weight:500;font-size:13px;background:var(--띠);white-space:nowrap;}
+td input[type=number]{width:64px;min-height:36px;border:1px solid var(--선);border-radius:var(--둥글-단추);padding:0 6px;}
+td input:disabled,.색카드 input:disabled{background:var(--띠);color:var(--보조);}
+.견본글{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px;color:var(--제목);}
+.토큰{font:13px ui-monospace,Menlo,monospace;color:var(--보조);}
+.서체줄{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;}
+.스타일표 select,.스타일표 input{min-height:36px;border:1px solid var(--선);border-radius:var(--둥글-단추);padding:0 6px;background:var(--바탕);max-width:120px;}
+.스타일표 input{width:64px;}
+.스타일표 tr.스타일줄 td{padding-top:6px;padding-bottom:6px;}
+body.보기전용:not(.관리자) #lock,body.보기전용 #잠금상태,body.보기전용 #apply,body.보기전용 #되돌리기,body.보기전용 #미리단추,body.보기전용 #피그마넣기,body.보기전용 .색카드 .고치기{display:none!important;}   /* 디자인 편집 숨김 (권 설정 디자인편집_보임 false — 2026-11-23, 코드는 그대로) */
+.스타일표 .값글,.스타일표 .따름,.스타일표 .서체글{white-space:nowrap;}
+#lock .ic{width:16px;height:16px;margin-right:6px;vertical-align:-3px;}
+.스타일표 .값글{color:var(--제목);}
+.스타일표 .따름{color:var(--보조);font-size:12px;}
+.스타일표 tr.항목줄 td{border-top:1px solid var(--선);}
+.스타일표 tr.항목줄 .항목칸 b{font-size:15px;}
+.스타일표 tr.항목줄 .서체글{font-weight:700;color:var(--제목);font-size:15px;}
+.스타일표 tr.스타일줄 .값글{color:var(--보조);font-size:13px;}   /* 항목 아래 스타일마다 한 줄 — 피그마 판 서체 표와 같은 짜임 (2026-11-23) */
+.스타일표 tr.스타일줄 .스타일이름{padding-left:18px;color:var(--보조);font-size:12px;white-space:nowrap;}
+.스타일표 tr.스타일줄 .서체이름{color:var(--보조);font-size:13px;padding-left:10px;}
+.스타일표 .바뀜{border-color:var(--먹);box-shadow:inset 0 0 0 1px var(--먹);font-weight:700;}
+.스타일표 .따라감{border-color:var(--먹);font-weight:700;}   /* 적용해서 기본값과 다른 칸 */
+.서체단추{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;min-width:170px;min-height:38px;padding:0 10px 0 12px;border:1px solid var(--선);border-radius:var(--둥글-단추);background:var(--바탕);font-size:15px;color:var(--제목);cursor:pointer;}
+.서체단추:hover{border-color:var(--먹);}
+.서체단추 .ic{width:16px;height:16px;color:var(--보조);flex:none;}
+.서체단추.바뀜,.서체단추.따라감{border-color:var(--먹);box-shadow:inset 0 0 0 1px var(--먹);}
+.서체목록{position:fixed;z-index:50;width:min(460px,calc(100vw - 24px));max-height:420px;overflow:auto;background:var(--바탕);border-radius:var(--둥글-작은);box-shadow:var(--그림자-강);padding:6px;}
+.서체목록 .목록말{padding:8px 10px;font-size:13px;color:var(--보조);}
+.서체목록 .목록갈래{padding:10px 10px 4px;font-size:12px;font-weight:700;color:var(--보조);}
+.서체목록 button{display:grid;grid-template-columns:18px 140px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;min-height:40px;padding:0 10px;border:0;border-radius:var(--둥글-단추);background:none;text-align:left;cursor:pointer;color:var(--제목);}
+.서체목록 button:hover:not(:disabled),.서체목록 button[aria-selected="true"]{background:var(--띠);}
+.서체목록 button:disabled{cursor:default;}
+.서체목록 .표{font-size:13px;font-weight:700;}
+.서체목록 .이름{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.서체목록 .견{font-size:14px;color:var(--보조);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.서체목록 .꼬리{font-size:12px;color:var(--보조);white-space:nowrap;display:flex;gap:6px;align-items:center;}
+.서체목록 .원본{font-style:normal;font-weight:700;color:var(--먹);background:var(--채움);border-radius:4px;padding:1px 6px;}
+.스타일표 .항목칸{white-space:nowrap;}
+.스타일표 tr.묶음줄 td{background:var(--띠);font-size:13px;font-weight:700;color:var(--보조);padding-top:8px;padding-bottom:8px;}
+.스타일표 :disabled{background:transparent;border-color:transparent;color:var(--제목);opacity:1;-webkit-appearance:none;appearance:none;}
+.서체줄 select{min-height:44px;border:1px solid var(--선);border-radius:var(--둥글-단추);padding:0 10px;background:var(--바탕);font-weight:500;}
+/* 서체 비교 (2026-11-19 명진) — [신간 서체] [2026 수능 SYNC 서체] · 작은 꼬리표 · [서체 비교 미리보기]. 화면 비교만 (책 설정 · PDF 는 늘 신간) */
+.서체머리{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px;}
+.서체머리 h2{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--제목);margin:0;}
+.서체비교{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.비교미리단추{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px 0 12px;border:1px solid var(--선);border-radius:999px;background:var(--바탕);font-size:13px;font-weight:700;color:var(--제목);cursor:pointer;transition:border-color .12s,background .12s;}   /* 꼬리표는 단추 안에서 뺌 — 마우스를 올리면 (11/19 명진) */
+.비교미리단추 svg{width:18px;height:18px;color:var(--보조);}
+.비교미리단추:hover{border-color:var(--먹);background:var(--띠);}
+.비교미리단추:hover svg{color:var(--제목);}
+.글단추{border:0;background:none;font-size:13px;font-weight:500;color:var(--보조);cursor:pointer;padding:4px 0;}
+.글단추:hover{color:var(--제목);text-decoration:underline;}
+.비교띠{display:flex;align-items:center;gap:10px;padding:10px 14px;margin-bottom:12px;border-radius:var(--둥글-단추);background:var(--주의-바탕);color:var(--주의);font-size:14px;font-weight:500;}
+.비교창{width:min(1400px,calc(100vw - 48px))!important;max-width:none!important;}
+.비교둘{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.비교둘 figure{margin:0;display:flex;flex-direction:column;gap:8px;}
+.비교둘 figcaption{display:flex;align-items:baseline;gap:8px;font-weight:700;color:var(--제목);}
+.비교둘 figcaption small{font-weight:500;color:var(--보조);font-size:12px;}
+.비교그림{position:relative;display:block;max-height:72vh;min-height:min(56vh,620px);border:1px solid var(--선);border-radius:var(--둥글-단추);background:#E8E8E6;overflow:auto;}
+.비교그림 img{display:block;width:100%;height:auto;cursor:zoom-in;}
+.비교그림 img.크게{width:200%;max-width:none;cursor:zoom-out;}   /* 누르면 누른 자리를 가운데로 두 배 (그 칸 안에서 스크롤) */
+.서체풍선{position:fixed;z-index:80;pointer-events:none;padding:6px 10px;border-radius:8px;background:var(--먹단추);color:#fff;font-size:13px;font-weight:500;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.2);}
+.서체풍선 small{opacity:.7;margin-left:6px;}
+.빙글{width:22px;height:22px;border-radius:50%;border:3px solid var(--회-면);border-top-color:var(--먹);animation:빙 .8s linear infinite;}
+@keyframes 빙{to{transform:rotate(360deg);}}
+.부품들{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;}
+.부품{border:1px solid var(--선);border-radius:var(--둥글-카드);padding:14px;display:flex;flex-direction:column;gap:8px;}
+.부품 b{color:var(--제목);}
+.부품 .모양{height:72px;display:flex;align-items:center;justify-content:center;background:var(--띠);border-radius:var(--둥글-단추);overflow:hidden;}
+.부품 .모양 svg{max-width:100%;max-height:68px;}
+.부품 .모양.견본{height:auto;min-height:72px;display:block;padding:8px;}   /* 엔진 견본 (2026-11-23) */
+.부품 .모양.견본 svg{display:block;width:100%;height:auto;max-height:340px;background:#fff;border-radius:4px;}
+.부품 .모양.견본 .변형이름{font-size:12px;color:var(--보조);margin:6px 2px 4px;}
+.부품 .모양.견본 .변형이름:first-child{margin-top:0;}
+.부품 .모양.견본 .짜는중{font-size:12px;color:var(--보조);padding:24px 0;text-align:center;}
+.꼬리표들{display:flex;flex-wrap:wrap;gap:4px;}
+.번호원{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#E8336F;color:#fff;font-size:12px;font-weight:700;flex:none;}   /* 피그마 판 번호와 같음 */
+/* 미리 보기 — 오른쪽 */
+.미리{position:sticky;top:80px;align-self:start;height:calc(100vh - 176px);border:1px solid var(--선);border-radius:var(--둥글-카드);overflow:hidden;display:flex;flex-direction:column;background:var(--띠);}
+.미리 .머리줄{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--바탕);border-bottom:1px solid var(--선);font-size:13px;}
+.미리 .닫기단추{margin-left:auto;width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:var(--둥글-단추);background:none;color:var(--보조);cursor:pointer;}
+.미리 .닫기단추:hover{background:var(--채움);color:var(--제목);}
+.미리 .마디 button{min-height:32px;font-size:13px;padding:0 10px;}
+.미리 iframe{flex:1;border:0;width:100%;}
+/* 아래 고정 막대 */
+.막대{position:fixed;left:0;right:0;bottom:0;height:72px;display:flex;align-items:center;gap:8px;padding:0 var(--옆);background:var(--바탕);box-shadow:0 -1px 0 var(--선);z-index:15;}
+.막대 .말{flex:1;font-size:14px;color:var(--보조);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.막대 .말 b{color:var(--제목);}
+.기록창{position:fixed;right:32px;bottom:80px;width:min(640px,calc(100vw - 64px));max-height:60vh;overflow:auto;background:var(--바탕);border:1px solid var(--선);border-radius:var(--둥글-카드);box-shadow:0 12px 32px rgba(29,23,23,.14);padding:16px;z-index:16;}
+.기록창 h3{font-size:16px;color:var(--제목);margin-bottom:8px;}
+.기록창 table{font-size:13px;}
+</style>
+</head>
+<body>
+<header class="머리" data-on="교재 조판"></header>
+<nav class="책띠" data-on="설정"></nav>
+<script>document.body.classList.add("내장", "둘러보기");</script>
+<div class="띠머리 설정머리"><div class="안" style="flex-direction:column;align-items:stretch">
+  <div class="제목줄"><h1 class="화면제목">교재 시스템</h1><a class="단추 조판으로" id="조판으로" href="book-editor.html"><svg class="ic" viewBox="0 0 20 20"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>조판으로 돌아가기</a></div>
+  <nav class="탭줄" aria-label="교재 시스템"><a href="design-system.html" class="on" aria-current="page">디자인 시스템</a><a href="templates.html?탭=책조립틀">교재 페이지 구성</a><a href="templates.html?탭=콘텐츠틀">콘텐츠 BB</a></nav>
+</div></div>
+<script>{ const 권 = new URLSearchParams(location.search).get("권"); if(권) document.querySelectorAll(".설정머리 .탭줄 a").forEach(a => a.href += (a.href.includes("?") ? "&" : "?") + "권=" + encodeURIComponent(권)); }</script>
+<div style="padding:24px var(--옆) 0;display:flex;align-items:center;gap:16px;flex-wrap:wrap"><span class="잠금상태" id="잠금상태" role="status"></span></div>
+<div class="틀" id="틀">
+  <nav class="목차" aria-label="목차">
+    <div class="길">수능 › 수능 SYNC</div>
+    <h1>디자인 시스템<span id="덩이름"></span></h1>
+    <div id="목차들"></div>
+  </nav>
+  <main>
+    <div class="요약" id="sum">읽는 중…</div>
+    <div class="땅" id="geo"></div>
+    <div class="결과" id="out"></div>
+    <section id="c"><h2>컬러</h2>
+      <div class="보조">판별 · 쓰인 것만 <label><input type="checkbox" id="all"> 모두</label></div>
+      <div id="colors"></div><div class="경고" id="offc"></div></section>
+    <section id="f"><div class="서체머리"><h2>서체</h2><div class="서체비교" id="서체비교"></div></div>
+            <div id="fonts"></div><div class="경고" id="offs"></div></section>
+    <section id="p"><h2>디자인 요소</h2>
+      <div class="보조">임시</div>
+      <div class="부품들" id="parts"></div></section>
+  </main>
+  <aside class="미리" id="미리" hidden aria-label="미리 보기">
+    <div class="머리줄"><div class="마디" id="pan"><button data-v="문제지" class="on">본문</button><button data-v="문제지&교사=1">교사용</button><button data-v="해설">해설</button></div><span id="pinfo"></span><button class="닫기단추" id="미리닫기" title="미리 보기 끄기" aria-label="미리 보기 끄기"><svg class="ic" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+    <iframe id="view" title="미리 보기"></iframe>
+  </aside>
+</div>
+<div class="기록창" id="기록창" hidden><h3>변경 기록</h3><div id="log"></div></div>
+<footer class="막대">
+  <div class="말" id="pn"></div>
+  <button class="단추" id="피그마넣기" title="피그마 판 [엔진으로 내보내기] 파일 (엔진용_디자인시스템판_본문 · 해설.json) 을 넣으면 바뀐 값을 보여 주고, 잠금을 풀면 적용">피그마 파일 넣기</button><input type="file" id="피그마파일" accept=".json,application/json" hidden>
+  <button class="단추" id="미리단추" aria-pressed="false">미리 보기</button>
+  <button class="단추 빨강" id="apply" disabled>적용</button>
+  <button class="단추" id="되돌리기">되돌리기</button>
+  <button class="단추 먹" id="lock">편집하기</button>
+</footer>
+<script src="ui/header.js"></script>
+<script src="ui/book-bar.js"></script>
+<script>window.책.then(B => { const w = 조판위치.읽기(B.권); document.getElementById("조판으로").href = `book-editor.html?권=${encodeURIComponent(B.권)}${w.회 ? `&회=${w.회}` : ""}${w.문항 ? `&문항=${w.문항}` : ""}`; });   // 마지막에 보던 회 · 문항으로</script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let B = "", FB = "", 권포맷 = "", 덩 = "", Bd = "";                                           // 책 띠 (window.책) 에서: B = 합친 값 (시리즈를 물려받고 권이 덮어쓴) · FB = 시리즈 만든 파일 · 권포맷 = 고칠 때 쓰는 권 포맷 폴더      // 읽기 = 권 파이널 (기본_SYNC 를 물려받고 덮어쓴 값) · 쓰기 = 그 칸을 정의한 파일 (출처.json)
+const SRC = (name, path) => { const m = D.SRC[name]; for(let i = path.length; i > 0; i--){ const f = m.칸[path.slice(0, i).join("/")]; if(f) return f; } return m.파일들[m.파일들.length - 1]; };
+let 보기전용 = false, 설정보기전용 = false, D = {}, pending = new Map(), unlocked = false, usage = {colors: {}, styles: new Set(), sizes: new Set(), off: [], offSize: []}, curSet = null, previewSet = null, LOGS = [], 판 = "문제지";
+const J = u => fetch(u, {cache: "no-store"}).then(r => r.json());
+const 판이름 = {학생용: "본문", 교사용: "교사용", 해설: "해설"};   // 화면 용어집 (문서/화면_용어.md)
+
+async function load(){ 견본판수++;
+  const 책 = await window.책; B = 책.합친; FB = 책.폴더; 권포맷 = 책.포맷;
+  권이름 = 책.권; 설정보기전용 = 보기전용 = 책.K.디자인편집_보임 === false; document.body.classList.toggle("보기전용", 보기전용);   /* 디자인편집_보임 false = 편집 숨김 · 정보만 (2026-11-23 명진 — A 방향, 고침은 피그마 · 엔진 담당) */
+  비교들 = 책.K.서체비교_보임 === false ? [] : (책.K.서체비교 || []);   /* 서체비교_보임 false = 숨김 · 킵 (2026-11-23 첫 프로토타입은 핵심만) */ try { 비교 = Math.max(0, Math.min(+(localStorage.getItem(비교키()) || 0), 비교들.length - 1)) || 0; } catch(e){ 비교 = 0; }   // 목록이 비면 (숨김) 0 — 전엔 −1 이 되어 서체 · 디자인 요소가 안 그려졌음 (2026-11-23)
+  // 디자인틀 고르기 칸은 뺌 (2026-11-18 — 권 설정 › 포맷 하나만. 비교는 주소 ?포맷= 로만)
+  const 나뉨 = await fetch(B + "본문/출처.json", {method: "HEAD", cache: "no-store"}).then(r => r.ok).catch(() => false);   // 본문 · 해설 두 덩어리 (2026-11-18) — 탭마다 제 덩어리 값만 (공통 = 먹 단계 · 종이 · 서체 파일 목록은 둘 다 물려받음)
+  덩 = 나뉨 ? (new URLSearchParams(location.search).get("덩어리") === "해설" ? "해설" : "본문") : ""; Bd = 덩 ? B + 덩 + "/" : B;
+  목차그리기(나뉨);
+  $("#덩이름").textContent = 덩 ? " · " + 덩 : "";
+  if(덩){ 판 = 덩 === "해설" ? "해설" : "문제지"; $$("#pan button").forEach(x => { x.hidden = (x.dataset.v === "해설") !== (덩 === "해설"); x.classList.toggle("on", x.dataset.v === 판); }); }
+  const [C, S, FT, G, K, L, R, SR] = await Promise.all([J(Bd+"색.json"), J(Bd+"스타일.json"), J(B+"서체.json"), J(B+"지면.json"), J(Bd+"컴포넌트/_목록.json"), J(FB+"세트.json"), J(`../${책.원본}서체세트/_역할.json`), J(Bd+"출처.json")]);
+  const parts = await Promise.all(K.목록.map(x => J(Bd+"컴포넌트/"+x.파일).then(d => ({...x, d}))));
+  let BB = null; try { const 원 = (await fetch("/api/편집읽기", {method: "POST", body: JSON.stringify({권: (await window.책).권, 회: "01"})}).then(r => r.json())).원고; BB = await J("../" + 원); } catch(e){}   // 1회 지금 원고 (권 설정 · BB DB — 2026-11-24)
+  D = {C, S, FT, G, parts, L, R, BB, SRC: SR}; curSet = previewSet = FT.고른세트 || L.고른세트;
+  [D.CAT, D.TP] = await Promise.all([J(`../${(await window.책).원본}서체세트/_서체목록.json`).then(x => x.서체), J(`${FB}세트_${curSet}/template.json`)]);
+  document.getElementById("견본서체")?.remove();
+  document.head.appendChild(Object.assign(document.createElement("style"), {id: "견본서체", textContent: Object.entries(D.CAT).filter(([, c]) => c.파일).map(([n, c]) =>
+    `@font-face{font-family:"견본 ${n}";src:url("${FB}fonts/${c.파일.보통}");}`).join("\n")}));   // 서체 목록 · 단추를 그 서체로
+  const cl = document.getElementById("catfonts") || Object.assign(document.createElement("link"), {rel: "stylesheet", id: "catfonts"}); cl.href = `${FB}세트_${curSet}/fonts_목록.css`; document.head.appendChild(cl);   // 서체 목록 견본
+  const fl = document.getElementById("setfonts") || Object.assign(document.createElement("link"), {rel: "stylesheet", id: "setfonts"}); fl.href = `${FB}세트_${비교세트() || previewSet}/fonts.css`; document.head.appendChild(fl);
+  render(); if(!document.body.classList.contains("내장")) measure(); logs();   // 쓰임 재기 (문제지 · 해설을 숨은 틀에서 통째로 짬 — 느림) 는 화면에 안 보이니 뺌 (2026-11-17)
+}
+
+function summary(){
+  const T = D.C.토큰, tea = T["교사용-별색"], hae = T["해설-별색"], set = D.L.세트.find(x => x.id === curSet) || {};
+  const 판들 = [tea && `학생용 <b>먹 1도</b> · 교사용 <b>+ C${tea.대체CMYK[0]} 별색</b>`, hae && `해설 <b>먹 + ${esc(hae.별색이름)}${/임시/.test(hae._상태 || "") ? " (임시)" : ""}</b>`].filter(Boolean).join(" · ");
+  $("#sum").innerHTML = `${판들} · 서체 세트 <b>${esc(set.id)}</b> · 디자인 요소 <b>${D.parts.length}개</b>`;   // 편집자 화면 = 디자인 시스템만 (받음 · 피그마 · 정본 같은 주고받은 기록은 안 보임 — 2026-11-23 명진)
+  const g = D.G.문제지;
+  $("#geo").textContent = `${D.G.판형.폭} × ${D.G.판형.높이} mm · 도련 ${D.G.도련.값} · 문제지 ${g.단.수}단 · 해설 ${D.G.해설.단.수}단`;
+}
+
+/* ---------- 컬러 ---------- */
+function renderColors(){
+  const T = D.C.토큰, P = D.C.판, showAll = $("#all").checked, dis = unlocked ? "" : " disabled";
+  const 판말 = {학생용: "1도", 교사용: "+ 별색 1", 해설: "2도"};
+  let h = document.body.dataset.잰 || showAll ? "" : '<div class="요약" style="box-shadow:none;border-left-color:var(--회-면)">쓰인 색 재는 중…</div>';   // 재기 전엔 쓰임 0 이라 카드가 거의 안 보임 (11/16 검수)
+  for(const [pan, p] of Object.entries(P)){
+    const 진하기 = t => T[t].종류 === "종이" ? [2, 0] : T[t].종류 === "별색" ? [1, T[t].농도 ?? 100] : [0, (T[t].CMYK || [0, 0, 0, 0])[3]];   // 먹 10 → 100, 별색 옅은 → 진한, 종이는 끝 (수정제안 v2 20번)
+    const rows = p.허용토큰.filter(t => (pan !== "교사용" || !P.학생용.허용토큰.includes(t)) && (showAll || (usage.colors[T[t].화면.toLowerCase()] || 0) > 0 || t === "교사용-별색"))
+      .sort((a, b) => { const x = 진하기(a), y = 진하기(b); return x[0] - y[0] || x[1] - y[1]; });
+    h += `<div class="판제목"><b>${판이름[pan]}</b><span>${판말[pan]}</span></div><div class="색들">`;
+    for(const t of rows){
+      const d = T[t], isHae = d.별색이름 && d.별색이름 === T["해설-별색"]?.별색이름, 공통 = /\/공통\//.test(SRC("색.json", ["토큰", t]));
+      const 교사 = d.종류 === "별색" && d.별색이름 === T["교사용-별색"]?.별색이름;   // 화면 이름만 '교사용 별색' · '해설 별색' (PDF 안 별색 이름은 그대로 — 수정제안 v2 23번)
+      const 보일이름 = d.종류 === "별색" ? `${교사 ? "교사용" : "해설"} 별색${(d.농도 ?? 100) < 100 && !교사 ? ` ${d.농도}%` : ""}` : t;
+      const print = d.종류 === "별색" ? (교사 ? `C${(d.대체CMYK || [100])[0]} · 농도 ${d.농도 ?? 100}%` : `${esc(d.별색이름)}${/임시/.test(d._상태 || "") ? " (임시)" : ""} · 농도 ${d.농도 ?? 100}%`) : `K${d.CMYK[3]}`;
+      const 상태 = t === "교사용-별색" ? "확정" : d._상태 ? "임시" : "";
+      let edit = "";
+      if(d.종류 === "먹" && pan === "학생용") edit = `<label>먹 <input type="number" min="0" max="100" data-k="${t}" value="${d.CMYK[3]}" aria-label="${t} 먹 농도"${dis}> %</label>`;
+      if(isHae && pan === "해설"){
+        edit = `<label>근사색 <input type="color" data-rgb="${t}" value="${d.화면}" aria-label="${t} 화면 근사색"${dis}></label>` + (d.농도 != null && t !== "해설-별색" ? `<label>농도 <input type="number" min="0" max="100" data-tint="${t}" value="${d.농도}"${dis}> %</label>` : "");
+        if(t === "해설-별색") edit += `<input type="text" data-spot="${t}" value="${esc(d.별색이름)}" aria-label="별색 이름 (인쇄소 잉크 이름과 같게)" title="인쇄소 잉크 이름과 글자까지 같게"${dis}>`;
+      }
+      const 고침 = [...pending.keys()].some(k => k.endsWith(":" + t));
+      h += `<div class="색카드${고침 ? " 고침" : ""}" data-t="${t}" title="${esc(d.쓰는곳 || "")}"><div class="견본" style="background:${(pending.get("rgb:" + t)?.c.후) || d.화면}"></div>
+        <div class="글"><b>${esc(보일이름)}</b><small>${print}${공통 ? ' · <span title="공통 값 — 고치면 본문 · 해설 둘 다 바뀜">공통</span>' : ""}</small>${edit ? `<div class="고치기">${edit}</div>` : ""}</div></div>`;
+    }
+    h += "</div>";
+  }
+  $("#colors").innerHTML = h;
+  $("#offc").textContent = usage.off.length ? "정해진 색 밖 색이 쓰임:\n" + usage.off.map(([c, n, w]) => `${c} — ${n}곳 (${w})`).join("\n") : "";
+  $$("#colors input[data-rgb]").forEach(i => i.oninput = () => setColor(i.dataset.rgb, i.value));
+  $$("#colors input[data-k]").forEach(i => i.onchange = () => { const t = i.dataset.k, k = +i.value, g = Math.round(255 * (1 - k / 100)), hx = "#" + g.toString(16).padStart(2, "0").repeat(3);
+    stage(`k:${t}`, {파일: SRC("색.json", ["토큰", t, "CMYK"]), 경로: ["토큰", t, "CMYK"], 전: D.C.토큰[t].CMYK, 후: [0,0,0,k]}, `${t} 먹 ${D.C.토큰[t].CMYK[3]} → ${k}%`);
+    setColor(t, hx); });
+  $$("#colors input[data-tint]").forEach(i => i.onchange = () => { const t = i.dataset.tint; stage(`tint:${t}`, {파일: SRC("색.json", ["토큰", t, "농도"]), 경로: ["토큰", t, "농도"], 전: D.C.토큰[t].농도, 후: +i.value}, `${t} 농도 ${D.C.토큰[t].농도} → ${i.value}%`); });
+  $$("#colors input[data-spot]").forEach(i => i.onchange = () => {   // 별색 이름 — 같은 이름 쓰는 토큰 모두
+    const old = D.C.토큰[i.dataset.spot].별색이름;
+    for(const [t, d] of Object.entries(D.C.토큰)) if(d.별색이름 === old && !d.바탕) stage(`spot:${t}`, {파일: SRC("색.json", ["토큰", t, "별색이름"]), 경로: ["토큰", t, "별색이름"], 전: old, 후: i.value}, `별색 이름 ${old} → ${i.value}`);
+  });
+}
+function setColor(t, hx, 새틀){                                         // 미리 보기: 조판 화면 색만 바로 (다시 흘리지 않음) · 새틀 = 미리 보기를 다시 짠 뒤 (원래 색에서 바꿈)
+  const old = (!새틀 && pending.get(`rgb:${t}`)?.c.후) || D.C.토큰[t].화면;
+  const doc = $("#view").contentDocument;
+  if(doc) doc.querySelectorAll("[fill],[stroke]").forEach(e => { for(const a of ["fill", "stroke"]) if((e.getAttribute(a) || "").toLowerCase() === old.toLowerCase()) e.setAttribute(a, hx); });
+  stage(`rgb:${t}`, {파일: SRC("색.json", ["토큰", t, "화면"]), 경로: ["토큰", t, "화면"], 전: D.C.토큰[t].화면, 후: hx}, `${t} 화면 ${D.C.토큰[t].화면} → ${hx}`);
+  const card = $(`.색카드[data-t="${t}"]`); if(card){ card.classList.add("고침"); card.querySelector(".견본").style.background = hx; }
+}
+
+/* ---------- 서체 ---------- */
+function sampleFor(role){
+  const B2 = D.BB; if(!B2) return "① The 18–34 group 참여율 → 52%";
+  const it = q => B2.items.find(x => x.q_number === q), pl = rs => (rs || []).map(r => r.text || (r.tab ? " " : "")).join("");
+  const ex = (q, k) => pl(((it(q)?.explanation || {})[k] || [])[0]?.runs);
+  const m = {"지시문": pl(it(19).stem), "묶음 지시문": "[31~34] " + pl(B2.groups[0].stem), "영어 본문": pl(it(19).passage[0].runs), "영어 들여쓰기": pl(it(20).passage[0].runs), "영어 들여쓰기 뒤0": pl(it(22).passage[0].runs),
+    "선택지 한글": "① " + pl(it(45).choices[0].runs), "선택지 영어": "① " + pl(it(19).choices[0].runs), "원문자": "① ② ③ ④ ⑤", "주석 영어": pl((it(29).footnotes || [])[0]),
+    "해설 본문": ex(18, "문제 해설"), "해석": ex(18, "해석"), "구문": ex(18, "구문 해설"), "어휘": ex(18, "어휘"), "문항 번호": "18", "해설 문항 번호": "18", "요약문 (A)(B)": "(A) impair ······ (B) defensive"};
+  return m[role] || "① The quick fox 빠른 여우 → 18";
+}
+/* 서체 — 항목 하나 = 같이 움직이는 스타일 묶음 (스타일.json › 항목, 2026-11-17 '단락 · 문자 나누지 말고 공통 항목으로').
+   칸 = 서체 (서체 목록에서 이름으로) · 굵기 · 크기 · 행간 · 자간 · 견본. 표에 보이는 값 = 대표 (항목 맨 앞) 스타일.
+   서체 · 굵기 → 대표와 같던 스타일만 바꿈 / 크기 · 행간 · 자간 → 대표가 바뀐 만큼 모두 (스타일끼리 차이는 그대로) */
+const 굵기들 = ["가늘게", "보통", "굵게", "기울임", "굵은기울임"];
+const 칸이름 = {서체명: "서체", 굵기: "굵기", 크기: "크기", 행간: "행간", 자간: "자간"};
+const 맨역할 = t => String(t || "").replace(/^.* \((.*)\)$/, "$1");          // 'Pretendard (한글 고딕)' → '한글 고딕'
+function 서체역할of(r, M){ return (M[r] || {}).서체역할 || 맨역할((D.TP.단락스타일[r] || D.TP.문자스타일[r] || {}).서체) || D.S.역할[r].서체역할; }
+function 기본서체(frole){                                                  // 세트가 이 서체역할에 쓰는 파일 → 서체 목록 이름 (서체 비교 중이면 그 세트)
+  const set = D.L.세트.find(x => x.id === (비교세트() || curSet)) || {}, f = (set.서체 || {})[`${frole} 보통`];
+  return (Object.entries(D.CAT).find(([, c]) => c.파일 && c.파일.보통 === f) || [frole])[0];
+}
+function 후보(frole){
+  const need = frole === "원문자" ? "원문자" : /한글|제목/.test(frole) ? "한글" : "라틴", 영문 = need === "라틴";   // 영어 항목엔 영문 서체만 · 한글 항목엔 한글 서체만
+  return Object.entries(D.CAT).filter(([, c]) => !c._없음 && (c.글자 || []).includes(need) && (need === "원문자" || 영문 === !/^한글/.test(c.갈래)));
+}
+/* 서체 비교 — 권 설정 › 서체비교 [{이름, 세트, 법칙, 꼬리표}] · 고른 것은 이 창 · 권 편집기가 같이 봄 (localStorage '서체비교:<권>') */
+let 비교들 = [], 비교 = 0, 권이름 = "";
+const 비교키 = () => "서체비교:" + 권이름;
+const 비교옵션 = () => 비교 ? 비교들[비교] : null;
+const 비교세트 = () => (비교옵션() || {}).세트 || "";
+function 비교그리기(){
+  if(!비교들.length){ $("#서체비교").innerHTML = ""; return; }
+  $("#서체비교").innerHTML = `<div class="마디" role="tablist" aria-label="서체 비교">${비교들.map((x, i) => `<button role="tab" data-i="${i}" class="${i === 비교 ? "on" : ""}" aria-selected="${i === 비교}" title="${esc(x.꼬리표 || "")}">${esc(x.이름)}</button>`).join("")}</div>
+    <button class="비교미리단추" id="비교미리" title="본문 시작 쪽 (18번) 을 두 서체로 나란히 — 크게"><svg class="ic" viewBox="0 0 20 20"><rect x="2.5" y="4" width="6.5" height="12" rx="1"/><rect x="11" y="4" width="6.5" height="12" rx="1"/><path d="M4.5 7.5h2.5M4.5 10h2.5M13 7.5h2.5M13 10h2.5"/></svg>서체 비교 미리보기</button>`;
+  $$("#서체비교 [data-i]").forEach(b => b.onclick = () => 비교바꾸기(+b.dataset.i));
+  $("#비교미리").onclick = 비교창열기;
+}
+function 비교바꾸기(i){
+  if(i && unlocked && pending.size && !confirm("적용하지 않은 고침이 있어요. 비교 보기로 넘어가면 버려요. 넘어갈까요?")) return;
+  if(i && unlocked){ pending.clear(); unlocked = false; }
+  비교 = i; try { i ? localStorage.setItem(비교키(), String(i)) : localStorage.removeItem(비교키()); } catch(e){}
+  const fl = document.getElementById("setfonts"); if(fl) fl.href = `${FB}세트_${비교세트() || previewSet}/fonts.css`;   // 견본 칸 서체도 그 세트로
+  render(); view();
+}
+function 비교주소(i){ const x = 비교들[i] || {}; return (x.세트 ? `&세트=${x.세트}` : `&세트=${curSet}`) + (x.법칙 ? `&서체법칙=${x.법칙}` : ""); }
+async function 비교창열기(){                                                  // 본문 시작 쪽 (도비라 빼고 한 장) 을 나란히 + 쪽 수 · 넘침 (시안 A · B 맞대기처럼). 조판은 서버가 크롬 따로 (/api/서체비교) — 탭 안에서 셋을 겹쳐 짜면 탭이 죽음
+  const 창 = document.createElement("div"); 창.className = "가림";
+  창.innerHTML = `<div class="창 비교창" role="dialog" aria-modal="true"><div class="창머리"><h2>서체 비교 미리보기 — 본문 시작 쪽</h2><span class="보조" id="비교걸린">짜는 중… 0초</span></div>
+    <div class="창몸"><div class="비교둘">${비교들.map((x, i) => `<figure><figcaption>${esc(x.이름)}<small>${esc(x.꼬리표 || "")}</small></figcaption><div class="비교그림" data-i="${i}"><span class="빙글"></span></div><div class="보조" data-수="${i}">쪽 수 · 넘침 재는 중…</div></figure>`).join("")}</div>
+</div>
+    <div class="창발"><button class="단추 먹" id="비교닫기">닫기</button></div></div>`;
+  document.body.appendChild(창);
+  $("#비교닫기").onclick = () => { 창.remove(); document.querySelectorAll(".서체풍선").forEach(x => x.remove()); };
+  const t0 = Date.now(), 초 = setInterval(() => { const e = 창.querySelector("#비교걸린"); if(e) e.textContent = `짜는 중… ${Math.round((Date.now() - t0) / 1000)}초`; }, 1000);
+  const 세트들 = 비교들.map(x => ({세트: x.세트 || curSet, 법칙: x.법칙 || ""}));
+  const r = await fetch("/api/서체비교", {method: "POST", body: JSON.stringify({세트들})}).then(r => r.json()).catch(e => ({오류: String(e)}));
+  clearInterval(초); if(!창.isConnected) return;
+  창.querySelector("#비교걸린").textContent = r.오류 ? "" : `${Math.round((Date.now() - t0) / 1000)}초`;
+  비교들.forEach((x, i) => {
+    const v = (r.보기 || [])[i] || {오류: r.오류 || "안 됨"};
+    창.querySelector(`.비교그림[data-i="${i}"]`).innerHTML = v.오류 ? `<div class="경고" style="display:block">${esc(v.오류)}</div>` : `<img src="../${v.그림}" alt="${esc(x.이름)} 본문 시작 쪽">`;
+    const img = 창.querySelector(`.비교그림[data-i="${i}"] img`); if(img) 비교그림손(img, v.글 || []);
+    창.querySelector(`[data-수="${i}"]`).textContent = v.오류 ? "" : `문제지 ${v.쪽수}쪽 · 넘침 ${v.넘침}`;
+  });
+}
+function 비교그림손(img, 글){                                                // 누르면 그 자리를 가운데로 두 배 · 마우스 자리 글의 서체 이름 풍선 (PDF 글조각 — /api/서체비교 '글')
+  const 칸 = img.parentElement;
+  img.onclick = e => {
+    const r = img.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    img.classList.toggle("크게");
+    칸.scrollLeft = fx * img.clientWidth - 칸.clientWidth / 2; 칸.scrollTop = fy * img.clientHeight - 칸.clientHeight / 2;
+  };
+  let 풍선 = null;
+  img.onmousemove = e => {
+    const r = img.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    const g = 글.find(([x0, y0, x1, y1]) => x >= x0 && x <= x1 && y >= y0 && y <= y1);
+    if(!g){ if(풍선){ 풍선.remove(); 풍선 = null; } return; }
+    if(!풍선){ 풍선 = document.createElement("div"); 풍선.className = "서체풍선"; document.body.appendChild(풍선); }
+    풍선.innerHTML = `${esc(g[4])}<small>${g[5]}pt</small>`;
+    풍선.style.left = e.clientX + 14 + "px"; 풍선.style.top = e.clientY + 16 + "px";
+  };
+  img.onmouseleave = () => { if(풍선){ 풍선.remove(); 풍선 = null; } };
+}
+function renderFonts(){
+  const S = D.S.역할, H = D.S.항목 || {}, M = 비교옵션() && 비교옵션().법칙 === "원본" ? 서체명뺌(스타일고침()) : 스타일고침(), dis = unlocked && !비교 ? "" : " disabled";
+  let h = `<div class="표감싸개"><table class="스타일표"><tr><th>항목</th><th>서체</th><th>굵기</th><th>크기 pt</th><th>행간 pt</th><th>자간</th><th>견본</th></tr>`, 묶음 = "";
+  for(const [이름, it] of Object.entries(H)){
+    if(이름.startsWith("_")) continue;
+    const r0 = it.역할[0], v = S[r0], m = M[r0] || {}, frole = 서체역할of(r0, M);
+    const 바뀜 = k => pending.has(`항목:${이름}:${k}`) ? " 바뀜" : m[k] != null ? " 따라감" : "";
+    const val = k => k === "서체명" ? (m.서체명 || 기본서체(frole)) : (m[k] ?? v[k]);
+    if(it.묶음 !== 묶음){ 묶음 = it.묶음; h += `<tr class="묶음줄"><td colspan="7">${esc(묶음)}</td></tr>`; }
+    const 이름칸 = `<td class="항목칸" title="같이 바뀌는 스타일: ${esc(it.역할.join(" · "))}"><b>${esc(이름)}</b></td>`;
+    const 서체들 = 후보(frole), now = val("서체명");
+    if(!서체들.some(([n]) => n === now)) 서체들.unshift([now, {공유: true}]);
+    const 서체칸 = `<td><button type="button" class="서체단추${바뀜("서체명")}" data-item="${esc(이름)}" style="font-family:'견본 ${esc(now)}'" aria-haspopup="listbox">${esc(now)}<svg class="ic" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4"/></svg></button></td>`;   // 누르면 서체 목록 (인디자인 서체 메뉴처럼)
+    const g = val("굵기") || "보통";
+    const 굵기칸 = `<td><select class="스칸${바뀜("굵기")}" data-item="${esc(이름)}" data-k="굵기"${dis}>${[...new Set([...굵기들, g])].map(x => `<option${x === g ? " selected" : ""}>${esc(x)}</option>`).join("")}</select></td>`;
+    const 수칸 = k => { const x = val(k); return `<td><input class="스칸${바뀜(k)}" type="number" step="${k === "자간" ? 1 : 0.5}" data-item="${esc(이름)}" data-k="${k}" value="${typeof x === "number" ? x : ""}" placeholder="${x === "자동" ? "자동" : "—"}" aria-label="${esc(이름)} ${칸이름[k]}"${dis}></td>`; };
+    const fam = m.서체명 ? `${m.서체명} (${frole}) ${g}` : `${frole} ${g}`, size = typeof val("크기") === "number" ? val("크기") : 12;
+    const 글값 = k => { const x = val(k); return `<td class="값글">${x == null || x === "" ? "—" : x === "Auto" || x === "자동" ? "자동" : esc(String(x))}</td>`; };
+    if(보기전용) h += `<tr class="항목줄">${이름칸}<td class="서체글" style="font-family:'견본 ${esc(now)}'">${esc(now)}</td><td class="값글">${esc(g)}</td>${글값("크기")}${글값("행간")}${글값("자간")}<td class="견본글" style="font-family:'${esc(fam)}';font-size:${Math.min(size, 20)}pt;letter-spacing:${(val("자간") || 0) / 1000}em">${esc(sampleFor(r0))}</td></tr>`;
+    else h += `<tr class="항목줄">${이름칸}${서체칸}${굵기칸}${수칸("크기")}${수칸("행간")}${수칸("자간")}<td class="견본글" style="font-family:'${esc(fam)}';font-size:${Math.min(size, 20)}pt;letter-spacing:${(val("자간") || 0) / 1000}em">${esc(sampleFor(r0))}</td></tr>`;
+    for(const r of it.역할.slice(1)){                                    // 항목 아래 스타일마다 제 값 한 줄 (피그마 판 서체 표와 같음 — 2026-11-23 명진 '서체 다 안 들어갔는데?')
+      if(!S[r]) continue;
+      const mr = M[r] || {}, T0 = (D.TP.단락스타일[r] || D.TP.문자스타일[r] || {}), fr = 서체역할of(r, M);
+      const rv = k => k === "서체명" ? (mr.서체명 || 기본서체(fr)) : (mr[k] ?? S[r][k] ?? T0[k]);
+      const 바 = k => pending.has(`역할:${r}:${k}`) ? " 바뀜" : mr[k] != null ? " 따라감" : "";
+      const rg = rv("굵기") || "보통";
+      const 따름 = S[r].종류 === "문자" && S[r].크기 == null;   // 크기를 따로 갖지 않는 문자 스타일 (영어 기울임 · 굵게 등) = 놓인 문단 크기 · 행간을 따름
+      const 칸 = k => { const x = 따름 && k !== "자간" ? null : rv(k);
+        if(보기전용) return `<td class="${x == null && 따름 ? "따름" : "값글"}">${x == null ? (따름 ? "문단 따름" : "—") : x === "Auto" || x === "자동" ? "자동" : esc(String(x))}</td>`;
+        return `<td><input class="스칸${바(k)}" type="number" step="${k === "자간" ? 1 : 0.5}" data-role="${esc(r)}" data-k="${k}" value="${typeof x === "number" ? x : ""}" placeholder="${x === "Auto" || x === "자동" ? "자동" : 따름 ? "문단 따름" : "—"}" aria-label="${esc(r)} ${칸이름[k]}"${dis}></td>`; };
+      const rfam = mr.서체명 ? `${mr.서체명} (${fr}) ${rg}` : `${fr} ${rg}`, rsize = 따름 ? (typeof val("크기") === "number" ? val("크기") : 11.5) : typeof rv("크기") === "number" ? rv("크기") : 12;
+      h += `<tr class="스타일줄"><td class="스타일이름">${esc(r)}</td><td class="서체이름">${esc(rv("서체명"))}</td>`
+        + (보기전용 ? `<td class="값글">${esc(rg)}</td>` : `<td><select class="스칸${바("굵기")}" data-role="${esc(r)}" data-k="굵기"${dis}>${[...new Set([...굵기들, rg])].map(x => `<option${x === rg ? " selected" : ""}>${esc(x)}</option>`).join("")}</select></td>`)
+        + `${칸("크기")}${칸("행간")}${칸("자간")}<td class="견본글" style="font-family:'${esc(rfam)}';font-size:${Math.min(rsize, 20)}pt;letter-spacing:${(rv("자간") || 0) / 1000}em">${esc(sampleFor(r))}</td></tr>`;
+    }
+  }
+  $("#fonts").innerHTML = h + "</table></div>";
+  $("#offs").textContent = usage.offSize.length ? "정해진 글 역할 밖 크기: " + usage.offSize.join(" · ") + " pt" : "";
+  $$("#fonts .스칸").forEach(i => i.onchange = () => { const v = i.tagName === "SELECT" ? i.value : (i.value === "" ? null : +i.value); i.dataset.role ? 역할바꿈(i.dataset.role, i.dataset.k, v) : 항목바꿈(i.dataset.item, i.dataset.k, v); });
+  $$("#fonts .서체단추").forEach(b => b.onclick = e => { e.stopPropagation(); if(비교) return 알림("서체 비교 보기 중에는 고칠 수 없어요 — [신간 서체] 로 돌아와서"); 서체목록열기(b); });
+  $("#f .비교띠")?.remove();
+  if(비교) $("#fonts").insertAdjacentHTML("beforebegin", `<div class="비교띠">${esc(비교옵션().이름)} 로 보는 중 — 화면 비교만 (책 · PDF 는 신간 서체 그대로) · 조판 화면도 이 서체로 보여요<button class="글단추" style="margin-left:auto" id="비교끝">신간 서체로 돌아가기</button></div>`);
+  if(비교) $("#비교끝").onclick = () => 비교바꾸기(0);
+}
+function 서체목록열기(b){                                                   // 서체 목록 — 서체 이름을 그 서체로 보여 줌 · SYNC 원본 표시 · 고른 것 ✓
+  서체목록닫기();
+  const 이름 = b.dataset.item, r0 = D.S.항목[이름].역할[0], M = 스타일고침(), frole = 서체역할of(r0, M), now = (M[r0] || {}).서체명 || 기본서체(frole);
+  const A = (D.L.세트.find(x => x.id === "A") || {}).서체 || {}, 원본 = (Object.entries(D.CAT).find(([, c]) => c.파일 && c.파일.보통 === A[`${frole} 보통`]) || [])[0];
+  const 견본 = /한글|제목/.test(frole) ? "가나다 다음 글의 목적" : frole === "원문자" ? "① ② ③ ④ ⑤" : "Abc The quick fox 123";
+  const L = 후보(frole), 갈래들 = [...new Set(L.map(([, c]) => c.갈래))];
+  const box = document.createElement("div"); box.className = "서체목록"; box.setAttribute("role", "listbox");
+  box.innerHTML = (unlocked ? "" : '<div class="목록말">편집 잠금을 풀면 바꿀 수 있어요</div>') + 갈래들.map(g => `<div class="목록갈래">${esc(g)}</div>` + L.filter(([, c]) => c.갈래 === g).map(([n, c]) =>
+    `<button type="button" role="option" aria-selected="${n === now}" data-n="${esc(n)}"${unlocked ? "" : " disabled"}><span class="표">${n === now ? "✓" : ""}</span>
+      <span class="이름" style="font-family:'견본 ${esc(n)}'">${esc(n)}</span><span class="견" style="font-family:'견본 ${esc(n)}'">${esc(견본)}</span>
+      <span class="꼬리">${n === 원본 ? '<em class="원본">SYNC 원본</em>' : ""}${c.공유 === false ? (/^이름표/.test(c.라이선스) ? "라이선스 확인" : "상용") : ""}</span></button>`).join("")).join("");
+  document.body.appendChild(box);
+  const r = b.getBoundingClientRect(), h = Math.min(box.scrollHeight, 420);
+  box.style.left = Math.min(r.left, innerWidth - box.offsetWidth - 12) + "px";
+  box.style.top = (r.bottom + h + 8 < innerHeight ? r.bottom + 4 : Math.max(8, r.top - h - 4)) + "px";
+  box.querySelectorAll("button[data-n]").forEach(o => o.onclick = () => { 서체목록닫기(); 항목바꿈(이름, "서체명", o.dataset.n); });
+  setTimeout(() => document.addEventListener("click", 서체목록닫기, {once: true}));
+}
+function 서체목록닫기(){ document.querySelectorAll(".서체목록").forEach(x => x.remove()); }
+document.addEventListener("keydown", e => { if(e.key === "Escape") 서체목록닫기(); });
+function 역할바꿈(r, k, val){                                              // 스타일 한 줄만 고침 (항목 묶음은 그대로) → 덮어쓰기 › 역할 › 칸 — 미리 보기만 (적용해야 파일에)
+  const S = D.S.역할, 쓴 = ((D.S.덮어쓰기 || {})[r] || {})[k] ?? null, 기본 = S[r][k] ?? null;
+  const 후 = val === 기본 || (k === "굵기" && val === (S[r].굵기 || "보통") && 기본 == null) ? null : val;
+  if(후 !== 쓴) stage(`역할:${r}:${k}`, [{파일: `포맷/${권포맷}/${덩 ? 덩 + "/" : ""}스타일.json`, 경로: ["덮어쓰기", r, k], 전: 쓴, 후}], `${r} ${칸이름[k]} → ${val ?? "기본"}`); else unstage(`역할:${r}:${k}`);
+  const 이름 = Object.entries(D.S.항목 || {}).find(([n, it]) => !n.startsWith("_") && it.역할.includes(r));
+  if(이름) 미리항목바꿈(이름[0]);
+  view(); renderFonts();
+}
+function 항목바꿈(이름, k, val){                                            // 고침 → 미리 보기만 (적용해야 파일에) — 항목 안 스타일 모두
+  미리항목바꿈(이름);
+  {
+    const it = D.S.항목[이름], S = D.S.역할, r0 = it.역할[0], M0 = 스타일고침();
+    const 쓴값 = r => ((D.S.덮어쓰기 || {})[r] || {})[k] ?? null, 바꿈 = [];
+    for(const r of it.역할.filter(r => S[r])){
+      let 후;
+      if(k === "서체명"){ const fr = 서체역할of(r, M0); if(fr !== 서체역할of(r0, M0)) continue; 후 = val === 기본서체(fr) ? null : val; }
+      else if(k === "굵기"){ if((S[r].굵기 || "보통") !== (S[r0].굵기 || "보통")) continue; 후 = val === S[r].굵기 ? null : val; }
+      else {
+        const b0 = S[r0][k], b = S[r][k];
+        if(val === null) 후 = null;
+        else if(typeof b0 === "number"){ if(typeof b !== "number") continue; 후 = Math.round((b + val - b0) * 100) / 100; }
+        else 후 = val;
+        if(후 === b) 후 = null;
+      }
+      if(후 !== 쓴값(r)) 바꿈.push({파일: `포맷/${권포맷}/${덩 ? 덩 + "/" : ""}스타일.json`, 경로: ["덮어쓰기", r, k], 전: 쓴값(r), 후});
+    }
+    if(바꿈.length) stage(`항목:${이름}:${k}`, 바꿈, `${이름} ${칸이름[k]} → ${val ?? "기본"}`); else unstage(`항목:${이름}:${k}`);
+    view(); renderFonts();
+  }
+}
+
+/* ---------- 디자인 요소 ---------- */
+function renderParts(){                                                  // 디자인 요소 = 디자인틀 › 컴포넌트/_목록.json (1차: 번호 · 이름 · 엔진 키 · 변형 · 상태 — 피그마 디자인 시스템 판과 같은 목록, 2026-11-18)
+  const 배 = t => /대기|임시|받을/.test(t || "") ? "배지 주의" : (/SYNC/.test(t || "") ? "배지" : "배지 성공");
+  $("#parts").innerHTML = D.parts.map(p => {
+    const d = p.d, shp = d.디자인?.모양 ? Object.keys(d.디자인.모양)[0] : null;
+    const 글 = p.글 || d.쓰는_스타일역할 || [], 색 = p.색 || d.쓰는_색역할 || [];
+    return `<div class="부품"><span style="display:flex;align-items:center;gap:8px">${p.번호 ? `<span class="번호원">${p.번호}</span>` : ""}<b>${esc(p.이름 || d.이름)}</b></span>
+      <span class="보조">${p.키 ? `<code>${esc(p.키)}</code> · ` : ""}${esc(p.쓰는곳 || "")}${p.변형칸 ? ` · ${esc(p.변형칸)}: ${p.변형.map(esc).join(" / ")}` : ""}</span>
+      <div class="모양${!shp && p.견본 ? " 견본" : ""}" data-n="${p.번호}" data-svg="${shp ? esc(B + "컴포넌트/디자인_받음/" + shp) : ""}">${!shp && p.견본 ? ((견본캐시[견본열쇠()] || {})[p.번호] || `<div class="짜는중">조판에서 견본을 꺼내는 중…</div>`) : ""}</div>
+      <div class="꼬리표들">${색.map(c => `<span class="배지">색 ${esc(c)}</span>`).join("")}${글.map(c => `<span class="배지">글 ${esc(c)}</span>`).join("")}</div>
+      </div>`;
+  }).join("");
+  $$("#parts .모양[data-svg]").forEach(async e => { if(e.dataset.svg) e.innerHTML = await fetch(e.dataset.svg).then(r => r.text()).catch(() => ""); });
+}
+/* 디자인 요소 견본 (2026-11-23) — 엔진이 샘플 회를 짠 쪽에서 그 요소 자리를 잘라 보여 줌. 디자인틀 › 컴포넌트/_목록.json › 견본.
+   그림 = 엔진 조판 그대로 (디자인틀 값 · 서체 · 색) → 피그마 판 반영 · 교재 시스템 적용 뒤에도 자동으로 따라감. 디자이너 SVG (디자인_받음) 가 오면 그것을 먼저 */
+const 견본캐시 = {};
+let 견본판수 = 0;   // load() 마다 하나씩 (적용 · 되돌리기 · 피그마 반영 뒤 견본을 다시 꺼냄)
+const 견본열쇠 = () => `${curSet}|${덩 || ""}|${견본판수}`;
+let 견본도는중 = null;
+function 견본채우기(){
+  if(!D || !D.parts) return;
+  const key = 견본열쇠();
+  if(견본캐시[key] && Object.keys(견본캐시[key]).length) return;
+  if(견본도는중 === key) return; 견본도는중 = key;
+  const 할 = D.parts.filter(p => p.견본 && !(p.d && p.d.디자인 && p.d.디자인.모양)), 판들 = [...new Set(할.map(p => p.견본.판))];
+  (async () => {
+    const out = {};
+    for(const 판 of 판들){
+      const ps = 할.filter(p => p.견본.판 === 판);
+      try { Object.assign(out, await 판에서자르기(판, ps)); } catch(e){ ps.forEach(p => out[p.번호] = `<div class="짜는중">견본을 못 꺼냄 — ${esc(String(e))}</div>`); }
+      if(견본열쇠() !== key){ 견본도는중 = null; return; }
+      견본캐시[key] = {...out};
+      ps.forEach(p => { const e = document.querySelector(`#parts .모양.견본[data-n="${p.번호}"]`); if(e) e.innerHTML = out[p.번호] || ""; });
+    }
+    견본도는중 = null;
+  })();
+}
+function 판에서자르기(판, ps){
+  return new Promise((ok, no) => {
+    const f = document.createElement("iframe"); f.style.cssText = "position:absolute;left:-9999px;top:0;width:900px;height:700px"; document.body.appendChild(f);
+    f.src = `typeset.html?판=${판 === "교사" ? "문제지&교사=1" : 판}&세트=${curSet}&t=${Date.now()}`;
+    const 끝 = r => { try { f.contentDocument.documentElement.innerHTML = ""; } catch(e){} f.src = "about:blank"; f.remove(); r(); };
+    let n = 0; const t = setInterval(() => { const d = f.contentDocument;
+      if(++n > 400){ clearInterval(t); 끝(() => no("조판이 끝나지 않음")); return; }
+      if(!d || d.title !== "끝") return;
+      clearInterval(t);
+      try { const r = 자르기(d, ps); 끝(() => ok(r)); } catch(e){ 끝(() => no(e)); }
+    }, 300);
+  });
+}
+function 자르기(d, ps){
+  const pages = [...d.querySelectorAll("svg.page")], 잰 = new Map();
+  const 쪽자 = pg => { if(잰.has(pg)) return 잰.get(pg);
+    const R = pg.getBoundingClientRect(), vb = pg.viewBox.baseVal, k = vb.width / R.width;
+    const bb = el => { const r = el.getBoundingClientRect(); return {x: vb.x + (r.left - R.left) * k, y: vb.y + (r.top - R.top) * k, w: r.width * k, h: r.height * k}; };
+    const v = {pg, vb, bb, 자식: [...pg.children].map(el => ({el, b: /^(defs|linearGradient|radialGradient|clipPath|style)$/i.test(el.tagName) ? null : bb(el)}))}; 잰.set(pg, v); return v; };
+  const 그림 = (v, x, y, w, h) => {
+    const 안 = v.자식.filter(c => !c.b || (c.b.x < x + w && c.b.x + c.b.w > x && c.b.y < y + h && c.b.y + c.b.h > y)).map(c => c.el.outerHTML).join("");
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x.toFixed(2)} ${y.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}" preserveAspectRatio="xMidYMin meet" style="max-width:${Math.round(w * 2.7)}px">${안}</svg>`; };   // 견본마다 같은 배율 (2.7 px/mm — 단 폭이 카드 폭) — 작은 요소가 크게 부풀지 않게
+  const 단 = (v, ax) => { const W = v.vb.width + 2 * v.vb.x, 반 = W / 2; return ax < 반 ? [14, 반 - 12] : [반 + 2, 반 - 12]; };   // 그 글이 든 단 (쪽 가운데로 나눔)
+  const out = {};
+  for(const p of ps){
+    const G = p.견본, 덤 = G.덤 || [0, 0];
+    if(G.영역 != null){ const v = 쪽자(pages[G.쪽] || pages[0]); const [x, y, w, h] = G.영역; out[p.번호] = 그림(v, x, y, w, h); continue; }
+    if(G.부품){
+      const 조각 = (G.변형 || [null]).map((vn, vi) => {
+        const els = [...d.querySelectorAll(`[data-부품="${G.부품}"]`)].filter(e => !vn || e.getAttribute("data-변형") === vn);
+        if(!els.length) return "";
+        const v = 쪽자(els[0].closest("svg.page")); let b = v.bb(els[0]);
+        for(const e of (G.하나 ? [] : els.slice(1))){ if(e.closest("svg.page") !== v.pg) break; const c = v.bb(e);
+          if(c.y > b.y + b.h + 4) break; if(c.x > b.x + b.w + 2 || c.x + c.w < b.x - 2) continue;   // 아래로 이어진 것만 · 다른 단은 뺌
+          const x2 = Math.max(b.x + b.w, c.x + c.w), y2 = Math.max(b.y + b.h, c.y + c.h); b = {x: Math.min(b.x, c.x), y: Math.min(b.y, c.y)}; b.w = x2 - b.x; b.h = y2 - b.y; }
+        const m = 1.5, w = Math.max(b.w + 2 * m, G.옆 || 0);
+        return (vn && G.변형.length > 1 ? `<div class="변형이름">${esc((G.변형이름 || [])[vi] || vn)}</div>` : "") + 그림(v, b.x - m, b.y - m - 덤[0], w, b.h + 2 * m + 덤[0] + 덤[1]);
+      });
+      out[p.번호] = 조각.join(""); continue;
+    }
+    let 닻 = null, v = null;
+    const q = G.문항 != null ? d.querySelector(`text[data-q="${G.문항}"]`) : null;
+    if(G.문항 != null && !q){ out[p.번호] = ""; continue; }
+    if(q){ v = 쪽자(q.closest("svg.page")); 닻 = v.bb(q); }
+    if(G.글){
+      const re = new RegExp(G.글), 쪽들 = v ? [v.pg] : pages; let 찾음 = null;
+      for(const pg of 쪽들){ const vv = 쪽자(pg);
+        const cands = vv.자식.filter(c => c.b && c.el.tagName === "text" && re.test(c.el.textContent.trim()) && (!닻 || (c.b.y >= 닻.y - 1 && 단(vv, c.b.x)[0] === 단(vv, 닻.x)[0])));
+        if(cands.length){ cands.sort((a, b) => a.b.y - b.b.y); 찾음 = {vv, b: cands[0].b}; break; } }
+      if(!찾음){ out[p.번호] = ""; continue; }
+      v = 찾음.vv; 닻 = 찾음.b;
+    }
+    const [x, w] = 단(v, 닻.x); out[p.번호] = 그림(v, x, 닻.y + (G.위 || 0), w, G.높이 || 20);
+  }
+  return out;
+}
+
+
+/* ---------- 미리 보기 · 쓰임 재기 ---------- */
+const 서체명뺌 = M => { const o = {}; for(const [r, x] of Object.entries(M)){ const { 서체명, ...남 } = x; if(Object.keys(남).length) o[r] = 남; } return o; };   // 서체 비교 '원본 법칙' — 항목마다 따로 정한 서체를 풀고 세트 규칙대로
+function 스타일고침(){                                                     // 적용 전 스타일 고침 → {역할: {칸: 값}} (typeset.html ?미리=1 이 얹어 그림). 파일 덮어쓰기 + 아직 적용 안 한 고침 + 기준 스타일에서 따라온 값
+  const M = {};
+  for(const [r, o] of Object.entries(D.S.덮어쓰기 || {})) if(!r.startsWith("_")) M[r] = {...o};
+  for(const p of pending.values()) for(const c of [].concat(p.c)) if(c.경로[0] === "덮어쓰기"){ const [, r, f] = c.경로; M[r] = M[r] || {}; if(c.후 == null) delete M[r][f]; else M[r][f] = c.후; }
+  return 따라감(M);
+}
+function 따라감(M){                                                         // 기준 스타일 (인디자인 Based On) — 부모를 고친 칸은 자식도 따라감. 자식이 따로 고친 칸 · 원래 부모와 다른 칸은 자식 것 (만들기/template_build.py follow() 와 같은 규칙)
+  const R = D.S.역할, out = {};
+  const eff = (r, seen = []) => {
+    if(out[r]) return out[r];
+    const own = {...(M[r] || {})}, p = R[r]?.기준;
+    if(p && R[p] && !seen.includes(p)) for(const [k, v] of Object.entries(eff(p, [...seen, r]))) if(!(k in own) && R[r][k] === R[p][k]) own[k] = v;
+    return out[r] = own;
+  };
+  for(const r of Object.keys(R)) eff(r);
+  for(const r of Object.keys(out)) if(!Object.keys(out[r]).length) delete out[r];
+  return out;
+}
+function view(){
+  if($("#미리").hidden) return;
+  try { localStorage.setItem("스타일미리", JSON.stringify(스타일고침())); } catch(e){}
+  const v = $("#view"); v.src = `typeset.html?판=${판}${비교 ? 비교주소(비교) : `&세트=${previewSet}&미리=1`}&보기=편집&문항=${견본문항()}&t=${Date.now()}`;   // 한 쪽만 (전체 조판은 느림 — 적용 전 '영향 보기' 때만)
+  $("#pinfo").textContent = "짜는 중…";
+  const t = setInterval(() => { const d = v.contentDocument; if(d && d.title === "끝" && d.URL === v.src){ clearInterval(t);
+    const r = JSON.parse(d.getElementById("result").textContent || "{}"); $("#pinfo").textContent = r.멈춤 ? "멈춤" : `${미리항목} · ${(r.쪽 || [])[0] ?? ""}쪽`;
+    맞춤();
+    $("#setinfo") && ($("#setinfo").textContent = `(${r.쪽수}쪽 · 넘침 경고 ${(r.경고 || []).filter(w => /넘침/.test(w)).length})`);
+    for(const [k, p] of pending) if(k.startsWith("rgb:") || k.startsWith("k:")) setColor(k.split(":")[1], k.startsWith("rgb:") ? p.c.후 : "#" + Math.round(255 * (1 - p.c.후[3] / 100)).toString(16).padStart(2, "0").repeat(3), true);
+  } }, 300);
+}
+let 미리항목 = "지시문";                                                   // 미리 보기 = 마지막에 고친 항목이 들어 있는 쪽 1쪽
+function 견본문항(){
+  const it = (D.S.항목 || {})[미리항목] || {}, items = (D.BB && D.BB.items) || [];
+  const 찾기 = f => (items.find(f) || {}).q_number;
+  if(미리항목 === "주석") return 찾기(o => (o.footnotes || []).length) || 18;
+  if(미리항목 === "영어 제목 · 도표") return 찾기(o => o.figure) || 18;
+  return 18;
+}
+function 미리항목바꿈(이름){                                                // 해설 항목이면 해설 판으로, 아니면 문제지 판으로
+  미리항목 = 이름;
+  const 해설 = ((D.S.항목 || {})[이름] || {}).묶음 === "해설";
+  if(해설 !== (판 === "해설")){ 판 = 해설 ? "해설" : "문제지"; $$("#pan button").forEach(x => x.classList.toggle("on", x.dataset.v === 판)); }
+}
+function 맞춤(){                                                         // 미리 보기 폭에 펼침면 맞추기
+  const v = $("#view"), d = v.contentDocument, sh = d && d.querySelector(".sheets"), sp = sh && sh.querySelector(".spread"); if(!sp) return;
+  sh.style.zoom = 1; sh.style.zoom = (v.clientWidth - 56) / sp.getBoundingClientRect().width;
+}
+addEventListener("resize", 맞춤);
+async function measure(){                                              // 쓰인 토큰 · 글 역할 · 글자 크기 — 문제지(교사용 = 학생용 + 교사용) · 해설을 숨은 틀에서 짜서 셈
+  usage = {colors: {}, styles: new Set(), sizes: new Set(), off: [], offSize: []};
+  const tok = Object.fromEntries(Object.entries(D.C.토큰).map(([t, d]) => [d.화면.toLowerCase(), t]));
+  const T = await J(`${FB}세트_${curSet}/template.json`);
+  const ok = new Set([...Object.values(T.단락스타일), ...Object.values(T.문자스타일)].map(s => s.크기).filter(Boolean).map(v => (+v).toFixed(1)));
+  for(const pan of ["문제지&교사=1" + (new URLSearchParams(location.search).get("시험_토큰밖") ? "&시험_토큰밖=1" : ""), "해설"]){
+    const f = document.createElement("iframe"); f.style.cssText = "position:absolute;left:-9999px;width:800px;height:600px"; document.body.appendChild(f);
+    f.src = `typeset.html?판=${pan}&세트=${curSet}`;
+    await new Promise(ok2 => { const t = setInterval(() => { if(f.contentDocument?.title === "끝"){ clearInterval(t); ok2(); } }, 300); });
+    const d = f.contentDocument, r = JSON.parse(d.getElementById("result").textContent || "{}");
+    (r.쓰인스타일 || []).forEach(s => usage.styles.add(s));
+    const off = {};
+    d.querySelectorAll(".sheets svg.page [fill], .sheets svg.page [stroke]").forEach(e => { for(const a of ["fill", "stroke"]){ const v = (e.getAttribute(a) || "").toLowerCase();
+      if(!v.startsWith("#")) continue; const v6 = v.length === 4 ? "#" + [...v.slice(1)].map(c => c + c).join("") : v;   // #fff → #ffffff
+      if(tok[v6]){ usage.colors[v6] = (usage.colors[v6] || 0) + 1; continue; } if(tok[v]) usage.colors[v] = (usage.colors[v] || 0) + 1; else off[v] = (off[v] || 0) + 1; } });
+    for(const [c, n] of Object.entries(off)) usage.off.push([c, n, pan.split("&")[0]]);
+    d.querySelectorAll(".sheets svg.page text").forEach(e => { const pt = (+e.getAttribute("font-size") * 72 / 25.4).toFixed(1); usage.sizes.add(pt); });
+    f.remove();
+  }
+  usage.offSize = [...usage.sizes].filter(s => !ok.has(s)).sort((a, b) => a - b);
+  document.body.dataset.잰 = "1";
+  render();
+}
+function render(){ summary(); renderColors(); 비교그리기(); renderFonts(); renderParts(); bar(); 견본채우기(); }
+
+/* ---------- 아래 막대: 잠금 · 미리 보기 · 적용 · 되돌리기 ---------- */
+function stage(key, c, label){ pending.set(key, {c, label}); bar(); }
+function unstage(key){ pending.delete(key); bar(); }
+function bar(){
+  $("#apply").disabled = !pending.size || !unlocked;
+  $("#pn").innerHTML = pending.size ? `<b>고친 것 ${pending.size}</b> — ` + esc([...pending.values()].map(p => p.label).slice(0, 3).join(" · ") + (pending.size > 3 ? " …" : "")) + " · 적용 전에는 미리 보기만"
+    : `바꾼 기록 ${LOGS.length}건`;
+  잠금그리기();
+}
+function 한번짜기(q){                                                       // 숨은 틀에서 한 판 짜 보기 → {쪽수, 넘침}
+  return new Promise(res => {
+    const f = document.createElement("iframe"); f.style.cssText = "position:absolute;left:-9999px;top:0;width:900px;height:700px"; document.body.appendChild(f);
+    f.src = "typeset.html?" + q + "&t=" + Date.now();
+    const t = setInterval(() => { const d = f.contentDocument; if(d && d.title === "끝"){ clearInterval(t);
+      const r = JSON.parse(d.getElementById("result").textContent || "{}");
+      try { d.documentElement.innerHTML = ""; } catch(e){}                   // 다 짠 쪽을 비우고 버림 — 붙잡고 있으면 다음 조판에서 탭이 메모리로 죽음 (11/19, 권 편집기와 같은 까닭)
+      f.src = "about:blank"; f.remove();
+      setTimeout(() => res({쪽수: r.쪽수, 넘침: (r.넘침문항 || []).length, 멈춤: !!r.멈춤}), 800); } }, 300);
+  });
+}
+async function 영향보기(){                                                    // 적용 전 영향 — 이 디자인 시스템을 쓰는 권 · 회를 지금 값 / 바꾼 값으로 다시 짜서 쪽 수 · 넘침 비교 (2026-11-17)
+  const K = (await window.책).K;
+  const 회들 = K.회.filter(r => r.원고 && r.엔진입력);
+  const 판들 = [["학생용", "판=문제지"], ["교사용", "판=문제지&교사=1"], ["해설", "판=해설"]];
+  try { localStorage.setItem("스타일미리", JSON.stringify(스타일고침())); } catch(e){}
+  const 창 = document.createElement("div"); 창.className = "가림";
+  창.innerHTML = `<div class="창" role="dialog" aria-modal="true"><div class="창머리"><h2>적용하면 바뀌는 곳</h2></div><div class="창몸" id="영향몸"><p class="보조">다시 짜 보는 중… <span id="영향진행"></span></p></div>
+    <div class="창발"><button class="단추" id="영향취소">취소</button><button class="단추 빨강" id="영향적용" disabled>적용</button></div></div>`;
+  document.body.appendChild(창);
+  const 줄 = [];
+  let n = 0;
+  for(const r of 회들) for(const [이름, q] of 판들){
+    $("#영향진행").textContent = `${++n} / ${회들.length * 판들.length}`;
+    const 원 = `&원고=${encodeURIComponent(r.엔진입력)}&회=${String(r.회).padStart(2, "0")}`;
+    const 전 = await 한번짜기(`${q}&세트=${curSet}${원}`), 후 = await 한번짜기(`${q}&세트=${previewSet}&미리=1${원}`);
+    줄.push({회: r.회, 이름, 전, 후});
+  }
+  const 나쁨 = 줄.some(x => x.후.넘침 > x.전.넘침 || x.후.쪽수 !== x.전.쪽수 || x.후.멈춤);
+  $("#영향몸").innerHTML = `<p style="margin-bottom:10px">고친 것 ${pending.size} · ${esc(K.교재명)} ${회들.length}회분</p>
+    <div class="표감싸개"><table><tr><th>회</th><th>판</th><th>쪽</th><th>넘침</th></tr>${줄.map(x => `<tr><td>${x.회}회</td><td>${x.이름}</td>
+      <td>${x.전.쪽수}${x.후.쪽수 !== x.전.쪽수 ? ` → <b>${x.후.쪽수}</b>` : ""}</td><td>${x.전.넘침}${x.후.넘침 !== x.전.넘침 ? ` → <b>${x.후.넘침}</b>` : ""}</td></tr>`).join("")}</table></div>
+    ${나쁨 ? '<p class="경고" style="display:block;margin-top:12px">쪽 수나 넘침이 달라져요 — 확인하고 적용하세요</p>' : '<p class="보조" style="margin-top:12px">쪽 수 · 넘침 그대로</p>'}`;
+  $("#영향적용").disabled = false;
+  return new Promise(res => { $("#영향취소").onclick = () => { 창.remove(); res(false); }; $("#영향적용").onclick = () => { 창.remove(); res(true); }; });
+}
+$("#apply").onclick = async () => {
+  if(!await 영향보기()) return;
+  const r = await fetch("/api/적용", {method: "POST", body: JSON.stringify({바꿈: [...pending.values()].flatMap(p => [].concat(p.c))})}).then(r => r.json());
+  $("#out").className = "결과" + (r.오류 ? " 위험" : "");
+  $("#out").textContent = r.오류 ? "적용하지 못했습니다: " + r.오류 : `적용 #${r.번호} — ` + r.바뀐것.map(b => `${b.무엇} ${JSON.stringify(b.전)} → ${JSON.stringify(b.후)}`).join(" · ");
+  if(!r.오류){ pending.clear(); await load(); view(); }
+};
+/* 피그마 파일 넣기 (2026-11-18 밤) — 피그마 판 [엔진으로 내보내기] 파일 → 검사 · 바뀐 값 (서버가 만들기/figma_pan_import.py 로) → [적용] = 위 적용과 같은 길 (변경 기록 · 되돌리기) */
+$("#피그마넣기").onclick = () => $("#피그마파일").click();
+$("#피그마파일").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if(!f) return;
+  let X; try { X = JSON.parse(await f.text()); } catch(err){ return alert("JSON 파일이 아니에요"); }
+  const 보내기 = 적용 => fetch("/api/피그마판", {method: "POST", body: JSON.stringify({내용: X, 적용})}).then(r => r.json());
+  const 창 = document.createElement("div"); 창.className = "가림";
+  창.innerHTML = `<div class="창" role="dialog" aria-modal="true"><div class="창머리"><h2>피그마 파일 넣기</h2></div><div class="창몸" id="피몸"><p class="보조">검사하는 중…</p></div>
+    <div class="창발"><button class="단추" id="피닫기">닫기</button><button class="단추 빨강" id="피적용" disabled>적용</button></div></div>`;
+  document.body.appendChild(창);
+  $("#피닫기").onclick = () => 창.remove();
+  const j = await 보내기(false);
+  if(j.오류){ $("#피몸").innerHTML = `<p class="경고" style="display:block">${esc(j.오류)}</p>`; return; }
+  const R = j.보고, 목록 = (제목, xs, 꼴) => xs.length ? `<h3 style="margin:14px 0 6px;font-size:15px">${제목}</h3><ul style="margin:0;padding-left:18px;${꼴 || ""}">${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+  const 바뀜 = R["바뀐 값"];
+  $("#피몸").innerHTML = `<p>${esc(R.덩어리)} · ${esc(R.파일 || "")} · 내보낸 때 ${esc((R.만든때 || "").replace("T", " ").slice(0, 16))}</p>`
+    + 목록("확인 필요 — 반영 안 함", R["확인 필요"], "color:var(--위험)") + 목록("이름 안 맞음", R["이름 안 맞음"], "color:var(--위험)") + 목록("직접 값", R["직접 값"].map(x => `${x.곳} — ${x.무엇}`), "color:var(--위험)")
+    + 목록("경고", R.경고, "color:var(--보조)")
+    + 목록("수정 코멘트 — 검수자가 판에 쓴 빨간 글 (가까운 곳 — 글)", R["수정 코멘트"] || [], "color:#E00")
+    + (바뀜.length ? `<h3 style="margin:14px 0 6px;font-size:15px">바뀐 값 ${바뀜.length}</h3><div class="표감싸개"><table><tr><th>곳</th><th>칸</th><th>전 → 후</th></tr>${바뀜.map(b => `<tr><td>${esc(b.곳)}</td><td>${esc(b.칸)}</td><td>${esc(JSON.stringify(b.전))} → <b>${esc(JSON.stringify(b.후))}</b></td></tr>`).join("")}</table></div>` : '<p class="보조" style="margin-top:12px">바뀐 값 없음 — 엔진과 같아요</p>')
+    + (j.막힘 ? '<p class="경고" style="display:block;margin-top:12px">위 빨간 줄을 피그마에서 고치고 다시 내보내 주세요 — 그때까지 적용 안 됨</p>' : !unlocked && j.바꿈.length ? '<p class="보조" style="margin-top:12px">적용하려면 먼저 [편집하기] (관리자)</p>' : "");
+  $("#피적용").disabled = j.막힘 || !j.바꿈.length || !unlocked;
+  $("#피적용").onclick = async () => {
+    $("#피적용").disabled = true; $("#피몸").insertAdjacentHTML("beforeend", '<p class="보조">적용하는 중…</p>');
+    const r = await 보내기(true); 창.remove();
+    $("#out").className = "결과" + (r.오류 ? " 위험" : "");
+    $("#out").textContent = r.오류 ? "적용하지 못했습니다: " + r.오류 : `피그마 파일 적용 #${r.적용.번호} — 바뀐 칸 ${r.적용.바뀐것.length} (되돌리기는 아래 [되돌리기])`;
+    if(!r.오류){ await load(); view(); logs(); }
+  };
+};
+async function logs(){
+  LOGS = await fetch("/api/기록", {method: "POST", body: "{}"}).then(r => r.json()).catch(() => []);
+  $("#log").innerHTML = LOGS.length ? "<div class='표감싸개'><table><tr><th>#</th><th>언제</th><th>어디서</th><th>무엇 (전 → 후)</th><th></th></tr>" + LOGS.slice().reverse().map(r => `<tr><td>${r.번호 ?? ""}</td><td>${esc(r.언제.replace("T", " "))}</td><td>${esc(r.어디서)}${r.되돌림 ? " (#" + r.되돌림 + " 되돌림)" : ""}</td><td>${r.바뀐것.map(b => esc(`${b.무엇}: ${JSON.stringify(b.전)} → ${JSON.stringify(b.후)}`)).join("<br>")}</td><td>${r.번호 && r._바꿈 ? `<button class="단추 작게" data-undo="${r.번호}"${unlocked ? "" : " disabled"}>되돌리기</button>` : ""}</td></tr>`).join("") + "</table></div>" + (unlocked ? "" : "<p class='보조' style='margin-top:8px'>되돌리려면 먼저 편집 잠금 풀기</p>") : '<p class="보조">아직 없음</p>';
+  $$("#log button[data-undo]").forEach(b => b.onclick = async () => {
+    const r = await fetch("/api/되돌리기", {method: "POST", body: JSON.stringify({번호: +b.dataset.undo})}).then(r => r.json());
+    $("#out").className = "결과" + (r.오류 ? " 위험" : "");
+    $("#out").textContent = r.오류 ? "되돌리지 못했습니다: " + r.오류 : `되돌림 → 기록 #${r.번호}`; $("#기록창").hidden = true; await load(); view();
+  });
+  bar();
+}
+if(document.body.classList.contains("내장")){                              // 보기만 — 수정은 PM · 팀장 · 디자이너 (권한 기능은 나중)
+  $("#all").checked = true;                                               // 보기만: 판마다 색을 바로 다 보임 (쓰인 것 재기를 기다리지 않음)
+  const 역할 = (window.내정보 || {}).역할 || "관리자";            // 공통 머리 (ui/header.js) 와 같은 역할
+  if(역할 === "관리자" || 역할 === "디자이너") document.body.classList.add("관리자");   // 12/7 디자이너도 고치기 · 피그마 판 (권한표 '디자인 값 반영 · 되돌리기 · 피그마 판')
+  else { $("#피그마넣기").remove();                                      // 디자인 파일 주고받기 = 관리자만 (편집자 화면엔 디자인 시스템만)
+    const L = $("#lock"); L.disabled = true; L.title = "수정은 관리자 (PM · 팀장 · 디자이너) — 권한은 나중 백엔드"; }
+}
+const 자물쇠 = '<svg class="ic" viewBox="0 0 20 20"><rect x="4.5" y="9" width="11" height="8" rx="1.5"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>', 풀린자물쇠 = '<svg class="ic" viewBox="0 0 20 20"><rect x="4.5" y="9" width="11" height="8" rx="1.5"/><path d="M7 9V6.5a3 3 0 0 1 5.8-1"/></svg>';
+function 잠금그리기(){                                                       // 잠금 상태 하나 (위) — 잠김 / 편집 중
+  document.body.classList.toggle("편집", unlocked);
+  $("#잠금상태").innerHTML = unlocked ? `${풀린자물쇠}편집 중<small>적용해야 저장돼요</small>` : `${자물쇠}잠김<small>${document.body.classList.contains("관리자") ? "보기만 — 고치려면 아래 [편집하기]" : "보기만 — 고치기는 관리자"}</small>`;
+  $("#lock").innerHTML = unlocked ? "편집 끝내기" : `${자물쇠}편집하기`;   // 자물쇠 = 잠김 (보기만) — 누르면 편집 (2026-11-23) $("#lock").classList.toggle("먹", !unlocked);
+}
+$("#lock").onclick = () => {
+  if(!unlocked && !confirm("편집을 시작해요. 고친 값은 [적용]해야 디자인틀 파일에 저장돼요.")) return;
+  if(unlocked && pending.size && !confirm("적용하지 않은 고침이 있어요. 버리고 끝낼까요?")) return;
+  unlocked = !unlocked; if(!unlocked){ pending.clear(); previewSet = curSet; view(); 미리켜기(false); }
+  보기전용 = 설정보기전용 && !unlocked; document.body.classList.toggle("보기전용", 보기전용);   /* 보기 전용 책: 편집하는 동안만 편집 기능 · 끝내면 다시 정보만 */
+  if(unlocked && 비교) 비교바꾸기(0);                                       // 고치는 건 늘 신간 서체에서
+  render(); logs();
+};
+function 미리켜기(on){                                                      // 미리 보기 켜기 · 끄기 — 아래 단추 글자가 '미리 보기 끄기' 로 바뀜 · 패널 위 X 로도 끔
+  $("#미리").hidden = !on; $("#틀").classList.toggle("보기", on); $("#미리단추").setAttribute("aria-pressed", on);
+  $("#미리단추").textContent = on ? "미리 보기 끄기" : "미리 보기"; view();
+}
+$("#미리단추").onclick = () => 미리켜기($("#미리").hidden);
+$("#미리닫기").onclick = () => 미리켜기(false);
+$("#되돌리기").onclick = () => { $("#기록창").hidden = !$("#기록창").hidden; };
+$$("#pan button").forEach(b => b.onclick = () => { 판 = b.dataset.v; $$("#pan button").forEach(x => x.classList.toggle("on", x === b)); view(); });
+$("#all").onchange = renderColors;
+function 목차그리기(나뉨){                                                  // 왼쪽 목록 하나 — 본문 (컬러 · 서체 · 디자인 요소) / 해설 (…). 다른 덩어리를 누르면 그 덩어리로 바꾸고 그 칸으로 (수정제안 v2 19번)
+  const 칸들 = [["c", "컬러"], ["f", "서체"], ["p", "디자인 요소"]];
+  $("#목차들").innerHTML = (나뉨 ? ["본문", "해설"] : [""]).map(d => (d ? `<div class="목차덩${d === 덩 ? " 지금" : ""}">${d}</div>` : "") + 칸들.map(([id, 이름]) => `<a href="#${id}" data-d="${d}" data-id="${id}">${이름}</a>`).join("")).join("");
+  $$("#목차들 a").forEach(a => a.onclick = async e => {
+    if(a.dataset.d === 덩) return;
+    e.preventDefault();
+    if(pending.size && !confirm("적용하지 않은 고침이 있어요. 버리고 넘어갈까요?")) return;
+    pending.clear(); const u = new URL(location.href); u.searchParams.set("덩어리", a.dataset.d); u.hash = ""; history.replaceState(null, "", u);
+    await load(); document.getElementById(a.dataset.id).scrollIntoView(); 목차표시();
+  });
+  목차표시();
+}
+function 목차표시(){ let cur = "c"; for(const id of ["c", "f", "p"]) if(document.getElementById(id).getBoundingClientRect().top < 160) cur = id;
+  if(innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = "p";   // 맨 아래까지 내리면 마지막 칸 (마지막 칸이 짧아 위로 못 올라올 때 — 2026-11-23)
+  $$("#목차들 a").forEach(a => a.classList.toggle("on", a.dataset.d === 덩 && a.dataset.id === cur)); }
+addEventListener("scroll", 목차표시, {passive: true});
+load();
+</script>
+</body>
+</html>

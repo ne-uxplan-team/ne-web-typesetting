@@ -1,0 +1,82 @@
+/* 관리 · 로그인 · 내 계정 화면 (2026-12-01, dev-hr — 부가 페이지 화면 시안). ne.css 토큰 · 부품 (카드 · 표 · 창 · 마디 · 배지) 위에 더한 것만. */
+
+/* 관리 2depth 탭 — 띠머리 아래 (책띠 탭과 같은 꼴) */
+.관리탭{display:flex;gap:28px;padding:0 var(--옆);border-bottom:1px solid var(--선);background:var(--바탕);}
+.관리탭 a{height:56px;display:flex;align-items:center;font-size:16px;font-weight:500;color:var(--보조);border-bottom:3px solid transparent;padding-top:3px;}
+.관리탭 a:hover{color:var(--제목);}
+.관리탭 a.on{color:var(--제목);font-weight:700;border-bottom-color:var(--먹);}
+
+/* 시연 — 보는 사람 바꾸기 */
+.보기바꿈{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--보조);}
+.시안띠{display:flex;align-items:center;gap:8px;margin:0 0 24px;padding:12px 16px;border-radius:var(--둥글-작은);background:var(--주의-바탕);color:var(--주의);font-size:14px;}
+.범위띠{display:flex;align-items:center;gap:8px;margin:0 0 16px;padding:12px 16px;border-radius:var(--둥글-작은);background:var(--회-옅음);font-size:14px;}
+
+/* 역할 카드 넷 */
+.역할들{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;}
+.역할카드{border-radius:var(--둥글-카드);background:var(--회-옅음);padding:20px 22px;}
+.역할카드 h3{font-size:18px;font-weight:800;color:var(--제목);display:flex;align-items:center;gap:8px;}
+.역할카드 .누구{margin:4px 0 10px;font-size:13px;color:var(--보조);}
+.역할카드 p{font-size:14px;line-height:1.55;}
+
+/* 할 수 있는 일 표 */
+table.표.권한 td.칸{text-align:center;width:120px;}
+table.표.권한 th.칸{text-align:center;}
+.됨{color:var(--제목);font-weight:700;}
+.안됨{color:var(--선-진함);}
+.범례{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:13px;color:var(--보조);}
+
+/* 사람 목록 */
+.도구줄{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px;}
+.도구줄 .찾기칸{flex:1 1 240px;max-width:360px;}
+.도구줄 select.입력{width:auto;min-width:200px;}
+.도구줄 .끝{margin-left:auto;}
+.사람{display:flex;align-items:center;gap:10px;}
+.사람 .동{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;flex:none;}
+.사람 b{color:var(--제목);}
+.사람 small{display:block;color:var(--보조);font-size:13px;white-space:nowrap;}
+td .켜기{display:inline-block;vertical-align:middle;}   /* 표 칸 안에서 label 이 inline 이라 크기가 안 잡힘 */
+.꺼짐 td{color:var(--보조);}
+.꺼짐 .사람 .동{filter:grayscale(1);opacity:.5;}
+.역할칩들{display:flex;flex-wrap:wrap;gap:6px;}
+.역할칩{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;background:var(--회-옅음);font-size:13px;white-space:nowrap;}
+.역할칩 b{font-weight:700;color:var(--제목);}
+.줄단추{display:flex;gap:6px;justify-content:flex-end;}
+.빈칸,table.표 td.빈칸{padding:40px;text-align:center;color:var(--보조);}   /* 12/7 table.표 td (ne.css, 왼쪽 정렬) 에 져서 가운데가 안 됐음 */
+
+/* 창 안 입력 */
+.칸줄{display:grid;gap:6px;margin-bottom:14px;}
+.칸줄 label{font-size:14px;font-weight:700;color:var(--제목);}
+.칸줄 .보조{margin-top:-2px;}
+.둘칸{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.책역할줄{display:grid;grid-template-columns:1fr 150px 44px;gap:8px;margin-bottom:8px;}
+.오류글{color:var(--빨강-글);font-size:14px;margin-top:4px;}
+.체크{display:flex;align-items:flex-start;gap:10px;font-size:15px;}
+.체크 input{width:18px;height:18px;margin-top:2px;accent-color:var(--먹);}
+
+/* 로그인 */
+body.로그인{background:var(--띠);min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;}
+.로그인틀{width:min(420px,100%);}
+.로그인틀 .로고{display:flex;align-items:baseline;gap:8px;justify-content:center;margin-bottom:28px;}
+.로그인틀 .로고 b{font-family:var(--제목서체);font-size:28px;color:var(--빨강);}
+.로그인틀 .로고 span{font-size:18px;font-weight:700;color:var(--제목);}
+.로그인틀 .카드{padding:36px 32px;box-shadow:var(--그림자-중);}
+.로그인틀 h1{font-size:24px;font-weight:800;color:var(--제목);margin-bottom:24px;}
+.로그인틀 .단추{width:100%;margin-top:8px;}
+.로그인틀 .아래{margin-top:20px;font-size:13px;color:var(--보조);text-align:center;line-height:1.6;}
+
+/* 권한 없음 */
+.막힘틀{max-width:640px;margin:0 auto;text-align:center;}
+.막힘틀 .표시{width:64px;height:64px;border-radius:50%;background:var(--회-옅음);display:inline-flex;align-items:center;justify-content:center;margin-bottom:20px;}
+.막힘틀 .표시 svg{width:30px;height:30px;}
+.막힘틀 h2{font-size:26px;font-weight:800;color:var(--제목);margin-bottom:12px;}
+.막힘틀 p{font-size:16px;line-height:1.6;}
+.요청할곳{margin:28px 0;text-align:left;}
+.요청할곳 td:first-child{width:1%;white-space:nowrap;}
+.사람 b{white-space:nowrap;}
+.막힘틀 .단추들{display:flex;gap:8px;justify-content:center;}
+
+@media (max-width:720px){
+  .둘칸{grid-template-columns:1fr;}
+  .책역할줄{grid-template-columns:1fr 120px 44px;}
+  table.표.권한 td.칸{width:auto;}
+}
