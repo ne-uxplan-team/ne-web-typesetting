@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교재 조판</title>
+<link rel="stylesheet" href="ui/ne.css">
+<style>
+/* 교재 — 첫 화면 (2026-11-16 밤 '시원시원하게'): 위 옅은 띠 (큰 제목 + 찾기) · 영역 다섯 → 시험 대비 둘.
+   카드는 꾸밈 없이 이름 · 상태 · 화살만. 진행 중인 수능은 검정 면 (금 배지, 가리키면 빨강) */
+.찾기{position:relative;width:min(440px,100%);}
+.찾기 .입력{padding-left:48px;}
+.찾기 > svg{position:absolute;left:18px;top:14px;color:var(--보조);}
+.찾은것{position:absolute;left:0;right:0;top:56px;background:var(--바탕);border-radius:var(--둥글-작은);box-shadow:var(--그림자-강);padding:6px;z-index:10;max-height:360px;overflow:auto;}
+.찾은것 a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:0 12px;border-radius:var(--둥글-단추);font-size:15px;color:var(--제목);}
+.찾은것 a:hover,.찾은것 a.on{background:var(--띠);}
+.찾은것 small{color:var(--보조);font-size:13px;white-space:nowrap;}
+.찾은것 .없음{padding:14px 12px;color:var(--보조);font-size:14px;}
+.칸들{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;}
+.칸들.둘{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;}
+.칸{display:flex;flex-direction:column;justify-content:flex-end;min-height:180px;border-radius:var(--둥글-카드);background:var(--바탕);box-shadow:var(--그림자-중);overflow:hidden;transition:transform .15s, box-shadow .15s;}
+.칸:hover{transform:translateY(-4px);box-shadow:var(--그림자-강);}
+.칸 .몸{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:28px;}
+.칸 .몸 > div{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;}
+.칸 b{font-size:22px;white-space:nowrap;font-weight:800;color:var(--제목);}
+.칸.검증 .배지{background:var(--주의-바탕);color:var(--주의);}
+.칸.준비 .배지{background:var(--채움);color:var(--보조);}
+.칸.진행{background:var(--먹);}
+.칸.진행 b{color:#fff;font-size:30px;}
+.칸.진행 .배지{background:var(--금);color:var(--먹);transition:background .12s,color .12s;}
+.칸.진행:hover .배지,.칸.진행:focus-visible .배지,.칸.진행:active .배지{background:var(--빨강);color:#fff;}   /* 평소 금 · 누르려 할 때 빨강 */
+.칸.진행 .둥근화살{background:#fff;color:var(--먹);}
+.시험 .칸{min-height:220px;}
+@media (max-width:1100px){ .칸들{grid-template-columns:repeat(3,minmax(0,1fr));} }
+@media (max-width:760px){ .칸들,.칸들.둘{grid-template-columns:1fr;} .칸,.시험 .칸{min-height:0;} }
+</style>
+</head>
+<body class="둘러보기">
+<header class="머리" data-on="교재 조판"></header>
+<div class="띠머리"><div class="안">
+  <h1 class="화면제목">교재 조판</h1>
+  <div class="찾기"><svg class="ic" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/></svg>
+    <input class="입력 찾기칸" id="찾기" placeholder="시리즈 · 교재 이름으로 찾기" aria-label="시리즈 · 교재 이름으로 찾기" autocomplete="off"><div class="찾은것" id="찾은것" hidden></div></div>
+</div></div>
+<main class="본문틀">
+  <section><h2 class="구역제목">영역</h2><div class="칸들" id="영역"></div></section>
+  <section class="시험"><h2 class="구역제목">시험 대비</h2><div class="칸들 둘" id="시험"></div></section>
+</main>
+<script src="ui/머리.js"></script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const 글 = {진행: "진행", 검증: "검증", 준비: "준비"};
+const SERIES = {"수능 SYNC": "수능 SYNC 시리즈"};   // 연도는 빼 둠 (나중에 정함 — 수정제안 v2 15번)
+const 화살 = '<span class="둥근화살"><svg class="ic" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>';
+let 모든권 = [];
+(async () => {
+  const E = (await fetch("../포맷/분류표.json", {cache: "no-store"}).then(r => r.json())).영어;
+  const 칸 = (o, 갈래) => Object.entries(o).map(([k, v]) => {
+    const 시리즈 = Object.entries(v.시리즈 || {}).filter(([n]) => !n.startsWith("_"));
+    const 권 = 시리즈.flatMap(([n, s]) => (s.권 || []).map(b => ({...b, 시리즈: n, 칸: k, 갈래})));
+    모든권.push(...권);
+    const 만드는 = 권.filter(b => b.제작 === "제작 중");
+    const 배지 = 만드는.length ? "제작 중" : 글[v.상태] || "";
+    return `<a class="칸 ${만드는.length ? "진행" : v.상태}" href="시리즈.html?칸=${encodeURIComponent(k)}"><div class="몸"><div><b>${esc(k)}</b><span class="배지${만드는.length ? " 진행" : ""}">${배지}</span></div>${화살}</div></a>`;   // 꾸밈 없이 이름 · 상태 · 화살만 (2026-11-16 밤)
+  }).join("");
+  $("#영역").innerHTML = 칸(E.영역, "영역");
+  $("#시험").innerHTML = 칸(E["시험 대비"], "시험 대비");
+})();
+/* 찾기 — 시리즈 · 교재 이름 */
+let 고른 = 0;
+function 찾기(){
+  const w = $("#찾기").value.trim().toLowerCase(), box = $("#찾은것");
+  if(!w){ box.hidden = true; return; }
+  const L = 모든권.filter(b => (b.이름 + " " + b.시리즈 + " " + (SERIES[b.시리즈] || "")).toLowerCase().includes(w)).slice(0, 12);
+  고른 = 0;
+  box.innerHTML = L.length ? L.map((b, i) => `<a href="시리즈.html?칸=${encodeURIComponent(b.칸)}&권=${encodeURIComponent(b.이름)}"${i === 0 ? ' class="on"' : ""}><span>${esc(b.이름)}</span><small>${esc(b.갈래)} › ${esc(b.칸)} · ${esc(b.제작 || "")}</small></a>`).join("")
+    : '<div class="없음">찾는 교재가 없어요</div>';
+  box.hidden = false;
+}
+$("#찾기").addEventListener("input", 찾기);
+$("#찾기").addEventListener("keydown", e => {
+  const L = $$("#찾은것 a"); if(!L.length) return;
+  if(e.key === "ArrowDown" || e.key === "ArrowUp"){ e.preventDefault(); 고른 = (고른 + (e.key === "ArrowDown" ? 1 : L.length - 1)) % L.length; L.forEach((a, i) => a.classList.toggle("on", i === 고른)); }
+  if(e.key === "Enter") location.href = L[고른].href;
+  if(e.key === "Escape") $("#찾은것").hidden = true;
+});
+document.addEventListener("click", e => { if(!e.target.closest(".찾기")) $("#찾은것").hidden = true; });
+</script>
+</body>
+</html>

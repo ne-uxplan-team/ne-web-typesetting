@@ -1,0 +1,38 @@
+# 라이선스 · 저작물 — 커밋 · 공유 금지
+자료/
+_work/
+*.otf
+*.OTF
+*.ttf
+*.TTF
+*.ttc
+*.TTC
+*.woff
+*.woff2
+*.idml
+*.indd
+*.pdf
+
+# 시스템
+.DS_Store
+__pycache__/
+
+# 피그마 플러그인 만든 파일 — 동료 지면 그림 (master_v1 8쪽) 이 들어 있음 (2026-11-18). python3 도구/figma_plugin/build.py 로 만듦
+도구/figma_plugin/code.js
+
+# 개인 설정 (Claude Code)
+.claude/
+
+# template_build 가 그 컴퓨터 서체로 만드는 목록 (있는 서체에 따라 달라짐 — 새 폴더 첫 세팅에 '바뀜' 이 뜨지 않게, 2026-11-23)
+편집기/포맷/기본_SYNC/*/세트.json
+편집기/포맷/기본_SYNC/*/세트_*/fonts_목록.css
+편집기/포맷/기본_SYNC/*/세트_*/fonts_목록.json
+
+# 원고 내용 (원고팀 · 연구원 원고 폴더 — 원고/ 안 권 설정 · 조립표는 올림, 2026-12-07 회사 GitHub)
+원고/원고 */
+
+# 설치 · 묶음 파일
+*.exe
+*.dmg
+*.pkg
+*.zip

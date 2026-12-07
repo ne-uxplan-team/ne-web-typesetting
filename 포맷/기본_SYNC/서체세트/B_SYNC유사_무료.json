@@ -1,0 +1,124 @@
+{
+  "_어디값": {
+    "시리즈": "수능 SYNC",
+    "_": "시리즈 값"
+  },
+  "_물려받는곳": null,
+  "이름": "B SYNC 유사 · 무료",
+  "상태": "지금 임시 기본 (2026-11-12)",
+  "라이선스": "모두 SIL OFL 1.1 (서체 파일 이름표 확인) — 상업 사용 · 서버 설치 · PDF 넣기 허용",
+  "공유": true,
+  "찾는곳": [
+    "_work/받은서체",
+    "~/Library/Fonts",
+    "/Library/Fonts"
+  ],
+  "서체역할": {
+    "영문 본문": {
+      "보통": "Tinos-Regular.ttf",
+      "굵게": "Tinos-Bold.ttf",
+      "기울임": "Tinos-Italic.ttf",
+      "굵은기울임": "Tinos-BoldItalic.ttf"
+    },
+    "한글 명조": {
+      "보통": "NotoSerifKR-Regular.otf",
+      "가늘게": "NotoSerifKR-Regular.otf",
+      "굵게": "NotoSerifCJKkr-Bold.otf"
+    },
+    "한글 고딕": {
+      "보통": "NotoSansKR-Medium.otf",
+      "가늘게": "NotoSansKR-DemiLight.otf",
+      "굵게": "NotoSansKR-Bold.otf",
+      "기울임": "NotoSansKR-DemiLight.otf",
+      "굵은기울임": "NotoSansKR-Bold.otf"
+    },
+    "원문자": {
+      "보통": "NotoSerifKR-Regular.otf"
+    },
+    "기호": {
+      "보통": "Tinos-Regular.ttf"
+    },
+    "번호": {
+      "보통": "Roboto-Regular.ttf",
+      "굵게": "Roboto-Bold.ttf"
+    },
+    "제목": {
+      "보통": "NotoSansKR-Medium.otf",
+      "가늘게": "NotoSansKR-Light.otf",
+      "굵게": "NotoSansKR-Bold.otf"
+    },
+    "영문 고딕": {
+      "보통": "Roboto-Regular.ttf",
+      "가늘게": "Roboto-Light.ttf",
+      "굵게": "Roboto-Bold.ttf",
+      "기울임": "Roboto-Italic.ttf",
+      "굵은기울임": "Roboto-BoldItalic.ttf"
+    }
+  },
+  "합성": {
+    "영문 본문": [
+      [
+        "원문자",
+        "원문자"
+      ],
+      [
+        "한글",
+        "한글 명조"
+      ],
+      [
+        "기호",
+        "기호"
+      ]
+    ],
+    "한글 명조": [
+      [
+        "라틴",
+        "영문 본문"
+      ],
+      [
+        "원문자",
+        "원문자"
+      ],
+      [
+        "기호",
+        "기호"
+      ]
+    ],
+    "한글 고딕": [
+      [
+        "라틴",
+        "영문 고딕"
+      ],
+      [
+        "원문자",
+        "원문자"
+      ],
+      [
+        "기호",
+        "기호"
+      ]
+    ],
+    "제목": [
+      [
+        "라틴",
+        "영문 고딕"
+      ]
+    ],
+    "영문 고딕": [
+      [
+        "한글",
+        "한글 고딕"
+      ]
+    ],
+    "원문자": [
+      [
+        "라틴",
+        "영문 본문"
+      ]
+    ]
+  },
+  "글역할_덮어쓰기": {},
+  "보정": {},
+  "_메모": "서체.json '무료후보' 줄과 같음. Noto Serif KR Regular = notofonts/noto-cjk 에서 받은 파일 (2026-11-12). 굵게는 CJK kr Bold (설치본)",
+  "_갈래": "포맷"
+}

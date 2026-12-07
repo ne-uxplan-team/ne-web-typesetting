@@ -1,0 +1,197 @@
+{
+ "_어디값": {
+  "시리즈": "수능 SYNC",
+  "_": "파이널 디자인틀 1차 — 동료 IDML (master_v1, 2026-11-17) 값. 이전 기준(파이널 = 기본_SYNC 물려받기)을 물려받고 문제지 디자인을 덮어씀. 해설은 이전 그대로 (디자인틀 대기)",
+  "권": "수능 파이널 독해"
+ },
+ "_물려받는곳": "포맷/파이널/서체.json",
+ "_": "서체 바꿈표 (인디자인의 '서체 찾기/바꾸기' + 합성 글꼴). 스타일.json 은 '서체역할 + 굵기'만 적고, 실제 서체는 여기 한 곳에서 정한다 — 서체를 새로 받으면 이 파일만 바꾼다. 내신백신 v2 '서체바꿈.json' · '합성' 방식 참고 (읽기만).",
+ "고른줄": "무료후보",
+ "_고른줄": "'SYNC원본' 또는 '무료후보'. SYNC 원본 서체 중 윤고딕100 20·40·50 · 윤명조100 20 은 패키지(Document fonts)에 파일이 없음 → 문서/물어볼_것.md. 새 서체를 받으면 줄을 하나 더 만들고 이름을 여기에",
+ "_굵기": "보통 · 가늘게 · 굵게 · 기울임 · 굵은기울임 (스타일.json '굵기')",
+ "_출처": "SYNC원본 = 인쇄 PDF 에 박힌 서체 ↔ Document fonts 파일 (도구/fonts_daeeung.py, 문서/SYNC_실측.md 6절). 무료후보 = 1회분 글자 검사 (도구/seoche_geulja.py, 문서/서체_대체.md)",
+ "역할": {
+  "영어 본문": {
+   "_쓰는곳": "지문 · 영어 선택지 · 요약문 · 영어 주석",
+   "SYNC원본": {
+    "보통": "Times New Roman (TimesNewRomanPSMT) — Times New Roman.ttf",
+    "굵게": "TimesNewRomanPS-BoldMT — Times New Roman Bold.ttf",
+    "기울임": "TimesNewRomanPS-ItalicMT — Times New Roman Italic.ttf"
+   },
+   "무료후보": {
+    "보통": "Tinos Regular",
+    "굵게": "Tinos Bold",
+    "기울임": "Tinos Italic",
+    "굵은기울임": "Tinos Bold Italic",
+    "라이선스": "OFL-1.1 (설치 파일 이름표)",
+    "글자검사": "1회 83종 빠짐 0 ✔",
+    "합성": {
+     "원문자": "원문자 역할 서체로 (Tinos 에 ①~⑤ 없음)"
+    },
+    "_메모": "Times New Roman 과 글자 폭이 같게 만든 서체 (줄 나눔이 거의 같음 — 짐작, 조판 때 대조)"
+   }
+  },
+  "한글 명조": {
+   "_쓰는곳": "한글 선택지",
+   "SYNC원본": {
+    "보통": "Yoon 윤명조500 20 (YDVYMjO520) — 6CD58DA1-….OTF",
+    "가늘게": "Rix명조_Pro Light (RixMjPL) — RixMj_Pro Light.otf"
+   },
+   "무료후보": {
+    "보통": "Noto Serif KR Regular (본명조)",
+    "가늘게": "Noto Serif KR Light",
+    "라이선스": "OFL-1.1",
+    "글자검사": "1회 219종 빠짐 0 ✔ (CJK kr SemiBold 파일로 시험 — Regular 파일은 이 컴퓨터에 없음, 받아야 함)",
+    "다음후보": "마루부리 Regular — █ (U+2588) 1종 3자 빠짐 · 라이선스 이름표 없음 (확인 필요)"
+   }
+  },
+  "한글 고딕": {
+   "_쓰는곳": "지시문 · 묶음 지시 · 주석 한글 · 배점 / 해설 본문 · 해석 · 구문 · 어휘 · 칸 제목",
+   "SYNC원본": {
+    "보통": "Yoon 윤고딕500 30 (YDVYGO530) · 500 20 (YDVYGO520)",
+    "가늘게": "Yoon 윤고딕100 20 (YDVYGO12 — 파일 없음) · 100 30 (YDVYGO13)",
+    "굵게": "Yoon 윤고딕500 40 (YDVYGO540) · 500 50 (YDVYGO15 계열 — 파일 없음)"
+   },
+   "무료후보": {
+    "보통": "Noto Sans KR Medium",
+    "가늘게": "Noto Sans KR DemiLight",
+    "굵게": "Noto Sans KR Bold",
+    "라이선스": "OFL-1.1",
+    "글자검사": "1회 689종 빠짐 0 ✔",
+    "다음후보": "Pretendard (Regular · Light · SemiBold) — 빠짐 0 · OFL-1.1",
+    "_굵기짝": "(짐작) 윤고딕 굵기 ↔ Noto 굵기 짝은 눈 대조 전 — 조판 시험 때 정함"
+   }
+  },
+  "제목 고딕": {
+   "_쓰는곳": "회 번호 · 유형 꼬리표 · 회 머리 글 (컴포넌트 글 — 새 디자인과 함께 바뀔 자리)",
+   "SYNC원본": {
+    "보통": "a타이틀고딕3 (KoreanTITGD3-R) · 엘리스 DX널리체 Light/Medium",
+    "굵게": "평창체 Bold (PyeongChang-Bold)"
+   },
+   "무료후보": {
+    "보통": "Noto Sans KR Medium",
+    "굵게": "Noto Sans KR Bold",
+    "라이선스": "OFL-1.1",
+    "_메모": "디자인을 새로 받으면 그 서체로"
+   }
+  },
+  "숫자": {
+   "_쓰는곳": "문항 번호 · 묶음 번호 · 해설 문항 번호 · 쪽 번호",
+   "SYNC원본": {
+    "굵게": "DIN Pro Bold — DINPro-Bold.otf",
+    "보통": "DIN Pro Regular — DINPro.otf"
+   },
+   "무료후보": {
+    "굵게": "Roboto Bold",
+    "보통": "Roboto Regular",
+    "라이선스": "OFL-1.1 (설치 파일 이름표)",
+    "글자검사": "1회 19종 빠짐 0 ✔",
+    "다음후보": "Barlow (DIN 꼴에 더 가까움 — 이 컴퓨터에 없어 시험 못 함)"
+   }
+  },
+  "영어 고딕": {
+   "_쓰는곳": "도표 · 안내문 제목 / 해설 구문 영어 · 어휘 영어 · 오답 분석 영어",
+   "SYNC원본": {
+    "보통": "Helvetica Neue LT Std 55 Roman · Univers LT Std 55 Roman",
+    "굵게": "Helvetica Neue LT Std 75 Bold · Univers LT Std 65 Bold",
+    "기울임": "Univers LT Std 55 Oblique",
+    "굵은기울임": "Univers LT Std 65 Bold Oblique",
+    "가늘게": "Univers LT Std 45 Light"
+   },
+   "무료후보": {
+    "보통": "Roboto Regular",
+    "굵게": "Roboto Bold",
+    "기울임": "Roboto Italic",
+    "굵은기울임": "Roboto Bold Italic",
+    "가늘게": "Roboto Light",
+    "라이선스": "OFL-1.1",
+    "글자검사": "1회 77종 빠짐 0 ✔",
+    "다음후보": "Pretendard (빠짐 0) · Arimo (Helvetica 와 글자 폭이 같음 — 이 컴퓨터에 없어 시험 못 함)"
+   }
+  },
+  "원문자": {
+   "_쓰는곳": "①~⑤ — 영어 선택지 줄 안에서도 이 서체 (합성 글꼴)",
+   "SYNC원본": {
+    "보통": "Yoon 윤명조500 20 (선택지 단락 서체) · 문자 스타일 '1-한글예제(원문자)' = Yoon가변 윤명조500Std_OTF 40"
+   },
+   "무료후보": {
+    "보통": "Noto Serif KR (한글 명조 무료후보와 같게)",
+    "라이선스": "OFL-1.1",
+    "글자검사": "①~⑤ 빠짐 0 ✔ (Noto Sans KR · 마루부리 · Pretendard 도 0, Tinos 는 5 모두 없음)",
+    "범위": "U+2460-24FF"
+   }
+  }
+ },
+ "글자_바꿈": {
+  "_": "서체 때문에 원고 글자를 바꿔야 하는 곳 — 조판 때 적용",
+  "`": {
+   "바꿀글자": "·",
+   "U": "U+0060 → U+00B7",
+   "_": "SYNC 원고는 가운뎃점 자리에 백틱(`)을 씀 ('음식`약', '학평`모평`수능'). 원본 PDF 에서는 가운뎃점으로 보이나, 무료 서체(그리고 Document fonts 의 윤고딕 파일)에서는 위쪽 억음 부호로 찍힘",
+   "_출처": "학생 PDF 14쪽 주석 그림 (_work/그림/백틱_p14.png) · 서체 파일 글자 모양 (윤고딕530 ` 상자 y 537~771 = 위쪽)",
+   "_상태": "임시 (2026-11-12 사용자 — 답 오기 전까지, 문서/물어볼_것.md)"
+  }
+ },
+ "_고른줄_상태": "임시 (2026-11-12 사용자 — 답 오기 전까지, 문서/물어볼_것.md) — 한글 Noto Serif KR · Noto Sans KR, 영문 Tinos (원문자는 합성으로 한글 서체에서), 원고 ` → · ",
+ "고른세트": "D",
+ "_고른세트": "D = 트루타입 세트 (PDF 에 Type3 안 생김). 문제지 디자인 서체는 스타일 › 서체명 (서체 목록)",
+ "_갈래": "포맷",
+ "허용": {
+  "_": "서체 원칙 (2026-11-17 명진): 기준 = 디자이너 IDML 에 쓰인 서체. 대체는 그 서체에 글자가 없는 등 어쩔 수 없을 때만, 그 글자에만 — 아래 '대체' 목록에 오른 것만. 대체 서체는 인쇄 (PDF 에 넣기) · 온라인 (웹 화면) 둘 다 허용되는 라이선스 (OFL 등) 만. 연구소 서체 문서 (자료/참고_서체/) 는 대체 후보 고를 때 근거로만",
+  "대상": [
+   "학생용",
+   "교사용",
+   "해설"
+  ],
+  "_대상": "문제지 = master_v1 IDML 서체 · 해설 = master_v1_ans IDML 서체 (2026-11-20, IDML서체_해설)",
+  "IDML서체": {
+   "Tinos": "Tinos-",
+   "Noto Serif KR": "NotoSerifKR-",
+   "Noto Sans KR": "NotoSansKR-",
+   "Gothic A1": "GothicA1-",
+   "Inter 18pt": "Inter18pt-",
+   "STIX Two Text": "STIXTwoText-",
+   "나눔명조": "NanumMyeongjo",
+   "나눔고딕": "NanumGothic",
+   "SS4fit": "SS4fit-"
+  },
+  "_IDML서체": "master_v1.idml Resources/Fonts.xml 에서 지면 · 스타일에 쓰인 서체 (값 = PDF 에 박힌 PostScript 이름 앞부분). Adobe 명조 Std 는 [No paragraph style] 기본값으로만 남아 지면에 안 씀 — 뺌. Noto Sans KR 은 IDML 메모 레이어 글에만 쓰였으나 IDML 서체라 허용 (지금 임시 회 표지에 씀)",
+  "판": {
+   "나눔명조": "네이버 공식 배포판 3.011 (hangeul.naver.com · OFL 1.1 · ①~⑤ 있음) — 디자이너 판 = 맥 제공 13.0d1e3 (맥 안 사용 라이선스일 수 있어 서버 · PDF 에 안 씀)",
+   "나눔고딕": "Google Fonts 판 (OFL 1.1) — 네이버 공식 판 3.021 은 크롬 PDF 에서 Type 3 가 됨 (2026-11-17 시험)"
+  },
+  "IDML서체_해설": {
+   "Noto Sans KR": "NotoSansKR-",
+   "Inter 18pt": "Inter18pt-",
+   "Gothic A1": "GothicA1-",
+   "D-DIN": "D-DIN",
+   "엘리스 DX널리체": "EliceDXNeolli-",
+   "평창체": "PyeongChang-",
+   "나눔고딕": "NanumGothic"
+  },
+  "_IDML서체_해설": "master_v1_ans.idml Fonts.xml · readme 9장 (지면에 쓰인 것만 — Adobe 명조 Std 는 기본값으로만 남아 뺌). 평창체 = OTF 대신 TTF (디자이너 답). 엘리스 DX널리체 · 평창체 라이선스 확인 필요 (문서/서체_라이선스_해설.md)",
+  "_SS4fit": "서체 2안 (1차 피드백 T3-09, 11/30) — Source Serif 4 를 Tinos 글 길이에 맞춘 판 (OFL 1.1). 디자이너 IDML 밖이지만 편집자 결정으로 허용"
+ },
+ "대체": [
+  {
+   "역할": "영어 지문 · 영어 선지 (Tinos)",
+   "글자": "①②③④⑤",
+   "왜": "Tinos 에 원문자 없음 — IDML 도 지문 속 원문자 = 나눔명조 (디자이너 인쇄 PDF ① 110 곳 모두 NanumMyeongjo)",
+   "무엇으로": "나눔명조",
+   "파일": "NanumMyeongjo.ttf",
+   "라이선스": "OFL 1.1 — 인쇄 ✔ · 온라인 ✔",
+   "갈래": "디자인 그대로 (IDML 서체)"
+  },
+  {
+   "역할": "영어 줄 속 한글 (선지 끝 '[3점]' 등)",
+   "글자": "가-힣",
+   "왜": "Tinos 에 한글 없음 — IDML 한글 글 = Noto Serif KR (body_발문_한글)",
+   "무엇으로": "Noto Serif KR",
+   "파일": "NotoSerifKR-Regular.ttf",
+   "라이선스": "OFL 1.1 — 인쇄 ✔ · 온라인 ✔",
+   "갈래": "디자인 그대로 (IDML 서체)"
+  }
+ ],
+ "_대체": "IDML 밖 서체로의 대체 = 없음 (2026-11-17). 위 둘은 IDML 서체끼리 글자 범위 나눔 (합성 '빈 글자만'). 검사: 만들기/seoche_heoyong.py — PDF 에 박힌 서체 = IDML서체만 · 조판 화면이 센 대체 글자 = 이 목록 안",
+ "_공통": "서체 파일 목록 (고른 세트 · 허용 · 대체) — 본문 · 해설이 같이 씀 (2026-11-18)"
+}
