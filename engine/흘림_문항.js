@@ -69,6 +69,7 @@ function passageParas(list, colW, 표){
       const q = P(p.kind === "제목" ? "영어 제목" : (A.글역할 || "영어 본문"), runs(rs, "문제지", {체크: 표, 굵게: true}));   // 소제목 (원고 <b>) 굵게 — IDML 안내문 소제목 FontStyle Bold
       if(!k) q.덮어씀.뒤 = S.제목뒤;
       if(k === 1 && A.첫단락뒤 != null) q.덮어씀.뒤 = A.첫단락뒤;          // 안내글 뒤 정보글 앞 2 mm (메모 u14c9)
+      if(k > 1 && A.소제목앞 != null && p.runs.some(r => (r.text || '').trim()) && p.runs.every(r => !(r.text || '').trim() || r.b)) q.덮어씀.앞 = Math.max(q.덮어씀.앞 || 0, A.소제목앞 - (list[k - 1].kind === "표" ? ((A.표 || {}).뒤 ?? 1.5) : k - 1 === 1 ? (A.첫단락뒤 || 0) : 0));   // 소제목 (원고 <b> 만 있는 단락 — Event Details · Courses …) 앞 간격 — 앞 항목 글과 띄움 (1차 수정 피드백 T4-07, 12/8). 앞 단락에 이미 뒤 간격 (표 뒤 · 첫단락뒤) 이 있으면 그만큼 덜
       return q; });
     return [Object.assign(P(S.감싸기, [{개체: {부품: "지문_상자.안내문", 종류: "TextFrame", 고정: "InlinePosition", w: colW, h: null, 안여백: S.안여백, 꾸밈: S.꾸밈, 문단: paras}}]), {_칸: "상자"})];   /* 수능 파이널: 부품 표시 */
   }

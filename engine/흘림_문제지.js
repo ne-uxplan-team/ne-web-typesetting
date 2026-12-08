@@ -14,7 +14,16 @@ NB.흘리기_문제지 = function(BB, J, opt){
   const 책 = J.책_쪽 || null;                                          // 책 쪽 번호 (차례용): 앞부속 + 회당 쪽수 × (회 − 1) + 1 — 권 설정 › 책_쪽 (파이널 1회 표지 = 8, 2026-11-17). 시험지 쪽 번호(1~13)는 회안쪽
   const startPage = opt.시작쪽 || (책 ? 책.앞부속_쪽수 + 1 + 책.회당_쪽수 * ((BB.set || 1) - 1) : 6), colW = G.단.폭, gap = G.단.간격;
   const byQ = {}; for(const o of BB.items) byQ[o.q_number] = o;
-  const groupAt = {}; for(const g of BB.groups) groupAt[g.from] = g;
+  const 묶음들 = [...BB.groups];                                        // 회 틀 › 묶음 ('31~34 왼단 위') 인데 원고에 묶음이 없고 그 문항들 발문이 모두 같으면 = 공통 지시 묶음 — 지시문은 묶음 첫 문항 위에 한 번 '[31~34] …', 문항은 번호만 · [3점] 은 지문 끝 (회 틀 _묶음규칙 · 1차 수정 피드백 T4-10 · T4-11, 12/8)
+  for(const sp of plan.쪽) for(const e of sp.묶음 || []){
+    const m = String(e).match(/^(\d+)~(\d+)/); if(!m) continue;
+    const a = +m[1], b = +m[2], qs = []; for(let n = a; n <= b; n++) qs.push(byQ[n]);
+    if(묶음들.some(g => g.from === a && g.to === b) || qs.some(o => !o)) continue;
+    const 발문 = plain(qs[0].stem || []).trim(); if(!발문 || qs.some(o => plain(o.stem || []).trim() !== 발문)) continue;
+    묶음들.push({id: `${BB.set || ""}-G${a}-${b}`, from: a, to: b, stem: qs[0].stem, passage: [], footnotes: [], _공통지시: true});
+    for(const o of qs) byQ[o.q_number] = {...o, stem: []};
+  }
+  const groupAt = {}; for(const g of 묶음들) groupAt[g.from] = g;
   const used = new Set();
   const pages = [];
   const rules = (no, 첫) => {                                          // 머리선 · 가운데 선 — 첫 = 회 첫 시험지 쪽 (지면 › 본문_글상자_높이 › 첫쪽 이 있으면)
@@ -89,7 +98,7 @@ NB.흘리기_문제지 = function(BB, J, opt){
       let 앞묶음 = null;                                                // 묶음 지문 바로 뒤 같은 단에 그 묶음 문항이 오면 한 덩이 (G12 상자 → 다음 문항 발문 = 간격 규칙)
       for(const [j, e] of list.entries()){
         if(typeof e === "string"){                                     // '41~42 지문' — 묶음 지시 + 묶음 지문
-          const g = BB.groups.find(g => e.startsWith(`${g.from}~${g.to}`));
+          const g = 묶음들.find(g => e.startsWith(`${g.from}~${g.to}`));
           if(!g){ warns.push(`쪽 틀 '${e}' 묶음 없음`); continue; }
           used.add(g.id);
           const gp = [groupHead(g), ...longParas(g.passage, colW), ...footParas(g.footnotes)];

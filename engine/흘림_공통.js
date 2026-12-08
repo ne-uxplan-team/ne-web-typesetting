@@ -35,7 +35,8 @@ function runs(rs, pan, opt){
       continue;
     }
     const 번 = pan === "문제지" && opt.원문자 !== false && /[①-⑤]/.test(t) && (((NB.컴포넌트 || {}).선지_칸 || {}).엔진값 || {}).번호역할;   // 지문 속 원문자 = 선지 번호와 같은 서식 (평가원 9월: 지문 · 선지 원문자 모두 11.2 pt — 12/3 편집자 '24 선지 ① 와 25 지문 ① 이 같아?')
-    if(번){ const W = 글꼴(번, ["서체", "굵기", "크기", "장평", "자간"]); for(const part of t.split(/([①-⑤])/)) if(part) out.push(/^[①-⑤]$/.test(part) ? {글: part, 덮어씀: {...ov, ...W}} : (Object.keys(ov).length ? {글: part, 덮어씀: ov} : {글: part})); continue; }
+    if(번){ const 지기 = (((NB.컴포넌트 || {}).선지_칸 || {}).엔진값 || {}).지문원문자_기준선;   // 지문 속 원문자만 기준선 이동 (pt, − = 아래) — 원문자 (나눔명조) 잉크 가운데가 괄호 · 영어 본문보다 높음 (1차 수정 피드백 T4-09 · T4-15, 12/8)
+      const W = {...글꼴(번, ["서체", "굵기", "크기", "장평", "자간"]), ...(지기 != null ? {기준선: 지기} : {})}; for(const part of t.split(/([①-⑤])/)) if(part) out.push(/^[①-⑤]$/.test(part) ? {글: part, 덮어씀: {...ov, ...W}} : (Object.keys(ov).length ? {글: part, 덮어씀: ov} : {글: part})); continue; }
     out.push(Object.keys(ov).length ? {글: t, 덮어씀: ov} : {글: t});
   }
   return out;

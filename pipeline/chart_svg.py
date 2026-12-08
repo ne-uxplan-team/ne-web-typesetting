@@ -28,6 +28,7 @@ T_SERIES = ['2020', '2024']
 VAL_PT, TICK_PT, NAME_PT, LEG_PT, TITLE_PT, TITLE_H = 8, 8, 8.5, 7, 9.75, 0.98
 GAP_TOP, GAP_SIDE = 2.8, 2.3
 TITLE_F = 'Tinos-Bold.ttf'                                # 1차 수정 피드백 T4-04 (12/8): 제목 다시 볼드 (11/26 T3-20 에 Regular 로 뺐던 것 번복 — 주목도)
+PCT_CX = (8.83 + 19.42) / 2                                # 템플릿 (%) 잉크 좌우 (fitz 로 잰 값, 12/8)
 LEG_CY = 48.9648 + 7.087 / 2                              # 범례 네모 가운데 y (템플릿 rect 12 · 13)
 
 _font = {}
@@ -129,7 +130,9 @@ def make(sd):
             if i % 2 == 0: lx = min(lx, nb[0] - GAP_SIDE - R)
             else: lx = max(lx, nb[0] + BW + GAP_SIDE - L)
         out.append(_path('Tinos-Regular.ttf', v, VAL_PT, lx, base))
-    out.append(paths[23])                                                # (%)
+    L, R, *_ = _ink('Tinos-Regular.ttf', str(top), TICK_PT)            # (%) = 맨 위 눈금 숫자 바로 위 가운데 (1차 수정 피드백 T4-05, 12/8)
+    dx = (20.96 - (R - L) / 2) - PCT_CX                                  # 눈금 숫자 오른쪽 끝 20.96 · 템플릿 (%) 잉크 가운데 PCT_CX
+    out.append(f'<g transform="translate({dx:.3f} 0)">{paths[23]}</g>')  # (%)
     for sx, s in zip((189.23, 218.65), series):                          # 범례 글 = 네모 가운데 높이 (1차 피드백 T3-21 — 템플릿 글은 1 pt 아래)
         _, _, T, B, _ = _ink('Tinos-Regular.ttf', s, LEG_PT); out.append(_path('Tinos-Regular.ttf', s, LEG_PT, sx, LEG_CY + (T + B) / 2))
     head = src.split('<rect')[0]
