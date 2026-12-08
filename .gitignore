@@ -43,9 +43,8 @@ proofing/tool/references/final_format_1102.md
 CLAUDE.local.md
 .mcp.json
 .claude/settings.json
-# 기획 메모 · 회의 · 초안 — 이 PC 에만 (12/2). 기존판 대비 변경 목록만 공유 (12/7)
+# 기획 메모 · 회의 · 초안 — 이 PC 에만 (12/2). 공유할 지난 기록은 docs/history/ (12/8)
 docs/기획/*
-!docs/기획/기존판_대비_변경_1207.md
 .env
 .DS_Store
 Thumbs.db
