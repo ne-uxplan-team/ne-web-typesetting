@@ -9,6 +9,17 @@ from serve_parts.api import edit_api
 from serve_parts import activity                                 # 활동 기록 (12/7)
 
 
+def _디자인가능(q):
+    """12/8 디자인 값 반영 · 되돌리기 · 피그마 판 적용 = PM/팀장 (관리자 · 최고관리자) · 디자이너만 — users.json 역할로 확인 (화면 header.js '디자인가능' 과 같게).
+    누가 = 화면이 실어 보낸 이름 (_누가) · 켜기 파일로 이름을 고정한 PC (NE_USER) 면 그 이름만"""
+    import hyeobeop as H
+    누가 = activity.누구(q)
+    고정 = os.environ.get("NE_USER", "").strip()
+    역할 = next((u for u in H.사용자들 if u["이름"] == 누가), {}).get("역할")
+    if not 누가 or (고정 and 누가 != 고정) or 역할 not in ("관리자", "디자이너"):
+        raise ValueError("디자인 값 반영 · 되돌리기는 PM/팀장 · 디자이너만 할 수 있어요")
+
+
 def upload_pdf(handler):
     """주석 PDF 넣기 — 몸통 = PDF 바이트, 머리 X-Stage · X-Name (URL 인코딩 — 머리 이름은 영문만 됨) → _work/교정/<단계>/<이름> → 교정 목록"""
     n = int(handler.headers.get("Content-Length") or 0)
@@ -34,7 +45,8 @@ def upload_pdf(handler):
 _옛주소 = {"/편집기/홈.html": "my-work.html", "/편집기/검수.html": "my-work.html", "/편집기/교재목록.html": "칸"}
 # 2026-12-02 화면 주소 영문 — /편집기/<한글>.html → /editor/<영문>.html (즐겨찾기 · 옛 링크). /편집기/ 아래 부품 (ui · 엔진 · 포맷) 은 그대로 열림 (ne_paths 표)
 _옛화면 = {"교재.html": "books.html", "시리즈.html": "series.html", "권편집기.html": "book-editor.html", "내작업.html": "my-work.html",
-          "조판.html": "typeset.html", "시스템시트.html": "design-system.html", "틀관리.html": "templates.html", "관리자.html": "admin-settings.html"}
+          "조판.html": "typeset.html", "시스템시트.html": "design-system.html", "틀관리.html": "templates.html", "관리자.html": "admin-settings.html",
+          "피그마판_미리보기.html": "figma-preview.html"}                       # 12/7 dev-mj 새 화면 (디자이너 도구 — 피그마 플러그인 판 미리 보기)
 _옛주소.update({"/편집기/" + a: b for a, b in _옛화면.items()})
 _옛주소.update({"/편집기/" + b: b for b in _옛화면.values()})              # /편집기/books.html 처럼 앞만 옛것
 
@@ -45,8 +57,8 @@ def 옛주소(path):
     if not 새:
         return None
     if 새 == "칸":
-        칸 = urllib.parse.parse_qs(u.query).get("칸", [""])[0]
-        return urllib.parse.quote("/editor/series.html") + "?" + urllib.parse.urlencode({"칸": 칸}) if 칸 else urllib.parse.quote("/editor/books.html")
+        칸 = urllib.parse.parse_qs(u.query).get("field", [""])[0]                # 12/7 주소 키 영문 (?field=)
+        return urllib.parse.quote("/editor/series.html") + "?" + urllib.parse.urlencode({"field": 칸}) if 칸 else urllib.parse.quote("/editor/books.html")
     return urllib.parse.quote("/editor/" + 새) + ("?" + u.query if u.query else "")
 
 
@@ -77,30 +89,32 @@ class Quiet(SimpleHTTPRequestHandler):
 
     def do_POST(self):                                                 # 이 컴퓨터(127.0.0.1)에서만 — 로그인 · 권한은 나중 단계 (문서/기본세팅_안내.md)
         try:
-            if urllib.parse.unquote(self.path) == "/api/주석":
+            if urllib.parse.unquote(self.path) == "/api/annot":
                 return self._json(200, upload_pdf(self))
             n = int(self.headers.get("Content-Length") or 0)
             q = json.loads(self.rfile.read(n).decode("utf-8") or "{}")
             path = urllib.parse.unquote(self.path)
-            if path.startswith("/api/조판결과"):                            # --pdf: 조판 화면이 짠 결과 (쪽 · 경고) 를 보내 둠 → 크롬을 한 번만 띄움 (2026-11-19 — 전엔 결과 읽기 · PDF 찍기로 두 번 짬)
-                열쇠 = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query).get("열쇠", [""])[0]
+            if path.startswith("/api/typeset-result"):                            # --pdf: 조판 화면이 짠 결과 (쪽 · 경고) 를 보내 둠 → 크롬을 한 번만 띄움 (2026-11-19 — 전엔 결과 읽기 · PDF 찍기로 두 번 짬)
+                열쇠 = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query).get("key", [""])[0]
                 조판결과[urllib.parse.unquote(열쇠)] = q
                 return self._json(200, {"됨": True})
-            # 권한 자리 (2026-11-17): /api/적용 · /api/되돌리기 는 관리자만 — 지금은 화면에서만 막음. 백엔드 (회사 로그인) 를 붙일 때 여기서 사용자 역할 확인
-            if path == "/api/적용":
+            # 권한 자리 (2026-11-17): /api/apply · /api/revert 는 관리자만 — 12/8 코드리뷰: 서버도 확인 (users.json 역할 관리자 · 디자이너 = 화면 '디자인가능' 과 같게). 진짜 권한은 회사 로그인을 붙일 때
+            if path in ("/api/apply", "/api/revert") or (path == "/api/figma-pan" and q.get("적용")):
+                _디자인가능(q)
+            if path == "/api/apply":
                 r = apply_changes(q["바꿈"])
                 activity.남기기("디자인", activity.누구(q), f"디자인 값 반영 — 바뀐 칸 {len(q['바꿈'])}", q.get("권", ""))   # 활동 기록 (12/7)
                 return self._json(200, r)
-            if path == "/api/되돌리기":
+            if path == "/api/revert":
                 log = json.loads(LOG.read_text(encoding="utf-8")) if LOG.exists() else []
                 rec = next(r for r in log if r.get("번호") == q["번호"])
                 inv = [{"파일": c["파일"], "경로": c["경로"], "전": c["후"], "후": c.get("전")} for c in reversed(rec["_바꿈"])]
                 r = apply_changes(inv, "되돌리기", rec["번호"])
                 activity.남기기("디자인", activity.누구(q), f"디자인 되돌리기 — 변경 #{rec['번호']}", q.get("권", ""))
                 return self._json(200, r)
-            if path == "/api/서체비교":
+            if path == "/api/font-compare":
                 return self._json(200, 서체비교(q))
-            if path == "/api/피그마판":                               # 피그마 판 내보내기 파일 (엔진용_디자인시스템판_<덩>.json) → 검사 + 바꿀 칸 (figma_pan_import --바꿈) · 적용 = 아래 apply_changes (변경 기록 · 되돌리기 · template_build 같은 길)
+            if path == "/api/figma-pan":                               # 피그마 판 내보내기 파일 (엔진용_디자인시스템판_<덩>.json) → 검사 + 바꿀 칸 (figma_pan_import --바꿈) · 적용 = 아래 apply_changes (변경 기록 · 되돌리기 · template_build 같은 길)
                 X = q["내용"]
                 if X.get("꼴") != "수능파이널-디자인시스템판-내보내기/2" or X.get("덩어리") not in ("본문", "해설"):
                     raise ValueError("피그마 판 [엔진으로 내보내기] 파일이 아니에요 (엔진용_디자인시스템판_본문 · 해설.json)")
@@ -119,9 +133,9 @@ class Quiet(SimpleHTTPRequestHandler):
                     activity.남기기("디자인", activity.누구(q), f"디자인 반영 — 피그마 판 ({X['덩어리']}) · 바뀐 칸 {len(j['바꿈'])}", q.get("권", ""))
                     return self._json(200, {**j, "적용": res, "정본": "피그마"})
                 return self._json(200, j)
-            if path == "/api/기록":
+            if path == "/api/log":
                 return self._json(200, json.loads(LOG.read_text(encoding="utf-8")) if LOG.exists() else [])
-            if path == "/api/줄대조":                                 # 세트로 문제지를 찍어 영어 줄 % (1분쯤)
+            if path == "/api/line-diff":                                 # 세트로 문제지를 찍어 영어 줄 % (1분쯤)
                 sid = q.get("세트", "B"); out = str(ne_paths.P("_work") / "조판" / f"시트_{sid}.pdf")
                 r = subprocess.run([sys.executable, str(ne_paths.P("편집기", "serve.py")), "--pdf", "문제지", out, "--세트", sid, "--원고", "_work/원고/BB_SYNC_01.json"], capture_output=True, text=True, encoding="utf-8", errors="replace", env=UTF8())
                 j = subprocess.run([sys.executable, str(ne_paths.P("도구") / "juldaejo.py"), "문제지", out, "6", "2", "13"], capture_output=True, text=True, encoding="utf-8", errors="replace", env=UTF8())

@@ -16,12 +16,13 @@ function runs(rs, pan, opt){
   const out = [];
   rs = 정답자리(rs, opt.체크);
   for(const r of rs || []){
-    if(r.체크){ out.push({개체: check("지문 안")}); continue; }
+    if(r.체크){ out.push(r.nb ? {개체: check("지문 안"), 덮어씀: {줄바꿈안함: true}} : {개체: check("지문 안")}); continue; }
     if(r.tab){ if(!(out.length && out[out.length-1].글 === "\t")) out.push({글: "\t"}); continue; }
     if(r.here){ out.push({글: "\u0007"}); continue; }                  // 여기까지 들여쓰기
     if(r.blank != null){ out.push({개체: blank(r.blank, r.label, pan)}); continue; }
-    const ov = {};
+    const ov = r.nb ? {줄바꿈안함: true} : {};
     if(r.i && r.b) ov.굵기 = "굵은기울임"; else if(r.i) ov.굵기 = "기울임"; else if(r.b && opt.굵게) ov.굵기 = "굵게";
+    if(r.u && opt.원문자뒤 !== false && out.length && typeof out[out.length - 1].글 === "string" && /[①-⑤]$/.test(out[out.length - 1].글)){ const Z = (((NB.컴포넌트 || {}).밑줄 || {}).엔진값 || {}); if(Z.원문자뒤) out.push({글: Z.원문자뒤}); }   // 지문 원문자 ↔ 밑줄 낱말 띄움 (디자인틀 › 밑줄 › 원문자뒤 — 1차 피드백 T3-26)
     if(r.u){ const U = (((NB.컴포넌트 || {}).밑줄 || {}).엔진값 || {})[HANGUL.test(r.text) ? "한글" : "영어"] || {}; Object.assign(ov, {밑줄: true, 밑줄굵기: U.굵기, 밑줄위치: U.위치}); }   // 밑줄 위치 · 굵기 = 디자인틀 › 밑줄
     if(r.mark) Object.assign(ov, {밑줄: true, 밑줄색: "해설:별색_20", 밑줄굵기: 7.6, 밑줄위치: -2.5});   // 해석 하이라이트 (원고 <mark>) — 굵은 밑줄 = 형광펜, 해설 별색 20% (원고 '연한 하늘색'은 2도에서 못 씀)
     let t = r.text.replace(/`/g, "·");                                  // 서체.json 글자_바꿈: 원고 백틱 → 가운뎃점
@@ -33,6 +34,8 @@ function runs(rs, pan, opt){
       for(const [k, part] of t.split(/(\(?[A-Za-zÀ-ɏ](?:[A-Za-zÀ-ɏ0-9'’&.,:\-–\s]*[A-Za-zÀ-ɏ0-9.’'])?\)?)/).entries()) if(part) out.push(k % 2 ? {글: part, 덮어씀: {...ov, ...opt.영어덮어씀}} : (Object.keys(ov).length ? {글: part, 덮어씀: ov} : {글: part}));
       continue;
     }
+    const 번 = pan === "문제지" && opt.원문자 !== false && /[①-⑤]/.test(t) && (((NB.컴포넌트 || {}).선지_칸 || {}).엔진값 || {}).번호역할;   // 지문 속 원문자 = 선지 번호와 같은 서식 (평가원 9월: 지문 · 선지 원문자 모두 11.2 pt — 12/3 편집자 '24 선지 ① 와 25 지문 ① 이 같아?')
+    if(번){ const W = 글꼴(번, ["서체", "굵기", "크기", "장평", "자간"]); for(const part of t.split(/([①-⑤])/)) if(part) out.push(/^[①-⑤]$/.test(part) ? {글: part, 덮어씀: {...ov, ...W}} : (Object.keys(ov).length ? {글: part, 덮어씀: ov} : {글: part})); continue; }
     out.push(Object.keys(ov).length ? {글: t, 덮어씀: ov} : {글: t});
   }
   return out;
@@ -43,16 +46,20 @@ function 정답자리(rs, 표){                                             // �
   for(const r of rs){
     const t = r.text, i = (!표.됨 && typeof t === "string") ? t.indexOf(표.글자) : -1;
     if(i < 0){ out.push(r); continue; }
-    if(i > 0) out.push({...r, text: t.slice(0, i)});
-    out.push({체크: true}); 표.됨 = true;
-    out.push({...r, text: t.slice(i)});
+    const m1 = t.slice(0, i).match(/\(\s*$/), a = m1 ? i - m1[0].length : i, m2 = t.slice(i).match(/^.\s*\)/), b = i + (m2 ? m2[0].length : 1);   // '( ② )' — 여는 괄호 · 체크 · 원문자 · 닫는 괄호를 한 덩이 (줄바꿈 안 함): 줄 끝에 '( ✓' 만 남고 '② )' 가 다음 줄로 가던 것 (12/3 편집자)
+    if(a > 0) out.push({...r, text: t.slice(0, a)});
+    if(a < i) out.push({...r, text: t.slice(a, i), nb: true});
+    out.push({체크: true, nb: true}); 표.됨 = true;
+    out.push({...r, text: t.slice(i, b), nb: true});
+    if(b < t.length) out.push({...r, text: t.slice(b)});
   }
   return out;
 }
 function blank(mm, label, pan){                                        // 빈칸 밑줄 — 높이 · 굵기 · 선 자리 = 디자인틀 › 빈칸_밑줄
+  if(상태.빈칸늘림) mm = 상태.빈칸늘림(mm);                                // 긴 빈칸 늘림 (흘림_문항 — 문항마다)
   const Z = (((NB.컴포넌트 || {}).빈칸_밑줄 || {}).엔진값) || {}, h = Z.높이 || 4.2, ly = h + ((label ? Z.표기더내림 : Z.더내림) || 0);
   const items = [{종류: "GraphicLine", 경로: `M0 ${ly} L${mm} ${ly}`, 선: `${pan}:먹`, 선굵기: (Z.굵기_pt || 0.25) * PT}];
-  if(label) items.push({종류: "TextFrame", x: 0, y: -1.2, w: mm, h: 4, 안여백: [0,0,0,0], 문단: [{스타일: "요약문 (A)(B)", 덮어씀: {정렬: "CenterAlign", 앞: 0, 뒤: 0}, 글조각: [{글: `(${label})`}]}]});
+  if(label) items.push({종류: "TextFrame", x: 0, y: Z.표기y ?? -1.2, w: mm, h: 4, 안여백: [0,0,0,0], 문단: [{스타일: "요약문 (A)(B)", 덮어씀: {정렬: "CenterAlign", 앞: 0, 뒤: 0}, 글조각: [{글: `(${label})`}]}]});
   return {종류: "Group", 고정: "InlinePosition", w: mm, h, 항목: items};
 }
 const P = (스타일, 글조각, 덮어씀) => ({스타일, 덮어씀: 덮어씀 || {}, 글조각: 글조각.length ? 글조각 : [{글: ""}]});
@@ -109,5 +116,14 @@ const 글꼴 = (역할, 칸 = ["서체", "굵기", "크기", "색"]) => {       
   return Object.fromEntries(칸.filter(k => s[k] != null).map(k => [k, s[k]]));
 };
 const 글 = (부품, 칸) => { const v = 칸 ? ((부품 || {}).글 || {})[칸] : (부품 || {}).글; if(v == null) NB.경고.push(`디자인틀 글 없음: ${(부품 || {}).이름 || "?"} ${칸 || ""}`); return v ?? ""; };   // 머리 글 · 표지 글 = 디자인틀 (컴포넌트 › 글)
-Object.assign(흘림, {CIRC, HANGUL, P, PT, blank, check, measure, plain, runs, 간격맞추기, 글, 글꼴, 잣대, 정답자리, 한줄});
+function 칸나눔(자연, W){                                                 // 표 칸 너비 (안내문 표 — 11/30): 다 들어가면 남는 폭을 글 폭 비율로 · 넘치면 고르게 나눈 몫보다 짧은 칸은 글 폭 그대로 두고 남은 폭을 긴 칸끼리 글 폭 비율로
+  const 합 = 자연.reduce((x, y) => x + y, 0);
+  if(합 <= W) return 자연.map(x => x + (W - 합) * x / 합);
+  let 고정 = new Set(), 바뀜 = true;
+  while(바뀜){ 바뀜 = false; const 남 = W - [...고정].reduce((a, i) => a + 자연[i], 0), 긴 = 자연.map((x, i) => i).filter(i => !고정.has(i)), 긴합 = 긴.reduce((a, i) => a + 자연[i], 0);
+    for(const i of 긴) if(자연[i] <= 남 * 자연[i] / 긴합 + 0.01 || 자연[i] <= 남 / 긴.length){ if(!고정.has(i) && 자연[i] < 남 / 긴.length){ 고정.add(i); 바뀜 = true; } } }
+  const 남 = W - [...고정].reduce((a, i) => a + 자연[i], 0), 긴합 = 자연.reduce((a, x, i) => 고정.has(i) ? a : a + x, 0);
+  return 자연.map((x, i) => 고정.has(i) ? x : x * 남 / 긴합);
+}
+Object.assign(흘림, {칸나눔, CIRC, HANGUL, P, PT, blank, check, measure, plain, runs, 간격맞추기, 글, 글꼴, 잣대, 정답자리, 한줄});
 })();

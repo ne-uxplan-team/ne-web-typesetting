@@ -1,0 +1,45 @@
+<style>
+  body { font: 13px -apple-system, "Noto Sans KR", sans-serif; margin: 14px; color: #222; }
+  button { width: 100%; padding: 10px; font-size: 14px; border: 0; border-radius: 6px; background: #18a0fb; color: #fff; cursor: pointer; }
+  button:disabled { background: #bbb; }
+  #log { margin-top: 10px; white-space: pre-wrap; font-size: 12px; color: #555; max-height: 150px; overflow: auto; }
+  .s { color: #888; font-size: 11px; }
+</style>
+<p><b>디자인 시스템 판</b> (11/18) — 페이지 하나 · 섹션 둘 [본책] · [해설].<br><span class="s">단추마다 제 섹션만 다시 그림 — 다른 섹션 · 동료가 그린 것은 그대로. 해설 이름 앞 = '해설/'.</span></p>
+<p style="display:flex;gap:6px"><button id="pan" data-d="본문">본문 판 만들기</button><button id="pan2" data-d="해설">해설 판 만들기</button></p>
+<p class="s" style="margin-top:4px">먹 단계 · 종이 = 두 섹션에 '공통' 표시로 같이 보임 (색 스타일은 하나). 해설 판은 있는 것을 가져다 씀.</p>
+<p style="margin-top:8px"><button id="mst" style="background:#2E7D32">마스터 만들기 (새 마스터 파일에서)</button></p>
+<p style="margin-top:8px"><button id="chk" style="background:#555">견본 따라옴 점검 (읽기만)</button><br><span class="s">마스터 파일에서 — 견본 쪽 인스턴스의 덮어쓰기 · 스타일에서 떨어진 글 · 부품 밖 낱개를 셈 (JSON 저장, 파일은 바꾸지 않음)</span></p>
+<p style="margin-top:8px"><button id="rd" style="background:#555">이 파일 컴포넌트 읽기 (읽기만)</button><br><span class="s">열린 파일의 컴포넌트 · 변형 · 속성 · 오토 레이아웃 · 스타일 이름을 JSON 으로 — 파일은 바꾸지 않음 · 인터넷에 보내지 않음</span></p>
+<p style="margin-top:8px;display:flex;gap:6px"><button id="panex" data-d="본문" style="background:#333">엔진으로 내보내기 (본문)</button><button id="panex2" data-d="해설" style="background:#333">엔진으로 내보내기 (해설)</button></p>
+<p class="s">이름 · 값 · 직접 값 검사 포함 → JSON 파일 (이 컴퓨터에 저장)</p>
+<p style="margin-top:8px"><button id="sync" style="background:#1565C0">엔진 값으로 맞추기</button><br><span class="s">본문 · 해설 판 전체 (스타일 · 색 · 디자인 요소 · 표) 를 지금 엔진 값으로 다시 — 검수자 빨간 수정 코멘트는 같은 자리에 남김. 엔진에 없는 스타일은 손대지 않고 알려 줌</span></p>
+<hr style="margin:14px 0;border:0;border-top:1px solid #ddd">
+<p class="s">예전 시스템 시트 (11/16)</p>
+<p>서체 · 컬러 · 디자인 요소 · 견본 쪽 네 페이지를 만듭니다.<br><span class="s">같은 이름 스타일은 고쳐 쓰고, 네 페이지는 새로 그립니다. 인터넷에 보내는 것 없음.</span></p>
+<button id="go">시스템 시트 만들기</button>
+<p style="margin-top:12px">서체 세트 <select id="set"></select> <button id="sw" style="width:auto;padding:6px 10px">서체 세트 바꾸기</button><br><span class="s">텍스트 스타일의 서체만 바꿈 — 스타일 · 레이어 이름 그대로</span></p>
+<p style="margin-top:12px"><button id="ex" style="background:#333">엔진으로 내보내기</button><br><span class="s">서체 · 색 · 디자인 요소를 JSON 파일로 — 이 컴퓨터에 저장 (인터넷으로 보내지 않음)</span> <a id="dl" style="display:none">파일로 저장</a></p>
+<div id="log"></div>
+<script>
+  const go = document.getElementById('go'), L = document.getElementById('log');
+  const SEL = document.getElementById('set'), SW = document.getElementById('sw');
+  SW.onclick = () => { SW.disabled = true; parent.postMessage({ pluginMessage: { type: 'set', id: SEL.value } }, '*'); };
+  const EX = document.getElementById('ex'), DL = document.getElementById('dl');
+  EX.onclick = () => { EX.disabled = true; parent.postMessage({ pluginMessage: { type: 'export' } }, '*'); };
+  const PANB = ['pan', 'pan2', 'panex', 'panex2', 'mst', 'rd', 'chk', 'sync'].map(i => document.getElementById(i));
+  for (const b of PANB) b.onclick = () => { PANB.forEach(x => x.disabled = true); if (b.id.startsWith('pan') && !b.id.startsWith('panex')) L.textContent = '';
+    parent.postMessage({ pluginMessage: { type: b.id === 'sync' ? 'panSync' : b.id === 'mst' ? 'master' : b.id === 'rd' ? 'readComps' : b.id === 'chk' ? 'checkMaster' : b.id.startsWith('panex') ? 'panExport' : 'pan', 덩: b.dataset.d } }, '*'); };
+  go.onclick = () => { go.disabled = true; L.textContent = ''; parent.postMessage({ pluginMessage: { type: 'run' } }, '*'); };
+  onmessage = e => {
+    const m = e.data.pluginMessage; if (!m) return;
+    if (m.type === 'log') L.textContent += m.msg + '\n';
+    if (m.type === 'export') {
+      for (const c of m.data.comps) if (c.svg) c.svg = new TextDecoder().decode(new Uint8Array(c.svg));
+      const url = URL.createObjectURL(new Blob([JSON.stringify(m.data, null, 1)], { type: 'application/json' }));
+      DL.href = url; const fn = m.file || '엔진용_시스템시트.json'; DL.download = fn; DL.style.display = 'inline'; DL.textContent = `파일로 저장 (${fn})`;
+    }
+    if (m.type === 'sets') { SEL.innerHTML = m.sets.map(x => `<option value="${x.id}"${x.id === m.cur ? ' selected' : ''}>${x.name}</option>`).join(''); }
+    if (m.type === 'done') { PANB.forEach(x => x.disabled = false); go.disabled = false; SW.disabled = false; EX.disabled = false; go.textContent = '다시 만들기'; }
+  };
+</script>

@@ -4,81 +4,124 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="/editor/">  <!-- 명진님 화면 부품 (ui/ · ../포맷/ · 머리 메뉴 링크) 이 그대로 풀리게. 우리 것은 /web/… · /login 처럼 절대 주소 -->
-<title>관리 · 사용자 · 권한</title>
+<title>NE능률 교재 Web stack System</title>
 <link rel="stylesheet" href="ui/ne.css">
 <link rel="stylesheet" href="/web/admin.css">
 <!-- 관리 › 사용자 · 권한 (2026-12-01 화면 시안 → 12/7 진짜 사용자). 사용자 = data/users.json '사용자들' (이름 칩 · 서버 권한 확인이 같이 읽는 파일).
      로그인 전 임시 운영이라 이 화면에서는 보기만 — 사람 추가 · 역할 바꾸기는 users.json 을 고치고 서버를 다시 켬.
      역할 · 할 수 있는 일 표는 정할 기준 (PRD · 12/1) 그대로 — admin-common.js. 지금 users.json 역할: 관리자 = PM/팀장 · 교정자 = 편집자 · 디자이너 -->
 </head>
-<body class="둘러보기">
-<header class="머리" data-on="관리"></header>
-<div class="띠머리"><div class="안"><h1 class="화면제목">관리</h1></div></div>
-<div id="탭자리"></div>
-<main class="본문틀" id="본문"></main>
+<body class="browse">
+<header class="head" data-on="관리"></header>
+<div class="band-head"><div class="in"><h1 class="screen-title">관리</h1></div></div>
+<div id="tab-slot"></div>
+<main class="body-frame" id="body-text"></main>
+<div class="cover" id="cover" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" id="modal"></div></div><!-- 12/8 사용자 추가 창 (account.html 비밀번호 창과 같은 꼴) -->
 <script src="ui/header.js"></script>
 <script src="/web/header-addon.js"></script>
 <script src="/web/admin-common.js"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const {역할들, 권한표, esc, J, 탭, 막기} = window.관리;
-const 역할이름 = {관리자: "PM/팀장", 교정자: "편집자", 디자이너: "디자이너"};    // users.json 역할 → 화면 이름 (header.js 와 같게)
-const 나 = window.내정보 || {};
-let 사람들 = [], 고정 = "", 거르기 = {찾기: "", 역할: "모두"};
+const {역할들: roles, 권한표: permTable, esc, J, 탭: tab, 막기: guard} = window.adminKit;
+const roleName = {최고관리자: "최고관리자", 관리자: "PM/팀장", 교정자: "편집자", 디자이너: "디자이너"};    // users.json 역할 → 화면 이름 (header.js 와 같게). 12/7 직급 칸 없앰 — 역할 하나
+const me = window.currentUser || {};
+let people = [], pinned = "", onRender = false, filters = {찾기: "", 역할: "모두"};
+const newRoles = [["관리자", "PM/팀장"], ["교정자", "편집자"], ["디자이너", "디자이너"]];   // 12/8 사용자 추가 — 화면 이름 → users.json 역할 값
+const extraLabel = {계정: "계정 (회사 메일 — Claude Code 교정이 이걸로 사람을 찾아요)"};
+async function loadPeople(){ const D = (await J("/editor/users.json")) || {}; people = D.사용자들 || window.users || []; pinned = D.고정 || ""; onRender = !!D.render; }
 
 (async () => {
-  if(나.역할 !== "관리자") return 막기("사용자 · 권한", "PM/팀장");
-  $("#탭자리").innerHTML = 탭("사용자 · 권한", 나);
-  const D = (await J("/editor/users.json")) || {};
-  사람들 = D.사용자들 || window.사용자들 || [];
-  고정 = D.고정 || "";
-  그리기();
+  if(me.역할 !== "관리자") return guard("사용자 · 권한", "PM/팀장");
+  $("#tab-slot").innerHTML = tab("사용자 · 권한", me);
+  await loadPeople();                                                    // 12/8 사용자 추가 뒤에도 같은 길로 다시 읽음
+  render();
 })();
 
-function 칸(v){
-  if(v === "o") return '<td class="칸 됨">✓</td>';
-  if(v === "-") return '<td class="칸 안됨">—</td>';
-  if(v === "책") return '<td class="칸 됨" title="담당 교재에서만">✓ <small class="보조">담당 교재</small></td>';
-  return `<td class="칸"><span class="배지 주의" title="${esc(v.slice(2))}">정할 것</span></td>`;
+function cell(v){
+  if(v === "o") return '<td class="cell done">✓</td>';
+  if(v === "-") return '<td class="cell not-done">—</td>';
+  if(v === "책") return '<td class="cell done" title="담당 교재에서만">✓ <small class="sub">담당 교재</small></td>';
+  return `<td class="cell"><span class="badge caution" title="${esc(v.slice(2))}">정할 것</span></td>`;
 }
 
-function 그리기(){
-  $("#본문").innerHTML = `
-    <section><h2 class="구역제목">사용자 <span class="보조" style="font-size:16px;font-weight:500" id="사람수"></span></h2>
-      <div class="범위띠"><span>로그인 전 임시 운영이에요. 각자 오른쪽 위 이름 칩에서 자기 이름을 고르거나, 켜기 파일로 PC 마다 이름을 정해 둬요.
-        사람을 더하거나 역할을 바꾸려면 <b>data/users.json</b> 을 고치고 서버를 다시 켜요 (공유 폴더를 쓰면 PC 마다 같은 파일이어야 해요).</span></div><!-- 12/7 span 으로 감쌈 — .범위띠 가 flex 라 <b> 가 따로 떨어져 정렬이 깨졌음 -->
-      <div class="카드">
-        <div class="도구줄">
-          <input class="입력 찾기칸" id="찾기" placeholder="이름 · 소속 찾기" aria-label="사용자 찾기" value="${esc(거르기.찾기)}">
-          <div class="마디" role="radiogroup" aria-label="역할 거르기">${["모두", ...Object.values(역할이름)].map(v => `<button role="radio" aria-checked="${v === 거르기.역할}" class="${v === 거르기.역할 ? "on" : ""}" data-역할="${esc(v)}">${esc(v)}</button>`).join("")}</div>
+function render(){
+  $("#body-text").innerHTML = `
+    <section><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px"><h2 class="section-title" style="margin-bottom:0">사용자 <span class="sub" style="font-size:16px;font-weight:500" id="people-count"></span></h2>${me.역할 === "관리자" ? '<button class="btn ink" type="button" id="user-add">사용자 추가</button>' : ""}</div><!-- 12/8 [사용자 추가] — 관리자만 -->
+      <div class="range-band"><span>로그인 전 임시 운영이에요. 각자 오른쪽 위 이름 칩에서 자기 이름을 고르거나, 켜기 파일로 PC 마다 이름을 정해 둬요.
+        여기서 추가할 수 있어요 — 역할 바꾸기 · 빼기는 아직 <b>data/users.json</b> 에서 (공유 폴더를 쓰면 PC 마다 같은 파일이어야 해요).${onRender ? " <b>Render (목업) 에서 추가한 사람은 서버를 다시 켜면 사라져요.</b>" : ""}</span></div><!-- 12/7 span 으로 감쌈 — .range-band 가 flex 라 <b> 가 따로 떨어져 정렬이 깨졌음 · 12/8 추가 안내로 바꿈 -->
+      <div class="card">
+        <div class="toolbar">
+          <input class="input search-field" id="search" placeholder="이름 · 소속 찾기" aria-label="사용자 찾기" value="${esc(filters.찾기)}">
+          <div class="node" role="radiogroup" aria-label="역할 거르기">${["모두", ...Object.values(roleName)].map(v => `<button role="radio" aria-checked="${v === filters.역할}" class="${v === filters.역할 ? "on" : ""}" data-acct-role="${esc(v)}">${esc(v)}</button>`).join("")}</div>
         </div>
-        <table class="표"><thead><tr><th>이름</th><th>소속 · 직급</th><th>역할</th><th>책</th></tr></thead><tbody id="목록"></tbody></table>
+        <table class="table"><thead><tr><th>이름</th><th>소속</th><th>역할</th><th>책</th></tr></thead><tbody id="list"></tbody></table>
       </div>
     </section>
-    <section><h2 class="구역제목">역할</h2>
-      <div class="역할들">${역할들.map(r => `<div class="역할카드"><h3>${esc(r.id)}${r.책마다 ? "" : ' <span class="배지 먹">전체</span>'}</h3><div class="누구">${esc(r.누구)}</div><p>${esc(r.설명)}</p></div>`).join("")}</div>
-      <p class="보조" style="margin-top:14px">정해 둔 기준이에요. 지금은 PM/팀장 · 편집자 · 디자이너 셋만 쓰고, 책과 상관없이 모든 책에 같은 역할이에요. 책마다 다른 역할 · 최고관리자는 로그인을 붙일 때.</p>
+    <section><h2 class="section-title">역할</h2>
+      <div class="roles">${roles.map(r => `<div class="role-card"><h3>${esc(r.id)}${r.책마다 ? "" : ' <span class="badge ink">전체</span>'}</h3><div class="whom">${esc(r.누구)}</div><p>${esc(r.설명)}</p></div>`).join("")}</div>
+      <p class="sub" style="margin-top:14px">지금 기능 기준이에요 (12/8). 지금은 PM/팀장 · 편집자 · 디자이너 셋만 쓰고 (최고관리자 = PM/팀장과 같은 권한), 책과 상관없이 모든 책에 같은 역할이에요. 책마다 다른 역할은 로그인을 붙일 때.</p>
     </section>
-    <section><h2 class="구역제목">할 수 있는 일</h2>
-      <div class="카드"><table class="표 권한"><thead><tr><th>일</th>${역할들.map(r => `<th class="칸">${esc(r.id)}</th>`).join("")}</tr></thead>
-        <tbody>${권한표.map(([일, ...c]) => `<tr><td>${esc(일)}</td>${c.map(칸).join("")}</tr>`).join("")}</tbody></table>
-        <div class="범례"><span><b class="됨">✓</b> 할 수 있음</span><span><b class="됨">✓</b> 담당 교재 = 그 교재에서 그 역할일 때만</span></div><!-- 12/7 '정할 것' 범례 뺌 — 권한표 정할 것 다섯 칸을 다 정함 -->
+    <section><h2 class="section-title">할 수 있는 일</h2>
+      <div class="card"><table class="table perm"><thead><tr><th>일</th>${roles.map(r => `<th class="cell">${esc(r.id)}</th>`).join("")}</tr></thead>
+        <tbody>${permTable.map(([task, ...c]) => `<tr><td>${esc(task)}</td>${c.map(cell).join("")}</tr>`).join("")}</tbody></table>
+        <div class="legend"><span><b class="done">✓</b> 할 수 있음</span><span><b class="done">✓</b> 담당 교재 = 그 교재에서 그 역할일 때만</span><span>담당 교재 구분은 로그인 붙일 때 — 지금은 모든 책</span></div><!-- 12/8 --><!-- 12/7 '정할 것' 범례 뺌 — 권한표 정할 것 다섯 칸을 다 정함 -->
       </div>
     </section>`;
-  $("#찾기").oninput = e => { 거르기.찾기 = e.target.value; 목록(); };
-  $$("[data-역할]").forEach(b => b.onclick = () => { 거르기.역할 = b.dataset.역할; 그리기(); });
-  목록();
+  $("#search").oninput = e => { filters.찾기 = e.target.value; list(); };
+  $$("[data-acct-role]").forEach(b => b.onclick = () => { filters.역할 = b.dataset.acctRole; render(); });
+  if($("#user-add")) $("#user-add").onclick = openAdd;
+  list();
 }
 
-function 목록(){
-  const 보임 = 사람들.filter(a => (a.이름 + (a.소속 || "") + (a.직급 || "")).includes(거르기.찾기.trim())
-    && (거르기.역할 === "모두" || (역할이름[a.역할] || a.역할) === 거르기.역할));
-  $("#사람수").textContent = `${보임.length}명`;
-  $("#목록").innerHTML = 보임.length ? 보임.map(a => `<tr>
-      <td><div class="사람"><span class="동" style="background:${esc(a.색 || "#888")}">${esc(a.이름[0])}</span><div><b>${esc(a.이름)}</b>${a.이름 === 나.이름 ? ' <span class="배지">나</span>' : ""}${a.이름 === 고정 ? ' <span class="배지 먹" title="켜기 파일 (NE_USER) 로 이 PC 에 고정">이 PC</span>' : ""}</div></div></td>
-      <td>${esc([a.소속, a.직급].filter(Boolean).join(" · ") || "—")}</td>
-      <td><span class="역할칩"><b>${esc(역할이름[a.역할] || a.역할)}</b></span></td>
-      <td class="보조">모든 책</td></tr>`).join("") : '<tr><td colspan="4" class="빈칸">맞는 사용자가 없어요</td></tr>';
+/* 12/8 사용자 추가 창 — 이름 (필수) · 소속 · 역할 · 색 (비우면 자동) + 지금 사람 칸에 있는 다른 칸 (예: 계정). 저장 = POST /api/user-add (서버가 관리자인지 다시 확인 · users.json 끝에 붙임) */
+function modal(html){ $("#modal").innerHTML = html; $("#cover").hidden = false; $$("#modal [data-close]").forEach(b => b.onclick = closeModal); const f = $("#modal input"); if(f) f.focus(); }
+function closeModal(){ $("#cover").hidden = true; $("#modal").innerHTML = ""; $("#user-add") && $("#user-add").focus(); }
+$("#cover").onclick = e => { if(e.target.id === "cover") closeModal(); };
+document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("#cover").hidden) closeModal(); });
+function openAdd(){
+  const extras = [...new Set(people.flatMap(p => Object.keys(p)).filter(k => !["이름", "소속", "역할", "색", "역할이름", "최고관리자"].includes(k)))];
+  let pickedRole = "교정자";
+  modal(`<form id="add-form" novalidate style="display:contents">
+    <div class="modal-head"><h2 id="modal-title">사용자 추가</h2></div>
+    <div class="modal-body">
+      <div class="cell-row"><label for="add-name">이름 *</label><input class="input" id="add-name" maxlength="20" autocomplete="off"></div>
+      ${extras.map(k => `<div class="cell-row"><label for="add-x-${esc(k)}">${esc(extraLabel[k] || k)}</label><input class="input" id="add-x-${esc(k)}" data-extra="${esc(k)}" autocomplete="off"></div>`).join("")}
+      <div class="cell-row"><label for="add-team">소속</label><input class="input" id="add-team" autocomplete="off"></div>
+      <div class="cell-row"><label>역할</label><div class="node" role="radiogroup" aria-label="역할">${newRoles.map(([v, t]) => `<button type="button" role="radio" aria-checked="${v === pickedRole}" class="${v === pickedRole ? "on" : ""}" data-new-role="${v}">${t}</button>`).join("")}</div></div>
+      <div class="cell-row"><label for="add-color">색</label><div style="display:flex;gap:8px;align-items:center"><span class="avatar" id="add-swatch" style="background:#ccc;width:32px;height:32px;border-radius:50%;flex:none"></span><input class="input" id="add-color" placeholder="#RRGGBB — 비우면 자동" autocomplete="off"></div></div>
+      <div class="error-text" id="add-error" role="alert"></div>
+    </div>
+    <div class="modal-foot"><button class="btn" type="button" data-close>닫기</button><button class="btn ink" type="submit" id="add-save">추가</button></div></form>`);
+  $$("[data-new-role]").forEach(b => b.onclick = () => { pickedRole = b.dataset.newRole; $$("[data-new-role]").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b); }); });
+  $("#add-color").oninput = e => { const v = e.target.value.trim(); $("#add-swatch").style.background = /^#[0-9a-f]{6}$/i.test(v) ? v : "#ccc"; };
+  $("#add-form").onsubmit = async e => {
+    e.preventDefault();
+    const error = t => { $("#add-error").textContent = t; }, nameText = $("#add-name").value.trim();
+    if(!nameText) return error("이름을 넣어 주세요");
+    if(people.some(p => p.이름 === nameText)) return error(`'${nameText}' 은(는) 이미 있는 이름이에요`);
+    const color = $("#add-color").value.trim();
+    if(color && !/^#[0-9a-f]{6}$/i.test(color)) return error("색은 #RRGGBB 꼴로 넣거나 비워 두세요");
+    const person = {이름: nameText, 소속: $("#add-team").value.trim(), 역할: pickedRole, 색: color};
+    $$("#modal input[data-extra]").forEach(i => { if(i.value.trim()) person[i.dataset.extra] = i.value.trim(); });
+    $("#add-save").disabled = true;
+    try {
+      const r = await fetch("/api/user-add", {method: "POST", body: JSON.stringify({누가: me.이름, 사람: person})}).then(r => r.json());
+      if(r.오류) { $("#add-save").disabled = false; return error(r.오류); }
+      closeModal(); await loadPeople(); render();
+      window.toast && toast(`${nameText} 님을 추가했어요 — 이름 칩 목록에도 바로 나와요 (다른 화면은 새로 고침)`);
+    } catch(err){ $("#add-save").disabled = false; error("저장하지 못했어요: " + err.message); }
+  };
+}
+
+function list(){
+  const visible = people.filter(a => (a.이름 + (a.소속 || "")).includes(filters.찾기.trim())
+    && (filters.역할 === "모두" || (roleName[a.역할] || a.역할) === filters.역할));
+  $("#people-count").textContent = `${visible.length}명`;
+  $("#list").innerHTML = visible.length ? visible.map(a => `<tr>
+      <td><div class="person"><span class="avatar" style="background:${esc(a.색 || "#888")}">${esc(a.이름[0])}</span><div><b>${esc(a.이름)}</b>${a.이름 === me.이름 ? ' <span class="badge">나</span>' : ""}${a.이름 === pinned ? ' <span class="badge ink" title="켜기 파일 (NE_USER) 로 이 PC 에 고정">이 PC</span>' : ""}</div></div></td>
+      <td>${esc(a.소속 || "—")}</td>
+      <td><span class="role-chip"><b>${esc(roleName[a.역할] || a.역할)}</b></span></td>
+      <td class="sub">모든 책</td></tr>`).join("") : '<tr><td colspan="4" class="blank">맞는 사용자가 없어요</td></tr>';
 }
 </script>
 </body>

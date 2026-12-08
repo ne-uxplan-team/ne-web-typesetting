@@ -243,14 +243,14 @@ def bundle(a):
     for pan, (kind, tea) in PANS.items():
         raw = os.path.join(out, f'{pan}_조판.pdf'); _RAW.append(raw)
         extra = ['--본문쪽', str(res['학생용']['쪽'][0])] if kind == '해설' and (res.get('학생용') or {}).get('쪽') else []   # 해설 회 머리 「본문 p.N」
-        r = json.loads(sh('python3', '편집기/serve.py', '--pdf', kind, raw, '--원고', a.원고, *(['--교사'] if tea else []), *extra) or '{}')
+        r = json.loads(sh(sys.executable, ne_paths.at('편집기/serve.py'), '--pdf', kind, raw, '--원고', a.원고, *(['--교사'] if tea else []), *extra) or '{}')
         res[pan] = r
-        sh('python3', '만들기/pdf_chulgo.py', pan, raw, os.path.join(out, f'{pan}_인쇄용.pdf'), '--세트', r.get('세트') or 'B')
+        sh(sys.executable, ne_paths.at('만들기/pdf_chulgo.py'), pan, raw, os.path.join(out, f'{pan}_인쇄용.pdf'), '--세트', r.get('세트') or 'B')
         maps[pan] = proof(raw, os.path.join(out, f'{a.단계}_교정지_{pan}.pdf'), {**info, '판종류': kind}, pan, 쪽문항(r))
         if getattr(a, '메모', ''):
             memo_notes(os.path.join(out, f'{a.단계}_교정지_{pan}.pdf'), ne_paths.at(a.메모), 쪽문항(r))
-    pg = json.loads(sh('python3', '도구/pan_geomsa.py', *[os.path.join(out, f'{p}_인쇄용.pdf') for p in PANS]).split('\n')[0] or '{}') if False else {}
-    sh('python3', '도구/pan_geomsa.py', *[os.path.join(out, f'{p}_인쇄용.pdf') for p in PANS])
+    pg = json.loads(sh(sys.executable, ne_paths.at('도구/pan_geomsa.py'), *[os.path.join(out, f'{p}_인쇄용.pdf') for p in PANS]).split('\n')[0] or '{}') if False else {}
+    sh(sys.executable, ne_paths.at('도구/pan_geomsa.py'), *[os.path.join(out, f'{p}_인쇄용.pdf') for p in PANS])
     chk = json.load(open(ne_paths.at('_work/판검사/결과.json'), encoding='utf-8'))
     rec = {'단계': a.단계, '이름': a.이름 or a.단계, '때': time.strftime('%Y-%m-%dT%H:%M:%S'), '지문': st, '세트': res['학생용'].get('세트'), '크롬': sorted({v.get('크롬') or '?' for v in res.values()}),
            '점검표': checks(BB, res, chk), '쪽지도': maps}

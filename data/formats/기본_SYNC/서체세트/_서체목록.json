@@ -110,9 +110,9 @@
   "윤고딕 500": {
    "갈래": "한글 고딕",
    "파일": {
-    "보통": "NotoSansKR-Regular.ttf",
-    "가늘게": "GothicA1-Regular.ttf",
-    "굵게": "NotoSansKR-Medium.ttf"
+    "보통": "B19F6C37-423A-1C0B-21FE-6727A830D1CC.OTF",
+    "가늘게": "YoonGothic120.otf",
+    "굵게": "84DCD72A-493C-0575-C574-6D7824D7EBB9.OTF"
    },
    "글자": [
     "라틴",
@@ -225,6 +225,20 @@
    "공유": true,
    "라이선스": "무료 (OFL)",
    "메모": "도비라 안내 기호 ◯ (IDML section_안내문구_기호) — OFL"
+  },
+  "Gothic A1 ExtraBold": {
+   "갈래": "한글 고딕",
+   "파일": {
+    "보통": "GothicA1-ExtraBold.ttf"
+   },
+   "글자": [
+    "라틴",
+    "한글",
+    "원문자"
+   ],
+   "공유": true,
+   "라이선스": "무료 (OFL)",
+   "메모": "OMR 답안지 5의 배수 문번 (omr_문번_숫자볼드, 디자이너 master_v1_omr 12/2) — OFL"
   },
   "Noto Sans KR 트루타입": {
    "갈래": "한글 고딕",
@@ -430,8 +444,8 @@
   "윤명조 500": {
    "갈래": "한글 명조",
    "파일": {
-    "보통": "NotoSerifKR-Light.ttf",
-    "가늘게": "MaruBuri-Regular.otf"
+    "보통": "6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF",
+    "가늘게": "FD997F5D-1F54-91ED-20E7-D7CDD0490B7F.OTF"
    },
    "글자": [
     "라틴",

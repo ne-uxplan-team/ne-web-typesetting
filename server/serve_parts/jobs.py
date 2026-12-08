@@ -4,11 +4,11 @@ import os, re, sys, glob, json, shutil, pathlib, subprocess, threading, argparse
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 import ne_paths                                                  # 경로 한 곳 (만들기/ne_paths.py)
 from serve_parts.common import JOBS, ROOT, UTF8
-from serve_parts.book import 교정회차, 버전이름, 시연원고, 확정상태
+from serve_parts.book import 교정회차, 버전이름, 확정상태
 
 
 def run_job(kind, q):
-    """오래 걸리는 일 (조판 + PDF, 1~3분) — 따로 돌리고 번호를 돌려줌, 편집기는 /api/일상태 로 물음"""
+    """오래 걸리는 일 (조판 + PDF, 1~3분) — 따로 돌리고 번호를 돌려줌, 편집기는 /api/job-status 로 물음"""
     jid = f"{kind}-{int(time.time() * 1000)}"
     JOBS[jid] = {"번호": jid, "종류": kind, "상태": "도는 중", "시작": time.strftime("%H:%M:%S")}
     py = lambda *a: subprocess.run([sys.executable, *[str(x) for x in a]], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", env=UTF8())
@@ -17,8 +17,6 @@ def run_job(kind, q):
         try:
             회 = q.get("회", "01")
             단계 = 교정회차(q)                                             # 화면 단추는 없음 · 이름엔 교정 회차 (KPI 산출물 '1교 내지' — 2026-11-18)
-            if 시연원고(q.get("원고")):                                   # 시연 모드 원고 (수능 DX) — 저장 · 출고 안 됨, 캡처만 (2026-11-16 원칙: DX 는 실제 출간에 닿지 않게)
-                raise RuntimeError("시연 모드 원고라 PDF 를 만들 수 없어요 — 시연 모드는 화면 캡처만. 시연 모드를 끄면 실제 원고로 돌아가요")
             if kind == "교정지":
                 d = 단계
                 memo = ["--메모", q["편집"]] if q.get("편집") else []        # 메모 → 교정지에 아크로뱃 메모로

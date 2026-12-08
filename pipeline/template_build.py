@@ -189,11 +189,11 @@ def build_set(fn, S, C, J):
                 have = cmap_of(find_in(base, SET.get('찾는곳', []))) if 빈만 else None
             except SystemExit:                                          # 서체 목록에만 있는 서체 파일이 없음 — 아래에서 목록에서 뺌
                 have = set()
-            for rng, other in SET.get('합성', {}).get(role, []):
+            for rng, other, *덧 in SET.get('합성', {}).get(role, []):    # 덧 '모두' = 고른 서체에 글자가 있어도 이 범위는 넘김 (1차 피드백 T3-09: 화살표만 1안 Tinos)
                 of = file_for(other, w)
                 if of:
                     ur = RNG[rng]
-                    if 빈만:
+                    if 빈만 and '모두' not in 덧:
                         lack = [c for c in cps_of(ur) if c not in have]
                         if not lack:
                             continue                                     # 고른 서체가 이 범위를 다 그림 — 넘기지 않음
@@ -382,7 +382,7 @@ def make_template(S, C, J, SET, fonts):
             st.update({'밑줄': True, '밑줄굵기': v.get('밑줄굵기', 0.5), '밑줄위치': v.get('밑줄위치', 1.6)})
             if v.get('밑줄색역할'): st['밑줄색'] = f"{pan}:{v['밑줄색역할']}"
         해설1차 = str(v.get('_판', '')).startswith('해설 1차')               # 해설 디자인틀 1차 (2026-11-20) — 하이픈 · 문자 스타일 빈 칸 이어받기
-        if 해설1차 and v.get('하이픈') is False: st['어절만'] = True        # 하이픈 넣기 끔 = 한글도 어절 사이에서만 줄바꿈 (readme 4-7)
+        if (해설1차 or v.get('어절만')) and v.get('하이픈') is False: st['어절만'] = True        # 하이픈 넣기 끔 = 한글도 어절 사이에서만 줄바꿈 (readme 4-7) · 본문 스타일은 '어절만': true 로 켬 (확인 사항, 12/2)
         st = {k: x for k, x in st.items() if x is not None}
         if v.get('종류') == '문자' and 해설1차:                             # 문자 스타일 = 그 스타일에 넣은 값만 (빈 칸은 단락 값 — readme 4-1)
             cs = {'서체': st['서체'], '굵기': st['굵기']}

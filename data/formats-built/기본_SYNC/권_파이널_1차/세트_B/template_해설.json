@@ -4724,6 +4724,696 @@
     }
    ]
   },
+  "Gothic A1 ExtraBold (영문 본문) 보통": {
+   "family": "Gothic A1 ExtraBold (영문 본문)",
+   "style": "보통",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "원문자",
+     "역할": "원문자",
+     "파일": "NotoSerifKR-Regular.otf",
+     "빈글자만": true,
+     "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+    },
+    {
+     "범위": "한글",
+     "역할": "한글 명조",
+     "파일": "NotoSerifKR-Regular.otf",
+     "빈글자만": true,
+     "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+    },
+    {
+     "범위": "기호",
+     "역할": "기호",
+     "파일": "Tinos-Regular.ttf",
+     "빈글자만": true,
+     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (영문 본문) 가늘게": {
+   "family": "Gothic A1 ExtraBold (영문 본문)",
+   "style": "가늘게",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "원문자",
+     "역할": "원문자",
+     "파일": "NotoSerifKR-Regular.otf",
+     "빈글자만": true,
+     "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+    },
+    {
+     "범위": "한글",
+     "역할": "한글 명조",
+     "파일": "NotoSerifKR-Regular.otf",
+     "빈글자만": true,
+     "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+    },
+    {
+     "범위": "기호",
+     "역할": "기호",
+     "파일": "Tinos-Regular.ttf",
+     "빈글자만": true,
+     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (영문 본문) 굵게": {
+   "family": "Gothic A1 ExtraBold (영문 본문)",
+   "style": "굵게",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "원문자",
+     "역할": "원문자",
+     "파일": "NotoSerifKR-Regular.otf",
+     "빈글자만": true,
+     "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+    },
+    {
+     "범위": "한글",
+     "역할": "한글 명조",
+     "파일": "NotoSerifCJKkr-Bold.otf",
+     "빈글자만": true,
+     "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+    },
+    {
+     "범위": "기호",
+     "역할": "기호",
+     "파일": "Tinos-Regular.ttf",
+     "빈글자만": true,
+     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (영문 본문) 기울임": {
+   "family": "Gothic A1 ExtraBold (영문 본문)",
+   "style": "기울임",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "원문자",
+     "역할": "원문자",
+     "파일": "NotoSerifKR-Regular.otf",
+     "빈글자만": true,
+     "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+    },
+    {
+     "범위": "한글",
+     "역할": "한글 명조",
+     "파일": "NotoSerifKR-Regular.otf",
+     "빈글자만": true,
+     "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+    },
+    {
+     "범위": "기호",
+     "역할": "기호",
+     "파일": "Tinos-Regular.ttf",
+     "빈글자만": true,
+     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (영문 본문) 굵은기울임": {
+   "family": "Gothic A1 ExtraBold (영문 본문)",
+   "style": "굵은기울임",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "원문자",
+     "역할": "원문자",
+     "파일": "NotoSerifKR-Regular.otf",
+     "빈글자만": true,
+     "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+    },
+    {
+     "범위": "한글",
+     "역할": "한글 명조",
+     "파일": "NotoSerifKR-Regular.otf",
+     "빈글자만": true,
+     "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+    },
+    {
+     "범위": "기호",
+     "역할": "기호",
+     "파일": "Tinos-Regular.ttf",
+     "빈글자만": true,
+     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (한글 명조) 보통": {
+   "family": "Gothic A1 ExtraBold (한글 명조)",
+   "style": "보통",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "라틴",
+     "역할": "영문 본문",
+     "파일": "Tinos-Regular.ttf",
+     "빈글자만": true,
+     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+    },
+    {
+     "범위": "원문자",
+     "역할": "원문자",
+     "파일": "NotoSerifKR-Regular.otf",
+     "빈글자만": true,
+     "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+    },
+    {
+     "범위": "기호",
+     "역할": "기호",
+     "파일": "Tinos-Regular.ttf",
+     "빈글자만": true,
+     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (한글 명조) 가늘게": {
+   "family": "Gothic A1 ExtraBold (한글 명조)",
+   "style": "가늘게",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "라틴",
+     "역할": "영문 본문",
+     "파일": "Tinos-Regular.ttf",
+     "빈글자만": true,
+     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+    },
+    {
+     "범위": "원문자",
+     "역할": "원문자",
+     "파일": "NotoSerifKR-Regular.otf",
+     "빈글자만": true,
+     "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+    },
+    {
+     "범위": "기호",
+     "역할": "기호",
+     "파일": "Tinos-Regular.ttf",
+     "빈글자만": true,
+     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (한글 명조) 굵게": {
+   "family": "Gothic A1 ExtraBold (한글 명조)",
+   "style": "굵게",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "라틴",
+     "역할": "영문 본문",
+     "파일": "Tinos-Bold.ttf",
+     "빈글자만": true,
+     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+    },
+    {
+     "범위": "원문자",
+     "역할": "원문자",
+     "파일": "NotoSerifKR-Regular.otf",
+     "빈글자만": true,
+     "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+    },
+    {
+     "범위": "기호",
+     "역할": "기호",
+     "파일": "Tinos-Regular.ttf",
+     "빈글자만": true,
+     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (한글 명조) 기울임": {
+   "family": "Gothic A1 ExtraBold (한글 명조)",
+   "style": "기울임",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "라틴",
+     "역할": "영문 본문",
+     "파일": "Tinos-Italic.ttf",
+     "빈글자만": true,
+     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+    },
+    {
+     "범위": "원문자",
+     "역할": "원문자",
+     "파일": "NotoSerifKR-Regular.otf",
+     "빈글자만": true,
+     "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+    },
+    {
+     "범위": "기호",
+     "역할": "기호",
+     "파일": "Tinos-Regular.ttf",
+     "빈글자만": true,
+     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (한글 명조) 굵은기울임": {
+   "family": "Gothic A1 ExtraBold (한글 명조)",
+   "style": "굵은기울임",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "라틴",
+     "역할": "영문 본문",
+     "파일": "Tinos-BoldItalic.ttf",
+     "빈글자만": true,
+     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+    },
+    {
+     "범위": "원문자",
+     "역할": "원문자",
+     "파일": "NotoSerifKR-Regular.otf",
+     "빈글자만": true,
+     "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+    },
+    {
+     "범위": "기호",
+     "역할": "기호",
+     "파일": "Tinos-Regular.ttf",
+     "빈글자만": true,
+     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (한글 고딕) 보통": {
+   "family": "Gothic A1 ExtraBold (한글 고딕)",
+   "style": "보통",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "라틴",
+     "역할": "영문 고딕",
+     "파일": "Roboto-Regular.ttf",
+     "빈글자만": true,
+     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+    },
+    {
+     "범위": "원문자",
+     "역할": "원문자",
+     "파일": "NotoSerifKR-Regular.otf",
+     "빈글자만": true,
+     "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+    },
+    {
+     "범위": "기호",
+     "역할": "기호",
+     "파일": "Tinos-Regular.ttf",
+     "빈글자만": true,
+     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (한글 고딕) 가늘게": {
+   "family": "Gothic A1 ExtraBold (한글 고딕)",
+   "style": "가늘게",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "라틴",
+     "역할": "영문 고딕",
+     "파일": "Roboto-Light.ttf",
+     "빈글자만": true,
+     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+    },
+    {
+     "범위": "원문자",
+     "역할": "원문자",
+     "파일": "NotoSerifKR-Regular.otf",
+     "빈글자만": true,
+     "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+    },
+    {
+     "범위": "기호",
+     "역할": "기호",
+     "파일": "Tinos-Regular.ttf",
+     "빈글자만": true,
+     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (한글 고딕) 굵게": {
+   "family": "Gothic A1 ExtraBold (한글 고딕)",
+   "style": "굵게",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "라틴",
+     "역할": "영문 고딕",
+     "파일": "Roboto-Bold.ttf",
+     "빈글자만": true,
+     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+    },
+    {
+     "범위": "원문자",
+     "역할": "원문자",
+     "파일": "NotoSerifKR-Regular.otf",
+     "빈글자만": true,
+     "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+    },
+    {
+     "범위": "기호",
+     "역할": "기호",
+     "파일": "Tinos-Regular.ttf",
+     "빈글자만": true,
+     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (한글 고딕) 기울임": {
+   "family": "Gothic A1 ExtraBold (한글 고딕)",
+   "style": "기울임",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "라틴",
+     "역할": "영문 고딕",
+     "파일": "Roboto-Italic.ttf",
+     "빈글자만": true,
+     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+    },
+    {
+     "범위": "원문자",
+     "역할": "원문자",
+     "파일": "NotoSerifKR-Regular.otf",
+     "빈글자만": true,
+     "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+    },
+    {
+     "범위": "기호",
+     "역할": "기호",
+     "파일": "Tinos-Regular.ttf",
+     "빈글자만": true,
+     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (한글 고딕) 굵은기울임": {
+   "family": "Gothic A1 ExtraBold (한글 고딕)",
+   "style": "굵은기울임",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "라틴",
+     "역할": "영문 고딕",
+     "파일": "Roboto-BoldItalic.ttf",
+     "빈글자만": true,
+     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+    },
+    {
+     "범위": "원문자",
+     "역할": "원문자",
+     "파일": "NotoSerifKR-Regular.otf",
+     "빈글자만": true,
+     "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+    },
+    {
+     "범위": "기호",
+     "역할": "기호",
+     "파일": "Tinos-Regular.ttf",
+     "빈글자만": true,
+     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (원문자) 보통": {
+   "family": "Gothic A1 ExtraBold (원문자)",
+   "style": "보통",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "라틴",
+     "역할": "영문 본문",
+     "파일": "Tinos-Regular.ttf",
+     "빈글자만": true,
+     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (원문자) 가늘게": {
+   "family": "Gothic A1 ExtraBold (원문자)",
+   "style": "가늘게",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "라틴",
+     "역할": "영문 본문",
+     "파일": "Tinos-Regular.ttf",
+     "빈글자만": true,
+     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (원문자) 굵게": {
+   "family": "Gothic A1 ExtraBold (원문자)",
+   "style": "굵게",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "라틴",
+     "역할": "영문 본문",
+     "파일": "Tinos-Bold.ttf",
+     "빈글자만": true,
+     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (원문자) 기울임": {
+   "family": "Gothic A1 ExtraBold (원문자)",
+   "style": "기울임",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "라틴",
+     "역할": "영문 본문",
+     "파일": "Tinos-Italic.ttf",
+     "빈글자만": true,
+     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (원문자) 굵은기울임": {
+   "family": "Gothic A1 ExtraBold (원문자)",
+   "style": "굵은기울임",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "라틴",
+     "역할": "영문 본문",
+     "파일": "Tinos-BoldItalic.ttf",
+     "빈글자만": true,
+     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (기호) 보통": {
+   "family": "Gothic A1 ExtraBold (기호)",
+   "style": "보통",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": []
+  },
+  "Gothic A1 ExtraBold (기호) 가늘게": {
+   "family": "Gothic A1 ExtraBold (기호)",
+   "style": "가늘게",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": []
+  },
+  "Gothic A1 ExtraBold (기호) 굵게": {
+   "family": "Gothic A1 ExtraBold (기호)",
+   "style": "굵게",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": []
+  },
+  "Gothic A1 ExtraBold (기호) 기울임": {
+   "family": "Gothic A1 ExtraBold (기호)",
+   "style": "기울임",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": []
+  },
+  "Gothic A1 ExtraBold (기호) 굵은기울임": {
+   "family": "Gothic A1 ExtraBold (기호)",
+   "style": "굵은기울임",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": []
+  },
+  "Gothic A1 ExtraBold (번호) 보통": {
+   "family": "Gothic A1 ExtraBold (번호)",
+   "style": "보통",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": []
+  },
+  "Gothic A1 ExtraBold (번호) 가늘게": {
+   "family": "Gothic A1 ExtraBold (번호)",
+   "style": "가늘게",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": []
+  },
+  "Gothic A1 ExtraBold (번호) 굵게": {
+   "family": "Gothic A1 ExtraBold (번호)",
+   "style": "굵게",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": []
+  },
+  "Gothic A1 ExtraBold (번호) 기울임": {
+   "family": "Gothic A1 ExtraBold (번호)",
+   "style": "기울임",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": []
+  },
+  "Gothic A1 ExtraBold (번호) 굵은기울임": {
+   "family": "Gothic A1 ExtraBold (번호)",
+   "style": "굵은기울임",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": []
+  },
+  "Gothic A1 ExtraBold (제목) 보통": {
+   "family": "Gothic A1 ExtraBold (제목)",
+   "style": "보통",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "라틴",
+     "역할": "영문 고딕",
+     "파일": "Roboto-Regular.ttf",
+     "빈글자만": true,
+     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (제목) 가늘게": {
+   "family": "Gothic A1 ExtraBold (제목)",
+   "style": "가늘게",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "라틴",
+     "역할": "영문 고딕",
+     "파일": "Roboto-Light.ttf",
+     "빈글자만": true,
+     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (제목) 굵게": {
+   "family": "Gothic A1 ExtraBold (제목)",
+   "style": "굵게",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "라틴",
+     "역할": "영문 고딕",
+     "파일": "Roboto-Bold.ttf",
+     "빈글자만": true,
+     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (제목) 기울임": {
+   "family": "Gothic A1 ExtraBold (제목)",
+   "style": "기울임",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "라틴",
+     "역할": "영문 고딕",
+     "파일": "Roboto-Italic.ttf",
+     "빈글자만": true,
+     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (제목) 굵은기울임": {
+   "family": "Gothic A1 ExtraBold (제목)",
+   "style": "굵은기울임",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "라틴",
+     "역할": "영문 고딕",
+     "파일": "Roboto-BoldItalic.ttf",
+     "빈글자만": true,
+     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (영문 고딕) 보통": {
+   "family": "Gothic A1 ExtraBold (영문 고딕)",
+   "style": "보통",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "한글",
+     "역할": "한글 고딕",
+     "파일": "NotoSansKR-Medium.otf",
+     "빈글자만": true,
+     "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (영문 고딕) 가늘게": {
+   "family": "Gothic A1 ExtraBold (영문 고딕)",
+   "style": "가늘게",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "한글",
+     "역할": "한글 고딕",
+     "파일": "NotoSansKR-DemiLight.otf",
+     "빈글자만": true,
+     "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (영문 고딕) 굵게": {
+   "family": "Gothic A1 ExtraBold (영문 고딕)",
+   "style": "굵게",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "한글",
+     "역할": "한글 고딕",
+     "파일": "NotoSansKR-Bold.otf",
+     "빈글자만": true,
+     "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (영문 고딕) 기울임": {
+   "family": "Gothic A1 ExtraBold (영문 고딕)",
+   "style": "기울임",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "한글",
+     "역할": "한글 고딕",
+     "파일": "NotoSansKR-DemiLight.otf",
+     "빈글자만": true,
+     "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+    }
+   ]
+  },
+  "Gothic A1 ExtraBold (영문 고딕) 굵은기울임": {
+   "family": "Gothic A1 ExtraBold (영문 고딕)",
+   "style": "굵은기울임",
+   "파일": "GothicA1-ExtraBold.ttf",
+   "합성": [
+    {
+     "범위": "한글",
+     "역할": "한글 고딕",
+     "파일": "NotoSansKR-Bold.otf",
+     "빈글자만": true,
+     "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+    }
+   ]
+  },
   "Noto Sans KR 트루타입 (영문 본문) 보통": {
    "family": "Noto Sans KR 트루타입 (영문 본문)",
    "style": "보통",
@@ -13855,7 +14545,7 @@
    "크기": 8,
    "행간": 13,
    "장평": 100,
-   "자간": -40,
+   "자간": -25,
    "첫줄": 0,
    "왼쪽": 0,
    "오른쪽": 0,
@@ -14502,7 +15192,7 @@
    "밑줄": true,
    "밑줄굵기": 10,
    "밑줄위치": -3,
-   "밑줄색": "해설:메인_15"
+   "밑줄색": "해설:메인_20"
   },
   "answer_본문_한글B": {
    "서체": "Noto Sans KR 트루타입 (한글 고딕)",
@@ -14552,7 +15242,7 @@
    "밑줄": true,
    "밑줄굵기": 10,
    "밑줄위치": -3,
-   "밑줄색": "해설:메인_15"
+   "밑줄색": "해설:메인_20"
   },
   "answer_본문_점문자": {
    "서체": "나눔고딕 (한글 고딕)",
@@ -14694,7 +15384,7 @@
    "밑줄": true,
    "밑줄굵기": 10,
    "밑줄위치": -3,
-   "밑줄색": "해설:메인_15"
+   "밑줄색": "해설:메인_20"
   },
   "answer_본문_원문자": {
    "서체": "Gothic A1 (한글 고딕)",
@@ -14855,6 +15545,144 @@
    "_덮어쓰기": {
     "서체명": "Noto Sans KR 트루타입",
     "굵기": "굵게"
+   }
+  },
+  "answer_총평본문": {
+   "서체": "Noto Sans KR 트루타입 (한글 고딕)",
+   "굵기": "보통",
+   "크기": 8,
+   "행간": 13,
+   "장평": 100,
+   "자간": -40,
+   "첫줄": 0,
+   "왼쪽": 0,
+   "오른쪽": 0,
+   "앞": 0,
+   "뒤": 0,
+   "정렬": "LeftJustified",
+   "색": "해설:먹",
+   "기준선": 0,
+   "탭": [],
+   "짜기": {},
+   "_역할": "answer_총평본문",
+   "_덮어쓰기": {
+    "서체명": "Noto Sans KR 트루타입",
+    "굵기": "보통"
+   }
+  },
+  "answer_총평": {
+   "서체": "Noto Sans KR 트루타입 (한글 고딕)",
+   "굵기": "보통",
+   "크기": 8,
+   "행간": 13,
+   "장평": 100,
+   "자간": -40,
+   "첫줄": 0,
+   "왼쪽": 0,
+   "오른쪽": 0,
+   "앞": 0,
+   "뒤": 1,
+   "정렬": "LeftJustified",
+   "색": "해설:먹",
+   "기준선": 0,
+   "탭": [],
+   "짜기": {},
+   "_역할": "answer_총평",
+   "_덮어쓰기": {
+    "서체명": "Noto Sans KR 트루타입",
+    "굵기": "보통"
+   }
+  },
+  "빠른정답_제목": {
+   "서체": "엘리스 DX널리체 (한글 고딕)",
+   "굵기": "보통",
+   "크기": 20,
+   "행간": 39,
+   "장평": 95,
+   "자간": 10,
+   "첫줄": 0,
+   "왼쪽": 0,
+   "오른쪽": 0,
+   "앞": 0,
+   "뒤": 0,
+   "정렬": "CenterAlign",
+   "색": "해설:회색_70",
+   "기준선": 0,
+   "탭": [],
+   "짜기": {},
+   "_역할": "빠른정답_제목",
+   "_덮어쓰기": {
+    "서체명": "엘리스 DX널리체",
+    "굵기": "보통"
+   }
+  },
+  "빠른정답_회차숫자": {
+   "서체": "평창체 (한글 고딕)",
+   "굵기": "굵게",
+   "크기": 22,
+   "행간": 26,
+   "장평": 98,
+   "자간": 10,
+   "첫줄": 0,
+   "왼쪽": 0,
+   "오른쪽": 0,
+   "앞": 0,
+   "뒤": 0,
+   "정렬": "LeftAlign",
+   "색": "해설:메인",
+   "기준선": 0,
+   "탭": [],
+   "짜기": {},
+   "_역할": "빠른정답_회차숫자",
+   "_덮어쓰기": {
+    "서체명": "평창체",
+    "굵기": "굵게"
+   }
+  },
+  "빠른정답_회차한글": {
+   "서체": "평창체 (한글 고딕)",
+   "굵기": "보통",
+   "크기": 9,
+   "행간": "Auto",
+   "장평": 98,
+   "자간": 0,
+   "첫줄": 0,
+   "왼쪽": 0,
+   "오른쪽": 0,
+   "앞": 0,
+   "뒤": 0,
+   "정렬": "LeftJustified",
+   "색": "해설:메인",
+   "기준선": 0,
+   "탭": [],
+   "짜기": {},
+   "_역할": "빠른정답_회차한글",
+   "_덮어쓰기": {
+    "서체명": "평창체",
+    "굵기": "보통"
+   }
+  },
+  "빠른정답_원문자_답": {
+   "서체": "Gothic A1 (한글 고딕)",
+   "굵기": "가늘게",
+   "크기": 10,
+   "행간": 13.85,
+   "장평": 100,
+   "자간": -5,
+   "첫줄": 0,
+   "왼쪽": 0,
+   "오른쪽": 0,
+   "앞": 0,
+   "뒤": 0,
+   "정렬": "LeftAlign",
+   "색": "해설:먹",
+   "기준선": 0,
+   "탭": [],
+   "짜기": {},
+   "_역할": "빠른정답_원문자_답",
+   "_덮어쓰기": {
+    "서체명": "Gothic A1",
+    "굵기": "가늘게"
    }
   }
  },
@@ -15055,7 +15883,7 @@
    "밑줄": true,
    "밑줄굵기": 10,
    "밑줄위치": -3,
-   "밑줄색": "해설:메인_15"
+   "밑줄색": "해설:메인_20"
   },
   "answer_본문_한글B": {
    "서체": "Noto Sans KR 트루타입 (한글 고딕)",
@@ -15073,7 +15901,7 @@
    "밑줄": true,
    "밑줄굵기": 10,
    "밑줄위치": -3,
-   "밑줄색": "해설:메인_15"
+   "밑줄색": "해설:메인_20"
   },
   "answer_본문_점문자": {
    "서체": "나눔고딕 (한글 고딕)",
@@ -15120,7 +15948,7 @@
    "밑줄": true,
    "밑줄굵기": 10,
    "밑줄위치": -3,
-   "밑줄색": "해설:메인_15"
+   "밑줄색": "해설:메인_20"
   },
   "answer_본문_원문자": {
    "서체": "Gothic A1 (한글 고딕)",
@@ -15162,6 +15990,14 @@
    "굵기": "굵게",
    "크기": 9,
    "행간": 12.5,
+   "색": "해설:메인"
+  },
+  "빠른정답_회차한글": {
+   "서체": "평창체 (한글 고딕)",
+   "굵기": "보통",
+   "크기": 9,
+   "자간": 0,
+   "장평": 98,
    "색": "해설:메인"
   }
  },

@@ -4,19 +4,28 @@ const NB = window.NB, 흘림 = NB.흘림 = NB.흘림 || {s: {BOX: null, CHECK: n
 const {CIRC, HANGUL, P, PT, blank, check, measure, plain, runs, 간격맞추기, 글, 글꼴, 잣대, 정답자리, 한줄} = 흘림;
 /* ---------- 문제지 블록 ---------- */
 /* BOX = 흘림.s 에 (파일끼리 같이 씀) */                                                       // 컴포넌트/지문_상자.json › 엔진값 (엔진 시험용 임시 — SYNC 실측)
-function boxStyle(kind){
+const 안내문차례 = 열쇠 => { const M = 상태.안내문차례 = 상태.안내문차례 || new Map(); if(!M.has(열쇠)) M.set(열쇠, M.size); return M.get(열쇠); };   // 안내문 → 회 안 차례 (같은 안내문을 다시 짜도 같은 차례 — 맞춤 사다리가 여러 번 짬)
+function boxStyle(kind, 열쇠){
   const E = 상태.BOX || {}, PTMM = 25.4 / 72;
   if(kind === "편지" && E.편지){ const b = E.편지, i = b.안여백;
-    return {w: b.테폭, dx: b.단왼쪽에서, 안여백: [i.위, i.왼, i.아래, i.오른], 선: `문제지:${b.색역할}`, 선굵기: b.선굵기_pt * PTMM, 모서리: b.모서리, 감싸기: "상자 앞뒤 (이메일 틀)", 꾸밈: 꾸밈풀기(b.꾸밈, b.테폭)}; }
+    const 꼴 = (b.꼴들 || []).length ? b.꼴들[((상태.회 || 1) - 1) % b.꼴들.length] : null;   // 꼴들 = 회마다 차례로 돌려 씀 (1회 = 첫 꼴 · 2회 = 둘째 … — 1차 피드백 T3-12: 01~06회 같은 꼴 안 되게). 없으면 꾸밈 하나
+    return {w: b.테폭, dx: b.단왼쪽에서, 안여백: [꼴 && 꼴.안여백위 != null ? 꼴.안여백위 : i.위, i.왼, i.아래, i.오른], 선: `문제지:${b.색역할}`, 선굵기: b.선굵기_pt * PTMM, 모서리: b.모서리, 감싸기: "상자 앞뒤 (이메일 틀)", 꾸밈: 꾸밈풀기(꼴 ? 꼴.꾸밈 : b.꾸밈, b.테폭), 꼴이름: 꼴 && 꼴.이름}; }
   if(kind === "안내문" && E.안내문){ const b = E.안내문, i = b.안여백;      // 안내문 상자 — 테는 꾸밈 (접힌 모서리 다각형) · 제목 뒤 간격 (디자인틀 1차)
-    return {w: null, 안여백: [i.위, i.왼, i.아래, i.오른], 선: null, 선굵기: 0, 감싸기: "상자 앞뒤 (먹선 상자)", 꾸밈: 꾸밈풀기(b.꾸밈), 제목뒤: b.제목뒤}; }
+    const 꼴 = (b.꼴들 || []).length ? b.꼴들[(열쇠 == null ? 0 : 안내문차례(열쇠)) % b.꼴들.length] : null;   // 꼴들 = 회 안 안내문 차례대로 돌려 씀 (1차 피드백 T3-23 — 27 접힌 모서리 · 28 클립, 디자이너 master_v2 12/2)
+    return {w: null, 안여백: [i.위, i.왼, i.아래, i.오른], 선: null, 선굵기: 0, 감싸기: "상자 앞뒤 (먹선 상자)", 꾸밈: 꾸밈풀기(꼴 ? 꼴.꾸밈 : b.꾸밈), 꼴이름: 꼴 && 꼴.이름, 제목뒤: b.제목뒤}; }
   const b = E.먹선;
   if(!b){ NB.warn(`지문 상자 값 없음 (컴포넌트 지문_상자 › 엔진값 › ${kind === "편지" ? "편지" : "먹선"}) — 테 없는 상자로`); return {w: null, 안여백: [0, 0, 0, 0], 선: null, 선굵기: 0, 감싸기: "상자 앞뒤 (먹선 상자)"}; }
   const i = b.안여백;
   return {w: null, 안여백: [i.위, i.왼, i.아래, i.오른], 선: `문제지:${b.색역할}`, 선굵기: (b.선굵기_pt[kind] || 0.3) * PTMM, 감싸기: "상자 앞뒤 (먹선 상자)"};
 }
 function 꾸밈풀기(list, w){                                             // 디자인틀 꾸밈 → 도형. 종류 '띠' = 가로 그라데이션 (멈춤 [위치 %, 먹 농도]) — 먹 농도 토큰 사이를 부드럽게 (1도: 인쇄 PDF 에서 먹 한 판, 만들기/pdf_chulgo.py)
-  return (list || []).map(c => c.종류 !== "띠" ? c : {종류: "Rectangle", x: 0, y: c.y || 0, w, h: c.h, 모서리: c.모서리, 그라디언트방향: c.방향, 그라디언트: c.멈춤.map(([at, k]) => [at, `문제지:회색_${k}`])});   /* 수능 파이널: 방향 (세로 = 위 → 아래, IDML GradientFillAngle −90) · 모서리 (2026-11-23) */
+  return (list || []).map(c => {
+    if(c.종류 !== "띠") return c;
+    const 그 = {그라디언트방향: c.방향, 그라디언트: c.멈춤.map(([at, k]) => [at, `문제지:회색_${k}`])}, y = c.y || 0, h = c.h, r = Math.min(c.모서리 || 0, h / 2, w / 2);
+    if(c.아래모서리 === 0 && r)                                          // 위 두 모서리만 둥글게 (디자이너 주석 12/3 — 편지 상단 바 아래 모서리 직각)
+      return {종류: "Polygon", 경로: `M0 ${y + h} L0 ${y + r} A${r} ${r} 0 0 1 ${r} ${y} L${w - r} ${y} A${r} ${r} 0 0 1 ${w} ${y + r} L${w} ${y + h} Z`, ...그};
+    return {종류: "Rectangle", x: 0, y, w, h, 모서리: c.모서리, ...그};
+  });   /* 수능 파이널: 방향 (세로 = 위 → 아래, IDML GradientFillAngle −90) · 모서리 (2026-11-23) */
 }
 function 화살표칸(colW){ const p = 화살표칸0(colW); if(p) p._칸 = "화살표"; return p; }
 function 화살표칸0(colW){                                                 // 요약문 상자 앞 화살표 칸 (디자인틀 1차 40번 — 칸 높이 · 화살표 경로)
@@ -24,13 +33,36 @@ function 화살표칸0(colW){                                                 //
   return P("상자 앞뒤 (먹선 상자)", [{개체: {부품: "지문_상자.요약문", 종류: "Group", 고정: "InlinePosition", w: colW, h: A.칸높이, 항목: [{종류: "Polygon", 경로: A.경로, 채움: "문제지:먹",
     x: 0, y: 0, _옮김: [(colW - A.w) / 2, (A.칸높이 - A.h) / 2]}].map(c => ({...c, 경로: c.경로.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => `${(+x + c._옮김[0]).toFixed(3)} ${(+y + c._옮김[1]).toFixed(3)}`)}))}}], {앞: 0, 뒤: 0}); 
 }
+function 안내표(p, W){                                                  // 안내문 표 — 원고 <table> (첫 행 <th> = 머리행). 값 = 디자인틀 › 지문_상자 › 안내문 › 표 (디자이너 값 받기 전 임시)
+  const T = ((상태.BOX || {}).안내문 || {}).표 || {}, ins = T.칸여백 ?? 1, insV = T.칸여백세로 ?? ins, st = T.글역할 || "안내문 본문";
+  const 선 = {색: T.선 || "문제지:먹", 굵기: (T.선굵기_pt ?? 0.4) * PT}, rows = p.rows || [], n = Math.max(0, ...rows.map(r => r.length));
+  if(!n) return Object.assign(P(st, runs(p.runs || [], "문제지")), {_칸: "지문"});
+  const a = NB.attrs(NB.paraStyle(st), null, null, {});
+  const 자연 = [...Array(n).keys()].map(c => Math.max(T.최소칸 ?? 8, ...rows.map(r => r[c] ? NB.width(plain(r[c]), a) * PT + 2 * ins + 2 : 0)));   // + 2 mm = 글 폭 잼 어긋남 · 글자 끝 여유 (12/3 샘플 — 칸 선에 글이 붙음)
+  const 합 = 자연.reduce((x, y) => x + y, 0);
+  const 칸너비 = 흘림.칸나눔(자연, W);   // 남으면 글 폭 비율로 늘림 · 모자라면 짧은 칸은 글 폭 그대로, 긴 칸만 줄여 줄바꿈
+  const 칸들 = [], 줄높이 = [];
+  rows.forEach((r, ri) => {
+    const 머리 = p.머리 && ri === 0; let h = T.최소줄높이 || 0;
+    for(let ci = 0; ci < n; ci++){
+      const 문단 = [P(st, runs(r[ci] || [], "문제지"), {정렬: "CenterAlign", 첫줄: 0, 왼쪽: 0, 앞: 0, 뒤: 0, ...(머리 && T.머리굵기 ? {굵기: T.머리굵기} : {})})];
+      h = Math.max(h, 2 * insV + measure(문단, 칸너비[ci] - 2 * ins));   // 위아래 = 칸여백세로 (평가원 줄 높이 비율 — 12/2) · 좌우 = 칸여백
+      칸들.push({칸: ci, 줄: ri, 채움: 머리 ? T.머리면 || null : null, 문단, 안여백: [insV, ins, insV, ins], 세로맞춤: "CenterAlign", 선: {위: 선, 아래: 선, 왼: 선, 오른: 선}});
+    }
+    줄높이.push(h);
+  });
+  const t = {부품: "지문_상자.안내문표", 종류: "표", 고정: "InlinePosition", 칸너비, 줄높이, 칸들, w: W, h: 줄높이.reduce((x, y) => x + y, 0)};
+  return Object.assign(P(st, [{개체: t}], {행간: "Auto", 첫줄: 0, 왼쪽: 0, 정렬: "LeftAlign", 앞: T.앞 ?? 1.5, 뒤: T.뒤 ?? 1.5}), {_칸: "상자"});
+}
 function passageParas(list, colW, 표){
   const out = [];
   let i = 0;
   if(list.length && list[0].kind === "제목" && (상태.BOX || {}).안내문 && !list.some(p => p.box)){   // 안내문 (제목 + 글) — 디자인틀에 안내문 상자가 있으면 통째로 상자 안
-    const S = boxStyle("안내문");
+    const S = boxStyle("안내문", plain(list[0].runs));                    // 열쇠 = 안내문 제목
     const A = 상태.BOX.안내문, 글머리 = new RegExp(`^([${A.글머리 || "∙•"}]\\s*)`);
+    const 안W = colW - (Array.isArray(S.안여백) ? S.안여백[1] + S.안여백[3] : 0);   // 상자 안 글 폭
     const paras = list.map((p, k) => {
+      if(p.kind === "표") return 안내표(p, 안W);                           // 안내문 표 (원고 <table>, 11/30)
       let rs = p.runs;
       const m = p.kind !== "제목" && A.글머리 && plain(rs).match(글머리);
       if(m){ rs = JSON.parse(JSON.stringify(rs)); rs[0].text = rs[0].text.slice(m[1].length); const 점 = [...m[1]].map(ch => (A.글머리바꿈 || {})[ch] || ch).join(""); rs = [{text: 점}, {here: true}, ...rs]; }   /* 수능 파이널: 글머리바꿈 (디자인틀 — 원고 ∙ → 마스터 •, 2026-11-23 동료 검수) */   // 글머리 뒤 여기까지 들여쓰기 (readme 4-4)
@@ -59,7 +91,7 @@ function passageParas(list, colW, 표){
       while(i < list.length && list[i].box === p.box && list[i].box_id === p.box_id) grp.push(list[i++]);
       const S = boxStyle(p.box);
       if(p.box === "요약문"){ const a = 화살표칸(colW); if(a) out.push(a); }
-      const fr = {부품: p.box === "요약문" ? "지문_상자.요약문" : "지문_상자", 부품변형: p.box === "편지" ? "편지" : p.box === "요약문" ? null : "먹선", 종류: "TextFrame", 고정: "InlinePosition", w: S.w || colW, h: null, 안여백: S.안여백, 선: S.선, 선굵기: S.선굵기, 문단: grp.map(one)};
+      const fr = {부품: p.box === "요약문" ? "지문_상자.요약문" : "지문_상자", 부품변형: p.box === "편지" ? "편지" : p.box === "요약문" ? null : "먹선", 종류: "TextFrame", 고정: "InlinePosition", w: S.w || colW, h: null, 안여백: S.안여백, 선: S.선, 선굵기: S.선굵기, 문단: grp.map(one).map(q => ((((상태.BOX || {}).먹선) || {}).첫줄없음 || []).includes(p.box) ? {...q, 덮어씀: {...q.덮어씀, 첫줄: 0}} : q)};   // 상자 안 첫 줄 들여쓰기 없음 = 디자인틀 › 지문_상자 › 먹선 › 첫줄없음 (1차 피드백 T3-32 · T3-34 — 평가원 38 · 39 · 40 상자 꼴)
       const 띄 = (((상태.BOX || {})[p.box] || {}).단락띄움);                   // 편지: 첫 문단 뒤 · 맺음말 앞 띄움 (디자인틀 › 지문_상자 › 편지 › 단락띄움 — IDML readme 6-2)
       if(띄 && fr.문단.length > 2){
         fr.문단[0].덮어씀 = {...fr.문단[0].덮어씀, 뒤: 띄.첫문단뒤};
@@ -124,13 +156,15 @@ function 짝선지(ch, items, st, a, colW, C, 원고머리){                    
   }
   items.forEach((it, k) => {
     const n = it.findIndex(x => typeof x.글 === "string" && / $/.test(x.글));
-    out.push(P(st, [...it.slice(0, n + 1), {글: 짝들[k][0] + "\t" + 이음 + "\t" + 짝들[k][1]}], 탭([탭1, 탭2])));
+    const 보임 = Z.보임 ? {글: Z.보임, 덮어씀: 글꼴(Z.보임역할 || st, ["서체", "굵기"])} : {글: 이음};   // 보이는 이음 = 디자인틀 › 선지_칸 › 짝 › 보임 (1차 피드백 T3-36: 「⋯⋯」 가운데 높이 — 평가원 꼴, 원고는 「……」 그대로)
+    out.push(P(st, [...it.slice(0, n + 1), {글: 짝들[k][0] + "\t"}, 보임, {글: "\t" + 짝들[k][1]}], 탭([탭1, 탭2])));
   });
   return out;
 }
 function choiceParas(o, colW){ const out = choiceParas0(o, colW); out.forEach(p => p._칸 = "선지"); return out; }
+const 순서대시 = s => s.replace(/(\([A-E]\))\s*-\s*(?=\()/g, "$1 \u2013 ");   // 순서 선지 「(A) - (C) - (B)」 하이픈 → 엔 대시 (평가원 꼴 · 1차 피드백 T3-31 · T3-38) — 원고는 그대로
 function choiceParas0(o, colW){
-  const ch = o.choices || [];
+  const ch = (o.choices || []).map(c => ({...c, runs: (c.runs || []).map(r => typeof r.text === "string" ? {...r, text: 순서대시(r.text)} : r)}));
   if(!ch.length) return [];
   const out = [];
   const kor = ch.some(c => HANGUL.test(plain(c.runs)));
@@ -168,7 +202,8 @@ function choiceParas0(o, colW){
   return out;
 }
 const 둘째탭 = st => ((NB.paraStyle(st).탭 || []).map(t => t.자리).find(x => x > 20)) ?? 44.75;
-function footParas(fs){
+function footParas(fs0){
+  const fs = (fs0 || []).map((f, k) => { let 됨 = false; return (f || []).map(r => !됨 && typeof r.text === "string" && /^\s*\*+/.test(r.text) ? (됨 = true, {...r, text: r.text.replace(/^(\s*)\*+/, "$1" + "*".repeat(k + 1))}) : r); });   // 주석 기호 차례대로 * · ** · *** (평가원 꼴 · 1차 피드백 T3-27) — 원고는 * 하나
   const one = f => runs(f, "문제지", {한글덮어씀: 글꼴("주석 한글", ["서체", "굵기", "크기", "장평", "자간"])});
   const Z = (((NB.컴포넌트 || {}).주석 || {}).엔진값) || {};
   if(Z.여럿 === "한 줄" && (fs || []).length > 1){                       // 여러 주석 = 한 줄에 나란히 (디자인틀 › 주석 — 1차: 평가원 꼴) · 주석 하나는 통째로
@@ -212,13 +247,18 @@ function itemBlock(o, colW, BB){
   }
   if(o.figure) paras[paras.length - 1]._칸 = "상자";                    // 도표 (그림 · 자리) = 간격 규칙에서 선
   const 표 = !(o.choices || []).length && o.answer >= 1 && o.answer <= 5 ? {글자: CIRC[o.answer - 1], 됨: false} : null;
+  const BZ = ((((NB.컴포넌트 || {}).빈칸_밑줄 || {}).엔진값) || {}).긴빈칸;   // 긴 빈칸 (32~34 꼴) 길이 = 디자인틀 › 빈칸_밑줄 › 긴빈칸 (1차 피드백 T3-29 — 27학년도 수능 8 · 9 cm ÷ 단 폭)
+  if(BZ){ const a = NB.attrs(NB.paraStyle("선택지 영어"), null, null, {}), 선지폭 = Math.max(0, ...(o.choices || []).map(c => NB.width(plain(c.runs), a) * PT)); 상태.빈칸늘림 = mm => mm < BZ.기준 ? mm : Math.max(mm, colW * BZ.최소비율, Math.min(선지폭 + BZ.선지여유, colW * BZ.최대비율)); }
   const 지문들 = passageParas(o.passage, colW, 표);
+  상태.빈칸늘림 = null;
   if(o.points === 3 && !plain(o.stem).trim()){                       /* 수능 파이널: 발문 없는 묶음 문항 (33 · 34) — [3점] 은 지문 끝 (발문이 있으면 발문 끝 — headPara). 2026-11-23 동료 검수 PDF 5쪽 · 평가원 꼴. 전엔 선지 끝 */
     let 끝 = 지문들[지문들.length - 1];
     while(끝){ const 상자 = (끝.글조각 || []).map(g => g.개체).find(x => x && x.문단 && x.문단.length); if(!상자) break; 끝 = 상자.문단[상자.문단.length - 1]; }   // 상자 지문이면 상자 안 마지막 단락
     if(끝) 끝.글조각.push(...배점()); else NB.경고.push(`${o.q_number}번 [3점] 자리 없음 — 지문 없음`);
   }
-  paras.push(...지문들, ...footParas(o.footnotes), ...choiceParas(o, colW));
+  const 화 = (((상태.BOX || {}).먹선) || {}).요약문_주석앞 ? 지문들.findIndex(q => q._칸 === "화살표") : -1;   // 요약문 문항 주석 = 지문 상자 오른쪽 아래 (화살표 앞) — 디자인틀 › 지문_상자 › 먹선 › 요약문_주석앞 (1차 피드백 T3-33 · 평가원 40번)
+  if(화 > 0) paras.push(...지문들.slice(0, 화), ...footParas(o.footnotes), ...지문들.slice(화), ...choiceParas(o, colW));
+  else paras.push(...지문들, ...footParas(o.footnotes), ...choiceParas(o, colW));
   if(표 && !표.됨) NB.경고.push(`${o.q_number}번 교사용 체크 자리 없음 — 지문에 정답 원문자 ${표.글자} 없음`);
   return paras;
 }

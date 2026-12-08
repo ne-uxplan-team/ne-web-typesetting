@@ -4,42 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="/editor/">  <!-- 명진님 화면 부품 (ui/ · ../포맷/ · 머리 메뉴 링크) 이 그대로 풀리게. 우리 것은 /web/… · /login 처럼 절대 주소 -->
-<title>로그인 — 교재 Web stack System</title>
+<title>NE능률 교재 Web stack System</title>
 <link rel="stylesheet" href="ui/ne.css">
 <link rel="stylesheet" href="/web/admin.css">
 <!-- 로그인 (2026-12-01, dev-hr — 화면 시안). 자체 계정 (아이디 = 회사 이메일 · 비밀번호, 11/26 결정). 회사 통합 로그인 (SSO) 은 2차.
      시안: mock/accounts.json 과 맞대 보기만 — 진짜 세션 · 서버 확인은 다음 단계. 들어가면 이름 칩 사용자 (localStorage '사용자') 를 그 사람으로 -->
 </head>
-<body class="로그인">
-<div class="로그인틀">
-  <div class="로고"><b>NE능률</b><span>교재 Web stack System</span></div>
-  <form class="카드" id="폼" novalidate>
+<body class="login">
+<div class="login-box">
+  <div class="logo"><b>NE능률</b><span>교재 Web stack System</span></div>
+  <form class="card" id="form" novalidate>
     <h1>로그인</h1>
-    <div class="칸줄"><label for="아이디">아이디 (회사 이메일)</label><input class="입력" id="아이디" type="email" autocomplete="username" placeholder="id@neungyule.com" required></div>
-    <div class="칸줄"><label for="비번">비밀번호</label><input class="입력" id="비번" type="password" autocomplete="current-password" required></div>
-    <div class="오류글" id="오류" role="alert"></div>
-    <button class="단추 먹 크게" id="들어가기" type="submit">로그인</button>
-    <div class="아래">비밀번호를 잊었다면 관리자에게 문의하세요</div>
+    <div class="cell-row"><label for="user-id">아이디 (회사 이메일)</label><input class="input" id="user-id" type="email" autocomplete="username" placeholder="id@neungyule.com" required></div>
+    <div class="cell-row"><label for="password">비밀번호</label><input class="input" id="password" type="password" autocomplete="current-password" required></div>
+    <div class="error-text" id="error" role="alert"></div>
+    <button class="btn ink large" id="enter" type="submit">로그인</button>
+    <div class="below">비밀번호를 잊었다면 관리자에게 문의하세요</div>
   </form>
   <!-- 목업이라 잠깐 숨김 (12/1)
-  <div class="시안띠" style="margin-top:20px;display:block">화면 시안 — 가짜 계정으로 들어가 봐요. 아이디 <b>user01@example.com</b> (김명진 · PM/팀장) · <b>user02@example.com</b> (이OO · 편집자) · <b>user08@example.com</b> (꺼진 계정). 비밀번호 <b>ne1234</b></div>
+  <div class="draft-band" style="margin-top:20px;display:block">화면 시안 — 가짜 계정으로 들어가 봐요. 아이디 <b>user01@example.com</b> (김명진 · PM/팀장) · <b>user02@example.com</b> (이OO · 편집자) · <b>user08@example.com</b> (꺼진 계정). 비밀번호 <b>ne1234</b></div>
   -->
 </div>
 <script src="/web/admin-common.js"></script>
 <script>
 const $ = s => document.querySelector(s);
-$("#폼").onsubmit = async e => {
+$("#form").onsubmit = async e => {
   e.preventDefault();
-  const 아이디 = $("#아이디").value.trim();
+  const userId = $("#user-id").value.trim();
   // 목업 (12/1): 무엇을 넣어도 들어감 — 아이디가 가짜 계정과 맞으면 그 사람, 아니면 첫 계정 (김명진).
   // 진짜 로그인 때 살릴 검사: 빈칸 → "아이디와 비밀번호를 넣어 주세요" · 틀림 → "아이디 또는 비밀번호가 맞지 않아요" (어느 쪽인지 안 알려 줌) · 꺼진 계정 → "쓰지 않는 계정이에요 — 최고관리자에게 문의하세요"
-  $("#들어가기").disabled = true;
-  const 계정 = ((await window.관리.J("/web/mock/accounts.json")) || {}).계정 || [];
-  const a = 계정.find(x => x.아이디.toLowerCase() === 아이디.toLowerCase()) || 계정[0];
-  if(!a) { $("#들어가기").disabled = false; return; }
+  $("#enter").disabled = true;
+  const account = ((await window.adminKit.J("/web/mock/accounts.json")) || {}).계정 || [];
+  const a = account.find(x => x.아이디.toLowerCase() === userId.toLowerCase()) || account[0];
+  if(!a) { $("#enter").disabled = false; return; }
   try { localStorage.setItem("사용자", a.이름); localStorage.setItem("교정자", a.이름); } catch(err){}
-  const 다음 = new URLSearchParams(location.search).get("다음");
-  location.href = 다음 && /^\/[^/]/.test(다음) ? 다음 : "/editor/books.html";   // 다음 = 같은 서버 안 주소만 (/로 시작, // 는 막음)
+  const next = new URLSearchParams(location.search).get("next");
+  location.href = next && /^\/[^/]/.test(next) ? next : "/editor/books.html";   // 다음 = 같은 서버 안 주소만 (/로 시작, // 는 막음)
 };
 </script>
 </body>

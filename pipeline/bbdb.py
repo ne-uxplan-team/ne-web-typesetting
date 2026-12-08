@@ -72,6 +72,28 @@ def 짓기(회차):
     return rel(out)
 
 
+def 미리짓기(회차, A, H, out):
+    """저장 없이 미리 보기 (12/7, 교정 화면) — 짓기 와 같은 변환을 주어진 본문 · 해설 (A · H) 로. DB 파일 · 이력 · BB_r 번호 · 옮김 파일은 건드리지 않고 out 하나에만 씀.
+    도표 그림은 DB 폴더에 이미 그려 둔 것만 씀 (새로 그리지 않음)"""
+    본문, 해설, note = SS.to_old(A, H)
+    d = 폴더(회차)
+    그림 = {}
+    for o in A['items']:
+        f = f"도표_{o.get('q_number')}.svg"
+        if o.get('chart_image') and o.get('source_data') and not os.path.exists(os.path.join(그림폴더, o['chart_image'])) and os.path.exists(os.path.join(d, f)):
+            그림[str(o['q_number'])] = f
+    for m in 본문['문항']:
+        if m.get('번호') in 그림: m['도표'] = {'이미지': 그림[m['번호']]}
+    P = SI.make(본문, 해설, d if 그림 else 그림폴더)
+    B = json_bb.to_bb(P)
+    그림이음(B, 회차)
+    B['BB_DB'] = {'회차': 회차, '미리': True, '경고': note}
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    t = out + '.tmp'
+    json.dump(B, open(t, 'w', encoding='utf-8'), ensure_ascii=False); os.replace(t, out)
+    return rel(out)
+
+
 def 엔진입력(r):
     """권 설정 › 회 하나 (dict) → 지금 엔진 입력 경로. BB DB 회 = DB 의 마지막 BB_r<n> (원고 수정 · 되돌리기 반영), 아니면 엔진입력 칸"""
     db = r.get('BB_DB')

@@ -63,8 +63,37 @@ def pieces(s, 요약=False):
     return out
 
 
+TBL = re.compile(r'<table\b[^>]*>(.*?)</table>', re.S | re.I)   # 안내문 표 (27 · 28 — 원고팀 규약 11/30: 첫 행 <th> = 머리행, 나머지 <td>, 칸 병합 · 속성 없음, 칸 안 글 + <mark> 만)
+
+
+def table_of(h):
+    """<table> 안 → {'머리': 첫 행이 모두 <th>, '행': [[칸 html]]}"""
+    rows, head = [], False
+    for i, tr in enumerate(re.findall(r'<tr\b[^>]*>(.*?)</tr>', h, re.S | re.I)):
+        cells = re.findall(r'<(th|td)\b[^>]*>(.*?)</\1>', tr, re.S | re.I)
+        if i == 0 and cells and all(t.lower() == 'th' for t, _ in cells):
+            head = True
+        rows.append([c.strip() for _, c in cells])
+    return {'머리': head, '행': rows}
+
+
+def segs(s):
+    """글 → [('글', html) | ('표', {머리, 행})] — 표 태그 앞뒤로 나눔"""
+    out, at = [], 0
+    for m in TBL.finditer(s or ''):
+        out.append(('글', s[at:m.start()])); out.append(('표', table_of(m.group(1)))); at = m.end()
+    out.append(('글', (s or '')[at:]))
+    return out
+
+
 def lines(s):
-    return re.split(r'<br\s*/?>', s or '')
+    """줄 (<br>) 로 나눔 — 표는 줄마다 ' / ' 로 이은 줄글 (표 부품을 모르는 옛 길 · 해설 줄글 대신)"""
+    s = TBL.sub(lambda m: '<br>' + '<br>'.join(' / '.join(r) for r in table_of(m.group(1))['행']) + '<br>', s or '')
+    return re.split(r'<br\s*/?>', s)
+
+
+def 표조각(t):
+    return {'머리': t['머리'], '행': [[pieces(c) for c in r] for r in t['행']]}
 
 
 def plain(s):
@@ -81,10 +110,15 @@ def body(blocks, warn, q):
             warn.append(f'{q}번 지문 구분 모름: {k!r} (줄글로)')
         if re.fullmatch(r'\([A-E]\)', k or ''):
             out.append({'종류': '줄', '꼴': '순서', '표': k, '글': pieces(s)}); continue
-        ls = [l for l in lines(s) if plain(l).strip()]
-        letter = len(ls) > 1 and plain(ls[0]).strip().startswith('Dear')
+        ls = []                                                          # 줄 (글) · 표 (안내문 <table>) 차례대로
+        for kind, x in segs(s):
+            if kind == '표': ls.append(x)
+            else: ls += [l for l in re.split(r'<br\s*/?>', x) if plain(l).strip()]
+        letter = len(ls) > 1 and isinstance(ls[0], str) and plain(ls[0]).strip().startswith('Dear')
         rows = []
         for j, l in enumerate(ls):
+            if isinstance(l, dict):
+                rows.append({'종류': '줄', '꼴': '표', '표': 표조각(l)}); continue
             title = len(ls) > 1 and j == 0 and re.fullmatch(r'\s*<b>[^<]*</b>\s*', l)
             rows.append({'종류': '줄', '꼴': '제목' if title else ('글' if len(ls) == 1 else '줄글'), '글': pieces(l, 요약=(BOX.get(k) == '요약문'))})
         box = BOX.get(k) or ('편지' if letter else None)
@@ -205,8 +239,8 @@ def parts(c, warn, q):
     if c.get('표'):
         t = c['표']
         out.append({'꼴': '표', '머리글': [pieces(h) for h in t.get('머리글') or []] or None, '행': [[P(x) for x in r] for r in t.get('행') or []]})
-    if isinstance(c.get('내용'), str):
-        out.append({'꼴': '글', '문단': P(c['내용'])})
+    if isinstance(c.get('내용'), str):                                    # 안내문 해석 속 <table> = 문단 자리에 {'표': …} (해설 엔진이 안내문 상자 안 표로)
+        out.append({'꼴': '글', '문단': [y for kind, x in segs(c['내용']) for y in ([{'표': 표조각(x)}] if kind == '표' else P(x))]})
     its = c.get('항목') or []
     if its and all(isinstance(x, str) for x in its):
         out.append({'꼴': '낱말목록', '항목': [pieces(x) for x in its]})

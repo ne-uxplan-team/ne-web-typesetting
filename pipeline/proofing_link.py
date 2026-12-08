@@ -7,7 +7,7 @@
   문항마다 bbdb 이력 한 줄 (종류 '교정툴') · 반영 한 번 = 묶음 하나 (조판 화면 [되돌리기] 단위) · 교정 목록 '반영됨' (hyeobeop.직접수정기록) · 엔진 입력 BB_r<n> 다시 지음
 - 승인 대기는 아직 안 거침 (12/7 — 바로 쓰고 기록만). 문제 교체가 있는 회의 편집 상태 (_교체반영) 는 다시 짜지 않음 — 조판 화면을 다시 열면 맞음
 """
-import os, re, sys, json, copy, time, hashlib, threading
+import os, re, sys, json, copy, time, shutil, hashlib, threading
 import ne_paths, bbdb
 
 SIDE = ne_paths.at('_work', '교정툴')                                  # 교정툴 옆 파일 · 코멘트 · 교 · 내보내기
@@ -46,6 +46,78 @@ def 권회(회차):
         for r in K.get('회') or []:
             if r.get('BB_DB') == 회차:
                 return {'권': p.stem[len('권_'):], '회': f"{int(r['회']):02d}", '교재명': K.get('교재명') or p.stem[len('권_'):]}
+    return None
+
+
+def 교정기록(name):
+    """12/8 이 회차 협업 교정 목록 (읽기만) — 교정툴 '지난 교정' 메모에 왜 지금 원고에 없는지 (반영 안 함 · 누가 · 사유 / 되돌림 / 다음 고침) 붙이려고.
+    협업 파일이 없으면 빈 목록 (새로 만들지 않음)"""
+    try: kh = 권회(회차이름(name))
+    except Exception:  # noqa: BLE001 — 없는 회차
+        return []
+    if not kh:
+        return []
+    f = os.path.join(ne_paths.at('_work', '협업'), f"{kh['권']}_{kh['회']}.json")
+    if not os.path.isfile(f):
+        return []
+    try:
+        D = json.load(open(f, encoding='utf-8'))
+    except Exception:  # noqa: BLE001
+        return []
+    keep = ('id', '누가', '문항', '칸이름', '경로', '상태', '처리', '처리시각', '사유', '시각', '교', '종류')
+    return [{k: c.get(k) for k in keep if k in c} for c in D.get('교정', [])]
+
+
+def 지금교(회차):
+    """① 협업 단계 (pipeline/hyeobeop.py — 교 정보 기준, 12/7) 의 지금 교. 교정툴은 자기 마감 횟수를 세지 않고 이것을 씀.
+    → {이름: '1교'|'2교'|'3교'|'최종', n: 1~4, 끝: 최종 확정됨, 열린메모, 권, 회, 교재명} · 권 설정에 이 회차가 없으면 None"""
+    kh = 권회(회차)
+    if not kh:
+        return None
+    import hyeobeop as HB
+    D = HB.읽기(kh['권'], kh['회'])
+    이름 = HB.지금단계(D)
+    끝 = next((s for s in D['단계'] if s['이름'] == '최종'), {}).get('상태') == '확정'
+    열린 = 0
+    try:                                                                 # 조판 메모 (편집 상태 › 메모) 중 확인 안 한 것 — 내 작업 '확인할 메모' 와 같은 셈
+        E = json.load(open(ne_paths.at('_work', '편집', f"{kh['권']}_{kh['회']}.json"), encoding='utf-8'))
+        열린 = sum(1 for m in (E.get('메모') or {}).values() if not m.get('지움') and m.get('상태') != '확인')
+    except Exception:  # noqa: BLE001
+        pass
+    return {**kh, '이름': 이름, 'n': HB.단계들.index(이름) + 1 if 이름 in HB.단계들 else 1, '끝': 끝, '열린메모': 열린}
+
+
+def 교보관(회차, n, 이름, 누가=''):
+    """교 확정 때 그 교의 원고 (본문 + 해설 + 교정툴 칸) · 교정툴 코멘트를 보관 — _work/교정툴/교/<회차>_<n>교.json (+ comments/<회차>_<n>교.json).
+    교정툴 [교 마감] (proofing/tool/app/server.py) · 내 작업 [n교 확정 · 최종 확정] (server/serve_parts/collab.py) 이 같이 부름 (12/7 — 어느 쪽에서 확정해도 같게). n: 1교 1 · … · 최종 4"""
+    doc, _ = load(회차 + '.json')
+    doc['_gyo'] = {'n': int(n), '이름': 이름, 'closed_at': time.strftime('%Y-%m-%dT%H:%M:%S'), 'by': str(누가 or '')[:40]}
+    d = os.path.join(SIDE, '교')
+    os.makedirs(d, exist_ok=True)
+    p = os.path.join(d, f'{회차}_{int(n)}교.json'); t = p + '.tmp'
+    json.dump(doc, open(t, 'w', encoding='utf-8'), ensure_ascii=False, indent=2); os.replace(t, p)
+    cp = os.path.join(SIDE, 'comments', f'{회차}.json')                 # 교정툴 코멘트 자리 (server.py comment_path 와 같음)
+    if os.path.isfile(cp):
+        os.makedirs(os.path.join(d, 'comments'), exist_ok=True)
+        shutil.copy2(cp, os.path.join(d, 'comments', f'{회차}_{int(n)}교.json'))
+    return p
+
+
+def 도표그림(이름):
+    """원고에 적힌 도표 그림 (chart_image) 파일이 없을 때 — 조판이 도표 수치 (source_data) 로 그린 SVG 자리 (bbdb.짓기 → BB_DB/<회차>/도표_<번호>.svg).
+    교정툴 화면이 조판 지면과 같은 도표를 보게 (12/7). 없으면 None"""
+    이름 = os.path.basename(str(이름 or ''))
+    for c in 회차들():
+        try:
+            A, _ = bbdb.읽기(c)
+        except Exception:  # noqa: BLE001
+            continue
+        for o in A.get('items') or []:
+            for x in [o] + list(o.get('problems') or []):
+                if str(x.get('chart_image') or '').split('/')[-1] == 이름:
+                    p = os.path.join(bbdb.폴더(c), f"도표_{x.get('q_number')}.svg")
+                    if os.path.isfile(p):
+                        return p
     return None
 
 
@@ -214,44 +286,63 @@ def _얹기(지금, 전, 후, 이름):
     return 새
 
 
+def _고친원고(회차, doc, base):
+    """교정툴 문서 → (고친 본문 A, 고친 해설 H, 바뀐 문항 recs, 옆 파일 side). 저장 · 미리 보기가 같이 씀 — 여기서는 아무것도 쓰지 않음 (_LOCK 안에서 부를 것)"""
+    A, H = bbdb.읽기(회차)
+    snap = _SNAP.get(base) if base else None
+    if snap is None:
+        if base and base != _base(A, H):
+            raise ValueError('교정툴을 켠 뒤로 조판 쪽에서 원고가 바뀌었어요 — 다시 불러온 뒤 고쳐 주세요 (고친 것은 화면에 남아 있어요)')
+        snap = (copy.deepcopy(A), copy.deepcopy(H))
+    SA, SH = snap
+    bi = {_key(o): i for i, o in enumerate(SA['items'])}
+    hi = {_key(o): i for i, o in enumerate(SH['items'])}
+    items = doc['items'] if isinstance(doc, dict) and isinstance(doc.get('items'), list) else doc
+    side = {'top': {k: v for k, v in (doc.items() if isinstance(doc, dict) else []) if str(k).startswith('_')}, 'items': {}}
+    recs = []
+    for env in items:
+        k = _key(env)
+        if k not in bi:
+            raise ValueError(f'{_ks(k)}번: 조판 원고에 없는 문항이에요')
+        i, j = bi[k], hi.get(k)
+        b, h = SA['items'][i], (SH['items'][j] if j is not None else None)
+        bn, hn, ex = _나눔(env, b, h)
+        if ex:
+            side['items'][_ks(k)] = ex
+        for 판, 차례, 전, 후, D in (('본문', i, b, bn, A), ('해설', j, h, hn, H)):
+            if 전 is None or 전 == 후:
+                continue
+            q = _ks(k).replace('-', '~')
+            cur = D['items'][차례]
+            if _key(cur) != k:
+                raise ValueError(f'{q}번: 조판 원고의 문항 차례가 바뀌었어요 — 다시 불러와 주세요')
+            새 = _얹기(cur, 전, 후, f'{q}번 {판}')
+            if 새 != cur:
+                D['items'][차례] = 새
+                recs.append({'경로': [판, 차례], '이름': f'{q}번 · {판} · 교정툴', '전': '(교정툴 저장 전)', '후': '(교정툴 고침)', '앞뒤': '',
+                             '전체전': cur, '전체후': 새})
+    return A, H, recs, side
+
+
+def 미리(name, doc, base=None, 누가=''):
+    """저장 없이 미리 보기 (12/7 교정 화면) — 저장과 같은 계산으로 고친 원고를 만들어 엔진 입력만 _work/미리보기/<회차>_<사람>.json 에.
+    원고 (DB) · 이력 · 교정 목록 · 옆 파일 · BB_r 번호는 그대로. 반환 {원고 (미리 보기 엔진 입력), 고친수}"""
+    회차 = 회차이름(name)
+    사람 = re.sub(r'[\\/:*?"<>|\s]', '_', str(누가 or '이름없음'))[:40]
+    with _LOCK:
+        A, H, recs, _ = _고친원고(회차, doc, base)
+    if not recs:                                                         # 고친 게 없으면 지금 원고 그대로
+        return {'원고': bbdb.엔진입력({'BB_DB': 회차}), '고친수': 0}
+    out = os.path.join(ne_paths.at('_work', '미리보기'), f'{회차}_{사람}.json')
+    return {'원고': bbdb.미리짓기(회차, A, H, out), '고친수': len(recs)}
+
+
 def save(name, doc, base=None, 누가=''):
     """교정툴 저장 → 조판 원고. 반환 {base, 반영, 원고 (엔진 입력), 기록}"""
     회차 = 회차이름(name)
     누가 = str(누가 or '교정툴')[:40]
     with _LOCK:
-        A, H = bbdb.읽기(회차)
-        snap = _SNAP.get(base) if base else None
-        if snap is None:
-            if base and base != _base(A, H):
-                raise ValueError('교정툴을 켠 뒤로 조판 쪽에서 원고가 바뀌었어요 — 다시 불러온 뒤 고쳐 주세요 (고친 것은 화면에 남아 있어요)')
-            snap = (copy.deepcopy(A), copy.deepcopy(H))
-        SA, SH = snap
-        bi = {_key(o): i for i, o in enumerate(SA['items'])}
-        hi = {_key(o): i for i, o in enumerate(SH['items'])}
-        items = doc['items'] if isinstance(doc, dict) and isinstance(doc.get('items'), list) else doc
-        side = {'top': {k: v for k, v in (doc.items() if isinstance(doc, dict) else []) if str(k).startswith('_')}, 'items': {}}
-        recs = []
-        for env in items:
-            k = _key(env)
-            if k not in bi:
-                raise ValueError(f'{_ks(k)}번: 조판 원고에 없는 문항이에요')
-            i, j = bi[k], hi.get(k)
-            b, h = SA['items'][i], (SH['items'][j] if j is not None else None)
-            bn, hn, ex = _나눔(env, b, h)
-            if ex:
-                side['items'][_ks(k)] = ex
-            for 판, 차례, 전, 후, D in (('본문', i, b, bn, A), ('해설', j, h, hn, H)):
-                if 전 is None or 전 == 후:
-                    continue
-                q = _ks(k).replace('-', '~')
-                cur = D['items'][차례]
-                if _key(cur) != k:
-                    raise ValueError(f'{q}번: 조판 원고의 문항 차례가 바뀌었어요 — 다시 불러와 주세요')
-                새 = _얹기(cur, 전, 후, f'{q}번 {판}')
-                if 새 != cur:
-                    D['items'][차례] = 새
-                    recs.append({'경로': [판, 차례], '이름': f'{q}번 · {판} · 교정툴', '전': '(교정툴 저장 전)', '후': '(교정툴 고침)', '앞뒤': '',
-                                 '전체전': cur, '전체후': 새})
+        A, H, recs, side = _고친원고(회차, doc, base)
         _옆쓰기(회차, side)
         엔진입력 = None
         if recs:

@@ -3,152 +3,152 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>교재 · 시리즈</title>
+<title>NE능률 교재 Web stack System</title>
 <link rel="stylesheet" href="ui/ne.css">
 <style>
 /* 교재 › 갈래 › 칸 (예: 교재 › 시험 대비 › 수능) — 시리즈 · 권 (2026-11-16 저녁: 옛 '교재 목록' 을 옮김).
    위 위치 표시 + 오른쪽 [홈으로 돌아가기] (학교급 거르기는 2026-11-19 뺌) / 가운데 카드: 시리즈마다 제목 + [자물쇠 새 권] · 제작 중 권 (옅은 빨강 면 · 고르면 빨강 테두리 · 신간 딱지) · '기존 교재 (n)' 접힘
    / 오른쪽 카드: 발주서 꼴 (그림 없음) — 제작 중인 권만 큰 빨강 [제작하기]. 처음엔 아무것도 안 고름 → 눌러야 오른쪽 상세 */
 body{background:var(--쪽바탕);}
-.윗줄{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px;}
-.윗줄 .화면제목{margin-top:6px;}
-.두칸{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(360px,1fr);gap:32px;align-items:start;}
-.두칸.하나{grid-template-columns:minmax(0,1fr);}   /* 아직 안 고르면 책 목록만 — 누르면 오른쪽 발주서 (2026-11-16 저녁) */
-.두칸.하나 .오른판{display:none;}
-@media (max-width:960px){ .두칸{grid-template-columns:1fr;} }
-.카드{padding:32px;}
+.top-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px;}
+.top-row .screen-title{margin-top:6px;}
+.two-col{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(360px,1fr);gap:32px;align-items:start;}
+.two-col.single{grid-template-columns:minmax(0,1fr);}   /* 아직 안 고르면 책 목록만 — 누르면 오른쪽 발주서 (2026-11-16 저녁) */
+.two-col.single .right-panel{display:none;}
+@media (max-width:960px){ .two-col{grid-template-columns:1fr;} }
+.card{padding:32px;}
 /* 표지 썸네일 — 자료/참고_표지/ (NE Books 공개 표지, git 밖). 없으면 '표지 준비 중' 자리 (옅은 금 면 + 책 선 아이콘) */
-.표지{flex:none;display:block;object-fit:cover;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.18);background:var(--띠);}
-.표지.빈{display:flex;align-items:center;justify-content:center;background:var(--채움);color:var(--보조);box-shadow:none;font-size:11px;font-weight:500;text-align:center;line-height:1.3;}
-.표지.빈 svg{display:none;}
-.표지줄{display:flex;gap:8px;margin-top:14px;}
-.표지줄 .표지{width:44px;height:60px;}
-.표지줄 .더{display:flex;align-items:center;justify-content:center;width:44px;height:60px;border-radius:4px;background:var(--띠);font-size:13px;font-weight:700;color:var(--보조);}
-.줄 > span:first-child{display:flex;align-items:center;gap:16px;min-width:0;}
-.줄 .표지{width:40px;height:54px;}
-.줄.주인공 .표지{width:84px;height:112px;}
-.발주 .큰표지{width:132px;height:176px;}
-.시리즈 + .시리즈{margin-top:32px;padding-top:32px;border-top:1px solid var(--선);}
-.시리즈머리{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;}
-.시리즈머리 .보조{margin-top:4px;}
-.새권{color:var(--보조);}
-.줄{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:72px;padding:14px 18px;border:2px solid transparent;border-radius:12px;background:var(--바탕);cursor:pointer;text-align:left;}
-.줄:hover{background:var(--띠);}
-.줄 .이름{font-size:17px;font-weight:700;color:var(--제목);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-.줄 .아래글{font-size:13px;color:var(--보조);margin-top:3px;}
-.줄 .끝{display:flex;align-items:center;gap:10px;flex:none;}
-.줄.주인공{background:var(--바탕);border-color:var(--선);margin-bottom:16px;min-height:140px;padding:24px 28px;}
-.줄.주인공 .이름{font-size:24px;font-weight:700;letter-spacing:-.02em;}
-.줄.주인공 .아래글{font-size:14px;margin-top:6px;}
-.줄.주인공 .딱지{height:26px;padding:0 10px;font-size:13px;}
-.줄.주인공 .배지{height:30px;padding:0 14px;font-size:14px;}
-.줄.주인공:hover{background:var(--띠);}
-.줄.on{border-color:var(--빨강);}
-.줄.주인공 .딱지,.발주 .딱지.신간,.딱지{background:var(--채움);color:var(--제목);}   /* 단순하게 — 금 쓰지 않음 */
-.기존 .줄{min-height:56px;padding:10px 18px;}
-.기존 .줄 .이름{font-size:15px;font-weight:500;}
-.접힘{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;padding:0 18px;margin-top:6px;border:0;border-radius:12px;background:var(--띠);cursor:pointer;font-size:15px;font-weight:700;color:var(--제목);}
-.접힘:hover{background:var(--채움);}
-.접힘 svg{transition:transform .15s;}
-.접힘[aria-expanded="true"] svg{transform:rotate(180deg);}
-.빈{padding:48px 24px;text-align:center;color:var(--보조);}
-.오른판{position:sticky;top:96px;display:flex;flex-direction:column;gap:16px;}
-.발주{display:flex;flex-direction:column;gap:18px;}
-.발주 .딱지줄{display:flex;gap:8px;align-items:center;}
-.발주 .책이름{font-size:30px;font-weight:700;color:var(--제목);letter-spacing:-.03em;line-height:1.3;}   /* 책 이름을 크게 · 시리즈 이름은 위에 작게 (수정제안 v2 14번) */
-.발주 .시리즈이름{font-size:15px;color:var(--보조);margin-bottom:-12px;}
-.발주 .콘셉트{font-size:16px;color:var(--본문);line-height:1.55;}
-.사양{background:var(--띠);border-radius:12px;padding:6px 18px;}
-.사양 div{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--선);font-size:15px;}
-.사양 div:last-child{border-bottom:0;}
-.사양 dt{color:var(--보조);font-size:14px;font-weight:500;}
-.사양 dd{color:var(--제목);font-weight:500;}
-.빈칸{color:var(--보조);}
-.빈발주{align-items:center;justify-content:center;text-align:center;min-height:240px;color:var(--보조);font-size:15px;box-shadow:none;background:transparent;border:2px dashed var(--선);}
-.오른판 .단추.빨강{width:100%;justify-content:space-between;}
-.교정글{color:var(--빨강);font-weight:700;}
-.교정알약{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;border:1px solid var(--선-진함);font-size:12px;font-weight:600;color:var(--본문);background:var(--바탕);}
-.교정알약.지금{background:var(--빨강);border-color:var(--빨강);color:#fff;font-weight:700;}
-.바로들 .단추.크게{width:100%;justify-content:space-between;}   /* 조판 열기 · 교재 시스템 같은 폭 (11/25) */
-.단추.잠김 .ic{width:20px;height:20px;}
-.단추.잠김:disabled{opacity:.55;cursor:not-allowed;}
+.cover-img{flex:none;display:block;object-fit:cover;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.18);background:var(--띠);}
+.cover-img.empty{display:flex;align-items:center;justify-content:center;background:var(--채움);color:var(--보조);box-shadow:none;font-size:11px;font-weight:500;text-align:center;line-height:1.3;}
+.cover-img.empty svg{display:none;}
+.cover-row{display:flex;gap:8px;margin-top:14px;}
+.cover-row .cover-img{width:44px;height:60px;}
+.cover-row .more{display:flex;align-items:center;justify-content:center;width:44px;height:60px;border-radius:4px;background:var(--띠);font-size:13px;font-weight:700;color:var(--보조);}
+.row > span:first-child{display:flex;align-items:center;gap:16px;min-width:0;}
+.row .cover-img{width:40px;height:54px;}
+.row.hero .cover-img{width:84px;height:112px;}
+.order .large-cover{width:132px;height:176px;}
+.series + .series{margin-top:32px;padding-top:32px;border-top:1px solid var(--선);}
+.series-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;}
+.series-head .sub{margin-top:4px;}
+.new-book{color:var(--보조);}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:72px;padding:14px 18px;border:2px solid transparent;border-radius:12px;background:var(--바탕);cursor:pointer;text-align:left;}
+.row:hover{background:var(--띠);}
+.row .name{font-size:17px;font-weight:700;color:var(--제목);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.row .below-text{font-size:13px;color:var(--보조);margin-top:3px;}
+.row .end{display:flex;align-items:center;gap:10px;flex:none;}
+.row.hero{background:var(--바탕);border-color:var(--선);margin-bottom:16px;min-height:140px;padding:24px 28px;}
+.row.hero .name{font-size:24px;font-weight:700;letter-spacing:-.02em;}
+.row.hero .below-text{font-size:14px;margin-top:6px;}
+.row.hero .tag{height:26px;padding:0 10px;font-size:13px;}
+.row.hero .badge{height:30px;padding:0 14px;font-size:14px;}
+.row.hero:hover{background:var(--띠);}
+.row.on{border-color:var(--빨강);}
+.row.hero .tag,.order .tag.new-release,.tag{background:var(--채움);color:var(--제목);}   /* 단순하게 — 금 쓰지 않음 */
+.existing .row{min-height:56px;padding:10px 18px;}
+.existing .row .name{font-size:15px;font-weight:500;}
+.folded{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;padding:0 18px;margin-top:6px;border:0;border-radius:12px;background:var(--띠);cursor:pointer;font-size:15px;font-weight:700;color:var(--제목);}
+.folded:hover{background:var(--채움);}
+.folded svg{transition:transform .15s;}
+.folded[aria-expanded="true"] svg{transform:rotate(180deg);}
+.empty{padding:48px 24px;text-align:center;color:var(--보조);}
+.right-panel{position:sticky;top:96px;display:flex;flex-direction:column;gap:16px;}
+.order{display:flex;flex-direction:column;gap:18px;}
+.order .tag-row{display:flex;gap:8px;align-items:center;}
+.order .book-name{font-size:30px;font-weight:700;color:var(--제목);letter-spacing:-.03em;line-height:1.3;}   /* 책 이름을 크게 · 시리즈 이름은 위에 작게 (수정제안 v2 14번) */
+.order .series-name{font-size:15px;color:var(--보조);margin-bottom:-12px;}
+.order .concept{font-size:16px;color:var(--본문);line-height:1.55;}
+.spec{background:var(--띠);border-radius:12px;padding:6px 18px;}
+.spec div{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--선);font-size:15px;}
+.spec div:last-child{border-bottom:0;}
+.spec dt{color:var(--보조);font-size:14px;font-weight:500;}
+.spec dd{color:var(--제목);font-weight:500;}
+.blank{color:var(--보조);}
+.empty-order{align-items:center;justify-content:center;text-align:center;min-height:240px;color:var(--보조);font-size:15px;box-shadow:none;background:transparent;border:2px dashed var(--선);}
+.right-panel .btn.red{width:100%;justify-content:space-between;}
+.proof-text{color:var(--빨강);font-weight:700;}
+.proof-pill{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;border:1px solid var(--선-진함);font-size:12px;font-weight:600;color:var(--본문);background:var(--바탕);}
+.proof-pill.now{background:var(--빨강);border-color:var(--빨강);color:#fff;font-weight:700;}
+.shortcuts .btn.large{width:100%;justify-content:space-between;}   /* 조판 열기 · 교재 시스템 같은 폭 (11/25) */
+.btn.locked .ic{width:20px;height:20px;}
+.btn.locked:disabled{opacity:.55;cursor:not-allowed;}
 </style>
 </head>
-<body class="둘러보기">
-<header class="머리" data-on="교재 조판"></header>
-<div class="띠머리"><div class="안">
-  <div><nav class="위치" id="위치" aria-label="위치"></nav><h1 class="화면제목" id="제목"></h1></div>
-  <a class="단추" href="books.html"><svg class="ic" viewBox="0 0 20 20"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>홈으로 돌아가기</a>   <!-- 학교급 거르기 뺌 (수정제안 v2 17번, 2026-11-19) -->
+<body class="browse">
+<header class="head" data-on="교재 조판"></header>
+<div class="band-head"><div class="in">
+  <div><nav class="position" id="position" aria-label="위치"></nav><h1 class="screen-title" id="title"></h1></div>
+  <a class="btn" href="books.html"><svg class="ic" viewBox="0 0 20 20"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>홈으로 돌아가기</a>   <!-- 학교급 거르기 뺌 (수정제안 v2 17번, 2026-11-19) -->
 </div></div>
-<main class="본문틀">
-  <div class="두칸 하나" id="두칸">
-    <section class="카드" id="목록" aria-label="시리즈 · 권"></section>
-    <aside class="오른판" id="오른판" aria-label="고른 교재"></aside>
+<main class="body-frame">
+  <div class="two-col single" id="two-col">
+    <section class="card" id="list" aria-label="시리즈 · 권"></section>
+    <aside class="right-panel" id="right-panel" aria-label="고른 교재"></aside>
   </div>
 </main>
 <script src="ui/header.js"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-const 없음 = v => v == null || v === "" ? '<span class="빈칸">—</span>' : esc(v);
-const 화살 = '<svg class="ic" viewBox="0 0 20 20" style="width:24px;height:24px"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
-const 아래살 = '<svg class="ic" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg>';
-const 자물쇠 = '<svg class="ic" viewBox="0 0 20 20"><rect x="4.5" y="9" width="11" height="8" rx="1.5"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>';
+const none = v => v == null || v === "" ? '<span class="blank">—</span>' : esc(v);
+const arrow = '<svg class="ic" viewBox="0 0 20 20" style="width:24px;height:24px"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
+const lowerMargin = '<svg class="ic" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg>';
+const lockIcon = '<svg class="ic" viewBox="0 0 20 20"><rect x="4.5" y="9" width="11" height="8" rx="1.5"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>';
 const SERIES = {"수능 SYNC": "수능 SYNC 시리즈"};   // 연도는 빼 둠 (나중에 정함 — 수정제안 v2 15번)
 const P = new URLSearchParams(location.search);
-let 표지들 = {};
-fetch("../자료/참고_표지/목록.json", {cache: "no-store"}).then(r => r.ok ? r.json() : {표지: {}}).then(j => { 표지들 = j.표지 || {}; if(E) 그리기(); }).catch(() => {});
-const 책선 = '<svg class="ic" viewBox="0 0 20 20"><path d="M10 5.5C8.5 4.5 6 4 3 4.5v11c3-.5 5.5 0 7 1 1.5-1 4-1.5 7-1v-11c-3-.5-5.5 0-7 1zM10 5.5v11"/></svg>';
-const 표지 = (b, 꼴 = "") => 표지들[b.이름] ? `<img class="표지 ${꼴}" src="../자료/참고_표지/${표지들[b.이름].파일}" alt="${esc(b.이름)} 표지" loading="lazy">` : `<span class="표지 빈 ${꼴}" role="img" aria-label="표지 준비 중">표지<br>준비 중</span>`;
-let E = null, 칸 = P.get("칸") || "수능", 고른 = P.get("권"), 펼침 = false;
-fetch("../포맷/분류표.json", {cache: "no-store"}).then(r => r.json()).then(d => { E = d.영어; 그리기(); });
-const 갈래 = () => Object.keys(E).find(g => E[g][칸]) || "시험 대비";
-const 권들 = () => Object.entries((E[갈래()][칸] || {}).시리즈 || {}).filter(([n]) => !n.startsWith("_")).flatMap(([n, s]) => (s.권 || []).map(b => ({...b, 시리즈: n})));
-function 그리기(){
-  $("#위치").innerHTML = `<a href="books.html">교재</a><span>›</span><span>${esc(갈래())}</span><span>›</span><b>${esc(칸)}</b>`;
-  $("#제목").textContent = 칸;
-  document.title = `교재 · ${칸}`;
-  const 보일 = 권들();
-  if(고른 && !보일.some(b => b.이름 === 고른)) 고른 = null;
-  if(고른 && 보일.find(b => b.이름 === 고른)?.제작 !== "제작 중") 펼침 = true;
-  const 시리즈들 = Object.keys((E[갈래()][칸] || {}).시리즈 || {}).filter(n => !n.startsWith("_"));
-  if(!시리즈들.length){ $("#목록").innerHTML = `<div class="빈">아직 시리즈가 없어요</div>`; 오른쪽(null); return; }
-  const 줄 = (b, 주인공) => {
-    const 위 = [b.라인 && b.라인 !== "미정" ? b.라인 : null, ...(b.꼬리표.학년 || [])].filter(Boolean).join(" · ");
-    return `<button class="줄${주인공 ? " 주인공" : ""}${b.이름 === 고른 ? " on" : ""}" data-n="${esc(b.이름)}" aria-pressed="${b.이름 === 고른}"><span>${표지(b)}<span><span class="이름">${b.구분 === "신간" ? '<span class="딱지">신간</span>' : ""}${esc(b.이름)}</span>${위 ? `<span class="아래글">${esc(위)}</span>` : ""}</span></span>
-      <span class="끝">${b.제작 === "제작 중" ? '<span class="배지 진행">제작 중</span>' : '<span class="배지 지남">출간</span>'}</span></button>`;
+let covers = {};
+fetch("../자료/참고_표지/목록.json", {cache: "no-store"}).then(r => r.ok ? r.json() : {표지: {}}).then(j => { covers = j.표지 || {}; if(E) render(); }).catch(() => {});
+const bookLines = '<svg class="ic" viewBox="0 0 20 20"><path d="M10 5.5C8.5 4.5 6 4 3 4.5v11c3-.5 5.5 0 7 1 1.5-1 4-1.5 7-1v-11c-3-.5-5.5 0-7 1zM10 5.5v11"/></svg>';
+const cover = (b, shape = "") => covers[b.이름] ? `<img class="cover-img ${shape}" src="../자료/참고_표지/${covers[b.이름].파일}" alt="${esc(b.이름)} 표지" loading="lazy">` : `<span class="cover-img empty ${shape}" role="img" aria-label="표지 준비 중">표지<br>준비 중</span>`;
+let E = null, cell = P.get("field") || "수능", picked = P.get("book"), expanded = false;
+fetch("../포맷/분류표.json", {cache: "no-store"}).then(r => r.json()).then(d => { E = d.영어; render(); });
+const branch = () => Object.keys(E).find(g => E[g][cell]) || "시험 대비";
+const books = () => Object.entries((E[branch()][cell] || {}).시리즈 || {}).filter(([n]) => !n.startsWith("_")).flatMap(([n, s]) => (s.권 || []).map(b => ({...b, 시리즈: n})));
+function render(){
+  $("#position").innerHTML = `<a href="books.html">교재</a><span>›</span><span>${esc(branch())}</span><span>›</span><b>${esc(cell)}</b>`;
+  $("#title").textContent = cell;
+  // 12/7 탭 제목은 사이트 이름 하나로 고정 (사용자 요청) — 예전: document.title = `교재 · ${칸}`
+  const visibleList = books();
+  if(picked && !visibleList.some(b => b.이름 === picked)) picked = null;
+  if(picked && visibleList.find(b => b.이름 === picked)?.제작 !== "제작 중") expanded = true;
+  const seriesList = Object.keys((E[branch()][cell] || {}).시리즈 || {}).filter(n => !n.startsWith("_"));
+  if(!seriesList.length){ $("#list").innerHTML = `<div class="empty">아직 시리즈가 없어요</div>`; rightPane(null); return; }
+  const row = (b, hero) => {
+    const upper = [b.라인 && b.라인 !== "미정" ? b.라인 : null, ...(b.꼬리표.학년 || [])].filter(Boolean).join(" · ");
+    return `<button class="row${hero ? " hero" : ""}${b.이름 === picked ? " on" : ""}" data-n="${esc(b.이름)}" aria-pressed="${b.이름 === picked}"><span>${cover(b)}<span><span class="name">${b.구분 === "신간" ? '<span class="tag">신간</span>' : ""}${esc(b.이름)}</span>${upper ? `<span class="below-text">${esc(upper)}</span>` : ""}</span></span>
+      <span class="end">${b.제작 === "제작 중" ? '<span class="badge progress">제작 중</span>' : '<span class="badge past">출간</span>'}</span></button>`;
   };
-  $("#목록").innerHTML = 시리즈들.map(s => {
-    const 이 = 보일.filter(b => b.시리즈 === s), 만 = 이.filter(b => b.제작 === "제작 중"), 기 = 이.filter(b => b.제작 !== "제작 중");
-    return `<div class="시리즈"><div class="시리즈머리"><div><h2 class="구역제목" style="margin:0">${esc(SERIES[s] || s)}</h2></div>
-        <button class="단추 작게 새권" data-새권>${자물쇠}새 권</button></div>
-      ${만.map(b => 줄(b, true)).join("")}
-      ${기.length ? `<button class="접힘" aria-expanded="${펼침}" data-접힘>기존 출간 교재 (${기.length})${아래살}</button><div class="기존" ${펼침 ? "" : "hidden"}>${기.map(b => 줄(b)).join("")}</div>` : ""}
-      ${이.length ? "" : '<div class="빈">교재가 없어요</div>'}</div>`;
+  $("#list").innerHTML = seriesList.map(s => {
+    const these = visibleList.filter(b => b.시리즈 === s), makingBooks = these.filter(b => b.제작 === "제작 중"), otherBooks = these.filter(b => b.제작 !== "제작 중");
+    return `<div class="series"><div class="series-head"><div><h2 class="section-title" style="margin:0">${esc(SERIES[s] || s)}</h2></div>
+        <button class="btn small new-book" data-new-book>${lockIcon}새 권</button></div>
+      ${makingBooks.map(b => row(b, true)).join("")}
+      ${otherBooks.length ? `<button class="folded" aria-expanded="${expanded}" data-folded>기존 출간 교재 (${otherBooks.length})${lowerMargin}</button><div class="existing" ${expanded ? "" : "hidden"}>${otherBooks.map(b => row(b)).join("")}</div>` : ""}
+      ${these.length ? "" : '<div class="empty">교재가 없어요</div>'}</div>`;
   }).join("");
-  $$("#목록 .줄").forEach(el => el.onclick = () => { 고른 = 고른 === el.dataset.n ? null : el.dataset.n; 그리기(); });   // 한 번 더 누르면 닫힘
-  $$("#목록 [data-접힘]").forEach(b => b.onclick = () => { 펼침 = !펼침; 그리기(); });
-  $$("#목록 [data-새권]").forEach(b => b.onclick = () => 알림("새 권은 권한(PM · 팀장)이 있는 사람만 만들어요 — 권한 기능은 나중 단계"));
-  오른쪽(보일.find(b => b.이름 === 고른));
+  $$("#list .row").forEach(el => el.onclick = () => { picked = picked === el.dataset.n ? null : el.dataset.n; render(); });   // 한 번 더 누르면 닫힘
+  $$("#list [data-folded]").forEach(b => b.onclick = () => { expanded = !expanded; render(); });
+  $$("#list [data-new-book]").forEach(b => b.onclick = () => toast("새 권은 권한(PM · 팀장)이 있는 사람만 만들어요 — 권한 기능은 나중 단계"));
+  rightPane(visibleList.find(b => b.이름 === picked));
 }
-function 오른쪽(b){                                                       // 발주서 칸 — 나중에 관리자가 입력하는 기능 자리, 지금은 분류표 값만
-  $("#두칸").classList.toggle("하나", !b);
-  if(window.함께보기) 함께보기(b && b.제작 === "제작 중" && b.권 ? b.권 : null);   // 책을 골라 들어가면 그 책을 같이 보는 사람
-  if(!b){ $("#오른판").innerHTML = ""; return; }
-  const S = b.사양 || {}, 만드는 = b.제작 === "제작 중";
-  $("#오른판").innerHTML = `<div class="카드 발주">
-      ${표지(b, "큰표지")}
-      <div class="딱지줄">${b.구분 === "신간" ? `<span class="딱지 신간">신간</span>` : '<span class="배지 지남">출간</span>'}</div>
-      <div class="시리즈이름">${esc(b.브랜드 || b.시리즈)}</div><div class="책이름">${esc(b.이름)}</div>
-      ${b.콘셉트 ? `<p class="콘셉트">${esc(b.콘셉트)}</p>` : ""}
-      <dl class="사양"><div><dt>타깃</dt><dd>${없음(b.타깃)}</dd></div><div><dt>판형</dt><dd>${없음(S.판형)}</dd></div><div><dt>제본</dt><dd>${없음(S.제본)}</dd></div><div><dt>도수</dt><dd>${없음(S.도수)}</dd></div><div><dt>분량</dt><dd>${없음(S.분량)}</dd></div>${만드는 && b.권 ? `<div><dt>교정</dt><dd class="교정알약들" data-교정="${esc(b.권)}">—</dd></div>` : ""}</dl>
+function rightPane(b){                                                       // 발주서 칸 — 나중에 관리자가 입력하는 기능 자리, 지금은 분류표 값만
+  $("#two-col").classList.toggle("single", !b);
+  // if(window.viewTogether) viewTogether(b && b.제작 === "제작 중" && b.권 ? b.권 : null);   // 12/8 교재 상세에서는 동시 접속 안 보임 (책 안 화면 — 조판 · 교정 · 교재 시스템에서만, 사용자 요청)
+  if(!b){ $("#right-panel").innerHTML = ""; return; }
+  const S = b.사양 || {}, making = b.제작 === "제작 중";
+  $("#right-panel").innerHTML = `<div class="card order">
+      ${cover(b, "large-cover")}
+      <div class="tag-row">${b.구분 === "신간" ? `<span class="tag new-release">신간</span>` : '<span class="badge past">출간</span>'}</div>
+      <div class="series-name">${esc(b.브랜드 || b.시리즈)}</div><div class="book-name">${esc(b.이름)}</div>
+      ${b.콘셉트 ? `<p class="concept">${esc(b.콘셉트)}</p>` : ""}
+      <dl class="spec"><div><dt>타깃</dt><dd>${none(b.타깃)}</dd></div><div><dt>판형</dt><dd>${none(S.판형)}</dd></div><div><dt>제본</dt><dd>${none(S.제본)}</dd></div><div><dt>도수</dt><dd>${none(S.도수)}</dd></div><div><dt>분량</dt><dd>${none(S.분량)}</dd></div>${making && b.권 ? `<div><dt>교정</dt><dd class="proof-pills" data-proof="${esc(b.권)}">—</dd></div>` : ""}</dl>
     </div>
-    ${만드는 && b.권 ? `<div class="바로들" style="display:flex;flex-direction:column;gap:8px"><a class="단추 빨강 크게" href="book-editor.html?권=${encodeURIComponent(b.권)}">조판 열기${화살}</a>${(window.내정보 || {}).디자인가능 ? `<a class="단추 크게 잠김" href="design-system.html?권=${encodeURIComponent(b.권)}" title="관리자 · 디자이너만 바꿀 수 있어요">교재 시스템<svg class="ic" viewBox="0 0 20 20"><rect x="4.5" y="9" width="11" height="8" rx="1.5"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg></a>` : `<button class="단추 크게 잠김" disabled title="관리자 · 디자이너만 열 수 있어요">교재 시스템<svg class="ic" viewBox="0 0 20 20"><rect x="4.5" y="9" width="11" height="8" rx="1.5"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg></button>`}</div>` : ""}`;   // 책 안으로 — 분류표 권 id (책조립틀)
-  const 칸 = document.querySelector("[data-교정]");                         // 교정 줄 (교정 협업 11/25) — 지금 회차 단계: 확정 = 테두리 알약 · 진행 중 = 빨간 알약
-  if(칸) fetch("/api/협업", {method: "POST", body: JSON.stringify({일: "읽기", 권: 칸.dataset.교정, 회: "01", 누가: (window.내정보 || {}).이름})}).then(r => r.json()).then(j => {
+    ${making && b.권 ? `<div class="shortcuts" style="display:flex;flex-direction:column;gap:8px"><a class="btn red large" href="book-editor.html?book=${encodeURIComponent(b.권)}">조판 열기${arrow}</a>${(window.currentUser || {}).디자인가능 ? `<a class="btn large locked" href="design-system.html?book=${encodeURIComponent(b.권)}" title="관리자 · 디자이너만 바꿀 수 있어요">교재 시스템<svg class="ic" viewBox="0 0 20 20"><rect x="4.5" y="9" width="11" height="8" rx="1.5"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg></a>` : `<button class="btn large locked" disabled title="관리자 · 디자이너만 열 수 있어요">교재 시스템<svg class="ic" viewBox="0 0 20 20"><rect x="4.5" y="9" width="11" height="8" rx="1.5"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg></button>`}</div>` : ""}`;   // 책 안으로 — 분류표 권 id (책조립틀)
+  const cell = document.querySelector("[data-proof]");                         // 교정 줄 (교정 협업 11/25) — 지금 회차 단계: 확정 = 테두리 알약 · 진행 중 = 빨간 알약
+  if(cell) fetch("/api/collab", {method: "POST", body: JSON.stringify({일: "읽기", 권: cell.dataset.proof, 회: "01", 누가: (window.currentUser || {}).이름})}).then(r => r.json()).then(j => {
     if(!j.단계) return;
-    const 지금 = j.단계.find(x => x.상태 === "진행 중");                    // 지금 단계만 빨간 글씨 (확정된 교는 안 보임 — 11/25 명진: 알약이 단추 같아 보임)
-    칸.innerHTML = `<span class="교정글">${지금 ? (지금.이름 === "최종" ? "3교 확정 · 최종 확인 중" : `${esc(지금.이름)} 진행 중`) : "최종 확정"}</span>`;
+    const current = j.단계.find(x => x.상태 === "진행 중");                    // 지금 단계만 빨간 글씨 (확정된 교는 안 보임 — 11/25 명진: 알약이 단추 같아 보임)
+    cell.innerHTML = `<span class="proof-text">${current ? (current.이름 === "최종" ? "3교 확정 · 최종 확인 중" : `${esc(current.이름)} 진행 중`) : "최종 확정"}</span>`;
   }).catch(() => {});
 }
 </script>

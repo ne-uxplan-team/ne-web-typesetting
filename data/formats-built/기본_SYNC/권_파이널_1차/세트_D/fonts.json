@@ -1,8 +1,8 @@
 {
  "영문 본문 보통": {
   "엠위": 0.83,
-  "캡높이": 0.655,
-  "_": "Tinos-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "캡높이": 0.625,
+  "_": "SS4fit-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
     "파일": "NanumMyeongjo.ttf",
@@ -14,14 +14,18 @@
    },
    {
     "파일": "Tinos-Regular.ttf",
-    "u": "U+2196-21A7, U+21A9-21FF, U+25A2-25A9, U+25AD-25B1, U+25B3-25B9, U+25BB, U+25BD-25C3, U+25C5-25C9, U+25CD-25CE, U+25D0-25D7, U+25DA-25E5, U+25E7-25FF"
+    "u": "U+2194-2195, U+219A-21FF, U+25A1-25B1, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C7-25C8, U+25CB-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
  "영문 본문 가늘게": {
   "엠위": 0.83,
-  "캡높이": 0.655,
-  "_": "Tinos-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "캡높이": 0.625,
+  "_": "SS4fit-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
     "파일": "NanumMyeongjo.ttf",
@@ -33,14 +37,18 @@
    },
    {
     "파일": "Tinos-Regular.ttf",
-    "u": "U+2196-21A7, U+21A9-21FF, U+25A2-25A9, U+25AD-25B1, U+25B3-25B9, U+25BB, U+25BD-25C3, U+25C5-25C9, U+25CD-25CE, U+25D0-25D7, U+25DA-25E5, U+25E7-25FF"
+    "u": "U+2194-2195, U+219A-21FF, U+25A1-25B1, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C7-25C8, U+25CB-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
  "영문 본문 굵게": {
   "엠위": 0.83,
-  "캡높이": 0.655,
-  "_": "Tinos-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "캡높이": 0.625,
+  "_": "SS4fit-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
     "파일": "NanumMyeongjo.ttf",
@@ -52,14 +60,18 @@
    },
    {
     "파일": "Tinos-Regular.ttf",
-    "u": "U+2196-21A7, U+21A9-21FF, U+25A2-25A9, U+25AD-25B1, U+25B3-25B9, U+25BB, U+25BD-25C3, U+25C5-25C9, U+25CD-25CE, U+25D0-25D7, U+25DA-25E5, U+25E7-25FF"
+    "u": "U+2194-2195, U+219A-21FF, U+25A1-25B1, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C7-25C8, U+25CB-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
  "영문 본문 기울임": {
   "엠위": 0.83,
-  "캡높이": 0.657,
-  "_": "STIXTwoText-Italic.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "캡높이": 0.625,
+  "_": "SS4fit-Italic.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
     "파일": "NanumMyeongjo.ttf",
@@ -71,14 +83,18 @@
    },
    {
     "파일": "Tinos-Regular.ttf",
-    "u": "U+2190-21FF, U+2219, U+25A0-25CB, U+25CD-25FF"
+    "u": "U+2194-2195, U+219A-21FF, U+25A1-25B1, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C7-25C8, U+25CB-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
  "영문 본문 굵은기울임": {
   "엠위": 0.83,
-  "캡높이": 0.655,
-  "_": "Tinos-BoldItalic.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "캡높이": 0.625,
+  "_": "SS4fit-BoldItalic.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
     "파일": "NanumMyeongjo.ttf",
@@ -90,7 +106,11 @@
    },
    {
     "파일": "Tinos-Regular.ttf",
-    "u": "U+2196-21A7, U+21A9-21FF, U+25A2-25A9, U+25AD-25B1, U+25B3-25B9, U+25BB, U+25BD-25C3, U+25C5-25C9, U+25CD-25CE, U+25D0-25D7, U+25DA-25E5, U+25E7-25FF"
+    "u": "U+2194-2195, U+219A-21FF, U+25A1-25B1, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C7-25C8, U+25CB-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -100,7 +120,7 @@
   "_": "NotoSerifKR-Regular.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -115,7 +135,7 @@
   "_": "NotoSerifKR-Light.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -130,7 +150,7 @@
   "_": "NotoSerifKR-Bold.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -145,7 +165,7 @@
   "_": "NotoSerifKR-Regular.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -160,7 +180,7 @@
   "_": "NotoSerifKR-Regular.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -250,7 +270,7 @@
   "_": "NanumMyeongjo.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-80, U+83, U+85-9F, U+A2-A3, U+A5-A6, U+AC, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+100-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2017, U+201A, U+201E, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    }
   ]
@@ -261,7 +281,7 @@
   "_": "NanumMyeongjo.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-80, U+83, U+85-9F, U+A2-A3, U+A5-A6, U+AC, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+100-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2017, U+201A, U+201E, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    }
   ]
@@ -272,7 +292,7 @@
   "_": "NanumMyeongjo.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-80, U+83, U+85-9F, U+A2-A3, U+A5-A6, U+AC, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+100-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2017, U+201A, U+201E, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    }
   ]
@@ -283,7 +303,7 @@
   "_": "NanumMyeongjo.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-80, U+83, U+85-9F, U+A2-A3, U+A5-A6, U+AC, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+100-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2017, U+201A, U+201E, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    }
   ]
@@ -294,7 +314,7 @@
   "_": "NanumMyeongjo.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-80, U+83, U+85-9F, U+A2-A3, U+A5-A6, U+AC, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+100-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2017, U+201A, U+201E, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    }
   ]
@@ -459,6 +479,31 @@
    }
   ]
  },
+ "_영문 본문_1안 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.655,
+  "_": "Tinos-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "_영문 본문_1안 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.655,
+  "_": "Tinos-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "_영문 본문_1안 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.655,
+  "_": "Tinos-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "_영문 본문_1안 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.657,
+  "_": "STIXTwoText-Italic.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "_영문 본문_1안 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.655,
+  "_": "Tinos-BoldItalic.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
  "Noto Serif KR (영문 본문) 보통": {
   "엠위": 0.88,
   "캡높이": 0.729,
@@ -471,6 +516,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21B7, U+21BA-21C3, U+21C7-21CA, U+21CD-21CF, U+21D1, U+21D3, U+21D5-21E5, U+21EA-21F4, U+21F6-21FF, U+2219, U+25AC-25B0, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C8, U+25CD, U+25D4-25E1, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -486,6 +535,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21B7, U+21BA-21C3, U+21C7-21CA, U+21CD-21CF, U+21D1, U+21D3, U+21D5-21E5, U+21EA-21F4, U+21F6-21FF, U+2219, U+25AC-25B0, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C8, U+25CD, U+25D4-25E1, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -501,6 +554,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21B7, U+21BA-21C3, U+21C7-21CA, U+21CD-21CF, U+21D1, U+21D3, U+21D5-21E5, U+21EA-21F4, U+21F6-21FF, U+2219, U+25AC-25B0, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C8, U+25CD, U+25D4-25E1, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -516,6 +573,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21B7, U+21BA-21C3, U+21C7-21CA, U+21CD-21CF, U+21D1, U+21D3, U+21D5-21E5, U+21EA-21F4, U+21F6-21FF, U+2219, U+25AC-25B0, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C8, U+25CD, U+25D4-25E1, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -531,6 +592,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21B7, U+21BA-21C3, U+21C7-21CA, U+21CD-21CF, U+21D1, U+21D3, U+21D5-21E5, U+21EA-21F4, U+21F6-21FF, U+2219, U+25AC-25B0, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C8, U+25CD, U+25D4-25E1, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -540,7 +605,7 @@
   "_": "NotoSerifKR-Regular.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -555,7 +620,7 @@
   "_": "NotoSerifKR-Light.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -570,7 +635,7 @@
   "_": "NotoSerifKR-Bold.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -585,7 +650,7 @@
   "_": "NotoSerifKR-Regular.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -600,7 +665,7 @@
   "_": "NotoSerifKR-Regular.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -690,7 +755,7 @@
   "_": "NotoSerifKR-Regular.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    }
   ]
@@ -701,7 +766,7 @@
   "_": "NotoSerifKR-Light.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    }
   ]
@@ -712,7 +777,7 @@
   "_": "NotoSerifKR-Bold.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    }
   ]
@@ -723,7 +788,7 @@
   "_": "NotoSerifKR-Regular.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    }
   ]
@@ -734,7 +799,7 @@
   "_": "NotoSerifKR-Regular.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    }
   ]
@@ -899,6 +964,31 @@
    }
   ]
  },
+ "Noto Serif KR (_영문 본문_1안) 보통": {
+  "엠위": 0.88,
+  "캡높이": 0.729,
+  "_": "NotoSerifKR-Regular.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)"
+ },
+ "Noto Serif KR (_영문 본문_1안) 가늘게": {
+  "엠위": 0.88,
+  "캡높이": 0.729,
+  "_": "NotoSerifKR-Light.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)"
+ },
+ "Noto Serif KR (_영문 본문_1안) 굵게": {
+  "엠위": 0.88,
+  "캡높이": 0.729,
+  "_": "NotoSerifKR-Bold.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)"
+ },
+ "Noto Serif KR (_영문 본문_1안) 기울임": {
+  "엠위": 0.88,
+  "캡높이": 0.729,
+  "_": "NotoSerifKR-Regular.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)"
+ },
+ "Noto Serif KR (_영문 본문_1안) 굵은기울임": {
+  "엠위": 0.88,
+  "캡높이": 0.729,
+  "_": "NotoSerifKR-Regular.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)"
+ },
  "나눔명조 (영문 본문) 보통": {
   "엠위": 0.83,
   "캡높이": 0.737,
@@ -915,6 +1005,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21AF, U+21B5-21BB, U+21BD-21BF, U+21C1-21C3, U+21C6-21CC, U+21CE, U+21D5-21DF, U+21E4-21E5, U+21EA-21FF, U+2219, U+25A2, U+25AA-25B0, U+25B4, U+25B8, U+25BA-25BB, U+25BE, U+25C2, U+25C4-25C5, U+25CD, U+25D2-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -934,6 +1028,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21AF, U+21B5-21BB, U+21BD-21BF, U+21C1-21C3, U+21C6-21CC, U+21CE, U+21D5-21DF, U+21E4-21E5, U+21EA-21FF, U+2219, U+25A2, U+25AA-25B0, U+25B4, U+25B8, U+25BA-25BB, U+25BE, U+25C2, U+25C4-25C5, U+25CD, U+25D2-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -953,6 +1051,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21AF, U+21B5-21BB, U+21BD-21BF, U+21C1-21C3, U+21C6-21CC, U+21CE, U+21D5-21DF, U+21E4-21E5, U+21EA-21FF, U+2219, U+25A2, U+25AA-25B0, U+25B4, U+25B8, U+25BA-25BB, U+25BE, U+25C2, U+25C4-25C5, U+25CD, U+25D2-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -972,6 +1074,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21AF, U+21B5-21BB, U+21BD-21BF, U+21C1-21C3, U+21C6-21CC, U+21CE, U+21D5-21DF, U+21E4-21E5, U+21EA-21FF, U+2219, U+25A2, U+25AA-25B0, U+25B4, U+25B8, U+25BA-25BB, U+25BE, U+25C2, U+25C4-25C5, U+25CD, U+25D2-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -991,6 +1097,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21AF, U+21B5-21BB, U+21BD-21BF, U+21C1-21C3, U+21C6-21CC, U+21CE, U+21D5-21DF, U+21E4-21E5, U+21EA-21FF, U+2219, U+25A2, U+25AA-25B0, U+25B4, U+25B8, U+25BA-25BB, U+25BE, U+25C2, U+25C4-25C5, U+25CD, U+25D2-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -1000,7 +1110,7 @@
   "_": "NanumMyeongjo.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-80, U+83, U+85-9F, U+A2-A3, U+A5-A6, U+AC, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+100-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2017, U+201A, U+201E, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    },
    {
@@ -1019,7 +1129,7 @@
   "_": "NanumMyeongjo.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-80, U+83, U+85-9F, U+A2-A3, U+A5-A6, U+AC, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+100-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2017, U+201A, U+201E, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    },
    {
@@ -1038,7 +1148,7 @@
   "_": "NanumMyeongjoExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-80, U+83, U+85-9F, U+A2-A3, U+A5-A6, U+AC, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+100-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2017, U+201A, U+201E, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    },
    {
@@ -1057,7 +1167,7 @@
   "_": "NanumMyeongjo.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-80, U+83, U+85-9F, U+A2-A3, U+A5-A6, U+AC, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+100-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2017, U+201A, U+201E, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    },
    {
@@ -1076,7 +1186,7 @@
   "_": "NanumMyeongjo.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-80, U+83, U+85-9F, U+A2-A3, U+A5-A6, U+AC, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+100-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2017, U+201A, U+201E, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    },
    {
@@ -1190,7 +1300,7 @@
   "_": "NanumMyeongjo.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-80, U+83, U+85-9F, U+A2-A3, U+A5-A6, U+AC, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+100-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2017, U+201A, U+201E, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    }
   ]
@@ -1201,7 +1311,7 @@
   "_": "NanumMyeongjo.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-80, U+83, U+85-9F, U+A2-A3, U+A5-A6, U+AC, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+100-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2017, U+201A, U+201E, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    }
   ]
@@ -1212,7 +1322,7 @@
   "_": "NanumMyeongjoExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-80, U+83, U+85-9F, U+A2-A3, U+A5-A6, U+AC, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+100-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2017, U+201A, U+201E, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    }
   ]
@@ -1223,7 +1333,7 @@
   "_": "NanumMyeongjo.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-80, U+83, U+85-9F, U+A2-A3, U+A5-A6, U+AC, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+100-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2017, U+201A, U+201E, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    }
   ]
@@ -1234,7 +1344,7 @@
   "_": "NanumMyeongjo.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-80, U+83, U+85-9F, U+A2-A3, U+A5-A6, U+AC, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+100-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2017, U+201A, U+201E, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    }
   ]
@@ -1399,6 +1509,31 @@
    }
   ]
  },
+ "나눔명조 (_영문 본문_1안) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.737,
+  "_": "NanumMyeongjo.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "나눔명조 (_영문 본문_1안) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.737,
+  "_": "NanumMyeongjo.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "나눔명조 (_영문 본문_1안) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.74,
+  "_": "NanumMyeongjoExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "나눔명조 (_영문 본문_1안) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.737,
+  "_": "NanumMyeongjo.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "나눔명조 (_영문 본문_1안) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.737,
+  "_": "NanumMyeongjo.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
  "나눔고딕 (영문 본문) 보통": {
   "엠위": 0.83,
   "캡높이": 0.743,
@@ -1415,6 +1550,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21AF, U+21B5-21BB, U+21BD-21BF, U+21C1-21C3, U+21C6-21CC, U+21CE, U+21D5-21DF, U+21E4-21E5, U+21EA-21FF, U+2219, U+25A2, U+25AA-25B0, U+25B4, U+25B8, U+25BA-25BB, U+25BE, U+25C2, U+25C4-25C5, U+25CD, U+25D2-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -1434,6 +1573,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21AF, U+21B5-21BB, U+21BD-21BF, U+21C1-21C3, U+21C6-21CC, U+21CE, U+21D5-21DF, U+21E4-21E5, U+21EA-21FF, U+2219, U+25A2, U+25AA-25B0, U+25B4, U+25B8, U+25BA-25BB, U+25BE, U+25C2, U+25C4-25C5, U+25CD, U+25D2-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -1453,6 +1596,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21AF, U+21B5-21BB, U+21BD-21BF, U+21C1-21C3, U+21C6-21CC, U+21CE, U+21D5-21DF, U+21E4-21E5, U+21EA-21FF, U+2219, U+25A2, U+25AA-25B0, U+25B4, U+25B8, U+25BA-25BB, U+25BE, U+25C2, U+25C4-25C5, U+25CD, U+25D2-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -1472,6 +1619,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21AF, U+21B5-21BB, U+21BD-21BF, U+21C1-21C3, U+21C6-21CC, U+21CE, U+21D5-21DF, U+21E4-21E5, U+21EA-21FF, U+2219, U+25A2, U+25AA-25B0, U+25B4, U+25B8, U+25BA-25BB, U+25BE, U+25C2, U+25C4-25C5, U+25CD, U+25D2-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -1491,6 +1642,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21AF, U+21B5-21BB, U+21BD-21BF, U+21C1-21C3, U+21C6-21CC, U+21CE, U+21D5-21DF, U+21E4-21E5, U+21EA-21FF, U+2219, U+25A2, U+25AA-25B0, U+25B4, U+25B8, U+25BA-25BB, U+25BE, U+25C2, U+25C4-25C5, U+25CD, U+25D2-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -1500,7 +1655,7 @@
   "_": "NanumGothic-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-A0, U+A8, U+AF, U+B4, U+B8, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-131, U+134-137, U+139-13E, U+143-149, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    },
    {
@@ -1519,7 +1674,7 @@
   "_": "NanumGothic-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-A0, U+A8, U+AF, U+B4, U+B8, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-131, U+134-137, U+139-13E, U+143-149, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    },
    {
@@ -1538,7 +1693,7 @@
   "_": "NanumGothic-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-A0, U+A8, U+AF, U+B4, U+B8, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-131, U+134-137, U+139-13E, U+143-149, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    },
    {
@@ -1557,7 +1712,7 @@
   "_": "NanumGothic-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-A0, U+A8, U+AF, U+B4, U+B8, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-131, U+134-137, U+139-13E, U+143-149, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    },
    {
@@ -1576,7 +1731,7 @@
   "_": "NanumGothic-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-A0, U+A8, U+AF, U+B4, U+B8, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-131, U+134-137, U+139-13E, U+143-149, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    },
    {
@@ -1690,7 +1845,7 @@
   "_": "NanumGothic-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-A0, U+A8, U+AF, U+B4, U+B8, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-131, U+134-137, U+139-13E, U+143-149, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    }
   ]
@@ -1701,7 +1856,7 @@
   "_": "NanumGothic-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-A0, U+A8, U+AF, U+B4, U+B8, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-131, U+134-137, U+139-13E, U+143-149, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    }
   ]
@@ -1712,7 +1867,7 @@
   "_": "NanumGothic-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-A0, U+A8, U+AF, U+B4, U+B8, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-131, U+134-137, U+139-13E, U+143-149, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    }
   ]
@@ -1723,7 +1878,7 @@
   "_": "NanumGothic-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-A0, U+A8, U+AF, U+B4, U+B8, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-131, U+134-137, U+139-13E, U+143-149, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    }
   ]
@@ -1734,7 +1889,7 @@
   "_": "NanumGothic-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-A0, U+A8, U+AF, U+B4, U+B8, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-131, U+134-137, U+139-13E, U+143-149, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    }
   ]
@@ -1899,6 +2054,31 @@
    }
   ]
  },
+ "나눔고딕 (_영문 본문_1안) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.743,
+  "_": "NanumGothic-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "나눔고딕 (_영문 본문_1안) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.743,
+  "_": "NanumGothic-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "나눔고딕 (_영문 본문_1안) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.755,
+  "_": "NanumGothic-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "나눔고딕 (_영문 본문_1안) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.743,
+  "_": "NanumGothic-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "나눔고딕 (_영문 본문_1안) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.743,
+  "_": "NanumGothic-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
  "나눔고딕 ExtraBold (영문 본문) 보통": {
   "엠위": 0.83,
   "캡높이": 0.771,
@@ -1915,6 +2095,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21AF, U+21B5-21BB, U+21BD-21BF, U+21C1-21C3, U+21C6-21CC, U+21CE, U+21D5-21DF, U+21E4-21E5, U+21EA-21FF, U+2219, U+25A2, U+25AA-25B0, U+25B4, U+25B8, U+25BA-25BB, U+25BE, U+25C2, U+25C4-25C5, U+25CD, U+25D2-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -1934,6 +2118,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21AF, U+21B5-21BB, U+21BD-21BF, U+21C1-21C3, U+21C6-21CC, U+21CE, U+21D5-21DF, U+21E4-21E5, U+21EA-21FF, U+2219, U+25A2, U+25AA-25B0, U+25B4, U+25B8, U+25BA-25BB, U+25BE, U+25C2, U+25C4-25C5, U+25CD, U+25D2-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -1953,6 +2141,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21AF, U+21B5-21BB, U+21BD-21BF, U+21C1-21C3, U+21C6-21CC, U+21CE, U+21D5-21DF, U+21E4-21E5, U+21EA-21FF, U+2219, U+25A2, U+25AA-25B0, U+25B4, U+25B8, U+25BA-25BB, U+25BE, U+25C2, U+25C4-25C5, U+25CD, U+25D2-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -1972,6 +2164,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21AF, U+21B5-21BB, U+21BD-21BF, U+21C1-21C3, U+21C6-21CC, U+21CE, U+21D5-21DF, U+21E4-21E5, U+21EA-21FF, U+2219, U+25A2, U+25AA-25B0, U+25B4, U+25B8, U+25BA-25BB, U+25BE, U+25C2, U+25C4-25C5, U+25CD, U+25D2-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -1991,6 +2187,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21AF, U+21B5-21BB, U+21BD-21BF, U+21C1-21C3, U+21C6-21CC, U+21CE, U+21D5-21DF, U+21E4-21E5, U+21EA-21FF, U+2219, U+25A2, U+25AA-25B0, U+25B4, U+25B8, U+25BA-25BB, U+25BE, U+25C2, U+25C4-25C5, U+25CD, U+25D2-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -2000,7 +2200,7 @@
   "_": "NanumGothic-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-A0, U+A8, U+AF, U+B4, U+B8, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-131, U+134-137, U+139-13E, U+143-149, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    },
    {
@@ -2019,7 +2219,7 @@
   "_": "NanumGothic-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-A0, U+A8, U+AF, U+B4, U+B8, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-131, U+134-137, U+139-13E, U+143-149, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    },
    {
@@ -2038,7 +2238,7 @@
   "_": "NanumGothic-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-A0, U+A8, U+AF, U+B4, U+B8, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-131, U+134-137, U+139-13E, U+143-149, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    },
    {
@@ -2057,7 +2257,7 @@
   "_": "NanumGothic-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-A0, U+A8, U+AF, U+B4, U+B8, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-131, U+134-137, U+139-13E, U+143-149, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    },
    {
@@ -2076,7 +2276,7 @@
   "_": "NanumGothic-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-A0, U+A8, U+AF, U+B4, U+B8, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-131, U+134-137, U+139-13E, U+143-149, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    },
    {
@@ -2190,7 +2390,7 @@
   "_": "NanumGothic-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-A0, U+A8, U+AF, U+B4, U+B8, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-131, U+134-137, U+139-13E, U+143-149, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    }
   ]
@@ -2201,7 +2401,7 @@
   "_": "NanumGothic-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-A0, U+A8, U+AF, U+B4, U+B8, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-131, U+134-137, U+139-13E, U+143-149, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    }
   ]
@@ -2212,7 +2412,7 @@
   "_": "NanumGothic-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-A0, U+A8, U+AF, U+B4, U+B8, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-131, U+134-137, U+139-13E, U+143-149, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    }
   ]
@@ -2223,7 +2423,7 @@
   "_": "NanumGothic-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-A0, U+A8, U+AF, U+B4, U+B8, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-131, U+134-137, U+139-13E, U+143-149, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    }
   ]
@@ -2234,7 +2434,7 @@
   "_": "NanumGothic-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-A0, U+A8, U+AF, U+B4, U+B8, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-131, U+134-137, U+139-13E, U+143-149, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+2023-2024, U+2027-202F, U+2031, U+2037-2038, U+203D-2041, U+2043-205E, U+2212"
    }
   ]
@@ -2399,6 +2599,31 @@
    }
   ]
  },
+ "나눔고딕 ExtraBold (_영문 본문_1안) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.771,
+  "_": "NanumGothic-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "나눔고딕 ExtraBold (_영문 본문_1안) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.771,
+  "_": "NanumGothic-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "나눔고딕 ExtraBold (_영문 본문_1안) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.771,
+  "_": "NanumGothic-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "나눔고딕 ExtraBold (_영문 본문_1안) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.771,
+  "_": "NanumGothic-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "나눔고딕 ExtraBold (_영문 본문_1안) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.771,
+  "_": "NanumGothic-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
  "Gothic A1 Bold (영문 본문) 보통": {
   "엠위": 0.83,
   "캡높이": 0.772,
@@ -2415,6 +2640,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -2434,6 +2663,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -2453,6 +2686,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -2472,6 +2709,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -2491,6 +2732,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -2500,7 +2745,7 @@
   "_": "GothicA1-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    },
    {
@@ -2519,7 +2764,7 @@
   "_": "GothicA1-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    },
    {
@@ -2538,7 +2783,7 @@
   "_": "GothicA1-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    },
    {
@@ -2557,7 +2802,7 @@
   "_": "GothicA1-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    },
    {
@@ -2576,7 +2821,7 @@
   "_": "GothicA1-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    },
    {
@@ -2690,7 +2935,7 @@
   "_": "GothicA1-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    }
   ]
@@ -2701,7 +2946,7 @@
   "_": "GothicA1-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    }
   ]
@@ -2712,7 +2957,7 @@
   "_": "GothicA1-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    }
   ]
@@ -2723,7 +2968,7 @@
   "_": "GothicA1-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    }
   ]
@@ -2734,7 +2979,7 @@
   "_": "GothicA1-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    }
   ]
@@ -2899,6 +3144,576 @@
    }
   ]
  },
+ "Gothic A1 Bold (_영문 본문_1안) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 Bold (_영문 본문_1안) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 Bold (_영문 본문_1안) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 Bold (_영문 본문_1안) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 Bold (_영문 본문_1안) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (영문 본문) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "NanumMyeongjo.ttf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "NotoSerifKR-Regular.ttf",
+    "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (영문 본문) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "NanumMyeongjo.ttf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "NotoSerifKR-Light.ttf",
+    "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (영문 본문) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "NanumMyeongjo.ttf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "NotoSerifKR-Bold.ttf",
+    "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (영문 본문) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "NanumMyeongjo.ttf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "NotoSerifKR-Regular.ttf",
+    "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (영문 본문) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "NanumMyeongjo.ttf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "NotoSerifKR-Regular.ttf",
+    "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (한글 명조) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "SS4fit-Regular.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   },
+   {
+    "파일": "NanumMyeongjo.ttf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (한글 명조) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "SS4fit-Regular.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   },
+   {
+    "파일": "NanumMyeongjo.ttf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (한글 명조) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "SS4fit-Bold.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   },
+   {
+    "파일": "NanumMyeongjo.ttf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (한글 명조) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "SS4fit-Italic.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   },
+   {
+    "파일": "NanumMyeongjo.ttf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (한글 명조) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "SS4fit-BoldItalic.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   },
+   {
+    "파일": "NanumMyeongjo.ttf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (한글 고딕) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Roboto-Regular.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   },
+   {
+    "파일": "NanumMyeongjo.ttf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (한글 고딕) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Roboto-Light.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   },
+   {
+    "파일": "NanumMyeongjo.ttf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (한글 고딕) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Roboto-Bold.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   },
+   {
+    "파일": "NanumMyeongjo.ttf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (한글 고딕) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Roboto-Italic.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   },
+   {
+    "파일": "NanumMyeongjo.ttf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (한글 고딕) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Roboto-BoldItalic.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   },
+   {
+    "파일": "NanumMyeongjo.ttf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (원문자) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "SS4fit-Regular.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (원문자) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "SS4fit-Regular.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (원문자) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "SS4fit-Bold.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (원문자) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "SS4fit-Italic.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (원문자) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "SS4fit-BoldItalic.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (기호) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (기호) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (기호) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (기호) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (기호) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (번호) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (번호) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (번호) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (번호) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (번호) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (제목) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Roboto-Regular.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (제목) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Roboto-Light.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (제목) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Roboto-Bold.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (제목) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Roboto-Italic.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (제목) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Roboto-BoldItalic.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (영문 고딕) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "NotoSansKR-Medium.ttf",
+    "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (영문 고딕) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "NotoSansKR-Light.ttf",
+    "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (영문 고딕) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "NotoSansKR-Bold.ttf",
+    "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (영문 고딕) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "NotoSansKR-Light.ttf",
+    "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (영문 고딕) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "NotoSansKR-Bold.ttf",
+    "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (_영문 본문_1안) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (_영문 본문_1안) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (_영문 본문_1안) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (_영문 본문_1안) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (_영문 본문_1안) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
  "Noto Sans KR 트루타입 (영문 본문) 보통": {
   "엠위": 0.88,
   "캡높이": 0.733,
@@ -2911,6 +3726,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21B7, U+21BA-21C3, U+21C7-21CA, U+21CD-21CF, U+21D1, U+21D3, U+21D5-21E5, U+21EA-21F4, U+21F6-21FF, U+2219, U+25AC-25B0, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C8, U+25CD, U+25D4-25E1, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -2926,6 +3745,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21B7, U+21BA-21C3, U+21C7-21CA, U+21CD-21CF, U+21D1, U+21D3, U+21D5-21E5, U+21EA-21F4, U+21F6-21FF, U+2219, U+25AC-25B0, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C8, U+25CD, U+25D4-25E1, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -2941,6 +3764,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21B7, U+21BA-21C3, U+21C7-21CA, U+21CD-21CF, U+21D1, U+21D3, U+21D5-21E5, U+21EA-21F4, U+21F6-21FF, U+2219, U+25AC-25B0, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C8, U+25CD, U+25D4-25E1, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -2956,6 +3783,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21B7, U+21BA-21C3, U+21C7-21CA, U+21CD-21CF, U+21D1, U+21D3, U+21D5-21E5, U+21EA-21F4, U+21F6-21FF, U+2219, U+25AC-25B0, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C8, U+25CD, U+25D4-25E1, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -2971,6 +3802,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21B7, U+21BA-21C3, U+21C7-21CA, U+21CD-21CF, U+21D1, U+21D3, U+21D5-21E5, U+21EA-21F4, U+21F6-21FF, U+2219, U+25AC-25B0, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C8, U+25CD, U+25D4-25E1, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -2980,7 +3815,7 @@
   "_": "NotoSansKR-Regular.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -2995,7 +3830,7 @@
   "_": "NotoSansKR-Regular.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -3010,7 +3845,7 @@
   "_": "NotoSansKR-Bold.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -3025,7 +3860,7 @@
   "_": "NotoSansKR-Regular.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -3040,7 +3875,7 @@
   "_": "NotoSansKR-Regular.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -3130,7 +3965,7 @@
   "_": "NotoSansKR-Regular.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    }
   ]
@@ -3141,7 +3976,7 @@
   "_": "NotoSansKR-Regular.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    }
   ]
@@ -3152,7 +3987,7 @@
   "_": "NotoSansKR-Bold.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    }
   ]
@@ -3163,7 +3998,7 @@
   "_": "NotoSansKR-Regular.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    }
   ]
@@ -3174,7 +4009,7 @@
   "_": "NotoSansKR-Regular.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    }
   ]
@@ -3339,6 +4174,31 @@
    }
   ]
  },
+ "Noto Sans KR 트루타입 (_영문 본문_1안) 보통": {
+  "엠위": 0.88,
+  "캡높이": 0.733,
+  "_": "NotoSansKR-Regular.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)"
+ },
+ "Noto Sans KR 트루타입 (_영문 본문_1안) 가늘게": {
+  "엠위": 0.88,
+  "캡높이": 0.733,
+  "_": "NotoSansKR-Regular.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)"
+ },
+ "Noto Sans KR 트루타입 (_영문 본문_1안) 굵게": {
+  "엠위": 0.88,
+  "캡높이": 0.733,
+  "_": "NotoSansKR-Bold.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)"
+ },
+ "Noto Sans KR 트루타입 (_영문 본문_1안) 기울임": {
+  "엠위": 0.88,
+  "캡높이": 0.733,
+  "_": "NotoSansKR-Regular.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)"
+ },
+ "Noto Sans KR 트루타입 (_영문 본문_1안) 굵은기울임": {
+  "엠위": 0.88,
+  "캡높이": 0.733,
+  "_": "NotoSansKR-Regular.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)"
+ },
  "Gothic A1 (영문 본문) 보통": {
   "엠위": 0.83,
   "캡높이": 0.731,
@@ -3355,6 +4215,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -3374,6 +4238,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -3393,6 +4261,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -3412,6 +4284,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -3431,6 +4307,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -3440,7 +4320,7 @@
   "_": "GothicA1-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    },
    {
@@ -3459,7 +4339,7 @@
   "_": "GothicA1-Light.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    },
    {
@@ -3478,7 +4358,7 @@
   "_": "GothicA1-SemiBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    },
    {
@@ -3497,7 +4377,7 @@
   "_": "GothicA1-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    },
    {
@@ -3516,7 +4396,7 @@
   "_": "GothicA1-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    },
    {
@@ -3630,7 +4510,7 @@
   "_": "GothicA1-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    }
   ]
@@ -3641,7 +4521,7 @@
   "_": "GothicA1-Light.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    }
   ]
@@ -3652,7 +4532,7 @@
   "_": "GothicA1-SemiBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    }
   ]
@@ -3663,7 +4543,7 @@
   "_": "GothicA1-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    }
   ]
@@ -3674,7 +4554,7 @@
   "_": "GothicA1-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    }
   ]
@@ -3839,6 +4719,31 @@
    }
   ]
  },
+ "Gothic A1 (_영문 본문_1안) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.731,
+  "_": "GothicA1-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 (_영문 본문_1안) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.718,
+  "_": "GothicA1-Light.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 (_영문 본문_1안) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.759,
+  "_": "GothicA1-SemiBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 (_영문 본문_1안) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.731,
+  "_": "GothicA1-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 (_영문 본문_1안) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.731,
+  "_": "GothicA1-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
  "Inter (영문 본문) 보통": {
   "엠위": 0.83,
   "캡높이": 0.728,
@@ -3855,6 +4760,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21A8, U+21AB-21AF, U+21B2, U+21B6-21B9, U+21BC-21CF, U+21D1, U+21D3, U+21D5-21DD, U+21E0-21E3, U+21E6, U+21E8-21E9, U+21EB-21FF, U+2219, U+25A3-25A9, U+25AB-25B1, U+25B4-25B5, U+25B8-25B9, U+25BE-25BF, U+25C2-25C3, U+25C8-25C9, U+25CC-25CE, U+25D0-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -3874,6 +4783,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21A8, U+21AB-21AF, U+21B2, U+21B6-21B9, U+21BC-21CF, U+21D1, U+21D3, U+21D5-21DD, U+21E0-21E3, U+21E6, U+21E8-21E9, U+21EB-21FF, U+2219, U+25A3-25A9, U+25AB-25B1, U+25B4-25B5, U+25B8-25B9, U+25BE-25BF, U+25C2-25C3, U+25C8-25C9, U+25CC-25CE, U+25D0-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -3893,6 +4806,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21A8, U+21AB-21AF, U+21B2, U+21B6-21B9, U+21BC-21CF, U+21D1, U+21D3, U+21D5-21DD, U+21E0-21E3, U+21E6, U+21E8-21E9, U+21EB-21FF, U+2219, U+25A3-25A9, U+25AB-25B1, U+25B4-25B5, U+25B8-25B9, U+25BE-25BF, U+25C2-25C3, U+25C8-25C9, U+25CC-25CE, U+25D0-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -3912,6 +4829,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21A8, U+21AB-21AF, U+21B2, U+21B6-21B9, U+21BC-21CF, U+21D1, U+21D3, U+21D5-21DD, U+21E0-21E3, U+21E6, U+21E8-21E9, U+21EB-21FF, U+2219, U+25A3-25A9, U+25AB-25B1, U+25B4-25B5, U+25B8-25B9, U+25BE-25BF, U+25C2-25C3, U+25C8-25C9, U+25CC-25CE, U+25D0-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -3931,6 +4852,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21A8, U+21AB-21AF, U+21B2, U+21B6-21B9, U+21BC-21CF, U+21D1, U+21D3, U+21D5-21DD, U+21E0-21E3, U+21E6, U+21E8-21E9, U+21EB-21FF, U+2219, U+25A3-25A9, U+25AB-25B1, U+25B4-25B5, U+25B8-25B9, U+25BE-25BF, U+25C2-25C3, U+25C8-25C9, U+25CC-25CE, U+25D0-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -3940,7 +4865,7 @@
   "_": "Inter_18pt-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    },
    {
@@ -3959,7 +4884,7 @@
   "_": "Inter_18pt-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    },
    {
@@ -3978,7 +4903,7 @@
   "_": "Inter_18pt-Black.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    },
    {
@@ -3997,7 +4922,7 @@
   "_": "Inter_18pt-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    },
    {
@@ -4016,7 +4941,7 @@
   "_": "Inter_18pt-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    },
    {
@@ -4130,7 +5055,7 @@
   "_": "Inter_18pt-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    }
   ]
@@ -4141,7 +5066,7 @@
   "_": "Inter_18pt-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    }
   ]
@@ -4152,7 +5077,7 @@
   "_": "Inter_18pt-Black.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    }
   ]
@@ -4163,7 +5088,7 @@
   "_": "Inter_18pt-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    }
   ]
@@ -4174,7 +5099,7 @@
   "_": "Inter_18pt-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    }
   ]
@@ -4339,6 +5264,31 @@
    }
   ]
  },
+ "Inter (_영문 본문_1안) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.728,
+  "_": "Inter_18pt-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Inter (_영문 본문_1안) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.728,
+  "_": "Inter_18pt-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Inter (_영문 본문_1안) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.728,
+  "_": "Inter_18pt-Black.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Inter (_영문 본문_1안) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.728,
+  "_": "Inter_18pt-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Inter (_영문 본문_1안) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.728,
+  "_": "Inter_18pt-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
  "Noto Sans KR 트루타입 Medium (영문 본문) 보통": {
   "엠위": 0.88,
   "캡높이": 0.733,
@@ -4351,6 +5301,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21B7, U+21BA-21C3, U+21C7-21CA, U+21CD-21CF, U+21D1, U+21D3, U+21D5-21E5, U+21EA-21F4, U+21F6-21FF, U+2219, U+25AC-25B0, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C8, U+25CD, U+25D4-25E1, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -4366,6 +5320,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21B7, U+21BA-21C3, U+21C7-21CA, U+21CD-21CF, U+21D1, U+21D3, U+21D5-21E5, U+21EA-21F4, U+21F6-21FF, U+2219, U+25AC-25B0, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C8, U+25CD, U+25D4-25E1, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -4381,6 +5339,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21B7, U+21BA-21C3, U+21C7-21CA, U+21CD-21CF, U+21D1, U+21D3, U+21D5-21E5, U+21EA-21F4, U+21F6-21FF, U+2219, U+25AC-25B0, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C8, U+25CD, U+25D4-25E1, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -4396,6 +5358,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21B7, U+21BA-21C3, U+21C7-21CA, U+21CD-21CF, U+21D1, U+21D3, U+21D5-21E5, U+21EA-21F4, U+21F6-21FF, U+2219, U+25AC-25B0, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C8, U+25CD, U+25D4-25E1, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -4411,6 +5377,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21B7, U+21BA-21C3, U+21C7-21CA, U+21CD-21CF, U+21D1, U+21D3, U+21D5-21E5, U+21EA-21F4, U+21F6-21FF, U+2219, U+25AC-25B0, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C8, U+25CD, U+25D4-25E1, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -4420,7 +5390,7 @@
   "_": "NotoSansKR-Medium.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -4435,7 +5405,7 @@
   "_": "NotoSansKR-Medium.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -4450,7 +5420,7 @@
   "_": "NotoSansKR-Medium.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -4465,7 +5435,7 @@
   "_": "NotoSansKR-Medium.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -4480,7 +5450,7 @@
   "_": "NotoSansKR-Medium.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -4570,7 +5540,7 @@
   "_": "NotoSansKR-Medium.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    }
   ]
@@ -4581,7 +5551,7 @@
   "_": "NotoSansKR-Medium.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    }
   ]
@@ -4592,7 +5562,7 @@
   "_": "NotoSansKR-Medium.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    }
   ]
@@ -4603,7 +5573,7 @@
   "_": "NotoSansKR-Medium.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    }
   ]
@@ -4614,7 +5584,7 @@
   "_": "NotoSansKR-Medium.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    }
   ]
@@ -4779,6 +5749,31 @@
    }
   ]
  },
+ "Noto Sans KR 트루타입 Medium (_영문 본문_1안) 보통": {
+  "엠위": 0.88,
+  "캡높이": 0.733,
+  "_": "NotoSansKR-Medium.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)"
+ },
+ "Noto Sans KR 트루타입 Medium (_영문 본문_1안) 가늘게": {
+  "엠위": 0.88,
+  "캡높이": 0.733,
+  "_": "NotoSansKR-Medium.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)"
+ },
+ "Noto Sans KR 트루타입 Medium (_영문 본문_1안) 굵게": {
+  "엠위": 0.88,
+  "캡높이": 0.733,
+  "_": "NotoSansKR-Medium.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)"
+ },
+ "Noto Sans KR 트루타입 Medium (_영문 본문_1안) 기울임": {
+  "엠위": 0.88,
+  "캡높이": 0.733,
+  "_": "NotoSansKR-Medium.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)"
+ },
+ "Noto Sans KR 트루타입 Medium (_영문 본문_1안) 굵은기울임": {
+  "엠위": 0.88,
+  "캡높이": 0.733,
+  "_": "NotoSansKR-Medium.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)"
+ },
  "Noto Sans KR 트루타입 SemiBold (영문 본문) 보통": {
   "엠위": 0.88,
   "캡높이": 0.733,
@@ -4791,6 +5786,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21B7, U+21BA-21C3, U+21C7-21CA, U+21CD-21CF, U+21D1, U+21D3, U+21D5-21E5, U+21EA-21F4, U+21F6-21FF, U+2219, U+25AC-25B0, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C8, U+25CD, U+25D4-25E1, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -4806,6 +5805,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21B7, U+21BA-21C3, U+21C7-21CA, U+21CD-21CF, U+21D1, U+21D3, U+21D5-21E5, U+21EA-21F4, U+21F6-21FF, U+2219, U+25AC-25B0, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C8, U+25CD, U+25D4-25E1, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -4821,6 +5824,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21B7, U+21BA-21C3, U+21C7-21CA, U+21CD-21CF, U+21D1, U+21D3, U+21D5-21E5, U+21EA-21F4, U+21F6-21FF, U+2219, U+25AC-25B0, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C8, U+25CD, U+25D4-25E1, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -4836,6 +5843,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21B7, U+21BA-21C3, U+21C7-21CA, U+21CD-21CF, U+21D1, U+21D3, U+21D5-21E5, U+21EA-21F4, U+21F6-21FF, U+2219, U+25AC-25B0, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C8, U+25CD, U+25D4-25E1, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -4851,6 +5862,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21B7, U+21BA-21C3, U+21C7-21CA, U+21CD-21CF, U+21D1, U+21D3, U+21D5-21E5, U+21EA-21F4, U+21F6-21FF, U+2219, U+25AC-25B0, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C8, U+25CD, U+25D4-25E1, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -4860,7 +5875,7 @@
   "_": "NotoSansKR-SemiBold.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -4875,7 +5890,7 @@
   "_": "NotoSansKR-SemiBold.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -4890,7 +5905,7 @@
   "_": "NotoSansKR-SemiBold.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -4905,7 +5920,7 @@
   "_": "NotoSansKR-SemiBold.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -4920,7 +5935,7 @@
   "_": "NotoSansKR-SemiBold.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    },
    {
@@ -5010,7 +6025,7 @@
   "_": "NotoSansKR-SemiBold.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    }
   ]
@@ -5021,7 +6036,7 @@
   "_": "NotoSansKR-SemiBold.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    }
   ]
@@ -5032,7 +6047,7 @@
   "_": "NotoSansKR-SemiBold.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    }
   ]
@@ -5043,7 +6058,7 @@
   "_": "NotoSansKR-SemiBold.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    }
   ]
@@ -5054,7 +6069,7 @@
   "_": "NotoSansKR-SemiBold.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+104-10F, U+114-119, U+11C-127, U+12C-142, U+145-146, U+149-14B, U+150-151, U+154-167, U+16E-191, U+193-19F, U+1A2-1AE, U+1B1-1CC, U+1DD-1F7, U+1FA-24F, U+2017, U+201B, U+201F, U+2023-2024, U+2028-202F, U+2031, U+2034, U+2036-2038, U+203D-2041, U+2043-2046, U+204A-2050, U+2052-205E"
    }
   ]
@@ -5219,6 +6234,31 @@
    }
   ]
  },
+ "Noto Sans KR 트루타입 SemiBold (_영문 본문_1안) 보통": {
+  "엠위": 0.88,
+  "캡높이": 0.733,
+  "_": "NotoSansKR-SemiBold.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)"
+ },
+ "Noto Sans KR 트루타입 SemiBold (_영문 본문_1안) 가늘게": {
+  "엠위": 0.88,
+  "캡높이": 0.733,
+  "_": "NotoSansKR-SemiBold.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)"
+ },
+ "Noto Sans KR 트루타입 SemiBold (_영문 본문_1안) 굵게": {
+  "엠위": 0.88,
+  "캡높이": 0.733,
+  "_": "NotoSansKR-SemiBold.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)"
+ },
+ "Noto Sans KR 트루타입 SemiBold (_영문 본문_1안) 기울임": {
+  "엠위": 0.88,
+  "캡높이": 0.733,
+  "_": "NotoSansKR-SemiBold.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)"
+ },
+ "Noto Sans KR 트루타입 SemiBold (_영문 본문_1안) 굵은기울임": {
+  "엠위": 0.88,
+  "캡높이": 0.733,
+  "_": "NotoSansKR-SemiBold.ttf Noto CJK 표의 바탕선 −120/1000 → 0.88 (설계값)"
+ },
  "Inter 18pt (영문 본문) 보통": {
   "엠위": 0.83,
   "캡높이": 0.728,
@@ -5235,6 +6275,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21A8, U+21AB-21AF, U+21B2, U+21B6-21B9, U+21BC-21CF, U+21D1, U+21D3, U+21D5-21DD, U+21E0-21E3, U+21E6, U+21E8-21E9, U+21EB-21FF, U+2219, U+25A3-25A9, U+25AB-25B1, U+25B4-25B5, U+25B8-25B9, U+25BE-25BF, U+25C2-25C3, U+25C8-25C9, U+25CC-25CE, U+25D0-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -5254,6 +6298,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21A8, U+21AB-21AF, U+21B2, U+21B6-21B9, U+21BC-21CF, U+21D1, U+21D3, U+21D5-21DD, U+21E0-21E3, U+21E6, U+21E8-21E9, U+21EB-21FF, U+2219, U+25A3-25A9, U+25AB-25B1, U+25B4-25B5, U+25B8-25B9, U+25BE-25BF, U+25C2-25C3, U+25C8-25C9, U+25CC-25CE, U+25D0-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -5273,6 +6321,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21A8, U+21AB-21AF, U+21B2, U+21B6-21B9, U+21BC-21CF, U+21D1, U+21D3, U+21D5-21DD, U+21E0-21E3, U+21E6, U+21E8-21E9, U+21EB-21FF, U+2219, U+25A3-25A9, U+25AB-25B1, U+25B4-25B5, U+25B8-25B9, U+25BE-25BF, U+25C2-25C3, U+25C8-25C9, U+25CC-25CE, U+25D0-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -5292,6 +6344,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21A8, U+21AB-21AF, U+21B2, U+21B6-21B9, U+21BC-21CF, U+21D1, U+21D3, U+21D5-21DD, U+21E0-21E3, U+21E6, U+21E8-21E9, U+21EB-21FF, U+2219, U+25A3-25A9, U+25AB-25B1, U+25B4-25B5, U+25B8-25B9, U+25BE-25BF, U+25C2-25C3, U+25C8-25C9, U+25CC-25CE, U+25D0-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -5311,6 +6367,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21A8, U+21AB-21AF, U+21B2, U+21B6-21B9, U+21BC-21CF, U+21D1, U+21D3, U+21D5-21DD, U+21E0-21E3, U+21E6, U+21E8-21E9, U+21EB-21FF, U+2219, U+25A3-25A9, U+25AB-25B1, U+25B4-25B5, U+25B8-25B9, U+25BE-25BF, U+25C2-25C3, U+25C8-25C9, U+25CC-25CE, U+25D0-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -5320,7 +6380,7 @@
   "_": "Inter_18pt-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    },
    {
@@ -5339,7 +6399,7 @@
   "_": "Inter_18pt-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    },
    {
@@ -5358,7 +6418,7 @@
   "_": "Inter_18pt-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    },
    {
@@ -5377,7 +6437,7 @@
   "_": "Inter_18pt-Italic.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    },
    {
@@ -5396,7 +6456,7 @@
   "_": "Inter_18pt-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    },
    {
@@ -5510,7 +6570,7 @@
   "_": "Inter_18pt-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    }
   ]
@@ -5521,7 +6581,7 @@
   "_": "Inter_18pt-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    }
   ]
@@ -5532,7 +6592,7 @@
   "_": "Inter_18pt-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    }
   ]
@@ -5543,7 +6603,7 @@
   "_": "Inter_18pt-Italic.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    }
   ]
@@ -5554,7 +6614,7 @@
   "_": "Inter_18pt-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    }
   ]
@@ -5719,6 +6779,31 @@
    }
   ]
  },
+ "Inter 18pt (_영문 본문_1안) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.728,
+  "_": "Inter_18pt-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Inter 18pt (_영문 본문_1안) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.728,
+  "_": "Inter_18pt-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Inter 18pt (_영문 본문_1안) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.728,
+  "_": "Inter_18pt-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Inter 18pt (_영문 본문_1안) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.728,
+  "_": "Inter_18pt-Italic.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Inter 18pt (_영문 본문_1안) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.728,
+  "_": "Inter_18pt-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
  "Inter 18pt Medium (영문 본문) 보통": {
   "엠위": 0.83,
   "캡높이": 0.728,
@@ -5735,6 +6820,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21A8, U+21AB-21AF, U+21B2, U+21B6-21B9, U+21BC-21CF, U+21D1, U+21D3, U+21D5-21DD, U+21E0-21E3, U+21E6, U+21E8-21E9, U+21EB-21FF, U+2219, U+25A3-25A9, U+25AB-25B1, U+25B4-25B5, U+25B8-25B9, U+25BE-25BF, U+25C2-25C3, U+25C8-25C9, U+25CC-25CE, U+25D0-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -5754,6 +6843,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21A8, U+21AB-21AF, U+21B2, U+21B6-21B9, U+21BC-21CF, U+21D1, U+21D3, U+21D5-21DD, U+21E0-21E3, U+21E6, U+21E8-21E9, U+21EB-21FF, U+2219, U+25A3-25A9, U+25AB-25B1, U+25B4-25B5, U+25B8-25B9, U+25BE-25BF, U+25C2-25C3, U+25C8-25C9, U+25CC-25CE, U+25D0-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -5773,6 +6866,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21A8, U+21AB-21AF, U+21B2, U+21B6-21B9, U+21BC-21CF, U+21D1, U+21D3, U+21D5-21DD, U+21E0-21E3, U+21E6, U+21E8-21E9, U+21EB-21FF, U+2219, U+25A3-25A9, U+25AB-25B1, U+25B4-25B5, U+25B8-25B9, U+25BE-25BF, U+25C2-25C3, U+25C8-25C9, U+25CC-25CE, U+25D0-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -5792,6 +6889,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21A8, U+21AB-21AF, U+21B2, U+21B6-21B9, U+21BC-21CF, U+21D1, U+21D3, U+21D5-21DD, U+21E0-21E3, U+21E6, U+21E8-21E9, U+21EB-21FF, U+2219, U+25A3-25A9, U+25AB-25B1, U+25B4-25B5, U+25B8-25B9, U+25BE-25BF, U+25C2-25C3, U+25C8-25C9, U+25CC-25CE, U+25D0-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -5811,6 +6912,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21A8, U+21AB-21AF, U+21B2, U+21B6-21B9, U+21BC-21CF, U+21D1, U+21D3, U+21D5-21DD, U+21E0-21E3, U+21E6, U+21E8-21E9, U+21EB-21FF, U+2219, U+25A3-25A9, U+25AB-25B1, U+25B4-25B5, U+25B8-25B9, U+25BE-25BF, U+25C2-25C3, U+25C8-25C9, U+25CC-25CE, U+25D0-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -5820,7 +6925,7 @@
   "_": "Inter_18pt-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    },
    {
@@ -5839,7 +6944,7 @@
   "_": "Inter_18pt-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    },
    {
@@ -5858,7 +6963,7 @@
   "_": "Inter_18pt-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    },
    {
@@ -5877,7 +6982,7 @@
   "_": "Inter_18pt-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    },
    {
@@ -5896,7 +7001,7 @@
   "_": "Inter_18pt-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    },
    {
@@ -6010,7 +7115,7 @@
   "_": "Inter_18pt-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    }
   ]
@@ -6021,7 +7126,7 @@
   "_": "Inter_18pt-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    }
   ]
@@ -6032,7 +7137,7 @@
   "_": "Inter_18pt-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    }
   ]
@@ -6043,7 +7148,7 @@
   "_": "Inter_18pt-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    }
   ]
@@ -6054,7 +7159,7 @@
   "_": "Inter_18pt-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    }
   ]
@@ -6219,6 +7324,31 @@
    }
   ]
  },
+ "Inter 18pt Medium (_영문 본문_1안) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.728,
+  "_": "Inter_18pt-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Inter 18pt Medium (_영문 본문_1안) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.728,
+  "_": "Inter_18pt-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Inter 18pt Medium (_영문 본문_1안) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.728,
+  "_": "Inter_18pt-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Inter 18pt Medium (_영문 본문_1안) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.728,
+  "_": "Inter_18pt-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Inter 18pt Medium (_영문 본문_1안) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.728,
+  "_": "Inter_18pt-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
  "Inter 18pt SemiBold (영문 본문) 보통": {
   "엠위": 0.83,
   "캡높이": 0.728,
@@ -6235,6 +7365,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21A8, U+21AB-21AF, U+21B2, U+21B6-21B9, U+21BC-21CF, U+21D1, U+21D3, U+21D5-21DD, U+21E0-21E3, U+21E6, U+21E8-21E9, U+21EB-21FF, U+2219, U+25A3-25A9, U+25AB-25B1, U+25B4-25B5, U+25B8-25B9, U+25BE-25BF, U+25C2-25C3, U+25C8-25C9, U+25CC-25CE, U+25D0-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -6254,6 +7388,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21A8, U+21AB-21AF, U+21B2, U+21B6-21B9, U+21BC-21CF, U+21D1, U+21D3, U+21D5-21DD, U+21E0-21E3, U+21E6, U+21E8-21E9, U+21EB-21FF, U+2219, U+25A3-25A9, U+25AB-25B1, U+25B4-25B5, U+25B8-25B9, U+25BE-25BF, U+25C2-25C3, U+25C8-25C9, U+25CC-25CE, U+25D0-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -6273,6 +7411,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21A8, U+21AB-21AF, U+21B2, U+21B6-21B9, U+21BC-21CF, U+21D1, U+21D3, U+21D5-21DD, U+21E0-21E3, U+21E6, U+21E8-21E9, U+21EB-21FF, U+2219, U+25A3-25A9, U+25AB-25B1, U+25B4-25B5, U+25B8-25B9, U+25BE-25BF, U+25C2-25C3, U+25C8-25C9, U+25CC-25CE, U+25D0-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -6292,6 +7434,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21A8, U+21AB-21AF, U+21B2, U+21B6-21B9, U+21BC-21CF, U+21D1, U+21D3, U+21D5-21DD, U+21E0-21E3, U+21E6, U+21E8-21E9, U+21EB-21FF, U+2219, U+25A3-25A9, U+25AB-25B1, U+25B4-25B5, U+25B8-25B9, U+25BE-25BF, U+25C2-25C3, U+25C8-25C9, U+25CC-25CE, U+25D0-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -6311,6 +7457,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21A8, U+21AB-21AF, U+21B2, U+21B6-21B9, U+21BC-21CF, U+21D1, U+21D3, U+21D5-21DD, U+21E0-21E3, U+21E6, U+21E8-21E9, U+21EB-21FF, U+2219, U+25A3-25A9, U+25AB-25B1, U+25B4-25B5, U+25B8-25B9, U+25BE-25BF, U+25C2-25C3, U+25C8-25C9, U+25CC-25CE, U+25D0-25E5, U+25E7-25EE, U+25F0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -6320,7 +7470,7 @@
   "_": "Inter_18pt-SemiBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    },
    {
@@ -6339,7 +7489,7 @@
   "_": "Inter_18pt-SemiBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    },
    {
@@ -6358,7 +7508,7 @@
   "_": "Inter_18pt-SemiBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    },
    {
@@ -6377,7 +7527,7 @@
   "_": "Inter_18pt-SemiBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    },
    {
@@ -6396,7 +7546,7 @@
   "_": "Inter_18pt-SemiBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    },
    {
@@ -6510,7 +7660,7 @@
   "_": "Inter_18pt-SemiBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    }
   ]
@@ -6521,7 +7671,7 @@
   "_": "Inter_18pt-SemiBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    }
   ]
@@ -6532,7 +7682,7 @@
   "_": "Inter_18pt-SemiBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    }
   ]
@@ -6543,7 +7693,7 @@
   "_": "Inter_18pt-SemiBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    }
   ]
@@ -6554,7 +7704,7 @@
   "_": "Inter_18pt-SemiBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+AD, U+149, U+1C4, U+2028-202E, U+2056, U+2058-205E"
    }
   ]
@@ -6719,6 +7869,31 @@
    }
   ]
  },
+ "Inter 18pt SemiBold (_영문 본문_1안) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.728,
+  "_": "Inter_18pt-SemiBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Inter 18pt SemiBold (_영문 본문_1안) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.728,
+  "_": "Inter_18pt-SemiBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Inter 18pt SemiBold (_영문 본문_1안) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.728,
+  "_": "Inter_18pt-SemiBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Inter 18pt SemiBold (_영문 본문_1안) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.728,
+  "_": "Inter_18pt-SemiBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Inter 18pt SemiBold (_영문 본문_1안) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.728,
+  "_": "Inter_18pt-SemiBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
  "Gothic A1 Medium (영문 본문) 보통": {
   "엠위": 0.83,
   "캡높이": 0.745,
@@ -6735,6 +7910,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -6754,6 +7933,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -6773,6 +7956,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -6792,6 +7979,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -6811,6 +8002,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -6820,7 +8015,7 @@
   "_": "GothicA1-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    },
    {
@@ -6839,7 +8034,7 @@
   "_": "GothicA1-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    },
    {
@@ -6858,7 +8053,7 @@
   "_": "GothicA1-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    },
    {
@@ -6877,7 +8072,7 @@
   "_": "GothicA1-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    },
    {
@@ -6896,7 +8091,7 @@
   "_": "GothicA1-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    },
    {
@@ -7010,7 +8205,7 @@
   "_": "GothicA1-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    }
   ]
@@ -7021,7 +8216,7 @@
   "_": "GothicA1-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    }
   ]
@@ -7032,7 +8227,7 @@
   "_": "GothicA1-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    }
   ]
@@ -7043,7 +8238,7 @@
   "_": "GothicA1-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    }
   ]
@@ -7054,7 +8249,7 @@
   "_": "GothicA1-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
    }
   ]
@@ -7219,6 +8414,31 @@
    }
   ]
  },
+ "Gothic A1 Medium (_영문 본문_1안) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.745,
+  "_": "GothicA1-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 Medium (_영문 본문_1안) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.745,
+  "_": "GothicA1-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 Medium (_영문 본문_1안) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.745,
+  "_": "GothicA1-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 Medium (_영문 본문_1안) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.745,
+  "_": "GothicA1-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 Medium (_영문 본문_1안) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.745,
+  "_": "GothicA1-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
  "D-DIN (영문 본문) 보통": {
   "엠위": 0.83,
   "캡높이": 0.69,
@@ -7235,6 +8455,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+2190-21FF, U+2219, U+25A0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -7254,6 +8478,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+2190-21FF, U+2219, U+25A0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -7273,6 +8501,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+2190-21FF, U+2219, U+25A0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -7292,6 +8524,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+2190-21FF, U+2219, U+25A0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -7311,6 +8547,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+2190-21FF, U+2219, U+25A0-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -7320,7 +8560,7 @@
   "_": "D-DIN.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+100-130, U+132-151, U+154-15F, U+162-177, U+179-17C, U+17F-191, U+193-24F, U+2010-2012, U+2015-2017, U+201B, U+201F, U+2023-2025, U+2027-202F, U+2031-2038, U+203B-205E, U+2212"
    },
    {
@@ -7339,7 +8579,7 @@
   "_": "D-DIN.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+100-130, U+132-151, U+154-15F, U+162-177, U+179-17C, U+17F-191, U+193-24F, U+2010-2012, U+2015-2017, U+201B, U+201F, U+2023-2025, U+2027-202F, U+2031-2038, U+203B-205E, U+2212"
    },
    {
@@ -7358,7 +8598,7 @@
   "_": "D-DIN-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+100-130, U+132-151, U+154-15F, U+162-177, U+179-17C, U+17F-191, U+193-24F, U+2010-2012, U+2015-2017, U+201B, U+201F, U+2023-2025, U+2027-202F, U+2031-2038, U+203B-205E, U+2212"
    },
    {
@@ -7377,7 +8617,7 @@
   "_": "D-DIN.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+100-130, U+132-151, U+154-15F, U+162-177, U+179-17C, U+17F-191, U+193-24F, U+2010-2012, U+2015-2017, U+201B, U+201F, U+2023-2025, U+2027-202F, U+2031-2038, U+203B-205E, U+2212"
    },
    {
@@ -7396,7 +8636,7 @@
   "_": "D-DIN.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+100-130, U+132-151, U+154-15F, U+162-177, U+179-17C, U+17F-191, U+193-24F, U+2010-2012, U+2015-2017, U+201B, U+201F, U+2023-2025, U+2027-202F, U+2031-2038, U+203B-205E, U+2212"
    },
    {
@@ -7510,7 +8750,7 @@
   "_": "D-DIN.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+100-130, U+132-151, U+154-15F, U+162-177, U+179-17C, U+17F-191, U+193-24F, U+2010-2012, U+2015-2017, U+201B, U+201F, U+2023-2025, U+2027-202F, U+2031-2038, U+203B-205E, U+2212"
    }
   ]
@@ -7521,7 +8761,7 @@
   "_": "D-DIN.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+100-130, U+132-151, U+154-15F, U+162-177, U+179-17C, U+17F-191, U+193-24F, U+2010-2012, U+2015-2017, U+201B, U+201F, U+2023-2025, U+2027-202F, U+2031-2038, U+203B-205E, U+2212"
    }
   ]
@@ -7532,7 +8772,7 @@
   "_": "D-DIN-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+100-130, U+132-151, U+154-15F, U+162-177, U+179-17C, U+17F-191, U+193-24F, U+2010-2012, U+2015-2017, U+201B, U+201F, U+2023-2025, U+2027-202F, U+2031-2038, U+203B-205E, U+2212"
    }
   ]
@@ -7543,7 +8783,7 @@
   "_": "D-DIN.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+100-130, U+132-151, U+154-15F, U+162-177, U+179-17C, U+17F-191, U+193-24F, U+2010-2012, U+2015-2017, U+201B, U+201F, U+2023-2025, U+2027-202F, U+2031-2038, U+203B-205E, U+2212"
    }
   ]
@@ -7554,7 +8794,7 @@
   "_": "D-DIN.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+100-130, U+132-151, U+154-15F, U+162-177, U+179-17C, U+17F-191, U+193-24F, U+2010-2012, U+2015-2017, U+201B, U+201F, U+2023-2025, U+2027-202F, U+2031-2038, U+203B-205E, U+2212"
    }
   ]
@@ -7719,6 +8959,31 @@
    }
   ]
  },
+ "D-DIN (_영문 본문_1안) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.69,
+  "_": "D-DIN.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "D-DIN (_영문 본문_1안) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.69,
+  "_": "D-DIN.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "D-DIN (_영문 본문_1안) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.69,
+  "_": "D-DIN-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "D-DIN (_영문 본문_1안) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.69,
+  "_": "D-DIN.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "D-DIN (_영문 본문_1안) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.69,
+  "_": "D-DIN.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
  "엘리스 DX널리체 (영문 본문) 보통": {
   "엠위": 0.83,
   "캡높이": 0.7,
@@ -7735,6 +9000,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21D1, U+21D3, U+21D5-21FF, U+2219, U+25A2, U+25AA-25B1, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C9-25CA, U+25CC-25CD, U+25D2-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -7754,6 +9023,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21D1, U+21D3, U+21D5-21FF, U+2219, U+25A2, U+25AA-25B1, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C9-25CA, U+25CC-25CD, U+25D2-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -7773,6 +9046,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21D1, U+21D3, U+21D5-21FF, U+2219, U+25A2, U+25AA-25B1, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C9-25CA, U+25CC-25CD, U+25D2-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -7792,6 +9069,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21D1, U+21D3, U+21D5-21FF, U+2219, U+25A2, U+25AA-25B1, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C9-25CA, U+25CC-25CD, U+25D2-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -7811,6 +9092,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+219A-21D1, U+21D3, U+21D5-21FF, U+2219, U+25A2, U+25AA-25B1, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25C9-25CA, U+25CC-25CD, U+25D2-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -7820,7 +9105,7 @@
   "_": "EliceDXNeolli-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+A6, U+AD, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+201A-201B, U+201E-201F, U+2023-2024, U+2027-202F, U+2031, U+2034-2038, U+203C-205E, U+2212"
    },
    {
@@ -7839,7 +9124,7 @@
   "_": "EliceDXNeolli-Light.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+A6, U+AD, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+201A-201B, U+201E-201F, U+2023-2024, U+2027-202F, U+2031, U+2034-2038, U+203C-205E, U+2212"
    },
    {
@@ -7858,7 +9143,7 @@
   "_": "EliceDXNeolli-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+A6, U+AD, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+201A-201B, U+201E-201F, U+2023-2024, U+2027-202F, U+2031, U+2034-2038, U+203C-205E, U+2212"
    },
    {
@@ -7877,7 +9162,7 @@
   "_": "EliceDXNeolli-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+A6, U+AD, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+201A-201B, U+201E-201F, U+2023-2024, U+2027-202F, U+2031, U+2034-2038, U+203C-205E, U+2212"
    },
    {
@@ -7896,7 +9181,7 @@
   "_": "EliceDXNeolli-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+A6, U+AD, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+201A-201B, U+201E-201F, U+2023-2024, U+2027-202F, U+2031, U+2034-2038, U+203C-205E, U+2212"
    },
    {
@@ -8010,7 +9295,7 @@
   "_": "EliceDXNeolli-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+A6, U+AD, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+201A-201B, U+201E-201F, U+2023-2024, U+2027-202F, U+2031, U+2034-2038, U+203C-205E, U+2212"
    }
   ]
@@ -8021,7 +9306,7 @@
   "_": "EliceDXNeolli-Light.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+A6, U+AD, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+201A-201B, U+201E-201F, U+2023-2024, U+2027-202F, U+2031, U+2034-2038, U+203C-205E, U+2212"
    }
   ]
@@ -8032,7 +9317,7 @@
   "_": "EliceDXNeolli-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+A6, U+AD, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+201A-201B, U+201E-201F, U+2023-2024, U+2027-202F, U+2031, U+2034-2038, U+203C-205E, U+2212"
    }
   ]
@@ -8043,7 +9328,7 @@
   "_": "EliceDXNeolli-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+A6, U+AD, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+201A-201B, U+201E-201F, U+2023-2024, U+2027-202F, U+2031, U+2034-2038, U+203C-205E, U+2212"
    }
   ]
@@ -8054,7 +9339,7 @@
   "_": "EliceDXNeolli-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+A6, U+AD, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2011-2012, U+2015, U+2017, U+201A-201B, U+201E-201F, U+2023-2024, U+2027-202F, U+2031, U+2034-2038, U+203C-205E, U+2212"
    }
   ]
@@ -8219,6 +9504,31 @@
    }
   ]
  },
+ "엘리스 DX널리체 (_영문 본문_1안) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.7,
+  "_": "EliceDXNeolli-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "엘리스 DX널리체 (_영문 본문_1안) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.7,
+  "_": "EliceDXNeolli-Light.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "엘리스 DX널리체 (_영문 본문_1안) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.7,
+  "_": "EliceDXNeolli-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "엘리스 DX널리체 (_영문 본문_1안) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.7,
+  "_": "EliceDXNeolli-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "엘리스 DX널리체 (_영문 본문_1안) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.7,
+  "_": "EliceDXNeolli-Medium.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
  "평창체 (영문 본문) 보통": {
   "엠위": 0.83,
   "캡높이": 0.695,
@@ -8235,6 +9545,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+2022, U+219A-21D1, U+21D3, U+21D5-21FF, U+2219, U+25A2, U+25AA-25B1, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25CA, U+25CC-25CD, U+25D2-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -8254,6 +9568,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+2022, U+219A-21D1, U+21D3, U+21D5-21FF, U+2219, U+25A2, U+25AA-25B1, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25CA, U+25CC-25CD, U+25D2-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -8273,6 +9591,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+2022, U+219A-21D1, U+21D3, U+21D5-21FF, U+2219, U+25A2, U+25AA-25B1, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25CA, U+25CC-25CD, U+25D2-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -8292,6 +9614,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+2022, U+219A-21D1, U+21D3, U+21D5-21FF, U+2219, U+25A2, U+25AA-25B1, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25CA, U+25CC-25CD, U+25D2-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -8311,6 +9637,10 @@
    {
     "파일": "Tinos-Regular.ttf",
     "u": "U+2022, U+219A-21D1, U+21D3, U+21D5-21FF, U+2219, U+25A2, U+25AA-25B1, U+25B4-25B5, U+25B8-25BB, U+25BE-25BF, U+25C2-25C5, U+25CA, U+25CC-25CD, U+25D2-25FF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+2190-21FF"
    }
   ]
  },
@@ -8320,7 +9650,7 @@
   "_": "PyeongChang-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+A6, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2016-2017, U+201A-201B, U+201E-201F, U+2022-2024, U+2027-202F, U+2031, U+2034-203A, U+203C-203D, U+203F-205E, U+2212"
    },
    {
@@ -8339,7 +9669,7 @@
   "_": "PyeongChang-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+A6, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2016-2017, U+201A-201B, U+201E-201F, U+2022-2024, U+2027-202F, U+2031, U+2034-203A, U+203C-203D, U+203F-205E, U+2212"
    },
    {
@@ -8358,7 +9688,7 @@
   "_": "PyeongChang-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+A6, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2016-2017, U+201A-201B, U+201E-201F, U+2022-2024, U+2027-202F, U+2031, U+2034-203A, U+203C-203D, U+203F-205E, U+2212"
    },
    {
@@ -8377,7 +9707,7 @@
   "_": "PyeongChang-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+A6, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2016-2017, U+201A-201B, U+201E-201F, U+2022-2024, U+2027-202F, U+2031, U+2034-203A, U+203C-203D, U+203F-205E, U+2212"
    },
    {
@@ -8396,7 +9726,7 @@
   "_": "PyeongChang-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+A6, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2016-2017, U+201A-201B, U+201E-201F, U+2022-2024, U+2027-202F, U+2031, U+2034-203A, U+203C-203D, U+203F-205E, U+2212"
    },
    {
@@ -8510,7 +9840,7 @@
   "_": "PyeongChang-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+A6, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2016-2017, U+201A-201B, U+201E-201F, U+2022-2024, U+2027-202F, U+2031, U+2034-203A, U+203C-203D, U+203F-205E, U+2212"
    }
   ]
@@ -8521,7 +9851,7 @@
   "_": "PyeongChang-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Regular.ttf",
+    "파일": "SS4fit-Regular.ttf",
     "u": "U+7F-9F, U+A6, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2016-2017, U+201A-201B, U+201E-201F, U+2022-2024, U+2027-202F, U+2031, U+2034-203A, U+203C-203D, U+203F-205E, U+2212"
    }
   ]
@@ -8532,7 +9862,7 @@
   "_": "PyeongChang-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-Bold.ttf",
+    "파일": "SS4fit-Bold.ttf",
     "u": "U+7F-9F, U+A6, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2016-2017, U+201A-201B, U+201E-201F, U+2022-2024, U+2027-202F, U+2031, U+2034-203A, U+203C-203D, U+203F-205E, U+2212"
    }
   ]
@@ -8543,7 +9873,7 @@
   "_": "PyeongChang-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "STIXTwoText-Italic.ttf",
+    "파일": "SS4fit-Italic.ttf",
     "u": "U+7F-9F, U+A6, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2016-2017, U+201A-201B, U+201E-201F, U+2022-2024, U+2027-202F, U+2031, U+2034-203A, U+203C-203D, U+203F-205E, U+2212"
    }
   ]
@@ -8554,7 +9884,7 @@
   "_": "PyeongChang-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
   "대체": [
    {
-    "파일": "Tinos-BoldItalic.ttf",
+    "파일": "SS4fit-BoldItalic.ttf",
     "u": "U+7F-9F, U+A6, U+AF, U+B5, U+C0-C5, U+C7-CF, U+D1-D6, U+D9-DD, U+E0-E5, U+E7-EF, U+F1-F6, U+F9-FD, U+FF-110, U+112-125, U+128-130, U+134-137, U+139-13E, U+143-148, U+14C-151, U+154-165, U+168-24F, U+2010-2012, U+2016-2017, U+201A-201B, U+201E-201F, U+2022-2024, U+2027-202F, U+2031, U+2034-203A, U+203C-203D, U+203F-205E, U+2212"
    }
   ]
@@ -8718,5 +10048,30 @@
     "u": "U+1100-11FF, U+3004-3007, U+3012, U+3016-301B, U+301D-303F, U+3130, U+318F, U+4E00-9FFF, U+D7A4-D7AF, U+FF00, U+FF5F-FFDF, U+FFE4, U+FFE7-FFEF"
    }
   ]
+ },
+ "평창체 (_영문 본문_1안) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.695,
+  "_": "PyeongChang-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "평창체 (_영문 본문_1안) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.695,
+  "_": "PyeongChang-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "평창체 (_영문 본문_1안) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.699,
+  "_": "PyeongChang-Bold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "평창체 (_영문 본문_1안) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.695,
+  "_": "PyeongChang-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "평창체 (_영문 본문_1안) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.695,
+  "_": "PyeongChang-Regular.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
  }
 }

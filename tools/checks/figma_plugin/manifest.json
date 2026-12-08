@@ -1,0 +1,10 @@
+{
+  "name": "수능 파이널 시스템 시트 (개발용)",
+  "id": "sunung-final-system-sheet-dev",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"], "reasoning": "회사 밖으로 데이터를 보내지 않음 — 모든 값은 code.js 안에" }
+}

@@ -7,6 +7,8 @@ from serve_parts.common import EDIT, HWAK
 from serve_parts.book import _edit, _orig_bb, _교체반영, 확정하기
 from serve_parts import activity                                 # 활동 기록 (12/7)
 
+_함께잠금 = threading.Lock()                                      # 12/8 동시 접속 '함께' (H.함께) 를 고치는 동안
+
 
 def 협업(q):
     """교정 협업 (시연 2026-11-25, 만들기/hyeobeop.py) — 일: 읽기 · 초기화 · 올리기 · 제출 · 본쪽 · 반영 · 반영안함 · 되돌리기 · 메모확인 · 단계확정 · 최종확정 · 함께"""
@@ -14,16 +16,23 @@ def 협업(q):
     권, 회 = q.get("권", "파이널"), q.get("회", "01")
     qq = {"권": 권, "회": 회}
     일, 누가 = q.get("일", "읽기"), q.get("누가") or ""
-    관리자 = next((u for u in H.사용자들 if u["이름"] == 누가), {}).get("역할") == "관리자"
+    관리자 = H.관리자인가(누가)                                           # 12/7 교정툴 교 마감과 같은 확인 (users.json 역할 · 켜기 파일 이름 고정)
     if 일 not in ("읽기", "함께", "원문") and not 누가:                  # 12/7 — 이름 없는 쓰기는 받지 않음 (화면에서 이름을 안 고른 채)
         raise ValueError("누구인지 먼저 골라 주세요 — 오른쪽 위 이름 칩")
-    if 일 == "함께":                                                     # 같은 교재를 보는 사람 (구글 시트처럼) — 3초마다 화면이 알림 · 30초 지나면 빠짐
-        if 누가: H.함께[누가] = (권, time.time())
-        D = H.읽기(권, 회)
-        지금들 = [n for n, (k, t) in H.함께.items() if k == 권 and time.time() - t < 30 and n != 누가]
-        시연들 = [n for n in ("이OO", "김OO", "박OO") if n != 누가 and n not in 지금들]   # 시연: 처음 데이터 팀원도 보는 중으로
-        사람 = {u["이름"]: u for u in H.사용자들 + H.다른사람}
-        return {"함께": [사람.get(n, {"이름": n}) for n in 지금들 + 시연들], "사용자들": H.사용자들}
+    if 일 in ("올리기", "반영", "반영안함", "되돌리기", "초기화"):          # 12/8 회 편집 잠금 — 원고를 바꾸는 일은 남이 그 회를 편집 중이면 거절 (Claude 교정 · PM 반영 안 함 · 다시 반영 · 시연 초기화)
+        from serve_parts import editlock
+        editlock.확인(권, 회, 누가)
+    if 일 == "함께":                                                     # 같은 교재를 보는 사람 (구글 시트처럼) — 5초마다 화면이 알림 · 30초 지나면 빠짐
+        # 12/8 다시 켬 — users.json 사람만 (목록에 없는 이름 · 스크립트는 기록 · 돌려주기 모두 안 함) · 시연 사람 뺌 · 나도 돌려줌 · 나감 (창 닫기) · 협업 파일은 안 읽음 (메모리만)
+        사람 = {u["이름"]: u for u in H.사용자들}
+        with _함께잠금:                                                   # 12/8 코드리뷰 — 여러 요청이 같은 dict 를 고치며 돌 때 '도는 중 크기 바뀜' 오류
+            if 누가 in 사람:
+                if q.get("나감"):
+                    if (H.함께.get(누가) or ("",))[0] == 권: H.함께.pop(누가, None)   # 다른 책을 보는 중이면 그대로
+                else: H.함께[누가] = (권, time.time())
+            for n in [n for n, (k, t) in list(H.함께.items()) if time.time() - t >= 30]: H.함께.pop(n, None)   # 30초 지난 것 정리
+            지금들 = [n for n, (k, t) in list(H.함께.items()) if k == 권 and n in 사람]
+        return {"함께": [사람[n] for n in 지금들], "사용자들": H.사용자들}
     if 일 == "초기화":
         if not 관리자: raise ValueError("시연 초기화는 관리자만")
         D = H.초기화(권, 회)
@@ -35,13 +44,15 @@ def 협업(q):
         return {"초기화": True, "심은": D.get("심은 교정 거리"), **_협업보기(H, D, qq, 누가)}
     D = H.읽기(권, 회)
     if 일 == "올리기":
-        if 관리자: raise ValueError("PM 은 바로 반영해요")
+        # 12/7 관리자도 올림 = 바로 반영 (Claude Code MCP 로 PM 이 고칠 때도 같은 길). 예전: 'PM 은 바로 반영해요' 로 거절
         if q.get("종류") == "교체":
             bank = json.loads((ne_paths.P("_work") / "문제은행_시연" / "시연.json").read_text(encoding="utf-8"))["은행"]
             x = next((x for L in bank.values() for x in L if x["id"] == q["은행"]), {})
             q["출처"] = f"{re.sub(r' 학력평가.*| 시험지', '', x.get('출처', ''))} · {x.get('번호', '')}번" if x else q["은행"]
         새 = H.교정올리기(D, 누가, q)                                     # 12/7 바로 반영이 기본 — 올리자마자 반영 (PM 은 내 작업에서 '반영 안 함' 만 고름)
-        for c in 새: c["제출"] = True
+        for c in 새:
+            c["제출"] = True
+            if q.get("도구") == "Claude": c["도구"] = "Claude"           # 12/7 Claude Code (MCP) 로 고친 것 — 교정 목록 · 이력에 'Claude' 표시
         한, 막힘 = H.반영(D, {c["id"] for c in 새}, 누가, lambda n, b: _교체반영(qq, n, b))
         D["교정"] = [c for c in D["교정"] if not (c in 새 and c["상태"] == "대기")]   # 반영 못 한 줄은 남기지 않음 (승인 대기로 떠돌지 않게)
         if not 한:
@@ -86,10 +97,12 @@ def 협업(q):
         while j < min(len(a), len(b)) - i and a[-1 - j] == b[-1 - j]: j += 1
         return {"제목": f"{c['문항']}번 원고 JSON 수정 ({판} › {'.'.join(f'[{k}]' if isinstance(k, int) else k for k in c['경로'][2:]).replace('.[', '[')})", "덩": [{"판": 판, "글": b, "시작": i, "끝": len(b) - j, "지운": a[i:len(a) - j]}], "고친": {"자리": f"{판} › " + ".".join(f"[{k}]" if isinstance(k, int) else k for k in c["경로"][2:]).replace(".[", "["), "전": c.get("전"), "후": c.get("후")}}
     if 일 == "본쪽":
-        H.본쪽(D, 누가, q.get("쪽들") or []); H.쓰기(D, 권, 회)
+        H.본쪽(D, 누가, q.get("쪽들") or [], q.get("판쪽수")); H.쓰기(D, 권, 회)   # 12/7 판쪽수 = 조판 화면이 짠 그 판 쪽 수
         return {"ok": True}
-    if 일 in ("반영", "반영안함", "되돌리기", "메모확인", "단계확정", "최종확정") and not 관리자:
+    if 일 in ("반영", "반영안함", "되돌리기", "단계확정", "최종확정") and not 관리자:
         raise ValueError("승인 · 확정은 PM (관리자) 만")
+    if 일 == "메모확인" and not (관리자 or next((u for u in H.사용자들 if u["이름"] == 누가), {}).get("역할") == "디자이너"):   # 12/7 메모 = 조판 · 디자인 수정 요청 — 확인은 디자이너 (PM 도 됨)
+        raise ValueError("메모 확인은 디자이너 · PM 만 해요")
     if 일 == "반영":
         한, 막힘 = H.반영(D, set(q.get("ids") or []), 누가, lambda n, b: _교체반영(qq, n, b))
         H.쓰기(D, 권, 회)
@@ -124,16 +137,31 @@ def 협업(q):
         return _협업보기(H, D, qq, 누가)
     if 일 == "단계확정":
         if H.지금단계(D) == "최종": raise ValueError("최종 확정은 [최종 확정] 으로")   # 12/7 교정 · 메모로 막지 않음 (열린 메모는 화면이 한 번 물음)
+        _교보관(D, H.지금단계(D), 누가)                                   # 12/7 그 교 원고 + 코멘트 보관 — 교정툴 [교 마감] 과 같은 결과
         한 = H.단계확정(D, 누가); H.쓰기(D, 권, 회)
         activity.남기기("확정", 누가, f"{한} 확정", 권, 회)                 # 활동 기록 (12/7)
         return {"확정": 한, **_협업보기(H, D, qq, 누가)}
     if 일 == "최종확정":
         if H.지금단계(D) != "최종": raise ValueError("3교 확정 뒤에 최종 확정해요")
+        _교보관(D, "최종", 누가)
         H.단계확정(D, 누가); H.쓰기(D, 권, 회)
         확정하기({**qq, "역할": "관리자", "이름": 누가})                   # 인쇄용 출고 게이트 (기존 확정) 도 같이
         activity.남기기("확정", 누가, "최종 확정 — 인쇄용 출고 열림", 권, 회)
         return {"확정": "최종", **_협업보기(H, D, qq, 누가)}
     return _협업보기(H, D, qq, 누가)
+
+
+def _교보관(D, 교이름, 누가):
+    """단계 확정 때 그 교의 원고 + 교정툴 코멘트를 _work/교정툴/교/ 에 (pipeline/proofing_link.py 교보관 — 교정툴 [교 마감] 도 같은 함수). 보관이 안 돼도 확정은 막지 않음"""
+    회차 = D.get("회차")
+    if not 회차:
+        return
+    try:
+        import hyeobeop as H, proofing_link as PL
+        if 회차 in PL.회차들():
+            PL.교보관(회차, H.단계들.index(교이름) + 1, 교이름, 누가)
+    except Exception as e:  # noqa: BLE001
+        print(f"[교 보관] {회차} {교이름} 보관 못 함: {e}", file=sys.stderr)
 
 
 def _협업보기(H, D, q, 누가):

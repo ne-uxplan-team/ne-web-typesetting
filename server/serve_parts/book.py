@@ -30,10 +30,9 @@ def 확정상태(q):
 
 
 def 확정하기(q):
-    if q.get("역할") != "관리자":                                         # 권한 자리 — 지금은 화면 역할 고르기. 진짜 권한은 나중 백엔드 (회사 로그인)
-        raise ValueError("확정은 관리자만 할 수 있어요")
-    if 시연원고(q.get("원고")):
-        raise ValueError("시연 모드 원고는 확정하지 않아요")
+    import hyeobeop as H                                                  # 12/8 화면이 보낸 '역할' 값을 믿지 않고 users.json 으로 확인 (협업 확정 · 교정툴 교 마감과 같은 확인 — NE_USER 고정 PC 면 그 이름만)
+    if not H.관리자인가(q.get("이름") or q.get("누가") or q.get("_누가") or ""):
+        raise ValueError("확정은 PM/팀장 (관리자) 만 할 수 있어요")
     key = f"{q.get('권', '파이널')}_{int(q.get('회', '01')):02d}"
     D = json.loads(HWAK.read_text(encoding="utf-8")) if HWAK.exists() else {}
     if q.get("풀기"):
@@ -58,7 +57,14 @@ def _orig_bb(q):                                                        # 권 �
 def 교정회차(q):                                                         # 교정 회차 — 화면 단추 없음 (2026-11-18). 넘긴 값 → 권 설정 › 회 › 교정회차 → '1교' (연구개발팀 · KPI 산출물 '1교 내지')
     if q.get("단계"):
         return q["단계"]
-    try:
+    try:                                                                 # 12/7 교 정보 기준 = 협업 단계 (pipeline/hyeobeop.py) — 있으면 그 지금 단계 (1교 · 2교 · 3교 · 최종)
+        import hyeobeop as HB
+        지금 = HB.지금교이름(q.get("권", "파이널"), q.get("회", "01"))
+        if 지금:
+            return 지금
+    except Exception:
+        pass
+    try:                                                                 # 협업 파일이 없을 때만 예전 순서 (권 설정 › 회 › 교정회차 → '1교')
         return _kwon_hoe(q).get("교정회차") or "1교"
     except Exception:
         return "1교"
@@ -73,17 +79,6 @@ def 버전이름(q):                                                         # �
     날 = (r.get("받은날") or "")[5:].replace("-", "/")
     차례 = f"{r.get('회차', '')} v{r.get('버전', 1)}" + (f" ({날})" if 날 else "")
     return f"{q['단계']} · {차례}" if q.get("단계") else 차례
-
-
-def 시연원고(path):                                                    # 시연 모드 원고인가 — _work/시연/ 아래 또는 BB 에 '시연' 표시
-    if not path:
-        return False
-    if str(path).startswith("_work/시연/"):
-        return True
-    try:
-        return bool(json.loads((ne_paths.P(path)).read_text(encoding="utf-8")).get("시연"))
-    except Exception:
-        return False
 
 
 def _book_keys(q):                                                      # 이 책 6회 원고 (최신 버전) 에 쓰인 지문키
@@ -102,7 +97,7 @@ def _book_spares(q):                                                    # 이 �
     return used
 
 
-def _build(q, swap, bank, wdir, out, 시연=False):
+def _build(q, swap, bank, wdir, out):
     """그 회 원고팀 원고(본문 · 해설 JSON) 에 swap {번호: id} 를 끼워 원고팀 꼴로 남기고 → 콘텐츠틀 입구 → BB"""
     import eunhaeng, suneung_ipgu as SI, json_bb
     본문p, 해설p = _sample_paths(q)
@@ -114,17 +109,14 @@ def _build(q, swap, bank, wdir, out, 시연=False):
         eunhaeng.put(A, H, n, bank[bid]["본문"], bank[bid]["해설"])
     hoe = q.get("회", "01")
     wd = ne_paths.P(wdir); wd.mkdir(parents=True, exist_ok=True)
-    tag = "시연" if 시연 else "FINAL"
-    (wd / f"{tag}_{hoe}_본문.json").write_text(json.dumps(A, ensure_ascii=False, indent=1), encoding="utf-8")   # 바꾼 원고 = 원고팀 꼴 그대로 (돌려보낼 수 있게)
-    (wd / f"{tag}_{hoe}_해설.json").write_text(json.dumps(H, ensure_ascii=False, indent=1), encoding="utf-8")
+    (wd / f"FINAL_{hoe}_본문.json").write_text(json.dumps(A, ensure_ascii=False, indent=1), encoding="utf-8")   # 바꾼 원고 = 원고팀 꼴 그대로 (돌려보낼 수 있게)
+    (wd / f"FINAL_{hoe}_해설.json").write_text(json.dumps(H, ensure_ascii=False, indent=1), encoding="utf-8")
     P = SI.make(A, H, str(pathlib.Path(본문p).parent))
     warn = [w for w in P["경고"] if any(w.startswith(f"{n}번") for n in swap)]
     B = json_bb.to_bb(P)
     if _kwon_hoe(q).get("BB_DB"):                                       # BB DB 회: 데이터로 그린 도표 (DB 폴더) 를 엔진이 읽는 자리로
         import bbdb; bbdb.그림이음(B, _kwon_hoe(q)["BB_DB"])
     B["바꿈"] = {n: {"은행": bid, "출처": bank[bid]["출처"], "번호": bank[bid]["번호"], "종류": bank[bid]["종류"]} for n, bid in swap.items()}
-    if 시연:
-        B["시연"] = sorted(swap, key=int)
     (ne_paths.P(out)).write_text(json.dumps(B, ensure_ascii=False), encoding="utf-8")
     return out, warn, B
 

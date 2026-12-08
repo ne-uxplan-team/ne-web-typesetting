@@ -149,7 +149,7 @@
    "topic_phrase": "A view that equates rationality with choosing the single best option treats every other reasonable choice as irrational.",
    "engine_type": "Type 1 - Skill",
    "origin_passage": null,
-   "stem": "밑줄 친 <u>a piano with a single key</u>가 다음 글에서 의미하는 가장 적절한 것은?",
+   "stem": "밑줄 친 <u>a piano with a single key</u>가 다음 글에서 의미하는 바로 가장 적절한 것은?",
    "passage": "It is widely assumed that rationality simply means selecting the best available option. On this view, a careful mind catalogs the alternatives, ranks them by expected payoff, and settles on the winner. Few would dispute it, since the rule sounds like common sense. The trouble lies in what it implies about every other option. Consider two students seeking a part-time job. One compares the wages and hours of every opening in town and takes whichever ranks highest. The other stops searching once she finds a position that pays adequately and accommodates her classes. In 1956, the economist Herbert Simon labeled this second approach \"satisficing,\" settling for what is good enough rather than pursuing the optimal choice. A job that would have ranked higher was still open when she stopped looking. Having already secured workable hours and sufficient pay, she saw little reason to prolong her search. By the rule's measure, however, her choice counts as a failure, no matter how well it serves her. For all its tidiness, this view <u>turns human choosing into a piano with a single key</u>.",
    "choices": [
     "leaves people with too few real options to choose from",

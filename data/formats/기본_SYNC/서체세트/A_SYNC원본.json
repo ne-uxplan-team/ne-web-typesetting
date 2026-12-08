@@ -21,19 +21,19 @@
       "굵은기울임": "Times New Roman Bold.ttf"
     },
     "한글 명조": {
-      "보통": "NotoSerifKR-Light.ttf",
-      "가늘게": "MaruBuri-Regular.otf",
-      "굵게": "NotoSerifKR-Light.ttf"
+      "보통": "6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF",
+      "가늘게": "FD997F5D-1F54-91ED-20E7-D7CDD0490B7F.OTF",
+      "굵게": "6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF"
     },
     "한글 고딕": {
-      "보통": "NotoSansKR-Regular.ttf",
-      "가늘게": "GothicA1-Regular.ttf",
-      "굵게": "NotoSansKR-Medium.ttf",
-      "기울임": "GothicA1-Regular.ttf",
-      "굵은기울임": "NotoSansKR-Medium.ttf"
+      "보통": "B19F6C37-423A-1C0B-21FE-6727A830D1CC.OTF",
+      "가늘게": "YoonGothic120.otf",
+      "굵게": "84DCD72A-493C-0575-C574-6D7824D7EBB9.OTF",
+      "기울임": "YoonGothic120.otf",
+      "굵은기울임": "84DCD72A-493C-0575-C574-6D7824D7EBB9.OTF"
     },
     "원문자": {
-      "보통": "NotoSerifKR-Light.ttf"
+      "보통": "6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF"
     },
     "기호": {
       "보통": "Times New Roman.ttf"

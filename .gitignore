@@ -14,10 +14,20 @@ data/manuscripts/원고 */
 *.ttf
 *.ttc
 
+*.woff
+*.woff2
+
 # 출력 · 원본 디자인 파일
 *.pdf
 *.idml
 *.indd
+
+# 피그마 플러그인 만든 파일 — 동료 지면 그림 (master_v1 8쪽) 이 들어 있음. tools/checks/figma_plugin/build.py 로 만듦 (12/7 dev-mj .gitignore 에서 옮김)
+tools/checks/figma_plugin/code.js
+# 설치 · 묶음 파일 (12/7 dev-mj)
+*.exe
+*.dmg
+*.pkg
 
 # 교정툴 (proofing/) — 원고 · 코멘트 · 내보낸 파일 · 샘플 (원고 내장) · 설명서 · 받은 zip
 proofing/data/

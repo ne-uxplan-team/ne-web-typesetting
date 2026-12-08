@@ -10,12 +10,12 @@ body{background:#5f646d;font:13px/1.5 -apple-system,"Apple SD Gothic Neo",sans-s
 .bar{position:sticky;top:0;z-index:5;display:flex;gap:14px;align-items:center;padding:8px 16px;background:#161920;}
 .warn{padding:6px 16px;background:#3a2f1c;color:#f2d29b;font-size:12px;white-space:pre-line;}
 .warn:empty{display:none;}
-.sheets{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px;zoom:0.6;}
+.sheets{display:flex;flex-direction:column;align-items:center;align-items:safe center;gap:24px;padding:24px;zoom:0.6;}   /* 12/7 dev-hr: center → safe center — 펼침면이 미리 보기보다 넓으면 왼쪽부터 (가운데 정렬이면 왼쪽으로 넘친 곳은 스크롤로 못 감) */
 .spread{display:flex;box-shadow:0 3px 20px rgba(0,0,0,.4);}
 .spread svg.page{display:block;clip-path:inset(3mm);margin:-3mm;}
 .spread.solo{justify-content:flex-end;}
 #result{display:none;}
-/* 권 편집기 안 (?보기=편집): 막대 없이 쪽만 — 확대 · 펼침면 옮기기는 편집기가 */
+/* 권 편집기 안 (?view=edit): 막대 없이 쪽만 — 확대 · 펼침면 옮기기는 편집기가 */
 body.ed{background:#F4EFE9;} body.ed .bar,body.ed .warn{display:none;} body.ed .sheets{zoom:1;padding:24px 24px 120px;}
 .spread.on{outline:3px solid #E83828;outline-offset:6px;}
 @media print{
@@ -28,9 +28,9 @@ body.ed{background:#F4EFE9;} body.ed .bar,body.ed .warn{display:none;} body.ed .
 </style>
 </head>
 <body>
-<div class="bar"><b id="책이름"></b><span id="info">읽는 중…</span>
-  <label>서체 세트 <select id="세트"></select></label><span id="세트말"></span></div>
-<script>if(new URLSearchParams(location.search).get("미리")) document.querySelector(".bar").style.display = "none";   // (hidden 은 .bar{display:flex} 에 져서 짜는 동안 보였음) 시스템 설정 미리 보기 — 세트 고르기 · 위 띠 없음 (처음부터)</script>
+<div class="bar"><b id="book-name"></b><span id="info">읽는 중…</span>
+  <label>서체 세트 <select id="set"></select></label><span id="set-msg"></span></div>
+<script>if(new URLSearchParams(location.search).get("preview")) document.querySelector(".bar").style.display = "none";   // (hidden 은 .bar{display:flex} 에 져서 짜는 동안 보였음) 시스템 설정 미리 보기 — 세트 고르기 · 위 띠 없음 (처음부터)</script>
 <div class="warn" id="warn"></div>
 <div class="sheets" id="sheets"></div>
 <pre id="result"></pre>
@@ -43,71 +43,73 @@ body.ed{background:#F4EFE9;} body.ed .bar,body.ed .warn{display:none;} body.ed .
 <script src="엔진/흘림_문제지.js"></script>
 <script src="엔진/흘림_해설.js"></script>
 <script src="엔진/흘림_해설1차.js"></script>
+<script src="엔진/흘림_OMR.js"></script>
 <script>
-function 서체자리재기(){                                                    // 서체 비교 (11/20 명진) — 본문 시작 쪽 글마다 [쪽 비율 x0 y0 x1 y1, 서체 파일, pt]. 파일 = fonts.json › '_' 첫 파일, 대체 범위 글자는 대체 파일 (serve.py 가 파일 → 서체 이름)
+function measureFontSlots(){                                                    // 서체 비교 (11/20 명진) — 본문 시작 쪽 글마다 [쪽 비율 x0 y0 x1 y1, 서체 파일, pt]. 파일 = fonts.json › '_' 첫 파일, 대체 범위 글자는 대체 파일 (serve.py 가 파일 → 서체 이름)
   const svs = [...document.querySelectorAll("svg.page")], p = ((window.조판 || {}).문항쪽 || {})[18];
   const sv = svs.find(x => +x.dataset.p === +p) || svs[0]; if(!sv) return null;
-  const R = sv.getBoundingClientRect(), 칸 = r => [(r.left - R.left) / R.width, (r.top - R.top) / R.height, (r.right - R.left) / R.width, (r.bottom - R.top) / R.height].map(v => +v.toFixed(4));
-  const 범위 = u => String(u || "").split(/,\s*/).map(x => x.match(/U\+([0-9A-F]+)(?:-([0-9A-F]+))?/i)).filter(Boolean).map(m => [parseInt(m[1], 16), parseInt(m[2] || m[1], 16)]);
-  const 표 = {}, 파일 = (k, ch) => {
-    const e = 표[k] || (표[k] = {주: ((NB.F[k] || {})._ || "").match(/^(.+?\.(?:ttf|otf|ttc))(?:\s|$)/i)?.[1] || k, 대체: ((NB.F[k] || {}).대체 || []).map(d => ({파일: d.파일, 범위: 범위(d.u)}))});
+  const R = sv.getBoundingClientRect(), cell = r => [(r.left - R.left) / R.width, (r.top - R.top) / R.height, (r.right - R.left) / R.width, (r.bottom - R.top) / R.height].map(v => +v.toFixed(4));
+  const range = u => String(u || "").split(/,\s*/).map(x => x.match(/U\+([0-9A-F]+)(?:-([0-9A-F]+))?/i)).filter(Boolean).map(m => [parseInt(m[1], 16), parseInt(m[2] || m[1], 16)]);
+  const tag = {}, file = (k, ch) => {
+    const e = tag[k] || (tag[k] = {주: ((NB.F[k] || {})._ || "").match(/^(.+?\.(?:ttf|otf|ttc))(?:\s|$)/i)?.[1] || k, 대체: ((NB.F[k] || {}).대체 || []).map(d => ({파일: d.파일, 범위: range(d.u)}))});
     const c = ch.codePointAt(0), d = e.대체.find(d => d.범위.some(([a, b]) => c >= a && c <= b));
     return d ? d.파일 : e.주;
   };
-  const 글 = [];
+  const text = [];
   for(const t of sv.querySelectorAll("text")){
     const s = t.textContent, node = t.firstChild; if(!s.trim() || !node) continue;
     const k = (t.getAttribute("font-family") || "").replace(/^'|'$/g, ""), pt = +(+t.getAttribute("font-size") / NB.MM).toFixed(1), ch = [...s];
     for(let i = 0, off = 0; i < ch.length;){
-      const f = 파일(k, ch[i]); let j = i, o = off;
-      while(j < ch.length && 파일(k, ch[j]) === f){ o += ch[j].length; j++; }
+      const f = file(k, ch[i]); let j = i, o = off;
+      while(j < ch.length && file(k, ch[j]) === f){ o += ch[j].length; j++; }
       if(s.slice(off, o).trim()){
         let r = null;
         if(i > 0 || j < ch.length){ const g = document.createRange(); g.setStart(node, off); g.setEnd(node, o); r = g.getBoundingClientRect(); }
         if(!r || !r.width) r = t.getBoundingClientRect();
-        글.push([...칸(r), f, pt]);
+        text.push([...cell(r), f, pt]);
       }
       i = j; off = o;
     }
   }
-  return 글;
+  return text;
 }
 (async () => {
-  const q = new URLSearchParams(location.search), 판 = q.get("판") || "문제지", 회 = q.get("회") || "01";
-  const done = (r) => { if(q.get("서체자리")) r.서체자리 = 서체자리재기();
+  const q = new URLSearchParams(location.search), panel = {q: "문제지", exp: "해설", omr: "OMR"}[q.get("part")] || "문제지",   // 12/8 OMR 판 (part=omr) — 영문 주소로 바꾼 뒤 OMR 로 가는 길이 없었음 (OMR.pdf = 학생용 문제지로 나왔음)
+        round = q.get("round") || "01";   // 12/7 주소는 영문 (part=q|exp) — 엔진 · 디자인틀 덩어리는 한글 그대로라 여기서 바꿈
+  const done = (r) => { if(q.get("fontSlot")) r.서체자리 = measureFontSlots();
     r.크롬 = (navigator.userAgent.match(/(?:HeadlessChrome|Chrome|Edg)\/[\d.]+/) || [navigator.userAgent])[0];   // 찍은 브라우저 버전 — 바뀌면 줄바꿈이 달라질 수 있어 기록 · 기준선이 알림 (11/20)
     document.getElementById("result").textContent = JSON.stringify(r); document.title = "끝";
-    const 열쇠 = new URLSearchParams(location.search).get("결과열쇠");     // --pdf 한 번 찍기 — 결과를 서버에 보내 둠 (serve.py /api/조판결과, 2026-11-19)
-    if(열쇠) fetch("/api/조판결과?열쇠=" + encodeURIComponent(열쇠), {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(r)}).catch(() => null); };
+    const lookupKey = new URLSearchParams(location.search).get("resultKey");     // --pdf 한 번 찍기 — 결과를 서버에 보내 둠 (serve.py /api/typeset-result, 2026-11-19)
+    if(lookupKey) fetch("/api/typeset-result?key=" + encodeURIComponent(lookupKey), {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(r)}).catch(() => null); };
   try {
     // 책 · 포맷 자리 = 책조립틀 (원고/목록.json · 권_<권>.json) + 디자인틀 목록 (포맷/목록.json) — 화면 코드에 책 이름 · 경로를 박지 않음 (2026-11-17)
-    const 권이름 = q.get("권") || (await fetch("../원고/목록.json").then(r => r.json())).권[0];
-    const 권 = await fetch(`../원고/권_${권이름}.json`).then(r => r.json());
-    const 포맷목록 = (await fetch("../포맷/목록.json").then(r => r.json())).포맷;
-    if(q.get("포맷") && 포맷목록.some(x => x.id === q.get("포맷"))) 권.포맷 = q.get("포맷");   // 비교 · 보기용 (?포맷= — 권 설정은 그대로)
-    let 시리즈 = 권.포맷; for(let f = 포맷목록.find(x => x.id === 권.포맷); f && f.물려받는곳;) { 시리즈 = f.물려받는곳; f = 포맷목록.find(x => x.id === 시리즈); }
-    const 합친 = `포맷/${시리즈}/권_${권.포맷}/`, 폴더 = 합친;   // 편집기/포맷/<시리즈>/권_<포맷>/ = 그 포맷의 만든 파일 (세트 · 서체 · 합친 값 — 만들기/template_build.py)
-    const 회정보 = 권.회.find(r => +r.회 === +회) || {};
-    document.getElementById("책이름").textContent = 권.교재명 || 권이름; document.title = (권.교재명 || 권이름) + " — 조판";
-    const 목록 = await fetch(`${폴더}세트.json`).then(r => r.json());          // 서체 세트 (서체.json › 고른세트 · ?세트=)
-    const 세트 = q.get("세트") || 목록.고른세트;
-    const sel = document.getElementById("세트");
-    for(const x of 목록.세트){ const o = document.createElement("option"); o.value = x.id; o.textContent = x.이름; if(x.id === 세트) o.selected = true; sel.appendChild(o); }
-    sel.onchange = () => { q.set("세트", sel.value); location.search = q.toString(); };   // 바꾸면 전체 다시 조판
-    const 세트정보 = 목록.세트.find(x => x.id === 세트);
-    document.getElementById("세트말").textContent = 세트정보 && !세트정보.공유 ? "⚠ 이 세트 PDF 는 공유 금지 (상용 서체 — 비교용)" : "";
-    const 덩어리 = 판 === "해설" ? "해설" : "본문";                          // 디자인 시스템 덩어리 — 본문 판 (학생용 · 교사용) = 본문 · 해설 판 = 해설 만 읽음 (2026-11-18)
-    const 나뉨 = await fetch(`${합친}${덩어리}/출처.json`, {method: "HEAD"}).then(r => r.ok).catch(() => false);   // 덩어리로 안 나뉜 포맷 (이전 기준) 은 책 전체 하나
-    const 덩폴더 = 나뉨 ? `${합친}${덩어리}/` : 합친;
-    await NB.load(`${폴더}세트_${세트}/`, 나뉨 ? `template_${덩어리}.json` : "template.json");
-    if(q.get("서체법칙") === "원본")                                    // 서체 비교 (교재 시스템 · 권 편집기, 2026-11-19) — 디자이너가 항목마다 따로 정한 서체 ('<서체명> (<서체역할>)') 를 풀고 세트 원래 규칙 (역할 → 세트 서체) 대로
+    const bookName = q.get("book") || (await fetch("../원고/목록.json").then(r => r.json())).권[0];
+    const book = await fetch(`../원고/권_${bookName}.json`).then(r => r.json());
+    const formatList = (await fetch("../포맷/목록.json").then(r => r.json())).포맷;
+    if(q.get("format") && formatList.some(x => x.id === q.get("format"))) book.포맷 = q.get("format");   // 비교 · 보기용 (?format= — 권 설정은 그대로)
+    let series = book.포맷; for(let f = formatList.find(x => x.id === book.포맷); f && f.물려받는곳;) { series = f.물려받는곳; f = formatList.find(x => x.id === series); }
+    const mergedDir = `포맷/${series}/권_${book.포맷}/`, dir = mergedDir;   // 편집기/포맷/<시리즈>/권_<포맷>/ = 그 포맷의 만든 파일 (세트 · 서체 · 합친 값 — 만들기/template_build.py)
+    const roundInfo = book.회.find(r => +r.회 === +round) || {};
+    document.getElementById("book-name").textContent = book.교재명 || bookName; document.title = (book.교재명 || bookName) + " — 조판";
+    const list = await fetch(`${dir}세트.json`).then(r => r.json());          // 서체 세트 (서체.json › 고른세트 · ?set=)
+    const set = q.get("set") || list.고른세트;
+    const sel = document.getElementById("set");
+    for(const x of list.세트){ const o = document.createElement("option"); o.value = x.id; o.textContent = x.이름; if(x.id === set) o.selected = true; sel.appendChild(o); }
+    sel.onchange = () => { q.set("set", sel.value); location.search = q.toString(); };   // 바꾸면 전체 다시 조판
+    const setInfo = list.세트.find(x => x.id === set);
+    document.getElementById("set-msg").textContent = setInfo && !setInfo.공유 ? "⚠ 이 세트 PDF 는 공유 금지 (상용 서체 — 비교용)" : "";
+    const chunkName = panel === "해설" ? "해설" : "본문";                          // 디자인 시스템 덩어리 — 본문 판 (학생용 · 교사용) = 본문 · 해설 판 = 해설 만 읽음 (2026-11-18)
+    const isSplit = await fetch(`${mergedDir}${chunkName}/출처.json`, {method: "HEAD"}).then(r => r.ok).catch(() => false);   // 덩어리로 안 나뉜 포맷 (이전 기준) 은 책 전체 하나
+    const chunkDir = isSplit ? `${mergedDir}${chunkName}/` : mergedDir;
+    await NB.load(`${dir}세트_${set}/`, isSplit ? `template_${chunkName}.json` : "template.json");
+    if(q.get("fontRule") === "원본")                                    // 서체 비교 (교재 시스템 · 권 편집기, 2026-11-19) — 디자이너가 항목마다 따로 정한 서체 ('<서체명> (<서체역할>)') 를 풀고 세트 원래 규칙 (역할 → 세트 서체) 대로
       for(const T of [...Object.values(NB.T.단락스타일), ...Object.values(NB.T.문자스타일)]) if(T && /^.* \((.*)\)$/.test(T.서체 || "")) T.서체 = T.서체.replace(/^.* \((.*)\)$/, "$1");
-    if(q.get("미리")){                                                  // 시스템 설정 미리 보기 — 적용 전 스타일 고침 (localStorage '스타일미리' = {역할: {서체역할, 굵기, 크기 …}}) 을 견본에 얹음
+    if(q.get("preview")){                                                  // 시스템 설정 미리 보기 — 적용 전 스타일 고침 (localStorage '스타일미리' = {역할: {서체역할, 굵기, 크기 …}}) 을 견본에 얹음
       let M = {}; try { M = JSON.parse(localStorage.getItem("스타일미리") || "{}"); } catch(e){}
-      const 짝 = {서체역할: "서체", 굵기: "굵기", 크기: "크기", 행간: "행간", 자간: "자간", 장평: "장평", 앞간격: "앞", 뒤간격: "뒤"};
-      for(const [r, o] of Object.entries(M)) for(const T of [NB.T.단락스타일[r], NB.T.문자스타일[r]]) if(T) for(const [k, v] of Object.entries(o)) if(짝[k] && v != null) T[짝[k]] = v;
+      const pairMap = {서체역할: "서체", 굵기: "굵기", 크기: "크기", 행간: "행간", 자간: "자간", 장평: "장평", 앞간격: "앞", 뒤간격: "뒤"};
+      for(const [r, o] of Object.entries(M)) for(const T of [NB.T.단락스타일[r], NB.T.문자스타일[r]]) if(T) for(const [k, v] of Object.entries(o)) if(pairMap[k] && v != null) T[pairMap[k]] = v;
       if(Object.values(M).some(o => o.서체명)){                          // 서체 목록에서 고른 서체 — 자리 '<서체명> (<서체역할>)' 는 fonts_목록.css · .json (만들기/template_build.py)
-        const b = `${폴더}세트_${세트}/`;
+        const b = `${dir}세트_${set}/`;
         Object.assign(NB.F, await fetch(b + "fonts_목록.json").then(r => r.json()).catch(() => ({})));
         await new Promise(ok => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = b + "fonts_목록.css"; l.onload = l.onerror = ok; document.head.appendChild(l); });
         for(const [r, o] of Object.entries(M)) if(o.서체명) for(const T of [NB.T.단락스타일[r], NB.T.문자스타일[r]]) if(T) T.서체 = `${o.서체명} (${T.서체.replace(/^.* \((.*)\)$/, "$1")})`;
@@ -116,50 +118,52 @@ function 서체자리재기(){                                                  
     const Z = NB.T.짜기값 || {};                                          // 기본 세팅 스타일.json › 짜기 (책마다)
     if(Z.하이픈뒤끊기 != null) NB.하이픈뒤끊기 = Z.하이픈뒤끊기;
     for(const k of ["좁힘배수", "글자늘림", "한글옆좁힘", "넘침허용"]) if(Z[k] != null) NB.짜기값[k] = Z[k];
-    if(q.get("짜기")) NB.짜기방식 = q.get("짜기");
-    if(q.get("하이픈") === "0") NB.하이픈뒤끊기 = false;
-    if(q.get("좁힘")) NB.짜기값.좁힘배수 = +q.get("좁힘");
-    if(q.get("늘림") != null) NB.짜기값.글자늘림 = +q.get("늘림");           // 시험: 글자 사이 늘림 (em, 내신백신 기본 0.05)                 // 시험: 좁히기 비용 배수 (내신백신 기본 100)                 // 시험: 하이픈 뒤 끊기 끄기                       // 시험: 단락 | 한줄 (엔진 줄 나눔 방식)
+    if(q.get("layout")) NB.짜기방식 = q.get("layout");
+    if(q.get("hyphen") === "0") NB.하이픈뒤끊기 = false;
+    if(q.get("tighten")) NB.짜기값.좁힘배수 = +q.get("tighten");
+    if(q.get("loosen") != null) NB.짜기값.글자늘림 = +q.get("loosen");           // 시험: 글자 사이 늘림 (em, 내신백신 기본 0.05)                 // 시험: 좁히기 비용 배수 (내신백신 기본 100)                 // 시험: 하이픈 뒤 끊기 끄기                       // 시험: 단락 | 한줄 (엔진 줄 나눔 방식)
     await document.fonts.ready;                                           // 쓰는 서체만 미리 (2026-11-19) — 세트 서체 860벌을 다 부르면 느리고 탭이 메모리로 죽음. 서체 하나 = 합성 범위 글꼴까지 모두 (캔버스 글 폭 재기)
-    const 서체면 = f => f.family.replace(/^"|"$/g, ""), 있는서체 = new Set([...document.fonts].map(서체면)), 부름 = new Set();
-    const 서체부르기 = keys => { const 새 = new Set([...keys].filter(k => 있는서체.has(k) && !부름.has(k))); 새.forEach(k => 부름.add(k));
-      return Promise.all([...document.fonts].filter(f => 새.has(서체면(f))).map(f => f.load().catch(() => null))).then(() => 새.size); };
-    const 짐작 = new Set(), 단락들 = Object.values(NB.T.단락스타일).filter(Boolean), 문자들 = Object.values(NB.T.문자스타일).filter(s => s && (s.서체 || s.굵기));
-    for(const P of 단락들){ 짐작.add(`${P.서체} ${P.굵기 || "Regular"}`); for(const C of 문자들) 짐작.add(`${C.서체 || P.서체} ${C.굵기 || P.굵기 || "Regular"}`); }   // 스타일로 짐작 — 빠진 서체는 짠 뒤 알고 다시 짬
-    const 식구 = new Set([...단락들, ...문자들].map(s => s.서체).filter(Boolean));   // 원고에서 굵게 · 기울임을 따로 줄 수 있어 그 서체의 굵기 식구까지
-    for(const [k, v] of Object.entries(NB.T.서체 || {})) if(v && 식구.has(v.family)) 짐작.add(k);
-    await 서체부르기(짐작);
-    const 쓴서체 = new Set(), fk = NB.fontKey;
-    NB.fontKey = (a, b) => { const k = fk(a, b); 쓴서체.add(k); return k; };
-    const 원고 = q.get("원고") || 회정보.엔진입력;                          // 회 원고 = 권 설정 › 회 › 엔진입력
-    if(!원고) throw new Error(`권 설정에 ${회}회 원고가 없음`);
-    const 부품이름 = ["지문_상자", "교사용_체크", "쪽_머리", "회_표지", "해설_회_머리", "해설_칸_제목", "해설_세트", "도표_자리", "문항_번호", "줄이기", "간격", "맞춤", "선지_칸", "밑줄", "주석", "빈칸_밑줄"];
-    const [BB, J, 조립, ...부품들] = await Promise.all([fetch("../" + 원고).then(r => r.json()), fetch(`${합친}지면.json`).then(r => r.json()), fetch("../" + 권.조립표).then(r => r.json()),
-      ...부품이름.map(n => fetch(`${덩폴더}컴포넌트/${n}.json`).then(r => r.ok ? r.json() : {}))]);
-    J["1회_쪽틀"] = 조립.회틀;                                              // 책조립: 권 설정 + 조립표 (원고/ — 포맷 밖, 2026-11-16 E)
-    J.책_쪽 = 권.책_쪽;
-    J.회정보 = (권.회 || []).find(r => +r.회 === +회) || {};             // 회 표지 확인 문구 등 회마다 다른 값 (책조립틀 › 권 설정 › 회)
-    const 컴포넌트 = Object.fromEntries(부품이름.map((n, i) => [n, 부품들[i]]));
-    const 가안 = ((컴포넌트.도표_자리 || {}).엔진값 || {}).가안;              // 가안 도표 파일이 없으면 (git 밖) 그림 자리로
-    if(가안 && !(await fetch("../_work/원고/" + 가안.그림, {method: "HEAD"}).then(r => r.ok).catch(() => false))) delete 컴포넌트.도표_자리.엔진값.가안;
-    const 쓰인 = new Set(), ps = NB.paraStyle;                          // 실제로 쓰인 글 역할 (시스템시트 '쓰인 값만')
-    NB.paraStyle = n => { 쓰인.add(n); return ps(n); };
-    if(q.get("보기") === "편집") document.body.classList.add("ed");
-    const 문항만 = +q.get("문항") || 0;                                   // 미리 보기 한 쪽 (시스템 설정): 문제지 = 이 문항이 있는 쪽만 짬 · 해설 = 이 문항부터 몇 문항만 짜서 첫 쪽
-    const 해설BB = 판 === "해설" && 문항만 ? {...BB, items: BB.items.filter(o => o.q_number >= 문항만).slice(0, 4)} : BB;
-    const opt = {학생: q.get("교사") !== "1"};
+    const fontFaces = f => f.family.replace(/^"|"$/g, ""), availableFonts = new Set([...document.fonts].map(fontFaces)), requested = new Set();
+    const loadFonts = keys => { const fresh = new Set([...keys].filter(k => availableFonts.has(k) && !requested.has(k))); fresh.forEach(k => requested.add(k));
+      return Promise.all([...document.fonts].filter(f => fresh.has(fontFaces(f))).map(f => f.load().catch(() => null))).then(() => fresh.size); };
+    const guessed = new Set(), paraStyles = Object.values(NB.T.단락스타일).filter(Boolean), charStyles = Object.values(NB.T.문자스타일).filter(s => s && (s.서체 || s.굵기));
+    for(const P of paraStyles){ guessed.add(`${P.서체} ${P.굵기 || "Regular"}`); for(const C of charStyles) guessed.add(`${C.서체 || P.서체} ${C.굵기 || P.굵기 || "Regular"}`); }   // 스타일로 짐작 — 빠진 서체는 짠 뒤 알고 다시 짬
+    const families = new Set([...paraStyles, ...charStyles].map(s => s.서체).filter(Boolean));   // 원고에서 굵게 · 기울임을 따로 줄 수 있어 그 서체의 굵기 식구까지
+    for(const [k, v] of Object.entries(NB.T.서체 || {})) if(v && families.has(v.family)) guessed.add(k);
+    await loadFonts(guessed);
+    const usedFont = new Set(), fk = NB.fontKey;
+    NB.fontKey = (a, b) => { const k = fk(a, b); usedFont.add(k); return k; };
+    const manuscript = q.get("ms") || roundInfo.엔진입력;                          // 회 원고 = 권 설정 › 회 › 엔진입력
+    if(!manuscript) throw new Error(`권 설정에 ${round}회 원고가 없음`);
+    const partNames = ["지문_상자", "교사용_체크", "쪽_머리", "회_표지", "해설_회_머리", "해설_칸_제목", "해설_세트", "도표_자리", "문항_번호", "줄이기", "간격", "맞춤", "선지_칸", "밑줄", "주석", "빈칸_밑줄", "OMR"];
+    const [BB, J, assemble, ...parts] = await Promise.all([fetch("../" + manuscript).then(r => r.json()), fetch(`${mergedDir}지면.json`).then(r => r.json()), fetch("../" + book.조립표).then(r => r.json()),
+      ...partNames.map(n => fetch(`${chunkDir}컴포넌트/${n}.json`).then(r => r.ok ? r.json() : {}))]);
+    J["1회_쪽틀"] = assemble.회틀;                                              // 책조립: 권 설정 + 조립표 (원고/ — 포맷 밖, 2026-11-16 E)
+    J.책_쪽 = book.책_쪽;
+    J.회정보 = (book.회 || []).find(r => +r.회 === +round) || {};             // 회 표지 확인 문구 등 회마다 다른 값 (책조립틀 › 권 설정 › 회)
+    const components = Object.fromEntries(partNames.map((n, i) => [n, parts[i]]));
+    const draft = ((components.도표_자리 || {}).엔진값 || {}).가안;              // 가안 도표 파일이 없으면 (git 밖) 그림 자리로
+    if(draft && !(await fetch("../_work/원고/" + draft.그림, {method: "HEAD"}).then(r => r.ok).catch(() => false))) delete components.도표_자리.엔진값.가안;
+    const used = new Set(), ps = NB.paraStyle;                          // 실제로 쓰인 글 역할 (시스템시트 '쓰인 값만')
+    NB.paraStyle = n => { used.add(n); return ps(n); };
+    if(q.get("view") === "edit") document.body.classList.add("ed");
+    const itemOnly = +q.get("item") || 0;                                   // 미리 보기 한 쪽 (시스템 설정): 문제지 = 이 문항이 있는 쪽만 짬 · 해설 = 이 문항부터 몇 문항만 짜서 첫 쪽
+    const expBB = panel === "해설" && itemOnly ? {...BB, items: BB.items.filter(o => o.q_number >= itemOnly).slice(0, 4)} : BB;
+    const opt = {학생: q.get("teacher") !== "1"};
     let R, svgs;
-    for(let 번 = 0; ; 번++){                                              // 짐작에 없던 서체를 썼으면 불러와 다시 짬 (글 폭을 그 서체로 재야 함)
-      R = 판 === "해설" ? NB.흘리기_해설(해설BB, J, {컴포넌트, 해설시작쪽: q.get("해설시작") ? +q.get("해설시작") : undefined, 본문쪽: q.get("본문쪽") || (J.책_쪽 && J.책_쪽.시작쪽 ? J.책_쪽.시작쪽 + (+회 - 1) * (J.책_쪽.회당_쪽수 || 0) : undefined)}) : NB.흘리기_문제지(BB, J, {컴포넌트, 문항만});
-      if(q.get("시험_토큰밖") === "1") R.pages[0].글상자.push({종류: "GraphicLine", 경로: "M20 296 L60 296", 선: "r230g0b0", 선굵기: 0.5, 순서: 9});   // 시험: 일부러 토큰 밖 색
+    for(let no = 0; ; no++){                                              // 짐작에 없던 서체를 썼으면 불러와 다시 짬 (글 폭을 그 서체로 재야 함)
+      R = panel === "OMR" ? NB.흘리기_OMR(J, {컴포넌트: components, 장수: +q.get("sheets") || ((((book.책_쪽 || {}).끝부속 || []).find(x => x.이름 === "OMR 답안지") || {}).장수) || (book.회 || []).length || 1, 시작쪽: +q.get("startPage") || 1}) : panel === "해설" ? NB.흘리기_해설(expBB, J, {컴포넌트: components, 빠른정답: q.get("quickAns") === "1" || (+round === Math.max(...(book.회 || []).map(r => +r.회)) && (book.회 || []).length > 1), 빠른정답회: (book.회 || []).map(r => r.정답).filter(Boolean), 해설시작쪽: q.get("expStart") ? +q.get("expStart") : undefined, 본문쪽: q.get("bodyPages") || (J.책_쪽 && J.책_쪽.시작쪽 ? J.책_쪽.시작쪽 + (+round - 1) * (J.책_쪽.회당_쪽수 || 0) : undefined)}) : NB.흘리기_문제지(BB, J, {컴포넌트: components, 문항만: itemOnly});
+      if(q.get("testOffToken") === "1") R.pages[0].글상자.push({종류: "GraphicLine", 경로: "M20 296 L60 296", 선: "r230g0b0", 선굵기: 0.5, 순서: 9});   // 시험: 일부러 토큰 밖 색
       NB.이음준비(R.pages);
       svgs = R.pages.map(p => ({p, s: NB.pageSVG(p, opt), body: 0}));
-      if(번 >= 2 || !(await 서체부르기(쓴서체))) break;
+      if(no >= 2 || !(await loadFonts(usedFont))) break;
       NB.경고비우기(); NB.폭비우기();
     }
     for(const x of svgs) x.body = (x.s.match(/<text/g) || []).length - (NB.masterSVG(x.p.마스터, x.p.쪽, opt).match(/<text/g) || []).length;
-    if(판 === "해설"){ while(svgs.length > 1 && svgs[svgs.length - 1].body <= 0) svgs.pop(); }
-    if(문항만) svgs = svgs.slice(0, 1);
+    const tailPages = svgs.filter(x => x.p.뒤붙임); svgs = svgs.filter(x => !x.p.뒤붙임);   // 뒤붙임 쪽 (해설 빠른 정답) = 빈 쪽을 지운 뒤 맨 끝에
+    if(panel === "해설"){ while(svgs.length > 1 && svgs[svgs.length - 1].body <= 0) svgs.pop(); }
+    for(const x of tailPages){ x.p.쪽 = svgs[svgs.length - 1].p.쪽 + 1; x.s = NB.pageSVG(x.p, opt); svgs.push(x); }
+    if(itemOnly) svgs = svgs.slice(0, 1);
     const host = document.getElementById("sheets");
     for(let i = 0; i < svgs.length; i++){
       const a = svgs[i];
@@ -170,33 +174,58 @@ function 서체자리재기(){                                                  
     }
     const warns = [...R.warns, ...NB.경고];
     document.getElementById("warn").textContent = warns.join("\n");
-    document.getElementById("info").textContent = `${판} ${회}회 · ${svgs.length}쪽 · 경고 ${warns.length}`;
-    let 문항쪽 = R.문항쪽 || {};
-    if(판 === "해설"){                                                     // 해설은 흘린 뒤에 앎 — 문항 머리 번호(17pt) 글이 있는 쪽
-      문항쪽 = {};
+    document.getElementById("info").textContent = `${panel} ${round}회 · ${svgs.length}쪽 · 경고 ${warns.length}`;
+    let itemPages = R.문항쪽 || {};
+    if(panel === "해설"){                                                     // 해설은 흘린 뒤에 앎 — 문항 머리 번호(17pt) 글이 있는 쪽
+      itemPages = {};
       [...host.querySelectorAll("svg.page")].forEach(sv => sv.querySelectorAll("text").forEach(t => {
-        const n = +t.dataset.q; if(n) 문항쪽[n] = 문항쪽[n] || +sv.dataset.p;   // 원고 문항 번호 (엔진이 해설 문항 머리에 단 data-q)
+        const n = +t.dataset.q; if(n) itemPages[n] = itemPages[n] || +sv.dataset.p;   // 원고 문항 번호 (엔진이 해설 문항 머리에 단 data-q)
       }));
     }
-    const 쪽문항 = Object.fromEntries((R.채움 || []).map(c => [c.쪽, c.문항 || []]));   // 그린 뒤 넘친 글상자 ('22쪽: 넘친 글상자 …', draw.js) → 그 쪽 문항도 넘침으로 (2026-11-17 — 어림만 보던 구멍)
-    const 넘침문항 = [...new Set([...warns.filter(w => /넘침/.test(w)).flatMap(w => ((w.match(/\(([^)]*)\)/) || [])[1] || "").split(",").map(x => parseInt(x)).filter(Boolean)),
-      ...warns.flatMap(w => { const m = w.match(/^(\d+)쪽: 넘친 글상자/); return m ? (쪽문항[+m[1]] || []).map(x => parseInt(x)).filter(Boolean) : []; })])];
-    window.조판 = {R, 문항쪽, 넘침문항, 맞춤: R.맞춤 || [], 체크: NB.체크기록 || []};
-    const 별색 = (NB.color("교사용-별색") || "").toLowerCase(), 별색판 = {글: 0, 면: 0, 선: 0};   // 교사용 별색판에 무엇이 있나 — 정답 체크(선 · 채운 도형)만이어야 함 (2026-11-17 교사용 = 정답 체크만)
-    if(별색) host.querySelectorAll("svg.page *").forEach(e => {
-      const f = (e.getAttribute("fill") || "").toLowerCase() === 별색, k = (e.getAttribute("stroke") || "").toLowerCase() === 별색;
+    const pageItems = Object.fromEntries((R.채움 || []).map(c => [c.쪽, c.문항 || []]));   // 그린 뒤 넘친 글상자 ('22쪽: 넘친 글상자 …', draw.js) → 그 쪽 문항도 넘침으로 (2026-11-17 — 어림만 보던 구멍)
+    const overflowItems = [...new Set([...warns.filter(w => /넘침/.test(w)).flatMap(w => ((w.match(/\(([^)]*)\)/) || [])[1] || "").split(",").map(x => parseInt(x)).filter(Boolean)),
+      ...warns.flatMap(w => { const m = w.match(/^(\d+)쪽: 넘친 글상자/); return m ? (pageItems[+m[1]] || []).map(x => parseInt(x)).filter(Boolean) : []; })])];
+    window.조판 = {R, 문항쪽: itemPages, 넘침문항: overflowItems, 맞춤: R.맞춤 || [], 체크: NB.체크기록 || []};
+    const spot = (NB.color("교사용-별색") || "").toLowerCase(), spotPlates = {글: 0, 면: 0, 선: 0};   // 교사용 별색판에 무엇이 있나 — 정답 체크(선 · 채운 도형)만이어야 함 (2026-11-17 교사용 = 정답 체크만)
+    if(spot) host.querySelectorAll("svg.page *").forEach(e => {
+      const f = (e.getAttribute("fill") || "").toLowerCase() === spot, k = (e.getAttribute("stroke") || "").toLowerCase() === spot;
       if(!f && !k) return;
-      if(e.tagName.toLowerCase() === "text") 별색판.글++; else if(f) 별색판.면++; else 별색판.선++;
+      if(e.tagName.toLowerCase() === "text") spotPlates.글++; else if(f) spotPlates.면++; else spotPlates.선++;
     });
-    const 대체글자 = {};                                                   // 서체에 없어 다른 서체가 그린 글자 (fonts.json › 대체 — 합성 '빈 글자만') — 대체 목록 검사 (2026-11-17 서체 원칙)
-    const 범위안 = (u, c) => u.split(",").some(r => { const [a, b] = r.trim().slice(2).split("-").map(x => parseInt(x, 16)); return c >= a && c <= (b || a); });
+    const fallbackChars = {};                                                   // 서체에 없어 다른 서체가 그린 글자 (fonts.json › 대체 — 합성 '빈 글자만') — 대체 목록 검사 (2026-11-17 서체 원칙)
+    const inRange = (u, c) => u.split(",").some(r => { const [a, b] = r.trim().slice(2).split("-").map(x => parseInt(x, 16)); return c >= a && c <= (b || a); });
     host.querySelectorAll("svg.page text").forEach(t => {
       const key = (t.getAttribute("font-family") || "").replace(/^'|'$/g, ""), D = (NB.F[key] || {}).대체;
       if(!D) return;
-      for(const ch of t.textContent){ const c = ch.codePointAt(0), d = D.find(x => 범위안(x.u, c)); if(d){ const k = `${key}|${ch}|${d.파일}`; 대체글자[k] = (대체글자[k] || 0) + 1; } }
+      for(const ch of t.textContent){ const c = ch.codePointAt(0), d = D.find(x => inRange(x.u, c)); if(d){ const k = `${key}|${ch}|${d.파일}`; fallbackChars[k] = (fallbackChars[k] || 0) + 1; } }
     });
-    done({판, 세트, 대체글자: Object.entries(대체글자).map(([k, n]) => { const [서체, 글자, 파일] = k.split("|"); return {서체, 글자, 파일, 수: n}; }), 별색판: 판 === "해설" ? null : 별색판, 체크: 판 === "해설" ? null : (NB.체크기록 || []), 쪽: svgs.map(x => x.p.쪽), 쪽수: svgs.length, 경고: warns, 쓰인스타일: [...쓰인], 문항쪽, 넘침문항, 채움: R.채움 || [], 맞춤: R.맞춤 || [], 해설분량: R.해설분량 || null, 해설단높이: R.단높이 || null, 해설첫쪽높이: R.첫쪽높이 || null});
+    done({판: panel, 세트: set, 대체글자: Object.entries(fallbackChars).map(([k, n]) => { const [font, chars, file] = k.split("|"); return {서체: font, 글자: chars, 파일: file, 수: n}; }), 별색판: panel === "해설" ? null : spotPlates, 체크: panel === "해설" ? null : (NB.체크기록 || []), 쪽: svgs.map(x => x.p.쪽), 쪽수: svgs.length, 경고: warns, 쓰인스타일: [...used], 문항쪽: itemPages, 넘침문항: overflowItems, 채움: R.채움 || [], 맞춤: R.맞춤 || [], 해설분량: R.해설분량 || null, 해설단높이: R.단높이 || null, 해설첫쪽높이: R.첫쪽높이 || null});
     if(parent !== window) parent.postMessage({조판끝: true}, location.origin);
+    // 12/8 dev-hr 서체에 없는 글자 — 세트 서체 (대체 범위까지) 어디에도 없어 컴퓨터 서체로 그려지는 글자 (12/8 ★ → PDF Type 3 · 출고 검사 실패).
+    // 위 대체글자는 fonts.css 대체 범위 안 글자만 셈 — 범위 밖은 여기서. 판단은 서버가 서체 파일로 (/api/font-check {글자}).
+    // 다 짠 뒤 따로 (짜기 · 결과 · 조판끝은 그대로) → window.조판.빠진글자 + 부모 화면에 {빠진글자} (header-addon.js 띠)
+    try {
+      const charsByFont = {};
+      host.querySelectorAll("svg.page text").forEach(t => { const k = (t.getAttribute("font-family") || "").replace(/^'|'$/g, ""); if(k) charsByFont[k] = (charsByFont[k] || "") + t.textContent; });
+      for(const k in charsByFont) charsByFont[k] = [...new Set(charsByFont[k])].join("");
+      const j = await fetch("/api/font-check", {method: "POST", body: JSON.stringify({권: bookName, 세트: set, 글자: charsByFont})}).then(r => r.json()).catch(() => null);
+      const miss = (j && j.빠짐) || {}, found = {};
+      if(Object.keys(miss).length) host.querySelectorAll("svg.page").forEach(sv => {
+        const vb = sv.viewBox.baseVal, mid = vb.x + vb.width / 2;
+        const spot = t => { const b = t.getBBox(), c = t.transform.baseVal.consolidate(); return {x: b.x + (c ? c.matrix.e : 0), y: b.y + (c ? c.matrix.f : 0)}; };
+        const nums = [...sv.querySelectorAll("text[data-q]")].filter(t => /^\d{1,2}\.?$/.test(t.textContent.trim())).map(t => ({q: +t.dataset.q, ...spot(t)}));
+        sv.querySelectorAll("text").forEach(t => {
+          const k = (t.getAttribute("font-family") || "").replace(/^'|'$/g, ""), m = miss[k]; if(!m) return;
+          const chs = [...t.textContent].filter(ch => m.includes(ch)); if(!chs.length) return;
+          const p = spot(t), near = nums.filter(n => (n.x < mid) === (p.x < mid) && n.y <= p.y + 2).sort((a, b) => b.y - a.y)[0];   // 같은 단 · 위로 가장 가까운 문항 번호
+          for(const ch of chs){ const f = found[ch] || (found[ch] = {글자: ch, 서체: new Set(), 쪽: new Set(), 문항: new Set(), 수: 0});
+            f.서체.add(k); f.쪽.add(+sv.dataset.p); if(near) f.문항.add(near.q); f.수++; }
+        });
+      });
+      const list = Object.values(found).map(f => ({글자: f.글자, 서체: [...f.서체], 쪽: [...f.쪽].sort((a, b) => a - b), 문항: [...f.문항].sort((a, b) => a - b), 수: f.수}));
+      window.조판.빠진글자 = list;
+      if(parent !== window) parent.postMessage({빠진글자: list, 판: panel, 회: round}, location.origin);
+    } catch(e){ console.warn("서체에 없는 글자 검사 못 함", e); }
   } catch(e){ console.error(e); document.getElementById("warn").textContent = "멈춤: " + e.stack; done({멈춤: String(e.stack)}); }
 })();
 </script>

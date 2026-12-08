@@ -2639,6 +2639,506 @@
    }
   ]
  },
+ "Gothic A1 ExtraBold (영문 본문) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "MaruBuri-Regular.otf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "MaruBuri-Regular.otf",
+    "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (영문 본문) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "MaruBuri-Regular.otf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "MaruBuri-Light.otf",
+    "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (영문 본문) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "MaruBuri-Regular.otf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "MaruBuri-Bold.otf",
+    "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (영문 본문) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "MaruBuri-Regular.otf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "MaruBuri-Regular.otf",
+    "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (영문 본문) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "MaruBuri-Regular.otf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "MaruBuri-Regular.otf",
+    "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (한글 명조) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   },
+   {
+    "파일": "MaruBuri-Regular.otf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (한글 명조) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   },
+   {
+    "파일": "MaruBuri-Regular.otf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (한글 명조) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Tinos-Bold.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   },
+   {
+    "파일": "MaruBuri-Regular.otf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (한글 명조) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Tinos-Italic.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   },
+   {
+    "파일": "MaruBuri-Regular.otf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (한글 명조) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Tinos-BoldItalic.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   },
+   {
+    "파일": "MaruBuri-Regular.otf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (한글 고딕) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   },
+   {
+    "파일": "MaruBuri-Regular.otf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (한글 고딕) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   },
+   {
+    "파일": "MaruBuri-Regular.otf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (한글 고딕) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Tinos-Bold.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   },
+   {
+    "파일": "MaruBuri-Regular.otf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (한글 고딕) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Tinos-Italic.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   },
+   {
+    "파일": "MaruBuri-Regular.otf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (한글 고딕) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Tinos-BoldItalic.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   },
+   {
+    "파일": "MaruBuri-Regular.otf",
+    "u": "U+24EA, U+24F5-24FF, U+2780-2789"
+   },
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+25AE-25B0, U+25B4, U+25B8, U+25BB, U+25BE, U+25C2, U+25C5, U+25D2-25D7, U+25DA-25E1, U+25E7-25EE, U+25F0-25FA, U+25FD-25FF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (원문자) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (원문자) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Tinos-Regular.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (원문자) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Tinos-Bold.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (원문자) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Tinos-Italic.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (원문자) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Tinos-BoldItalic.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (기호) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (기호) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (기호) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (기호) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (기호) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (번호) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (번호) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (번호) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (번호) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (번호) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)"
+ },
+ "Gothic A1 ExtraBold (제목) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Roboto-Regular.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (제목) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Roboto-Light.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (제목) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Roboto-Bold.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (제목) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Roboto-Italic.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (제목) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "Roboto-BoldItalic.ttf",
+    "u": "U+7F-9F, U+242-24F, U+2011-2012, U+2028-202F, U+2031, U+2037-2038, U+203D, U+203F-2041, U+2043, U+2045-2046, U+2048, U+204A-204B, U+204F-2050, U+2052-205E"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (영문 고딕) 보통": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "NotoSansKR-Medium.otf",
+    "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (영문 고딕) 가늘게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "NotoSansKR-DemiLight.otf",
+    "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (영문 고딕) 굵게": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "NotoSansKR-Bold.otf",
+    "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (영문 고딕) 기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "NotoSansKR-DemiLight.otf",
+    "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+   }
+  ]
+ },
+ "Gothic A1 ExtraBold (영문 고딕) 굵은기울임": {
+  "엠위": 0.83,
+  "캡높이": 0.772,
+  "_": "GothicA1-ExtraBold.ttf 어림 (BASE 없음 — 내신백신 Times 0.83)",
+  "대체": [
+   {
+    "파일": "NotoSansKR-Bold.otf",
+    "u": "U+302A-3035, U+3037-303F, U+4E00-9FFF, U+D7A4-D7AF, U+FFA0-FFDF, U+FFE7-FFEF"
+   }
+  ]
+ },
  "Noto Sans KR 트루타입 (영문 본문) 보통": {
   "엠위": 0.88,
   "캡높이": 0.733,

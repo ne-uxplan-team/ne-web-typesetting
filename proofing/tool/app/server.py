@@ -39,6 +39,15 @@ sys.path.insert(0, HERE)
 import refresh as rf  # noqa: E402
 import graph_svg  # noqa: E402 — 25번 도표 SVG(scripts/graph_svg.py, refresh가 scripts/를 경로에 넣음)
 
+
+def check(env, stage="final"):
+    """검증기 (refresh.check) — 조판 원고 잇기 (--typeset) 면 원고팀 새 형식의 정식 칸 points (배점 · 3점) 를 '옛 키' 로 잡지 않음 (12/7).
+    교정툴 봉투 꼴은 3점을 _report.three_point 에 두고 points 를 뺀 칸으로 보지만, 원고팀 원고는 points 가 정식 칸이고 조판이 [3점] 을 이 값으로 찍음"""
+    r = rf.check(env, stage)
+    if PL:
+        r = {**r, "errors": [x for x in r.get("errors") or [] if not re.search(r"옛 키/금지 키 points\b", str(x))]}
+    return r
+
 VIEWER = os.path.normpath(os.path.join(HERE, "..", "viewer", "answer_key_viewer.html"))
 FONTS = os.path.normpath(os.path.join(HERE, "..", "viewer", "fonts"))   # 조판 디자인 글꼴(@font-face로 불러 씀)
 DESIGN = os.path.normpath(os.path.join(HERE, "..", "viewer", "design"))  # 교재 디자인 CSS(정답·해설만 인쇄)
@@ -47,6 +56,26 @@ KEY_FILE = os.path.join(os.path.expanduser("~"), ".ne_answer_key_tool", "api_key
 ARGS = None
 PL = None   # --typeset: 조판 원고 잇기 (웹조판 pipeline/proofing_link.py, 2026-12-07) — 있으면 회차 = _work/BB_DB/<회차>/ 본문 · 해설
 COMMENT_LOCK = threading.Lock()
+
+
+def _편집권(req):
+    """12/8 회 편집 잠금 — 저장 전에 웹조판 서버 (/api/edit-lock 확인) 에 '이 사람이 이 회 편집권을 가졌나' 를 물음.
+    12/8 코드리뷰: 웹조판 주소 = 켜기 때 받은 NE_SITE 만 믿음 (render.py 가 넘김). 화면이 보낸 site 는 쓰지 않음 —
+    전엔 site 가 127.0.0.1 · localhost 가 아니면 (사내 서버 IP 로 열면) 확인을 건너뛰고 저장시켰음. NE_SITE 를 모르면 거절 (조판 원고는 잠금 없이 못 고침).
+    돌려줌: None = 통과 · 글 = 막힌 이유"""
+    import urllib.request, urllib.error
+    site = str(os.environ.get("NE_SITE") or "")
+    if not re.match(r"^https?://[\w.\-]+(:\d+)?$", site):
+        return "웹조판 서버 주소를 몰라 편집권을 확인할 수 없어요 — 웹조판 서버 (start.bat · server/render.py) 로 교정툴을 다시 켜 주세요"
+    body = json.dumps({"일": "확인", "회차": re.sub(r"\.json$", "", str(req.get("file") or "")), "누가": req.get("by") or "", "엄격": True}, ensure_ascii=False).encode("utf-8")
+    try:
+        urllib.request.urlopen(urllib.request.Request(site + "/api/edit-lock", data=body, method="POST"), timeout=5).read()
+        return None
+    except urllib.error.HTTPError as e:
+        try: return json.loads(e.read().decode("utf-8")).get("오류") or "편집권을 확인하지 못했어요"
+        except Exception: return "편집권을 확인하지 못했어요"
+    except Exception:
+        return "웹조판 서버에 편집권을 확인하지 못했어요 — 웹조판 서버가 켜져 있는지 확인해 주세요"
 KEY = {"value": None, "source": None}   # source: env | file | ui
 
 
@@ -480,6 +509,16 @@ class Handler(BaseHTTPRequestHandler):
                 self.wfile.write(body)
             elif u.path.startswith("/assets/"):
                 path = asset_path(unquote(os.path.basename(u.path)))   # 화면은 한글 이름을 %XX로 보낸다
+                svg = PL.도표그림(unquote(os.path.basename(u.path))) if PL and not os.path.isfile(path) else None
+                if svg:   # 12/7 원고 그림 파일이 없으면 조판이 도표 수치로 그린 SVG (조판 지면과 같은 도표)
+                    body = open(svg, "rb").read()
+                    self.send_response(200)
+                    self.send_header("Content-Type", "image/svg+xml")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.send_header("Cache-Control", "no-cache")
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
                 if not os.path.isfile(path):   # 없는 그림은 바로 404(화면이 안내 글로 바꿈 — PDF 만들 때 멈추지 않게)
                     self.send_json({"error": "그림 파일 없음"}, 404)
                     return
@@ -500,6 +539,10 @@ class Handler(BaseHTTPRequestHandler):
                     self.send_json({"file": name, "doc": doc, **info})
                 else:
                     self.send_json({"file": name, "doc": json.load(open(resolve(name), encoding="utf-8"))})
+            elif u.path == "/api/proof-records":
+                # 12/8 지난 교정 메모에 '왜 지금 원고에 없나' (반영 안 함 · 누가 · 사유 / 다음 고침으로 바뀜 / 되돌림) 를 붙이려고 — 웹조판 협업 교정 목록 (읽기만)
+                name = parse_qs(u.query).get("file", [""])[0]
+                self.send_json({"교정": PL.교정기록(name) if PL else []})
             elif u.path == "/api/gyo":
                 # 교 목록 + 지금 교 번호. &n=<번호> 이면 그 교의 원고(대조용, 보기 전용)
                 q = parse_qs(u.query); name = q.get("file", [""])[0]
@@ -511,7 +554,15 @@ class Handler(BaseHTTPRequestHandler):
                     self.send_json({"n": int(q["n"][0]), "doc": json.load(open(p, encoding="utf-8"))})
                 else:
                     lst = gyo_list(name)
-                    self.send_json({"list": lst, "current": (lst[-1]["n"] if lst else 0) + 1})
+                    g = PL.지금교(os.path.splitext(name)[0]) if PL else None
+                    if g:   # 12/7 조판 원고 잇기 — 지금 교 = ① 웹조판 협업 단계 (pipeline/hyeobeop.py). pm = 이 이름이 [교 마감] (= 단계 확정) 을 할 수 있나
+                        import hyeobeop as HB
+                        who = q.get("who", [""])[0]
+                        cmts = sum(1 for c in read_comments(name) if not c.get("deleted") and c.get("status", "open") == "open")
+                        self.send_json({"list": lst, "current": g["n"], "이름": g["이름"], "끝": g["끝"], "pm": HB.관리자인가(who),
+                                        "열린메모": g["열린메모"], "열린코멘트": cmts, "협업": True})
+                    else:
+                        self.send_json({"list": lst, "current": (lst[-1]["n"] if lst else 0) + 1})
             else:
                 self.send_json({"error": "not found"}, 404)
         except Exception as e:  # noqa: BLE001 — 화면에 원인 표시
@@ -569,12 +620,19 @@ class Handler(BaseHTTPRequestHandler):
                 with open(path, "wb") as f:
                     f.write(raw)
                 self.send_json({"chart_image": f"assets/{name}"})
+            elif u.path == "/api/preview" and PL:
+                # 저장 없이 미리 보기 (12/7 웹조판 교정 화면) — 고친 원고로 엔진 입력만 _work/미리보기/ 에. 원고 · 이력 · 교정 목록은 그대로
+                self.send_json(PL.미리(req["file"], req["doc"], req.get("base"), req.get("by") or ""))
             elif u.path == "/api/save" and PL:
                 # 조판 원고에 고친 칸만 (이력 · 교정 목록 · 엔진 입력 — pipeline/proofing_link.py). 백업 대신 조판 화면 [되돌리기]
+                막힘 = _편집권(req)                                       # 12/8 회 편집 잠금 — 그 회 편집권 ([편집하기]) 이 없으면 저장 거절
+                if 막힘:
+                    self.send_json({"error": 막힘, "잠금": True}, 409)
+                    return
                 out = PL.save(req["file"], req["doc"], req.get("base"), req.get("by") or "")
                 envs = req["doc"]["items"] if isinstance(req["doc"], dict) and "items" in req["doc"] else (
                     req["doc"] if isinstance(req["doc"], list) else [req["doc"]])
-                checks = [{"q": e.get("q_number") or e.get("group_range"), **rf.check(e)} for e in envs]
+                checks = [{"q": e.get("q_number") or e.get("group_range"), **check(e)} for e in envs]
                 self.send_json({"saved": out["원고"], "backup": "", "checks": checks, **out})
             elif u.path == "/api/save":
                 path = resolve(req["file"])
@@ -586,7 +644,7 @@ class Handler(BaseHTTPRequestHandler):
                     json.dump(req["doc"], f, ensure_ascii=False, indent=2)
                 envs = req["doc"]["items"] if isinstance(req["doc"], dict) and "items" in req["doc"] else (
                     req["doc"] if isinstance(req["doc"], list) else [req["doc"]])
-                checks = [{"q": e.get("q_number") or e.get("group_range"), **rf.check(e)} for e in envs]
+                checks = [{"q": e.get("q_number") or e.get("group_range"), **check(e)} for e in envs]
                 self.send_json({"saved": path, "backup": stamp, "checks": checks})
             elif u.path == "/api/export":
                 # 조판용 JSON: 저장된 회차 파일에서 _ 내부 필드를 뺀 같은 구조 → data/exports/<회차>_조판용.json
@@ -596,6 +654,27 @@ class Handler(BaseHTTPRequestHandler):
                 write_atomic(out, json.dumps(doc, ensure_ascii=False, indent=2).encode("utf-8"))
                 envs = doc["items"] if isinstance(doc, dict) and "items" in doc else (doc if isinstance(doc, list) else [doc])
                 self.send_json({"saved": out, "name": os.path.basename(out), "size": os.path.getsize(out), "envelopes": len(envs)})
+            elif u.path == "/api/gyo_close" and PL:
+                # 12/7 조판 원고 잇기 — [교 마감] = ① 웹조판 협업 단계 확정 (PM 만). 그 교 원고 + 코멘트 보관은 내 작업 확정과 같은 함수 (PL.교보관)
+                import hyeobeop as HB
+                name = os.path.basename(resolve(req["file"])); 회차 = os.path.splitext(name)[0]; by = str(req.get("by") or "")
+                if not HB.관리자인가(by):
+                    self.send_json({"error": "교 마감 (단계 확정) 은 PM 만 해요" + ("" if by else " — 검토자 이름이 없어요")}, 403); return
+                g = PL.지금교(회차)
+                if not g:
+                    self.send_json({"error": "이 회차는 웹조판 권 설정에 없어요"}, 404); return
+                if g["이름"] == "최종":
+                    self.send_json({"error": "최종 확정은 웹조판 내 작업에서 해요 (인쇄용 출고가 열려요)"}, 400); return
+                PL.교보관(회차, g["n"], g["이름"], by)
+                D = HB.읽기(g["권"], g["회"]); 한 = HB.단계확정(D, by); HB.쓰기(D, g["권"], g["회"])
+                try:                                                     # 웹조판 활동 기록 (server/serve_parts/activity.py) — 내 작업 확정과 같은 줄
+                    sys.path.insert(0, os.path.join(os.path.abspath(ARGS.typeset), "server"))
+                    from serve_parts import activity
+                    activity.남기기("확정", by, f"{한} 확정 (교정툴 교 마감)", g["권"], g["회"])
+                except Exception:  # noqa: BLE001
+                    pass
+                g2 = PL.지금교(회차)
+                self.send_json({"closed": g["n"], "이름닫음": 한, "current": g2["n"], "이름": g2["이름"], "list": gyo_list(name)})
             elif u.path == "/api/gyo_close":
                 self.send_json(gyo_close(os.path.basename(resolve(req["file"])), req.get("by", "")))
             elif u.path == "/api/pdf":
@@ -608,7 +687,7 @@ class Handler(BaseHTTPRequestHandler):
                 svg, why = graph_svg.make_svg(req["envelope"])
                 self.send_json({"graph_image": svg} if svg else {"error": why}, 200 if svg else 400)
             elif u.path == "/api/check":
-                self.send_json(rf.check(req["envelope"], req.get("stage", "final")))
+                self.send_json(check(req["envelope"], req.get("stage", "final")))
             elif u.path == "/api/refresh":
                 if not ARGS.fake and not KEY["value"]:
                     self.send_json({"error": "API 키가 없습니다 — 화면 위쪽 'API 키'에서 넣어 주세요"}, 400)

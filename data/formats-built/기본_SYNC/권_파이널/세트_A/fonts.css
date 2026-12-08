@@ -1,73 +1,73 @@
 /* 만들기/template_build.py 가 서체세트/A_SYNC원본.json 에서 만듦 — 손으로 고치지 않는다. 합성: 뒤에 적은 범위 글꼴이 먼저 */
 @font-face{font-family:"영문 본문 보통";src:url("../fonts/Times New Roman.ttf");}
-@font-face{font-family:"영문 본문 보통";src:url("../fonts/NotoSerifKR-Light.ttf");unicode-range:U+2460-24FF, U+2776-2793;}
-@font-face{font-family:"영문 본문 보통";src:url("../fonts/NotoSerifKR-Light.ttf");unicode-range:U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7AF, U+4E00-9FFF, U+FF00-FFEF;}
+@font-face{font-family:"영문 본문 보통";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");unicode-range:U+2460-24FF, U+2776-2793;}
+@font-face{font-family:"영문 본문 보통";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");unicode-range:U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7AF, U+4E00-9FFF, U+FF00-FFEF;}
 @font-face{font-family:"영문 본문 보통";src:url("../fonts/Times New Roman.ttf");unicode-range:U+2190-21FF, U+2022, U+2026, U+25A0-25FF, U+00B7, U+2219;}
 @font-face{font-family:"영문 본문 가늘게";src:url("../fonts/Times New Roman.ttf");}
-@font-face{font-family:"영문 본문 가늘게";src:url("../fonts/NotoSerifKR-Light.ttf");unicode-range:U+2460-24FF, U+2776-2793;}
-@font-face{font-family:"영문 본문 가늘게";src:url("../fonts/MaruBuri-Regular.otf");unicode-range:U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7AF, U+4E00-9FFF, U+FF00-FFEF;}
+@font-face{font-family:"영문 본문 가늘게";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");unicode-range:U+2460-24FF, U+2776-2793;}
+@font-face{font-family:"영문 본문 가늘게";src:url("../fonts/FD997F5D-1F54-91ED-20E7-D7CDD0490B7F.OTF");unicode-range:U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7AF, U+4E00-9FFF, U+FF00-FFEF;}
 @font-face{font-family:"영문 본문 가늘게";src:url("../fonts/Times New Roman.ttf");unicode-range:U+2190-21FF, U+2022, U+2026, U+25A0-25FF, U+00B7, U+2219;}
 @font-face{font-family:"영문 본문 굵게";src:url("../fonts/Times New Roman Bold.ttf");}
-@font-face{font-family:"영문 본문 굵게";src:url("../fonts/NotoSerifKR-Light.ttf");unicode-range:U+2460-24FF, U+2776-2793;}
-@font-face{font-family:"영문 본문 굵게";src:url("../fonts/NotoSerifKR-Light.ttf");unicode-range:U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7AF, U+4E00-9FFF, U+FF00-FFEF;}
+@font-face{font-family:"영문 본문 굵게";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");unicode-range:U+2460-24FF, U+2776-2793;}
+@font-face{font-family:"영문 본문 굵게";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");unicode-range:U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7AF, U+4E00-9FFF, U+FF00-FFEF;}
 @font-face{font-family:"영문 본문 굵게";src:url("../fonts/Times New Roman.ttf");unicode-range:U+2190-21FF, U+2022, U+2026, U+25A0-25FF, U+00B7, U+2219;}
 @font-face{font-family:"영문 본문 기울임";src:url("../fonts/Times New Roman Italic.ttf");}
-@font-face{font-family:"영문 본문 기울임";src:url("../fonts/NotoSerifKR-Light.ttf");unicode-range:U+2460-24FF, U+2776-2793;}
-@font-face{font-family:"영문 본문 기울임";src:url("../fonts/NotoSerifKR-Light.ttf");unicode-range:U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7AF, U+4E00-9FFF, U+FF00-FFEF;}
+@font-face{font-family:"영문 본문 기울임";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");unicode-range:U+2460-24FF, U+2776-2793;}
+@font-face{font-family:"영문 본문 기울임";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");unicode-range:U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7AF, U+4E00-9FFF, U+FF00-FFEF;}
 @font-face{font-family:"영문 본문 기울임";src:url("../fonts/Times New Roman.ttf");unicode-range:U+2190-21FF, U+2022, U+2026, U+25A0-25FF, U+00B7, U+2219;}
 @font-face{font-family:"영문 본문 굵은기울임";src:url("../fonts/Times New Roman Bold.ttf");}
-@font-face{font-family:"영문 본문 굵은기울임";src:url("../fonts/NotoSerifKR-Light.ttf");unicode-range:U+2460-24FF, U+2776-2793;}
-@font-face{font-family:"영문 본문 굵은기울임";src:url("../fonts/NotoSerifKR-Light.ttf");unicode-range:U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7AF, U+4E00-9FFF, U+FF00-FFEF;}
+@font-face{font-family:"영문 본문 굵은기울임";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");unicode-range:U+2460-24FF, U+2776-2793;}
+@font-face{font-family:"영문 본문 굵은기울임";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");unicode-range:U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7AF, U+4E00-9FFF, U+FF00-FFEF;}
 @font-face{font-family:"영문 본문 굵은기울임";src:url("../fonts/Times New Roman.ttf");unicode-range:U+2190-21FF, U+2022, U+2026, U+25A0-25FF, U+00B7, U+2219;}
-@font-face{font-family:"한글 명조 보통";src:url("../fonts/NotoSerifKR-Light.ttf");}
+@font-face{font-family:"한글 명조 보통";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");}
 @font-face{font-family:"한글 명조 보통";src:url("../fonts/Times New Roman.ttf");unicode-range:U+0020-024F, U+2010-205E, U+20AC, U+2212;}
-@font-face{font-family:"한글 명조 보통";src:url("../fonts/NotoSerifKR-Light.ttf");unicode-range:U+2460-24FF, U+2776-2793;}
+@font-face{font-family:"한글 명조 보통";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");unicode-range:U+2460-24FF, U+2776-2793;}
 @font-face{font-family:"한글 명조 보통";src:url("../fonts/Times New Roman.ttf");unicode-range:U+2190-21FF, U+2022, U+2026, U+25A0-25FF, U+00B7, U+2219;}
-@font-face{font-family:"한글 명조 가늘게";src:url("../fonts/MaruBuri-Regular.otf");}
+@font-face{font-family:"한글 명조 가늘게";src:url("../fonts/FD997F5D-1F54-91ED-20E7-D7CDD0490B7F.OTF");}
 @font-face{font-family:"한글 명조 가늘게";src:url("../fonts/Times New Roman.ttf");unicode-range:U+0020-024F, U+2010-205E, U+20AC, U+2212;}
-@font-face{font-family:"한글 명조 가늘게";src:url("../fonts/NotoSerifKR-Light.ttf");unicode-range:U+2460-24FF, U+2776-2793;}
+@font-face{font-family:"한글 명조 가늘게";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");unicode-range:U+2460-24FF, U+2776-2793;}
 @font-face{font-family:"한글 명조 가늘게";src:url("../fonts/Times New Roman.ttf");unicode-range:U+2190-21FF, U+2022, U+2026, U+25A0-25FF, U+00B7, U+2219;}
-@font-face{font-family:"한글 명조 굵게";src:url("../fonts/NotoSerifKR-Light.ttf");}
+@font-face{font-family:"한글 명조 굵게";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");}
 @font-face{font-family:"한글 명조 굵게";src:url("../fonts/Times New Roman Bold.ttf");unicode-range:U+0020-024F, U+2010-205E, U+20AC, U+2212;}
-@font-face{font-family:"한글 명조 굵게";src:url("../fonts/NotoSerifKR-Light.ttf");unicode-range:U+2460-24FF, U+2776-2793;}
+@font-face{font-family:"한글 명조 굵게";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");unicode-range:U+2460-24FF, U+2776-2793;}
 @font-face{font-family:"한글 명조 굵게";src:url("../fonts/Times New Roman.ttf");unicode-range:U+2190-21FF, U+2022, U+2026, U+25A0-25FF, U+00B7, U+2219;}
-@font-face{font-family:"한글 명조 기울임";src:url("../fonts/NotoSerifKR-Light.ttf");}
+@font-face{font-family:"한글 명조 기울임";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");}
 @font-face{font-family:"한글 명조 기울임";src:url("../fonts/Times New Roman Italic.ttf");unicode-range:U+0020-024F, U+2010-205E, U+20AC, U+2212;}
-@font-face{font-family:"한글 명조 기울임";src:url("../fonts/NotoSerifKR-Light.ttf");unicode-range:U+2460-24FF, U+2776-2793;}
+@font-face{font-family:"한글 명조 기울임";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");unicode-range:U+2460-24FF, U+2776-2793;}
 @font-face{font-family:"한글 명조 기울임";src:url("../fonts/Times New Roman.ttf");unicode-range:U+2190-21FF, U+2022, U+2026, U+25A0-25FF, U+00B7, U+2219;}
-@font-face{font-family:"한글 명조 굵은기울임";src:url("../fonts/NotoSerifKR-Light.ttf");}
+@font-face{font-family:"한글 명조 굵은기울임";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");}
 @font-face{font-family:"한글 명조 굵은기울임";src:url("../fonts/Times New Roman Bold.ttf");unicode-range:U+0020-024F, U+2010-205E, U+20AC, U+2212;}
-@font-face{font-family:"한글 명조 굵은기울임";src:url("../fonts/NotoSerifKR-Light.ttf");unicode-range:U+2460-24FF, U+2776-2793;}
+@font-face{font-family:"한글 명조 굵은기울임";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");unicode-range:U+2460-24FF, U+2776-2793;}
 @font-face{font-family:"한글 명조 굵은기울임";src:url("../fonts/Times New Roman.ttf");unicode-range:U+2190-21FF, U+2022, U+2026, U+25A0-25FF, U+00B7, U+2219;}
-@font-face{font-family:"한글 고딕 보통";src:url("../fonts/NotoSansKR-Regular.ttf");}
+@font-face{font-family:"한글 고딕 보통";src:url("../fonts/B19F6C37-423A-1C0B-21FE-6727A830D1CC.OTF");}
 @font-face{font-family:"한글 고딕 보통";src:url("../fonts/UniversLTStd.otf");unicode-range:U+0020-024F, U+2010-205E, U+20AC, U+2212;}
-@font-face{font-family:"한글 고딕 보통";src:url("../fonts/NotoSerifKR-Light.ttf");unicode-range:U+2460-24FF, U+2776-2793;}
+@font-face{font-family:"한글 고딕 보통";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");unicode-range:U+2460-24FF, U+2776-2793;}
 @font-face{font-family:"한글 고딕 보통";src:url("../fonts/Times New Roman.ttf");unicode-range:U+2190-21FF, U+2022, U+2026, U+25A0-25FF, U+00B7, U+2219;}
-@font-face{font-family:"한글 고딕 가늘게";src:url("../fonts/GothicA1-Regular.ttf");}
+@font-face{font-family:"한글 고딕 가늘게";src:url("../fonts/YoonGothic120.otf");}
 @font-face{font-family:"한글 고딕 가늘게";src:url("../fonts/UniversLTStd-Light.otf");unicode-range:U+0020-024F, U+2010-205E, U+20AC, U+2212;}
-@font-face{font-family:"한글 고딕 가늘게";src:url("../fonts/NotoSerifKR-Light.ttf");unicode-range:U+2460-24FF, U+2776-2793;}
+@font-face{font-family:"한글 고딕 가늘게";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");unicode-range:U+2460-24FF, U+2776-2793;}
 @font-face{font-family:"한글 고딕 가늘게";src:url("../fonts/Times New Roman.ttf");unicode-range:U+2190-21FF, U+2022, U+2026, U+25A0-25FF, U+00B7, U+2219;}
-@font-face{font-family:"한글 고딕 굵게";src:url("../fonts/NotoSansKR-Medium.ttf");}
+@font-face{font-family:"한글 고딕 굵게";src:url("../fonts/84DCD72A-493C-0575-C574-6D7824D7EBB9.OTF");}
 @font-face{font-family:"한글 고딕 굵게";src:url("../fonts/HelveticaNeueLTStd-Bd.otf");unicode-range:U+0020-024F, U+2010-205E, U+20AC, U+2212;}
-@font-face{font-family:"한글 고딕 굵게";src:url("../fonts/NotoSerifKR-Light.ttf");unicode-range:U+2460-24FF, U+2776-2793;}
+@font-face{font-family:"한글 고딕 굵게";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");unicode-range:U+2460-24FF, U+2776-2793;}
 @font-face{font-family:"한글 고딕 굵게";src:url("../fonts/Times New Roman.ttf");unicode-range:U+2190-21FF, U+2022, U+2026, U+25A0-25FF, U+00B7, U+2219;}
-@font-face{font-family:"한글 고딕 기울임";src:url("../fonts/GothicA1-Regular.ttf");}
+@font-face{font-family:"한글 고딕 기울임";src:url("../fonts/YoonGothic120.otf");}
 @font-face{font-family:"한글 고딕 기울임";src:url("../fonts/UniversLTStd.otf");unicode-range:U+0020-024F, U+2010-205E, U+20AC, U+2212;}
-@font-face{font-family:"한글 고딕 기울임";src:url("../fonts/NotoSerifKR-Light.ttf");unicode-range:U+2460-24FF, U+2776-2793;}
+@font-face{font-family:"한글 고딕 기울임";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");unicode-range:U+2460-24FF, U+2776-2793;}
 @font-face{font-family:"한글 고딕 기울임";src:url("../fonts/Times New Roman.ttf");unicode-range:U+2190-21FF, U+2022, U+2026, U+25A0-25FF, U+00B7, U+2219;}
-@font-face{font-family:"한글 고딕 굵은기울임";src:url("../fonts/NotoSansKR-Medium.ttf");}
+@font-face{font-family:"한글 고딕 굵은기울임";src:url("../fonts/84DCD72A-493C-0575-C574-6D7824D7EBB9.OTF");}
 @font-face{font-family:"한글 고딕 굵은기울임";src:url("../fonts/UniversLTStd-BoldObl.otf");unicode-range:U+0020-024F, U+2010-205E, U+20AC, U+2212;}
-@font-face{font-family:"한글 고딕 굵은기울임";src:url("../fonts/NotoSerifKR-Light.ttf");unicode-range:U+2460-24FF, U+2776-2793;}
+@font-face{font-family:"한글 고딕 굵은기울임";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");unicode-range:U+2460-24FF, U+2776-2793;}
 @font-face{font-family:"한글 고딕 굵은기울임";src:url("../fonts/Times New Roman.ttf");unicode-range:U+2190-21FF, U+2022, U+2026, U+25A0-25FF, U+00B7, U+2219;}
-@font-face{font-family:"원문자 보통";src:url("../fonts/NotoSerifKR-Light.ttf");}
+@font-face{font-family:"원문자 보통";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");}
 @font-face{font-family:"원문자 보통";src:url("../fonts/Times New Roman.ttf");unicode-range:U+0020-024F, U+2010-205E, U+20AC, U+2212;}
-@font-face{font-family:"원문자 가늘게";src:url("../fonts/NotoSerifKR-Light.ttf");}
+@font-face{font-family:"원문자 가늘게";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");}
 @font-face{font-family:"원문자 가늘게";src:url("../fonts/Times New Roman.ttf");unicode-range:U+0020-024F, U+2010-205E, U+20AC, U+2212;}
-@font-face{font-family:"원문자 굵게";src:url("../fonts/NotoSerifKR-Light.ttf");}
+@font-face{font-family:"원문자 굵게";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");}
 @font-face{font-family:"원문자 굵게";src:url("../fonts/Times New Roman Bold.ttf");unicode-range:U+0020-024F, U+2010-205E, U+20AC, U+2212;}
-@font-face{font-family:"원문자 기울임";src:url("../fonts/NotoSerifKR-Light.ttf");}
+@font-face{font-family:"원문자 기울임";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");}
 @font-face{font-family:"원문자 기울임";src:url("../fonts/Times New Roman Italic.ttf");unicode-range:U+0020-024F, U+2010-205E, U+20AC, U+2212;}
-@font-face{font-family:"원문자 굵은기울임";src:url("../fonts/NotoSerifKR-Light.ttf");}
+@font-face{font-family:"원문자 굵은기울임";src:url("../fonts/6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF");}
 @font-face{font-family:"원문자 굵은기울임";src:url("../fonts/Times New Roman Bold.ttf");unicode-range:U+0020-024F, U+2010-205E, U+20AC, U+2212;}
 @font-face{font-family:"기호 보통";src:url("../fonts/Times New Roman.ttf");}
 @font-face{font-family:"기호 가늘게";src:url("../fonts/Times New Roman.ttf");}
@@ -90,12 +90,12 @@
 @font-face{font-family:"제목 굵은기울임";src:url("../fonts/a타이틀고딕3.otf");}
 @font-face{font-family:"제목 굵은기울임";src:url("../fonts/DINPro.otf");unicode-range:U+0020-024F, U+2010-205E, U+20AC, U+2212;}
 @font-face{font-family:"영문 고딕 보통";src:url("../fonts/UniversLTStd.otf");}
-@font-face{font-family:"영문 고딕 보통";src:url("../fonts/NotoSansKR-Regular.ttf");unicode-range:U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7AF, U+4E00-9FFF, U+FF00-FFEF;}
+@font-face{font-family:"영문 고딕 보통";src:url("../fonts/B19F6C37-423A-1C0B-21FE-6727A830D1CC.OTF");unicode-range:U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7AF, U+4E00-9FFF, U+FF00-FFEF;}
 @font-face{font-family:"영문 고딕 가늘게";src:url("../fonts/UniversLTStd-Light.otf");}
-@font-face{font-family:"영문 고딕 가늘게";src:url("../fonts/GothicA1-Regular.ttf");unicode-range:U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7AF, U+4E00-9FFF, U+FF00-FFEF;}
+@font-face{font-family:"영문 고딕 가늘게";src:url("../fonts/YoonGothic120.otf");unicode-range:U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7AF, U+4E00-9FFF, U+FF00-FFEF;}
 @font-face{font-family:"영문 고딕 굵게";src:url("../fonts/HelveticaNeueLTStd-Bd.otf");}
-@font-face{font-family:"영문 고딕 굵게";src:url("../fonts/NotoSansKR-Medium.ttf");unicode-range:U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7AF, U+4E00-9FFF, U+FF00-FFEF;}
+@font-face{font-family:"영문 고딕 굵게";src:url("../fonts/84DCD72A-493C-0575-C574-6D7824D7EBB9.OTF");unicode-range:U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7AF, U+4E00-9FFF, U+FF00-FFEF;}
 @font-face{font-family:"영문 고딕 기울임";src:url("../fonts/UniversLTStd.otf");}
-@font-face{font-family:"영문 고딕 기울임";src:url("../fonts/GothicA1-Regular.ttf");unicode-range:U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7AF, U+4E00-9FFF, U+FF00-FFEF;}
+@font-face{font-family:"영문 고딕 기울임";src:url("../fonts/YoonGothic120.otf");unicode-range:U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7AF, U+4E00-9FFF, U+FF00-FFEF;}
 @font-face{font-family:"영문 고딕 굵은기울임";src:url("../fonts/UniversLTStd-BoldObl.otf");}
-@font-face{font-family:"영문 고딕 굵은기울임";src:url("../fonts/NotoSansKR-Medium.ttf");unicode-range:U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7AF, U+4E00-9FFF, U+FF00-FFEF;}
+@font-face{font-family:"영문 고딕 굵은기울임";src:url("../fonts/84DCD72A-493C-0575-C574-6D7824D7EBB9.OTF");unicode-range:U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7AF, U+4E00-9FFF, U+FF00-FFEF;}

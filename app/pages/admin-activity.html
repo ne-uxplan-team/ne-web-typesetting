@@ -4,87 +4,87 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="/editor/">  <!-- 명진님 화면 부품 (ui/ · ../포맷/ · 머리 메뉴 링크) 이 그대로 풀리게. 우리 것은 /web/… · /login 처럼 절대 주소 -->
-<title>관리 · 활동 기록</title>
+<title>NE능률 교재 Web stack System</title>
 <link rel="stylesheet" href="ui/ne.css">
 <link rel="stylesheet" href="/web/admin.css">
 <!-- 관리 › 활동 기록 (2026-12-01 화면 시안 → 12/7 진짜 기록). 여럿이 한 교재를 다루니 누가 · 언제 · 무엇을 했는지.
-     서버 /api/활동 (server/serve_parts/activity.py): 확정 · 출고 · 디자인 적용 · 원고 넣기 · 서버 켬 (_work/활동/<PC>.jsonl) + 원고 고침 (BB DB 이력).
+     서버 /api/activity (server/serve_parts/activity.py): 확정 · 출고 · 디자인 적용 · 원고 넣기 · 서버 켬 (_work/활동/<PC>.jsonl) + 원고 고침 (BB DB 이력).
      누가 = 이름 칩에서 고른 이름 (로그인 전). PM/팀장 (users.json 역할 '관리자') 만 -->
 </head>
-<body class="둘러보기">
-<header class="머리" data-on="관리"></header>
-<div class="띠머리"><div class="안"><h1 class="화면제목">관리</h1></div></div>
-<div id="탭자리"></div>
-<main class="본문틀" id="본문"></main>
+<body class="browse">
+<header class="head" data-on="관리"></header>
+<div class="band-head"><div class="in"><h1 class="screen-title">관리</h1></div></div>
+<div id="tab-slot"></div>
+<main class="body-frame" id="body-text"></main>
 <script src="ui/header.js"></script>
 <script src="/web/header-addon.js"></script>
 <script src="/web/admin-common.js"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const {일종류, esc, 책목록, 탭, 막기} = window.관리;
-const 일이름 = {확정: "확정", 출고: "출고", 디자인: "디자인 적용", 원고: "원고 넣기", 고침: "원고 고침", 켬: "서버 켬"};
-const 배지 = {...일종류, 켬: "먹"};
-let 기록 = [], 책들 = [], 거르기 = {일: "모두", 누가: "", 책: "", 기간: "전체", 찾기: ""};
-const 책이름 = 권 => (책들.find(b => b.권 === 권) || {}).이름 || 권;
-const 나 = window.내정보 || {};
+const {일종류: taskKinds, esc, 책목록: bookCatalog, 탭: tab, 막기: guard} = window.adminKit;
+const taskName = {확정: "확정", 출고: "출고", 디자인: "디자인 적용", 원고: "원고 넣기", 고침: "원고 고침", 권한: "사용자 · 권한"};   // 12/7 '서버 켬' 뺌 · 12/8 사용자 추가 (일 '권한')
+const badge = {...taskKinds};
+let logs = [], bookList = [], filters = {일: "모두", 누가: "", 책: "", 기간: "전체", 찾기: ""};
+const bookTitle = book => (bookList.find(b => b.권 === book) || {}).이름 || book;
+const me = window.currentUser || {};
 
 (async () => {
-  if(나.역할 !== "관리자") return 막기("활동 기록", "PM/팀장");
-  $("#탭자리").innerHTML = 탭("활동 기록", 나);
-  책들 = await 책목록().catch(() => []);
-  const r = await fetch("/api/활동", {method: "POST", body: JSON.stringify({누가: 나.이름 || ""})})   // 12/7 누가 = 이름 칩 사람 (서버가 관리자인지 봄 — 빈 몸이면 관리자도 막혔음).then(r => r.json()).catch(e => ({오류: String(e)}));
+  if(me.역할 !== "관리자") return guard("활동 기록", "PM/팀장");
+  $("#tab-slot").innerHTML = tab("활동 기록", me);
+  bookList = await bookCatalog().catch(() => []);
+  const r = await fetch("/api/activity", {method: "POST", body: JSON.stringify({누가: me.이름 || ""})}).then(r => r.json()).catch(e => ({오류: String(e)}));   // 12/7 누가 = 이름 칩 사람 (서버가 관리자인지 봄 — 빈 몸이면 관리자도 막혔음)
   if(r.오류){                                                             // 12/7 서버 말 ('없는 창구') 그대로 대신 할 일을 알려 줌. 기록이 없을 때는 아래 표가 '아직 기록이 없어요'
-    const 말 = r.오류 === "없는 창구" ? "활동 기록을 불러오지 못했어요 — 서버가 이 기능을 넣기 전에 켜져 있어요. 서버를 다시 켜면 보여요."
+    const msg = r.오류 === "없는 창구" ? "활동 기록을 불러오지 못했어요 — 서버가 이 기능을 넣기 전에 켜져 있어요. 서버를 다시 켜면 보여요."
       : `활동 기록을 불러오지 못했어요 (${r.오류})`;
-    $("#본문").innerHTML = `<div class="범위띠"><span>${esc(말)}</span></div>`; return;
+    $("#body-text").innerHTML = `<div class="range-band"><span>${esc(msg)}</span></div>`; return;
   }
-  기록 = r.기록 || [];
-  그리기();
+  logs = r.기록 || [];
+  render();
 })();
 
-function 기간안(시각){
-  if(거르기.기간 === "전체") return true;
-  const 날 = {오늘: 0, "7일": 6, "30일": 29}[거르기.기간];
-  const 처음 = new Date(); 처음.setHours(0, 0, 0, 0); 처음.setDate(처음.getDate() - 날);
-  return new Date(String(시각).replace(" ", "T")) >= 처음;
+function inPeriod(time){
+  if(filters.기간 === "전체") return true;
+  const days = {오늘: 0, "7일": 6, "30일": 29}[filters.기간];
+  const initial0 = new Date(); initial0.setHours(0, 0, 0, 0); initial0.setDate(initial0.getDate() - days);
+  return new Date(String(time).replace(" ", "T")) >= initial0;
 }
 
-function 그리기(){
-  const 사람들 = [...new Set(기록.map(r => r.누가).filter(Boolean))];
-  const 책있음 = [...new Set(기록.map(r => r.권).filter(Boolean))];
-  $("#본문").innerHTML = `
-    <div class="범위띠">누가 = 이름 칩에서 고른 이름이에요 (로그인 전). 원고 고침에는 교정 반영 · 되돌리기도 들어 있어요.</div>
+function render(){
+  const people = [...new Set(logs.map(r => r.누가).filter(Boolean))];
+  const hasBook = [...new Set(logs.map(r => r.권).filter(Boolean))];
+  $("#body-text").innerHTML = `
+    <div class="range-band">누가 = 이름 칩에서 고른 이름이에요 (로그인 전). 원고 고침에는 교정 반영 · 되돌리기도 들어 있어요.</div>
     <section>
-      <div class="카드">
-        <div class="도구줄">
-          <div class="마디" role="radiogroup" aria-label="기간">${["오늘", "7일", "30일", "전체"].map(v => `<button role="radio" aria-checked="${v === 거르기.기간}" class="${v === 거르기.기간 ? "on" : ""}" data-기간="${v}">${v}</button>`).join("")}</div>
-          <select class="입력" id="누가" aria-label="사람"><option value="">모든 사람</option>${사람들.map(n => `<option${n === 거르기.누가 ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>
-          <select class="입력" id="책" aria-label="책"><option value="">모든 책</option>${책있음.map(b => `<option value="${esc(b)}"${b === 거르기.책 ? " selected" : ""}>${esc(책이름(b))}</option>`).join("")}</select>
-          <input class="입력 찾기칸" id="찾기" placeholder="내용 찾기" aria-label="내용 찾기" value="${esc(거르기.찾기)}">
+      <div class="card">
+        <div class="toolbar">
+          <div class="node" role="radiogroup" aria-label="기간">${["오늘", "7일", "30일", "전체"].map(v => `<button role="radio" aria-checked="${v === filters.기간}" class="${v === filters.기간 ? "on" : ""}" data-period="${v}">${v}</button>`).join("")}</div>
+          <select class="input" id="who" aria-label="사람"><option value="">모든 사람</option>${people.map(n => `<option${n === filters.누가 ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>
+          <select class="input" id="book" aria-label="책"><option value="">모든 책</option>${hasBook.map(b => `<option value="${esc(b)}"${b === filters.책 ? " selected" : ""}>${esc(bookTitle(b))}</option>`).join("")}</select>
+          <input class="input search-field" id="search" placeholder="내용 찾기" aria-label="내용 찾기" value="${esc(filters.찾기)}">
         </div>
-        <div class="도구줄"><div class="마디" role="radiogroup" aria-label="일 종류">${["모두", ...Object.keys(일이름)].map(v => `<button role="radio" aria-checked="${v === 거르기.일}" class="${v === 거르기.일 ? "on" : ""}" data-일="${v}">${v === "모두" ? "모든 일" : 일이름[v]}</button>`).join("")}</div></div>
-        <table class="표"><thead><tr><th>시각</th><th>누가</th><th>일</th><th>책 · 회</th><th>내용</th></tr></thead><tbody id="목록"></tbody></table>
-        <p class="보조" id="줄수" style="margin-top:12px"></p>
+        <div class="toolbar"><div class="node" role="radiogroup" aria-label="일 종류">${["모두", ...Object.keys(taskName)].map(v => `<button role="radio" aria-checked="${v === filters.일}" class="${v === filters.일 ? "on" : ""}" data-task="${v}">${v === "모두" ? "모든 일" : taskName[v]}</button>`).join("")}</div></div>
+        <table class="table"><thead><tr><th>시각</th><th>누가</th><th>일</th><th>책 · 회</th><th>내용</th></tr></thead><tbody id="list"></tbody></table>
+        <p class="sub" id="row-count" style="margin-top:12px"></p>
       </div>
     </section>`;
-  $$("[data-기간]").forEach(b => b.onclick = () => { 거르기.기간 = b.dataset.기간; 그리기(); });
-  $$("[data-일]").forEach(b => b.onclick = () => { 거르기.일 = b.dataset.일; 그리기(); });
-  $("#누가").onchange = e => { 거르기.누가 = e.target.value; 목록(); };
-  $("#책").onchange = e => { 거르기.책 = e.target.value; 목록(); };
-  $("#찾기").oninput = e => { 거르기.찾기 = e.target.value; 목록(); };
-  목록();
+  $$("[data-period]").forEach(b => b.onclick = () => { filters.기간 = b.dataset.period; render(); });
+  $$("[data-task]").forEach(b => b.onclick = () => { filters.일 = b.dataset.task; render(); });
+  $("#who").onchange = e => { filters.누가 = e.target.value; list(); };
+  $("#book").onchange = e => { filters.책 = e.target.value; list(); };
+  $("#search").oninput = e => { filters.찾기 = e.target.value; list(); };
+  list();
 }
 
-function 목록(){
-  const 보임 = 기록.filter(r => (거르기.일 === "모두" || r.일 === 거르기.일) && (!거르기.누가 || r.누가 === 거르기.누가)
-    && (!거르기.책 || r.권 === 거르기.책) && 기간안(r.시각) && String(r.내용 || "").includes(거르기.찾기.trim()));
-  $("#목록").innerHTML = 보임.length ? 보임.map(r => `<tr>
-      <td class="보조" style="white-space:nowrap">${esc(String(r.시각 || "").slice(0, 16))}</td>
-      <td><b style="color:var(--제목);white-space:nowrap">${r.누가 ? esc(r.누가) : '<span class="보조">이름 없음</span>'}</b></td>
-      <td><span class="배지 ${배지[r.일] || ""}">${esc(일이름[r.일] || r.일)}</span></td>
-      <td>${r.권 ? esc(책이름(r.권)) + (r.회 ? ` · ${+r.회}회` : "") : '<span class="보조">—</span>'}</td>
-      <td>${esc(r.내용)}</td></tr>`).join("") : `<tr><td colspan="5" class="빈칸">${기록.length ? "맞는 기록이 없어요" : "아직 기록이 없어요"}</td></tr>`;
-  $("#줄수").textContent = `${보임.length}줄 · 최근 것부터`;
+function list(){
+  const visible = logs.filter(r => (filters.일 === "모두" || r.일 === filters.일) && (!filters.누가 || r.누가 === filters.누가)
+    && (!filters.책 || r.권 === filters.책) && inPeriod(r.시각) && String(r.내용 || "").includes(filters.찾기.trim()));
+  $("#list").innerHTML = visible.length ? visible.map(r => `<tr>
+      <td class="sub" style="white-space:nowrap">${esc(String(r.시각 || "").slice(0, 16))}</td>
+      <td><b style="color:var(--제목);white-space:nowrap">${r.누가 ? esc(r.누가) : '<span class="sub">이름 없음</span>'}</b></td>
+      <td><span class="badge ${badge[r.일] || ""}">${esc(taskName[r.일] || r.일)}</span></td>
+      <td>${r.권 ? esc(bookTitle(r.권)) + (r.회 ? ` · ${+r.회}회` : "") : '<span class="sub">—</span>'}</td>
+      <td>${esc(r.내용)}</td></tr>`).join("") : `<tr><td colspan="5" class="blank">${logs.length ? "맞는 기록이 없어요" : "아직 기록이 없어요"}</td></tr>`;
+  $("#row-count").textContent = `${visible.length}줄 · 최근 것부터`;
 }
 </script>
 </body>

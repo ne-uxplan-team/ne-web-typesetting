@@ -58,8 +58,8 @@ NB.pageSVG = function(page, opt){
     }
     if(f.종류 === "TextFrame" && f.문단){
       if(f.채움 || f.선) body += NB.shapeSVG({...f, 문단:null}, 0, 0, opt);
-      const r = NB.layFrame(f, f.x, f.y, opt && opt.편집 ? {...opt, 열쇠: `${page.쪽}:${page.글상자.indexOf(f)}`} : opt); body += r.svg; if(r.over){ over++; overMax = Math.max(overMax, r.overBy || 0); }   // 편집: 문단마다 열쇠 '쪽:글상자:문단[/글조각:문단 …]
-      if(NB.틀기록) NB.틀기록.push({쪽: page.쪽, 순서: f.순서, x: f.x, y: f.y, w: f.w, h: f.h, 글바닥: +r.bottom.toFixed(2), 잉크바닥: +r.ink.toFixed(2), 문단바닥: r.paraBottoms, 문단위: r.paraTops, 줄상자: r.lineBoxes, 줄: r.lines, 고정바닥: r.anch != null ? +r.anch.toFixed(2) : null, 고정들: (r.anchList || []).map(o => ({...o, x: +(o.x - f.x).toFixed(2), y: +(o.y - f.y).toFixed(2)}))});   // 지면 규칙 분석용 (?틀=1)
+      const r = NB.layFrame(f, f.x, f.y, opt && opt.편집 ? {...opt, 열쇠: `${page.쪽}:${page.글상자.indexOf(f)}`} : opt); body += f.회전 && f.회전점 ? `<g transform="rotate(${f.회전} ${f.회전점[0]} ${f.회전점[1]})">${r.svg}</g>` : r.svg;   /* 수능 파이널: 글상자 회전 (OMR 뒷면 「자르는 선」 180°, 2026-12-02) */ if(r.over){ over++; overMax = Math.max(overMax, r.overBy || 0); }   // 편집: 문단마다 열쇠 '쪽:글상자:문단[/글조각:문단 …]
+      if(NB.틀기록) NB.틀기록.push({쪽: page.쪽, 순서: f.순서, x: f.x, y: f.y, w: f.w, h: f.h, 글바닥: +r.bottom.toFixed(2), 잉크바닥: +r.ink.toFixed(2), 문단바닥: r.paraBottoms, 문단위: r.paraTops, 줄상자: r.lineBoxes, 줄: r.lines, 고정바닥: r.anch != null ? +r.anch.toFixed(2) : null, 고정들: (r.anchList || []).map(o => ({...o, x: +(o.x - f.x).toFixed(2), y: +(o.y - f.y).toFixed(2)}))});   // 지면 규칙 분석용 (?frame=1)
     }
     else if((f.순서 ?? 0) < 0 && f.종류 !== "TextFrame") under += NB.shapeSVG(f, 0, 0, opt);   // 쪽 바탕 (순서 < 0 — 흘리기 쪽바탕_<코너>)은 마스터 아래: 원본 54 · 106쪽 서술형 주황 바탕 위에 쪽 번호가 보임 (인디자인 층 — 쪽 번호 층이 위)
     else if(f.종류 !== "TextFrame" || f.채움 || f.선) body += NB.shapeSVG(f, 0, 0, opt);   // 글 없는 글상자도 채움 · 선은 그림 (구성과 특징 크림 바탕 2쪽 — 진단 F-1)
@@ -67,6 +67,7 @@ NB.pageSVG = function(page, opt){
   if(over) NB.warn(`${page.쪽}쪽: 넘친 글상자 ${over} (최대 ${overMax.toFixed(1)}mm)`);
   return `<svg class="page" data-p="${page.쪽}" xmlns="http://www.w3.org/2000/svg" viewBox="${-B} ${-B} ${W+2*B} ${H+2*B}" width="${W+2*B}mm" height="${H+2*B}mm">`
     + `<rect x="${-B}" y="${-B}" width="${W+2*B}" height="${H+2*B}" fill="#fff"/>`
-    + under + NB.masterSVG(page.마스터 || "B-마스터", page.표시쪽 ?? page.쪽, opt, page.레슨줄) + body + `</svg>`;
+    + under + NB.masterSVG(page.마스터 || "B-마스터", page.표시쪽 ?? page.쪽, opt, page.레슨줄)
+    + (page.회전 === 90 ? `<g transform="matrix(0 1 -1 0 ${W} 0)">${body}</g>` : page.회전 === -90 ? `<g transform="matrix(0 -1 1 0 0 ${H})">${body}</g>` : body) + `</svg>`;   /* 수능 파이널: 쪽 회전 — 눕혀 놓는 쪽 (OMR 답안지, 2026-12-02): 쪽 글상자는 바로 선 좌표 (가로 H × 세로 W), 90 = 시계 방향 · −90 = 반대 */
 };
 })();

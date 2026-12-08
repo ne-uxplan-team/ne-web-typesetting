@@ -90,7 +90,7 @@ def to_old(A, H):
         c = {'라벨': '문제 해설', '내용': h.get('explanation') or ''}
         if h.get('flow_table'): c.update(flow(h))
         if h.get('order_table'):
-            c['표'] = {'머리글': ['단락', '내용', '주요 단서'], '행': [[r['label'], r['content'], r['clues']] for r in h['order_table']]}
+            c['표'] = {'머리글': ['구분', '내용', '주요 단서'], '행': [[r['label'], r['content'], r['clues']] for r in h['order_table']]}
         if h.get('insertion_guide'):
             g = h['insertion_guide']
             c['표'] = {'행': [['주어진 문장', g['given_sentence']], ['주어진 문장의<br>앞뒤 내용 추론', f"(앞) {g['before']}<br>(뒤) {g['after']}"]]}

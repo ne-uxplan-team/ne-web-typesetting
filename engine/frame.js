@@ -155,7 +155,7 @@ NB.layFrame = function(fr, X, Y, opt){
           wmax = Math.max(wmax, Math.max(...vis.map(q => (q.x || 0) + (q.w || 0)))); } }
       o.w = +(wmax*MM + ins2[1] + ins2[3]).toFixed(3);
     }
-    if(o && NB.풀이맞춤 && o.개체스타일 === "풀이매담" && o.h != null && !o._h){ o._h = o.h; o.h = null; }   // 재기용 (?풀이맞춤=1): 원본 풀이 글상자 높이 대신 글 높이로 (원본 단 안 간격 분석)
+    if(o && NB.풀이맞춤 && o.개체스타일 === "풀이매담" && o.h != null && !o._h){ o._h = o.h; o.h = null; }   // 재기용 (?fitSolution=1): 원본 풀이 글상자 높이 대신 글 높이로 (원본 단 안 간격 분석)
     if(o && o.종류 === "TextFrame" && o.h == null && o.문단){ const ins2 = o.안여백 || [0,0,0,0]; o.h = +(NB.layFrame({...o, h: null}, 0, 0, opt).bottom + ins2[2]).toFixed(3); }
   }
   const plan = [];                                    // [{L, top(mm), m, para, lft}]
@@ -222,7 +222,7 @@ NB.layFrame = function(fr, X, Y, opt){
     const left = lft; let ls = "";               // 줄 하나 — 편집용 열쇠(opt.열쇠)가 있으면 문단마다 <g data-k> 로 감쌈 (2026-10-27 편집 기능)
     const okey = (o) => { if(!(opt && opt.열쇠)) return opt; const ri = (fr.문단[pi].글조각 || []).findIndex(r => r.개체 === o); return {...opt, 열쇠: `${opt.열쇠}:${pi}/${ri}`}; };
     const c = top + dy + m.H*MM/2;                  // 줄 가운데 (mm)
-    if(NB.줄기록){                                    // 줄 대조용 (?줄=1): 줄마다 글 · 자리 — 학생용이면 교사용 글은 뺀다
+    if(NB.줄기록){                                    // 줄 대조용 (?lines=1): 줄마다 글 · 자리 — 학생용이면 교사용 글은 뺀다
       const t = L.items.map(b => b.segs ? b.segs.filter(s => !(opt && opt.학생 && s.a.teacher)).map(s => s.t).join("") : (b.k === "s" ? " " : "")).join("");
       NB.줄기록.push({쪽: NB.지금쪽, x: f2(left + (L.items[0] ? L.items[0].x : 0)*MM), y: f2(c), 글: t, 간격: +(L.간격 || 1).toFixed(3)});
     }

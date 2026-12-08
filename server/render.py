@@ -28,10 +28,13 @@ PORT = int(os.environ.get("PORT", "10000"))
 RENDER = bool(os.environ.get("RENDER"))                   # Render 가 RENDER=true 를 줌 — 없으면 이 PC (로컬)
 첫화면 = "/login"                                       # 로그인부터 (12/2) — 들어가면 /editor/books.html (app/pages/login.html)
 서체끝 = (".ttf", ".otf", ".woff", ".woff2")
-# PDF (2026-12-02): 크롬이 있으면 (로컬) PDF 창구를 열고, 없으면 (Render) 막고 안내만. 폴더 열기는 늘 막음
+# PDF (2026-12-02): 크롬이 있으면 (로컬) PDF 창구를 열고, 없으면 (Render) 막고 안내만.
+# 폴더 열기 (12/7): Render 만 막음 — 서버 컴퓨터의 탐색기를 여는 일이라 바깥 서버에선 뜻이 없음. 이 PC (로컬) 에서는 엶
 크롬 = None if RENDER else serve.find_chrome()
-PDF_창구 = {"/api/폴더열기"} | (set() if 크롬 else {"/api/일", "/api/일상태", "/api/주석", "/api/줄대조", "/api/서체비교"})
+PDF_창구 = (set() if 크롬 else {"/api/job", "/api/job-status", "/api/annot", "/api/line-diff", "/api/font-compare"})
+막은_창구 = PDF_창구 | ({"/api/open-folder"} if RENDER else set())
 안내 = "목업에서는 PDF 를 만들지 않습니다 (화면 · 조판 미리 보기만)"
+폴더_안내 = "폴더 열기는 이 PC 에서 켠 서버 (start.bat) 에서만 돼요"
 # 교정툴 (2026-12-02): 로컬이면 교정툴 서버 (proofing/, 포트 8780) 도 같이 켬 — 따로 교정툴_실행.bat 을 안 돌려도 됨
 교정툴 = ROOT / "proofing" / "tool" / "app" / "server.py"
 교정툴_포트 = 8780
@@ -52,9 +55,10 @@ def 길(p):
     r"원고/[^/]+\.json",                                          # 원고 목록 · 권 설정 (원고/원고 */ 받은 원고는 뺌)
     r"원고/파이널/.+\.json",                                      # 조립표
     r"자료/참고_표지/[^/]+(\.json|" + 그림끝[1:] + r")",           # 시리즈 화면 표지
-    r"_work/(원고|시연|BB_DB/[^/]+)/BB_[^/]+\.json",              # 엔진 입력 (권 설정 › 회 › 엔진입력 · 시연 · 편집본)
+    r"_work/(원고|BB_DB/[^/]+)/BB_[^/]+\.json",                   # 엔진 입력 (권 설정 › 회 › 엔진입력 · 편집본)
+    r"_work/미리보기/[^/]+\.json",                                # 저장 없이 미리 보기 엔진 입력 (12/7 교정 화면 — pipeline/proofing_link.py 미리)
     r"_work/(원고|원고/그림|BB_DB/[^/]+)/[^/]+" + 그림끝,          # 원고 그림 · 도표
-)]
+)] + ([] if RENDER else [re.compile(r"_work/(교정용|교정|출력)/.+\.pdf", re.I)])   # 12/7 만든 PDF [열기] — 이 PC 에서만 (Render 는 PDF 를 안 만들고, 상용 서체 PDF 가 바깥에 나가지 않게)
 
 
 def 내보내도_됨(p):
@@ -90,10 +94,11 @@ class 처리(serve.Quiet):
         p = 길(self.path)
         if p in 화면길:
             return self._보냄(PAGES / 화면길[p])
-        if 고정 and p in 사용자파일:                                    # 이 PC 주인 이름을 실어 보냄 → header.js 가 고르기 없이 그 사람으로
+        if (고정 or RENDER) and p in 사용자파일:                         # 이 PC 주인 이름을 실어 보냄 → header.js 가 고르기 없이 그 사람으로
             import json
             d = json.loads(pathlib.Path(self.translate_path(self.path)).read_text(encoding="utf-8"))
-            d["고정"] = 고정
+            if 고정: d["고정"] = 고정
+            if RENDER: d["render"] = True                                # 12/8 관리 › 사용자 — Render 에서 추가한 사람은 다시 켜면 사라진다는 안내를 보이게
             data = json.dumps(d, ensure_ascii=False).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -115,11 +120,21 @@ class 처리(serve.Quiet):
                 return self._보냄(f, 끼움=True)
         return super().send_head()                                # 옛 주소 넘기기 · 나머지 파일
 
+    def send_response(self, code, message=None):
+        self._응답 = code                                                 # 12/7 — 서체 캐시는 받은 것 (200) 만
+        return super().send_response(code, message)
+
     def end_headers(self):
-        if 길(self.path).lower().endswith(서체끝):
+        o = self.headers.get("Origin") or ""                              # 12/7 교정툴 (8780) 이 조판 디자인 (엔진 style.js · 서체 세트 · 템플릿 · 서체 파일) 을 읽게 — 읽기 (GET · HEAD) 만, 교정툴 주소만
+        서체 = 길(self.path).lower().endswith(서체끝)
+        if self.command in ("GET", "HEAD") and re.fullmatch(rf"https?://[^/:]+:{교정툴_포트}", o):
+            self.send_header("Access-Control-Allow-Origin", o); self.send_header("Vary", "Origin")
+        elif 서체:
+            self.send_header("Vary", "Origin")                                # 12/7 — 조판 화면 (같은 주소) 이 받은 서체를 브라우저가 교정툴 (8780) 에 그대로 쓰면 허용 머리가 없어 막힘 (CORS) → 부른 곳마다 따로 캐시
+        if 서체 and getattr(self, "_응답", 200) == 200:
             self.send_header("Cache-Control", "public, max-age=86400")
             return SimpleHTTPRequestHandler.end_headers(self)
-        return super().end_headers()
+        return super().end_headers()                                      # 없는 서체 (404) 는 no-store — 전엔 404 도 하루 캐시라 서체를 나중에 넣어도 브라우저가 계속 '없음' 으로 기억했음 (12/7 SS4fit)
 
     def do_GET(self):
         if 길(self.path) == "/":
@@ -127,10 +142,10 @@ class 처리(serve.Quiet):
         return super().do_GET()
 
     def do_POST(self):
-        if 길(self.path) in PDF_창구:
+        if 길(self.path) in 막은_창구:
             n = int(self.headers.get("Content-Length") or 0)
             if n: self.rfile.read(n)
-            return self._json(400, {"오류": 안내})
+            return self._json(400, {"오류": 폴더_안내 if 길(self.path) == "/api/open-folder" else 안내})
         return super().do_POST()
 
 
@@ -144,7 +159,7 @@ def 교정툴_켜기():
             print(f"교정툴: 이미 켜져 있음 (포트 {교정툴_포트})", flush=True)
             return
     p = subprocess.Popen([sys.executable, str(교정툴), "--typeset", str(ROOT), "--port", str(교정툴_포트)],   # 12/7 사본 (proofing/data) 대신 조판 원고 (pipeline/proofing_link.py)
-                         cwd=str(ROOT), env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+                         cwd=str(ROOT), env={**os.environ, "PYTHONIOENCODING": "utf-8", "NE_SITE": f"http://127.0.0.1:{PORT}"})   # 12/8 NE_SITE = 교정툴이 저장 전에 회 편집 잠금을 물을 곳
     atexit.register(p.terminate)
     print(f"교정툴: 같이 켬 (포트 {교정툴_포트})", flush=True)
 
@@ -155,9 +170,6 @@ if __name__ == "__main__":
         import json
         이름들 = [u["이름"] for u in json.loads((ROOT / "data" / "users.json").read_text(encoding="utf-8"))["사용자들"]]
         print(f"이 PC 사용자: {고정}" if 고정 in 이름들 else f"⚠ NE_USER '{고정}' 가 data/users.json 사용자들에 없음 — 화면에서 고르기로 둠", flush=True)
-    if not RENDER:                                         # 활동 기록 (12/7) — 이 PC 에서 서버를 켬 (로그인 대신)
-        from serve_parts import activity
-        activity.남기기("켬", 고정, f"서버 켬 — {activity.PC()}")
     주소 = "0.0.0.0" if RENDER else "127.0.0.1"            # 로컬은 이 PC 에서만
     print(f"목업 서버 http://{주소}:{PORT}/ · PDF {'됨 (' + str(크롬) + ')' if 크롬 else '끔'}", flush=True)
     ThreadingHTTPServer((주소, PORT), 처리).serve_forever()

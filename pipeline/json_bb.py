@@ -53,6 +53,10 @@ def passage(조각):
         if c['종류'] == '줄':
             if c['꼴'] == '순서':                                         # (A)(B)… 단락 — 이름 + 여기까지 들여쓰기
                 out.append({'kind': '문단', 'runs': [{'text': c['표'] + ' '}, {'here': True}] + runs(c['글'])})
+            elif c['꼴'] == '표':                                          # 안내문 표 (<table>) — 머리행 · 칸마다 runs
+                rows = [[runs(x) for x in r] for r in c['표']['행']]
+                flat = [y for i, r in enumerate(rows) for y in ([{'text': '\n'}] if i else []) + [z for j, x in enumerate(r) for z in ([{'text': ' / '}] if j else []) + x]]
+                out.append({'kind': '표', '머리': c['표']['머리'], 'rows': rows, 'runs': flat})   # runs = 줄글로 이은 것 (교정 목록 · 표를 모르는 곳)
             else:
                 out.append({'kind': KIND[c['꼴']], 'runs': runs(c['글'])})
         elif c['종류'] == '상자':

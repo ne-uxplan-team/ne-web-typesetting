@@ -23,7 +23,9 @@ sys.path.insert(0, ne_paths.at('만들기'))
 K = 72 / 25.4
 TRIM, BLEED, SLUG = (225, 300), 3, 10                                   # 판형 (SYNC IDML) · 도련 3 mm (DocumentBleed 8.504 pt) · 재단선 여백 10 mm (내신백신과 같음)
 KWON = json.load(open(ne_paths.at('원고/권_파이널.json'), encoding='utf-8'))      # 책조립: 권 설정 (앞부속 · 회 · 시작 쪽 — E, 2026-11-16)
-FRONT = KWON['책_쪽']['앞부속_쪽수']                                     # 앞부속 1~7 (결정 2026-11-17 — 회 표지 짝수 쪽)
+FRONT = KWON['책_쪽']['앞부속_쪽수']                                     # 앞부속 1~4 (편집배열표 12/3 — 회 표지 홀수 쪽)
+BACK = {b['이름']: b for b in KWON['책_쪽'].get('끝부속', [])}           # 끝부속 (OMR 답안지 · 메모 — 편집배열표 12/3)
+H_COVER = (KWON.get('해설') or {}).get('속표지')                       # 해설 속표지 쪽 (편집배열표 12/3 — 1쪽, 해설은 2쪽부터)
 TOC_PAGE = KWON['앞부속'][0].get('차례쪽', 3)
 PANS = {'학생용': ('문제지', False), '교사용': ('문제지', True), '해설': ('해설', False)}
 OUT = ne_paths.at('_work/출력')
@@ -60,7 +62,7 @@ def put(pg, xy, text, size, color=MUK):
 
 
 # ---------------------------------------------------------------- 렌더 · 묶기
-def render(wongo, 시험6회, 짤판=tuple(PANS)):
+def render(wongo, 시험6회, 짤판=tuple(PANS), 빠른정답=False):
     os.makedirs(os.path.join(OUT, '조판'), exist_ok=True)
     B = json.load(open(ne_paths.at(wongo), encoding='utf-8'))
     회들 = []
@@ -78,7 +80,9 @@ def render(wongo, 시험6회, 짤판=tuple(PANS)):
         extra = ['--해설시작', str(해설시작)] if 해설시작 else []
         if pan == '해설' and (n, '학생용') in res and res[(n, '학생용')].get('쪽'):   # 해설 회 머리 「본문 p.N」 = 그 회 학생용 첫 쪽 (2026-11-20)
             extra += ['--본문쪽', str(res[(n, '학생용')]['쪽'][0])]
-        r = json.loads(sh(sys.executable, '편집기/serve.py', '--pdf', kind, out, '--원고', p, *(['--교사'] if tea else []), *extra) or '{}')
+        if pan == '해설' and (n == max(r['회'] for r in KWON['회']) or (빠른정답 and n == 회들[-1][0])):   # --빠른정답 = 책 끝 회가 아니어도 (교정용 — 1회만 찍을 때)       # 빠른 정답 = 책 마지막 회 해설 끝 (편집배열표 72쪽 — 해설 끝 쪽). 조판 화면은 ?round= 로 알지만 책 묶기는 원고로 짜서 따로 알려 줌
+            extra += ['--빠른정답']
+        r = json.loads(sh(sys.executable, ne_paths.at('편집기/serve.py'), '--pdf', kind, out, '--원고', p, *(['--교사'] if tea else []), *extra) or '{}')
         if r.get('멈춤') or not r.get('pdf'):
             raise RuntimeError(f'{n}회 {pan} 렌더 실패: {r.get("멈춤") or r.get("pdf오류")}')
         res[(n, pan)] = {'pdf': out, '쪽': r['쪽'], '문항쪽': {int(k): v for k, v in (r.get('문항쪽') or {}).items()}, '경고': r.get('경고', []), '별색판': r.get('별색판'), '체크': r.get('체크'), '대체글자': r.get('대체글자') or [], '크롬': r.get('크롬')}
@@ -86,15 +90,24 @@ def render(wongo, 시험6회, 짤판=tuple(PANS)):
     with ThreadPoolExecutor(3) as ex:                                   # 학생용 · 교사용은 셋씩 함께 (책 쪽은 원고 회 번호로 정해짐)
         for f in [ex.submit(one, n, p, pan) for n, p in 회들 for pan in ('학생용', '교사용') if pan in 짤판]:
             f.result()
-    해설시작 = 1
+    해설시작 = (KWON.get('해설') or {}).get('시작쪽', 1)                 # 속표지 뒤 (편집배열표 12/3 — 2쪽)
     for n, p in (회들 if '해설' in 짤판 else []):                        # 해설은 차례로 — 다음 회 첫 쪽 = 앞 회 끝 + 1 (별책, 회마다 이어서)
         one(n, p, '해설', 해설시작)
         해설시작 = res[(n, '해설')]['쪽'][-1] + 1
     return [n for n, _ in 회들], res
 
 
+def OMR_ON():                                                            # 디자인틀에 OMR 부품이 있으면 본책 뒤에 붙임
+    import format_dir
+    return os.path.exists(os.path.join(format_dir.dir(), '본문', '컴포넌트', 'OMR.json'))
+
+
+def omr_jang(회들):                                                       # OMR 장수 = 권 설정 › 끝부속 › OMR 답안지 › 장수 (편집배열표 — 한 장) · 없으면 회 수
+    return (BACK.get('OMR 답안지') or {}).get('장수') or len(회들)
+
+
 def assemble(회들, res, pan):
-    """본책 = 앞부속 8쪽 + 회마다 14쪽 · 해설 = 회마다 이어서 (별책). 돌려줌: (doc, 책갈피, 문항 → 쪽, 회 → 첫 쪽)"""
+    """본책 = 앞부속 + 회마다 14쪽 + 끝부속 (OMR · 메모) · 해설 = 속표지 + 회마다 이어서 (별책). 돌려줌: (doc, 책갈피, 문항 → 쪽, 회 → 첫 쪽)"""
     D = fitz.open()
     first = fitz.open(res[(회들[0], pan)]['pdf'])
     W, H = first[0].rect.width, first[0].rect.height
@@ -104,6 +117,10 @@ def assemble(회들, res, pan):
             pg = D.new_page(width=W, height=H)
             put(pg, (BLEED * K + 20 * K, BLEED * K + 20 * K), f'앞부속 {i + 1}쪽 (자리)', 9, MUK60)
         toc.append([1, '차례', TOC_PAGE])
+    elif H_COVER:                                                       # 해설 속표지 자리 (디자인 받기 전 임시)
+        pg = D.new_page(width=W, height=H)
+        put(pg, (BLEED * K + 20 * K, BLEED * K + 20 * K), '정답 및 해설 속표지 (자리)', 9, MUK60)
+        toc.append([1, '속표지', 1])
     for n in 회들:
         r = res[(n, pan)]
         start[n] = r['쪽'][0]
@@ -115,6 +132,17 @@ def assemble(회들, res, pan):
         toc.append([1, f'제{n}회' + (' 정답 및 해설' if pan == '해설' else ''), r['쪽'][0]])
         for q in sorted(r['문항쪽']):
             toc.append([2, f'{q}번', r['문항쪽'][q]]); qpage[(n, q)] = r['문항쪽'][q]
+    if pan != '해설' and OMR_ON():                                       # OMR 답안지 = 본문 (모든 회) 다 끝난 뒤 모아 붙임 — 앞면 늘 홀수 (오른쪽) 쪽 · 회 수만큼 (디자인틀 › 본문 › 컴포넌트 › OMR, 명진 12/2)
+        o = os.path.join(OUT, '조판', 'OMR.pdf')
+        r = json.loads(sh(sys.executable, ne_paths.at('편집기/serve.py'), '--pdf', 'OMR', o, '--시작쪽', str(len(D) + 1), '--장수', str(omr_jang(회들))) or '{}')
+        if r.get('멈춤') or not r.get('pdf'): raise RuntimeError(f'OMR 렌더 실패: {r.get("멈춤")}')
+        omr_first = r['쪽'][1] if len(r['쪽']) > 1 and r['쪽'][0] % 2 == 0 else r['쪽'][0]
+        D.insert_pdf(fitz.open(o)); toc.append([1, 'OMR 답안지', omr_first])
+    if pan != '해설' and '메모' in BACK:                                 # 메모 쪽 (편집배열표 91~92 — 디자인 받기 전 임시 자리)
+        toc.append([1, '메모', len(D) + 1])
+        for i in range(BACK['메모'].get('쪽수', 0)):
+            pg = D.new_page(width=W, height=H)
+            put(pg, (BLEED * K + 20 * K, BLEED * K + 20 * K), 'MEMO (자리)', 9, MUK60)
     if pan != '해설' and KWON['책_쪽'].get('끝_빈쪽') == '짝수로 맞춤' and len(D) % 2:   # 책 전체 쪽 수 짝수 — 끝 빈 쪽 (권 설정 › 책_쪽, 2026-11-17)
         D.new_page(width=D[-1].rect.width, height=D[-1].rect.height)
     if pan != '해설':                                                   # 차례 쪽 글 (임시 꼴 — 컴포넌트 '차례' 받을 자리)
@@ -140,57 +168,75 @@ def head_spans(page, 문항들):
 
 
 # ---------------------------------------------------------------- 화면용
-def screen(books, 회들, 낱쪽, outdir, 고름=tuple(PANS)):
-    """books[pan] = (doc, toc, qpage, start) → 화면용 PDF 셋. 링크: 문제지 번호 → 해설 그 문항 · 해설 번호 → 학생용 그 문항 · 차례 → 회 첫 쪽"""
+def screen(books, 회들, 낱쪽, outdir, 고름=tuple(PANS), 앞빼기=False):
+    """books[pan] = (doc, toc, qpage, start) → 화면용 PDF 셋. 링크: 문제지 번호 → 해설 그 문항 · 해설 번호 → 학생용 그 문항 · 차례 → 회 첫 쪽
+    앞빼기 = 앞부속 · 해설 속표지 · 메모 (자리 쪽) 를 뺌 (교정용 — 연구원 12/3). 펼침 짝은 책 쪽 번호 그대로 (뺀 쪽 자리는 빈 칸)"""
     os.makedirs(outdir, exist_ok=True)
     tw, th, b = TRIM[0] * K, TRIM[1] * K, BLEED * K
-    names = {pan: f'수능파이널_{pan}_화면용{"_낱쪽" if 낱쪽 else ""}.pdf' for pan in PANS}
-    def where(pno):                                                     # 책 쪽(1부터) → (화면 쪽 번호 0부터, 가로 밀기)
-        if 낱쪽: return pno - 1, 0
-        return pno // 2, (0 if pno % 2 == 0 else tw)                    # 1쪽 = 첫 펼침면 오른쪽
+    names = {pan: f'수능파이널_{pan}_화면용{"_앞부속뺌" if 앞빼기 else ""}{"_낱쪽" if 낱쪽 else ""}.pdf' for pan in PANS}
+    skip = {pan: skip_pages(books[pan][0], books[pan][1], pan) if 앞빼기 else set() for pan in books}
+    keep = {pan: [p for p in range(1, len(books[pan][0]) + 1) if p not in skip[pan]] for pan in books}
+    def where(pno, pan='학생용'):                                        # 책 쪽(1부터) → (화면 쪽 번호 0부터, 가로 밀기) — 그 책의 뺀 쪽을 건너뜀
+        k0 = keep[pan] or [1]
+        if 낱쪽: return k0.index(pno) if pno in k0 else 0, 0
+        return pno // 2 - k0[0] // 2, (0 if pno % 2 == 0 else tw)       # 1쪽 = 첫 펼침면 오른쪽
     made, stats = {}, {}
     for pan, (src, toc, qpage, start) in books.items():
         if pan not in 고름: continue                                   # 고른 책만 (11/20 — PDF 출고 창)
         D = fitz.open()
-        npg = len(src)
-        nscreen = npg if 낱쪽 else npg // 2 + 1
+        npg = len(src); kp = keep[pan]
+        nscreen = len(kp) if 낱쪽 else where(kp[-1], pan)[0] + 1
         for i in range(nscreen):
             D.new_page(width=tw if 낱쪽 else 2 * tw, height=th)
-        for i in range(npg):
-            k, dx = where(i + 1)
-            D[k].show_pdf_page(fitz.Rect(dx, 0, dx + tw, th), src, i, clip=fitz.Rect(b, b, b + tw, b + th))
-        D.set_toc([[lv, t, where(p)[0] + 1] for lv, t, p in toc])
+        for i in kp:
+            k, dx = where(i, pan)
+            D[k].show_pdf_page(fitz.Rect(dx, 0, dx + tw, th), src, i - 1, clip=fitz.Rect(b, b, b + tw, b + th))
+        D.set_toc([[lv, t, where(p, pan)[0] + 1] for lv, t, p in toc if p not in skip[pan]])
         made[pan] = (D, src)
-        stats[pan] = {'쪽': npg, '화면 쪽': nscreen, '책갈피': len(toc), '문항 책갈피': sum(1 for x in toc if x[0] == 2)}
+        stats[pan] = {'쪽': len(kp), '뺀 쪽': sorted(skip[pan]), '화면 쪽': nscreen, '책갈피': len(toc), '문항 책갈피': sum(1 for x in toc if x[0] == 2)}
     links = {pan: 0 for pan in PANS}
     for pan in [x for x in ('학생용', '교사용') if x in made]:          # 문항 번호 → 해설 (해설을 안 짰으면 링크 없음)
         D, src = made[pan]; qpage = books[pan][2]
         회_of = sorted(books[pan][3].items(), key=lambda x: x[1])
         for i in range(len(src)):
+            if i + 1 in skip[pan]: continue
             n = next((nn for nn, s in reversed(회_of) if s <= i + 1), None)
             for q, r in head_spans(src[i], {q for (nn, q), pg in qpage.items() if nn == n and pg == i + 1}):
                 if '해설' not in books or (n, q) not in books['해설'][2]: continue
-                k, dx = where(i + 1); t = books['해설'][2][(n, q)]
-                D[k].insert_link({'kind': fitz.LINK_GOTOR, 'from': fitz.Rect(r.x0 - b + dx, r.y0 - b, r.x1 - b + dx, r.y1 - b), 'file': names['해설'], 'page': where(t)[0], 'to': fitz.Point(0, 0)})
+                k, dx = where(i + 1, pan); t = books['해설'][2][(n, q)]
+                D[k].insert_link({'kind': fitz.LINK_GOTOR, 'from': fitz.Rect(r.x0 - b + dx, r.y0 - b, r.x1 - b + dx, r.y1 - b), 'file': names['해설'], 'page': where(t, '해설')[0], 'to': fitz.Point(0, 0)})
                 links[pan] += 1
-        for n, s in books[pan][3].items():                              # 차례 → 회 첫 쪽
-            k, dx = where(TOC_PAGE); y = 60 + 12 * (sorted(books[pan][3]).index(n))
-            D[k].insert_link({'kind': fitz.LINK_GOTO, 'from': fitz.Rect(dx + 20 * K, (y - 6) * K, dx + 160 * K, (y + 2) * K), 'page': where(s)[0], 'to': fitz.Point(0, 0)})
+        for n, s in (books[pan][3].items() if TOC_PAGE not in skip[pan] else []):   # 차례 → 회 첫 쪽 (차례를 뺐으면 없음)
+            k, dx = where(TOC_PAGE, pan); y = 60 + 12 * (sorted(books[pan][3]).index(n))
+            D[k].insert_link({'kind': fitz.LINK_GOTO, 'from': fitz.Rect(dx + 20 * K, (y - 6) * K, dx + 160 * K, (y + 2) * K), 'page': where(s, pan)[0], 'to': fitz.Point(0, 0)})
             links[pan] += 1
     D, src = made.get('해설') or (None, [])                              # 해설 번호 → 학생용 그 문항
     starts = sorted(books['해설'][3].items(), key=lambda x: x[1]) if D and '학생용' in made else []   # 학생용을 안 고르면 해설 → 학생용 링크 없음 (없는 파일을 가리키지 않게)
     for i in range(len(src)):
+        if i + 1 in skip.get('해설', ()): continue
         n = next((nn for nn, s in reversed(starts) if s <= i + 1), None)
         for q, r in head_spans(src[i], {q for (nn, q), pg in books['해설'][2].items() if nn == n and pg == i + 1}):
             if (n, q) not in books['학생용'][2]: continue
-            k, dx = where(i + 1); t = books['학생용'][2][(n, q)]
-            D[k].insert_link({'kind': fitz.LINK_GOTOR, 'from': fitz.Rect(r.x0 - b + dx, r.y0 - b, r.x1 - b + dx, r.y1 - b), 'file': names['학생용'], 'page': where(t)[0], 'to': fitz.Point(0, 0)})
+            k, dx = where(i + 1, '해설'); t = books['학생용'][2][(n, q)]
+            D[k].insert_link({'kind': fitz.LINK_GOTOR, 'from': fitz.Rect(r.x0 - b + dx, r.y0 - b, r.x1 - b + dx, r.y1 - b), 'file': names['학생용'], 'page': where(t, '학생용')[0], 'to': fitz.Point(0, 0)})
             links['해설'] += 1
     for pan, (D, src) in made.items():
         p = os.path.join(outdir, names[pan])
         D.save(p, garbage=4, deflate=True, deflate_images=True, deflate_fonts=True)
         stats[pan].update(링크=links[pan], 파일=ne_paths.rel(p).replace(os.sep, '/'), 용량_MB=round(os.path.getsize(p) / 1e6, 2))
     return stats
+
+
+def skip_pages(src, toc, pan):
+    """화면용 --앞부속빼기 때 뺄 책 쪽: 본문 = 앞부속 1~FRONT · 메모 (자리) · 끝 빈 쪽 / 해설 = 속표지 (자리)"""
+    s = set()
+    if pan == '해설':
+        if H_COVER: s.add(H_COVER)
+        return s
+    s |= set(range(1, FRONT + 1))
+    m = next((p for lv, t, p in toc if lv == 1 and t == '메모'), None)
+    if m: s |= set(range(m, len(src) + 1))                            # 메모부터 끝 (끝 빈 쪽 포함)
+    return s
 
 
 # ---------------------------------------------------------------- 인쇄용
@@ -326,6 +372,8 @@ def main():
     ap.add_argument('--원고', default='', help='없으면 권 설정 › 1회 지금 원고 (BB DB 회 = DB 마지막 엔진 입력)')
     ap.add_argument('--시험6회', action='store_true')
     ap.add_argument('--낱쪽', action='store_true')
+    ap.add_argument('--앞부속빼기', action='store_true', help='화면용: 앞부속 · 해설 속표지 · 메모 (자리 쪽) 를 빼고 (교정용)')
+    ap.add_argument('--빠른정답', action='store_true', help='마지막으로 짜는 회 해설 끝에 빠른 정답 (책 끝 회가 아니어도 — 교정용)')
     ap.add_argument('--세트', default='', help='없으면 고른 포맷의 서체.json › 고른세트')
     ap.add_argument('--판', default=','.join(PANS), help='만들 책 (쉼표) — 학생용 · 교사용 · 해설. 학생용은 책 쪽 · 검사 바탕이라 늘 짬 (PDF 는 고른 것만)')
     ap.add_argument('--렌더재사용', action='store_true', help='_work/출력/조판/렌더.json 이 있으면 렌더를 건너뜀 (시험용)')
@@ -343,13 +391,13 @@ def main():
         k = json.load(open(keep, encoding='utf-8')); 회들 = k['회들']
         res = {(int(n), p): {**v, '문항쪽': {int(q): s for q, s in v['문항쪽'].items()}} for key, v in k['res'].items() for n, p in [key.split('|')]}
     else:
-        회들, res = render(a.원고, a.시험6회, 짤판)
+        회들, res = render(a.원고, a.시험6회, 짤판, a.빠른정답)
         json.dump({'회들': 회들, 'res': {f'{n}|{p}': v for (n, p), v in res.items()}}, open(keep, 'w', encoding='utf-8'), ensure_ascii=False)
     books = {pan: assemble(회들, res, pan) for pan in PANS if pan in 짤판 and (회들[0], pan) in res}
     report = {'회': 회들, '원고': a.원고, '시험6회': a.시험6회, '판': 고름, '렌더 경고': {f'{n}회 {p}': r['경고'] for (n, p), r in res.items() if r['경고']}}
     stamp = time.strftime('%Y%m%d-%H%M%S')
     if a.일 in ('모두', '화면용'):
-        report['화면용'] = screen(books, 회들, a.낱쪽, os.path.join(OUT, '화면용'), 고름)
+        report['화면용'] = screen(books, 회들, a.낱쪽, os.path.join(OUT, '화면용'), 고름, a.앞부속빼기)
         if a.일 == '모두' and not a.낱쪽:
             report['화면용_낱쪽'] = screen(books, 회들, True, os.path.join(OUT, '화면용'), 고름)
     if a.일 in ('모두', '인쇄용'):
@@ -369,12 +417,14 @@ def main():
             c['책갈피(문항)'] = sum(1 for x in toc if x[0] == 2)
             report['인쇄용'][pan] = c
         report['본책 총쪽수'] = len(books['학생용'][0])
+        본 = FRONT + 14 * len(회들); omr = (본 % 2 + 2 * omr_jang(회들)) if OMR_ON() else 0   # OMR = (앞면 홀수 맞춤 빈 쪽 — 본이 홀수면 다음 쪽이 짝수라 1) + 앞 · 뒤 × 장수
+        memo = (BACK.get('메모') or {}).get('쪽수', 0)
         report['검사'] = {
-            f'본책 총쪽수 = 앞부속 {FRONT} + 14 × 회 (+ 끝 빈 쪽 → 짝수)': report['본책 총쪽수'] == FRONT + 14 * len(회들) + (FRONT + 14 * len(회들)) % 2,
+            f'본책 총쪽수 = 앞부속 {FRONT} + 14 × 회 + OMR + 메모 (+ 끝 빈 쪽 → 짝수)': report['본책 총쪽수'] == 본 + omr + memo + (본 + omr + memo) % 2,
             '본책 총쪽수 짝수': report['본책 총쪽수'] % 2 == 0,
-            '회 표지 = 짝수 (왼쪽) 쪽': all(s % 2 == 0 for s in books['학생용'][3].values()),
+            '회 표지 = 홀수 (오른쪽) 쪽 (편집배열표)': all(s % 2 == 1 for s in books['학생용'][3].values()),
             '차례 숫자 = 회 표지 쪽': {n: s for n, s in books['학생용'][3].items()},
-            '6회면 92쪽': (report['본책 총쪽수'] == 92) if len(회들) == 6 else '해당 없음 (회 수 %d)' % len(회들),
+            '6회면 92쪽 (편집배열표: 앞부속 4 + 84 + OMR 2 + 메모 2)': report['본책 총쪽수'] == 92 if len(회들) == 6 else '해당 없음 (회 수 %d)' % len(회들),
             '책갈피 = 회차 × 28': all(report['인쇄용'][p]['책갈피(문항)'] == 28 * len(회들) for p in 고름),
             'TrimBox · BleedBox · 재단선': all(report['인쇄용'][p][k] for p in 고름 for k in ('TrimBox 225×300', 'BleedBox 사방 3 mm', '재단선이 도련 바깥')),
             '서체 미포함 0': all(report['인쇄용'][p]['서체 미포함 0'] for p in 고름),
@@ -387,7 +437,12 @@ def main():
         for n in 회들:
             r = next((x for x in KWON['회'] if x['회'] == n), {})
             날 = (r.get('받은날') or '')[5:].replace('-', '/')
-            이름[n] = f"{r.get('교정회차') or '1교'} · {r.get('회차', '')} v{r.get('버전', 1)}" + (f" ({날})" if 날 else '')
+            try:                                                         # 12/7 교정회차 = 협업 단계 (pipeline/hyeobeop.py) — 없을 때만 권 설정
+                import hyeobeop
+                교 = hyeobeop.지금교이름('파이널', n)
+            except Exception:
+                교 = None
+            이름[n] = f"{교 or r.get('교정회차') or '1교'} · {r.get('회차', '')} v{r.get('버전', 1)}" + (f" ({날})" if 날 else '')
         크롬 = sorted({v.get('크롬') or '?' for v in res.values()})   # 찍은 크롬 버전 — 재쇄 때 같은 버전으로 (11/20, 크롬 업데이트로 줄바꿈이 바뀔 수 있음)
         eng = {'버전': st['엔진']['판'], '파일': st['엔진']['파일'], '시각': time.strftime('%Y-%m-%dT%H:%M:%S'), '원고': st['원고'], '포맷': st['포맷']['판'], '판이름': 이름, '크롬': 크롬}
         json.dump(eng, open(os.path.join(out, '엔진.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

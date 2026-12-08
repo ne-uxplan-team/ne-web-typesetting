@@ -91,6 +91,8 @@ body.edit-body [data-kind="body"]{outline-color:var(--warn)}
 #edLayer .edo-m.old{border-color:var(--ec,#8b5cf6);border-left-style:dashed}
 #edLayer .edo-m .w{color:var(--muted);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden} #edLayer .edo-m .w .nw{color:var(--ink)}
 #edLayer .edo-m b{color:var(--ec,var(--kw))} #edLayer .edo-m.old b{color:var(--ec,#7c3aed)}
+#edLayer .edo-m .gyo-tag{display:inline-block;padding:0 5px;border-radius:4px;background:var(--bg);color:var(--ink);font-weight:700;font-size:10.5px} #edLayer .edo-m.prevgyo{opacity:.55}   /* 12/8 교 꼬리표 · 앞 교 기록 옅게 */
+#edLayer .edo-m.gone{opacity:.8} #edLayer .edo-m.gone b{color:var(--muted)} #edLayer .edo-m.gone .w{text-decoration:line-through} #edLayer .edo-m.gone .gone-tag{color:var(--muted);font-weight:700}   /* 12/8 지금 원고에 없는 지난 교정 (반영 안 함 · 되돌림) — 회색 · 취소선 */
 #edLayer .edo-l{position:absolute;border-top:1px dashed var(--ec,#f59e0b);opacity:.7}
 .editlog details summary{cursor:pointer;color:var(--muted)}
 /* 본문 양쪽 정렬(#6) — 교재 조판과 같게. 화면·PDF 공통 */
@@ -117,6 +119,10 @@ nav.qnav a[data-cs="✓"]::before{color:var(--ok)} nav.qnav a[data-cs="–"]::be
 @media (max-width:820px){.card{column-count:1;padding:14px 16px} .answers{padding:12px 16px}}
 .printopt{font-size:12.5px;color:var(--muted)}
 .savegrp{display:inline-flex} .savegrp select{border-radius:6px 0 0 6px;border-right:none} .savegrp .btn{border-radius:0 6px 6px 0}
+/* 12/8 인쇄 묶음 — [인쇄 | 모드 ▾ | 인쇄 창] 한 덩어리 (화면 보기 선택과 헷갈리지 않게) · 줄이 좁아도 묶음 안은 안 나뉨 */
+.printgrp{display:inline-flex;align-items:stretch;white-space:nowrap;flex:none;border:1px solid var(--line);border-radius:6px;background:var(--bg);overflow:hidden}
+.printgrp .printlbl{display:flex;align-items:center;padding:0 8px;font-size:12px;color:var(--muted);border-right:1px solid var(--line)}
+.printgrp select.files,.printgrp .btn{border:0;border-radius:0} .printgrp .btn{border-left:1px solid var(--line)}
 #exportNote:empty{display:none} #exportNote{color:var(--ink)} #exportNote code{font-size:12px;background:var(--bg);padding:0 4px;border-radius:3px} #exportNote a{color:var(--blue)}
 /* 어휘 넣고 빼기(해설 교정 모드) */
 .vx{display:none;border:none;background:none;color:var(--bad);cursor:pointer;padding:0 4px;font-size:12px}
@@ -289,6 +295,15 @@ p.syn.needcheck{outline:2px dashed #f59e0b;outline-offset:2px}
 /* 웹조판에 넣으며 (2026-12-01): 서버에 API 키를 두지 않음 — AI 는 각자 Claude Code (ne-typeset MCP). AI 단추 · 키 · 비용 · 수정 요청 탭을 숨김, 코멘트는 그대로 */
 #keyBtn,#usageBtn,#keyPanel,#chatKey,.chead .tab[data-tab="rev"],button.claude[data-refresh],button.claude[data-c="claude"]{display:none!important;}
 .ainote{font-size:13px;color:#6B7280;padding:4px 10px;border:1px dashed #C9CED6;border-radius:6px;white-space:nowrap;}
+/* 12/7 웹조판 교정 화면 패널 (?panel=1&compact=1 — B안 뒤로는 compact 일 때만) — 좁은 폭 · 지면 · 교정지 · 내보내기는 웹조판 쪽이라 자체 디자인 · 인쇄 · 내보내기 · 교 마감 · 회차 고르기 숨김 */
+body.panel #title,body.panel #fileSel,body.panel #openBtn,body.panel label.printopt,body.panel #viewSel,body.panel #jimyeonSel,
+body.panel #saveFmt,body.panel #finalBtn,body.panel #printMode,body.panel #printBtn,body.panel .ainote,body.panel #exportNote{display:none!important;}
+body.ro [contenteditable]:not([contenteditable="false"]){-webkit-user-modify:read-only;cursor:default;}   /* 12/8 회 편집 잠금 — 보기만 (교정 화면 패널, 편집권 없음) */
+body.panel .printgrp{display:none!important;}   /* 12/8 인쇄 묶음 틀도 숨김 (안의 #printMode · #printBtn 은 위 줄이 숨김) */
+body.panel header.top{gap:6px;padding:8px 10px;}
+body.panel .card{width:auto;max-width:none;margin:10px 8px;padding:14px 16px;column-count:1!important;}
+body.panel .answers{width:auto;max-width:none;margin:10px 8px;}
+body.panel .status{font-size:12px;}
 </style>
 <!-- 교재 디자인(인쇄 '정답·해설만'에만 적용) — 글꼴과 디자인은 파일로 따로 둔다(웹스택 조판에 그대로 넘길 수 있게) -->
 <link rel="stylesheet" href="fonts/fonts.css?v=20261125b">
@@ -302,10 +317,11 @@ p.syn.needcheck{outline:2px dashed #f59e0b;outline-offset:2px}
   <button class="btn" id="openBtn">JSON 열기</button>
   <input type="file" id="file" accept=".json,application/json" hidden>
   <button class="btn" id="expBtn" disabled title="해설·해석·구문 해설 고치기">해설 교정</button>
-  <button class="btn" id="bodyBtn" disabled title="지문·발문·선지 고치기 — 연계 요소 재작성 필요">지문 교정</button>
+  <button class="btn" id="bodyBtn" disabled title="지문·발문·선지 고치기 — 고친 뒤 해설 확인 필요">지문 교정</button>
   <button class="btn" id="undoBtn" disabled title="되돌릴 교정 없음">↶ 되돌리기</button><button class="btn" id="redoBtn" disabled title="다시 할 교정 없음">↷</button>
   <span class="fmt"><button class="btn" data-cmd="bold"><b>B</b></button><button class="btn" data-cmd="italic"><i>I</i></button><button class="btn" data-cmd="underline"><u>U</u></button><button class="btn" data-cmd="hiliteColor" data-val="#C5ECFB" title="해석 핵심 근거 하이라이트 — 하이라이트 안에 커서를 두고 누르면 지움"><mark>형광</mark></button></span>
-  <label class="printopt" title="저장된 회차 파일에 남아 있는 지난 교정(_report.edits)도 보라색으로 표시"><input type="checkbox" id="showOld"> 지난 교정 표시</label>
+  <label class="printopt" title="저장된 회차 파일에 남아 있는 지난 교정(_report.edits)도 보라색으로 표시"><input type="checkbox" id="showOld" checked> 지난 교정 표시</label><!-- 12/8 기본 체크 -->
+  <label class="printopt" title="지난 교정 중 지금 교에서 고친 것만 (앞 교 기록은 숨김 — 보관본은 [화면: 교 대조])"><input type="checkbox" id="thisGyoOnly"> 이번 교만</label><!-- 12/8 -->
   <label class="printopt" title="카드를 교재 디자인 모양으로: 왼쪽 문제(문제지 시안) · 오른쪽 해설(해설 시안). 글꼴·크기·단 폭이 실제 교재와 같음 — 그대로 고칠 수 있음. 쪽 나눔은 PDF에서"><input type="checkbox" id="designView"> 교재 디자인</label>
   <select class="files" id="viewSel" disabled title="화면 고르기 — 교정(고치기) · 교 대조(이전 교와 나란히) · 모아보기(본문·해설 전체, 검색, 분량)">
     <option value="edit">화면: 교정</option>
@@ -324,13 +340,13 @@ p.syn.needcheck{outline:2px dashed #f59e0b;outline-offset:2px}
     <option value="pdf">PDF 파일</option>
   </select><button class="btn primary" id="saveBtn" disabled title="회차 파일(JSON)에 저장 — Ctrl+S">저장</button></span>
   <button class="btn final" id="finalBtn" disabled title="리뷰가 다 끝난 뒤: 남은 일 점검(열린 코멘트·미반영·검증기·도표) → 저장 → 조판용 JSON(_ 내부 기록을 뺀 깨끗한 파일)을 만들어 바로 내려받기">조판용 JSON 받기</button>
-  <select class="files" id="printMode" title="PDF에 무엇을 어떻게 넣을지 (PDF 파일 · 인쇄 창 공통)">
-    <option value="together">함께: 문항마다 문제+해설 (교재 디자인)</option>
-    <option value="split">따로: 문제지 → 정답·해설 (교재 디자인)</option>
-    <option value="q">문제만 (교재 디자인)</option>
-    <option value="a">정답·해설만 (교재 디자인)</option>
-  </select>
-  <button class="btn" id="printBtn" disabled title="브라우저 인쇄 창 열기 — 대상에서 'PDF로 저장'을 고르면 PDF">인쇄 창</button>
+  <!-- 12/8 인쇄 묶음: 인쇄할 때만 쓰는 칸 (모드 · 인쇄 창) 을 한 덩어리로. 옵션 글의 '(교재 디자인)' 은 묶음 툴팁으로. id · value 는 그대로 -->
+  <span class="printgrp" title="인쇄할 때만 쓰는 칸 — 교재 디자인 판형으로 찍혀요 (PDF 파일 · 인쇄 창 공통)"><span class="printlbl">인쇄</span><select class="files" id="printMode" title="PDF에 무엇을 어떻게 넣을지 — 교재 디자인 판형으로 찍혀요 (PDF 파일 · 인쇄 창 공통)">
+    <option value="together">함께: 문항마다 문제+해설</option>
+    <option value="split">따로: 문제지 → 정답·해설</option>
+    <option value="q">문제만</option>
+    <option value="a">정답·해설만</option>
+  </select><button class="btn" id="printBtn" disabled title="브라우저 인쇄 창 열기 — 대상에서 'PDF로 저장'을 고르면 PDF">인쇄 창</button></span>
   <label class="printopt" hidden><input type="checkbox" id="pagePerCard"> 지문마다 새 쪽</label><!-- 예전 A4용 — 교재 디자인은 '함께'가 문항마다 새 쪽 -->
   <button class="btn" id="keyBtn">API 키</button>
   <button class="btn" id="usageBtn" hidden title="이 PC에서 이 툴로 부른 Claude API의 추정 비용(누르면 내역)">API 사용</button>
@@ -354,7 +370,7 @@ p.syn.needcheck{outline:2px dashed #f59e0b;outline-offset:2px}
   <div class="drop" id="drop">
     <p><b>ver2 clean 봉투 JSON</b>을 여기에 끌어다 놓거나 <b>JSON 열기</b>를 누르세요.</p>
     <p class="muted">회차 컬렉션 <code>{"items":[…]}</code> · 봉투 배열 · 봉투 1개 모두 됩니다.<br>
-    <b>해설 교정</b>: 해설 요소를 바로 고침 · <b>지문 교정</b>: 지문·선지를 고치면 연계 요소를 표시하고, 로컬 서버(app/server.py)로 열었으면 <b>Claude로 반영</b>으로 다시 쓰게 할 수 있음.</p>
+    <b>해설 교정</b>: 해설 요소를 바로 고침 · <b>지문 교정</b>: 지문·선지를 고치면 '지문 고친 뒤 해설 확인 필요'를 표시하고, 로컬 서버(app/server.py)로 열었으면 <b>Claude로 반영</b>으로 다시 쓰게 할 수 있음.</p>
   </div>
 </main>
 <div id="altView" hidden></div><!-- 교 대조 · 모아보기 화면(보기 전용) -->
@@ -397,12 +413,93 @@ let mode = { exp: false, body: false }, SERVER = null, PAIR = null;
 let BASE = null, TYPESET = null;
 // 웹조판 주소 (교정 화면 /proofing 이 ?site= 로 넘김) — 조판 지면 보기를 여는 곳
 const SITE = (() => { const s = new URLSearchParams(location.search).get("site") || ""; return /^https?:\/\/[\w.\-:\[\]]+$/.test(s) ? s : ""; })();
-function updateJimyeon(){ document.getElementById("jimyeonSel").hidden = !(SITE && TYPESET); }
+function updateJimyeon(){ document.getElementById("jimyeonSel").hidden = !(SITE && TYPESET) || PANEL; }
+// 12/7 B안: 웹조판에서 열면 '교재 디자인' 을 지금 조판 디자인 (그 책 서체 세트 · 단락 스타일 · 색) 으로 덮음 — 웹조판 서버의 /web/proofing-design.js (조판 엔진 style.js 를 그대로 씀)
+if (SITE){
+  const s = document.createElement("script"), p = new URLSearchParams(location.search);
+  s.src = SITE + "/web/proofing-design.js?" + new URLSearchParams({ ...(p.get("book") ? { book: p.get("book") } : {}), ...(p.get("set") ? { set: p.get("set") } : {}) });
+  document.head.appendChild(s);
+  document.addEventListener("조판디자인", () => document.fonts.ready.then(() => setTimeout(() => { try { redrawCommentLayer(); } catch(e){} })));
+}
+// ---------- 웹조판 교정 화면 패널 (12/7) — /proofing 이 왼쪽에 조판 엔진 지면, 오른쪽에 이 교정툴 (?panel=1) ----------
+// · 좁은 폭 · 자체 시험지 디자인 · 인쇄 · 내보내기 · 교 마감은 숨김 (지면 · 교정지는 웹조판 하나로)
+// · 바깥에서 {교정: "가기", 문항, 글, 앞, 뒤} → 그 문항 카드 · 그 글을 고름
+// · 고치면 1초쯤 쉬었다가 저장 없이 미리 보기 (/api/preview → _work/미리보기/) → 바깥에 {교정: "미리", 원고} · 저장하면 {교정: "저장", 원고}
+const PANEL = new URLSearchParams(location.search).get("panel") === "1" && !!SITE;
+// 12/7 웹조판에서 열면 (?site=) [JSON 열기] 숨김 — PC 의 JSON 을 교정툴에만 열어 조판 원고 (BB DB) 와 안 이어짐. 원고는 웹조판 교정 화면 [원고 넣기] 로.
+// (hidden 속성은 .btn 의 display 에 져서 style 로 숨김) 8780 주소로 직접 열 때는 그대로
+if (SITE) document.getElementById("openBtn").style.display = "none";
+const ASK_FILE = String(new URLSearchParams(location.search).get("file") || "");
+const ASK_GOTO = (() => { const q = new URLSearchParams(location.search), n = parseInt(q.get("q"), 10); return isNaN(n) ? null : { 문항: n, 글: q.get("text") || "", 앞: q.get("before") || "", 뒤: q.get("after") || "" }; })();   // 12/7 주소 키 영문 (text · before · after)
+if (PANEL && new URLSearchParams(location.search).get("compact") === "1") document.body.classList.add("panel");   // 12/7 B안: 웹조판 교정 화면도 예전 UI 그대로 — 좁은 패널 (기능 숨김) 은 ?compact=1 일 때만
+const toParent = m => { try { if (PANEL && window.parent !== window) window.parent.postMessage(m, SITE); } catch(e){} };
+function envOf(q){ return ENVS.findIndex(e => +e.q_number === +q || (e.group_range && q >= e.group_range[0] && q <= e.group_range[e.group_range.length - 1]) || (e.problems || []).some(p => +p.q_number === +q)); }
+function gotoText(q, 글, 앞, 뒤){
+  const cards = [...document.querySelectorAll("main section.card")];
+  const ei = q == null ? -1 : envOf(q);
+  const card = ei >= 0 ? (document.getElementById("q" + qlabel(ENVS[ei])) || cards[ei]) : null;
+  if (card){ card.scrollIntoView({ block: "start" }); card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash"); }
+  if (!String(글 || "").trim()) return !!card;
+  if (card && selectIn(card, 글, 앞, 뒤)) return true;
+  return cards.some(c => c !== card && selectIn(c, 글, 앞, 뒤));       // 그 카드에 없으면 (문항을 잘못 짚었거나 해설 판) 모든 카드에서
+}
+function selectIn(card, 글, 앞, 뒤){
+  const key = String(글 || "").replace(/\s+/g, ""); if (!key) return false;
+  // 카드 글자를 잇고 (띄어쓰기는 빼고 맞댐 — 지면은 줄 끝 · 하이픈에서 띄어쓰기가 다를 수 있음) 앞 · 뒤 글로 같은 글이 여럿일 때 고름
+  const nodes = [], map = []; let N = "";
+  const w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+  for (let t; (t = w.nextNode());){ const s = t.nodeValue; for (let i = 0; i < s.length; i++) if (!/\s/.test(s[i])){ N += s[i]; map.push([t, i]); } nodes.push(t); }
+  const a = String(앞 || "").replace(/\s+/g, "").slice(-12), b = String(뒤 || "").replace(/\s+/g, "").slice(0, 12);
+  let at = -1;
+  for (const [x, y] of [[a, b], [a, ""], ["", b], ["", ""]]){ const i = N.indexOf(x + key + y); if (i >= 0){ at = i + x.length; break; } }
+  if (at < 0) return false;
+  const s0 = map[at], s1 = map[at + key.length - 1]; if (!s0 || !s1) return false;
+  const r = document.createRange(); r.setStart(s0[0], s0[1]); r.setEnd(s1[0], s1[1] + 1);
+  const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  (s0[0].parentElement || card).scrollIntoView({ block: "center" });
+  card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+  return true;
+}
+window.addEventListener("message", e => {
+  if (!PANEL || e.origin !== SITE || !e.data || typeof e.data !== "object") return;
+  if (e.data.교정 === "가기") gotoText(e.data.문항, e.data.글, e.data.앞, e.data.뒤);
+  if (e.data.교정 === "편집권"){ EDIT_RO = !e.data.켬; applyRO(); }   // 12/8 회 편집 잠금 — 교정 화면 [편집하기] 를 누른 사람만 고치기 · 저장
+  if (e.data.교정 === "저장해") (async () => { const ok = await save(); toParent({ 교정: "저장결과", 됨: !!ok }); })();   // 12/8 교정 화면 [저장하고 끝내기]
+});
+/* 12/8 회 편집 잠금 (웹조판 교정 화면 패널만) — 편집권이 없으면 보기만: 글 칸 고치기 · [저장] 막음. 코멘트는 그대로.
+   저장 안 한 고침 (EDITS) 은 이 화면 · 임시 저장 (localStorage) 에 그대로 — 편집권을 다시 얻으면 저장할 수 있음. 고침 수는 교정 화면에 알려 잠금이 비활동으로 풀리지 않게 */
+let EDIT_RO = PANEL, RO_SENT = -1;
+function applyRO(){ document.body.classList.toggle("ro", EDIT_RO); try { updateStatus(); } catch(e){ saveBtnState(); } }
+const roBlock = e => {
+  if (!EDIT_RO) return;
+  const t = e.target && e.target.closest ? e.target : (e.target && e.target.parentElement);
+  if (!t || t.closest(".chat, header.top, #keyPanel")) return;   // 코멘트 · 위 도구 줄은 그대로
+  if (t.closest('[contenteditable]:not([contenteditable="false"]), [data-path], textarea, input[type="text"], input:not([type])')) e.preventDefault();
+};
+for (const ev of ["beforeinput", "paste", "drop", "cut"]) document.addEventListener(ev, roBlock, true);
+if (PANEL) setInterval(() => { if (EDITS.length !== RO_SENT){ RO_SENT = EDITS.length; toParent({ 교정: "고침수", n: EDITS.length }); } }, 1000);
+let PV_SIG = "[]", PV_T = null;
+const pvSig = () => JSON.stringify(EDITS.map(x => [x.key, x.after]));
+function schedulePreview(){
+  if (!PANEL || !SERVER || !SERVER.typeset || !DOC) return;
+  const sig = pvSig(); if (sig === PV_SIG) return; PV_SIG = sig;
+  clearTimeout(PV_T); PV_T = setTimeout(sendPreview, EDITS.length ? 1200 : 0);
+}
+async function sendPreview(){
+  if (!EDITS.length){ toParent({ 교정: "원본", 원고: TYPESET && TYPESET.원고 }); return; }
+  const sig = PV_SIG; toParent({ 교정: "미리중" });
+  try {
+    const r = await fetch("/api/preview", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ file: FILE, doc: DOC, base: BASE, by: WHO || "" }) });
+    const j = await r.json(); if (!r.ok || j.error) throw new Error(j.error || ("HTTP " + r.status));
+    if (sig === PV_SIG) toParent({ 교정: "미리", 원고: j.원고, 고친수: j.고친수 });   // 그 사이 또 고쳤으면 다음 미리 보기를 기다림
+  } catch(e){ toParent({ 교정: "미리실패", 오류: e.message }); }
+}
+if (PANEL) setInterval(schedulePreview, 1000);
 document.getElementById("jimyeonSel").onchange = e => {
   const 판 = e.target.value; e.target.value = ""; if (!판 || !SITE || !TYPESET) return;
   if (EDITS.length && !confirm("저장하지 않은 교정은 조판 지면에 안 보입니다. 그래도 열까요?")) return;
-  const q = new URLSearchParams({ 권: TYPESET.권, 회: TYPESET.회, 판 });
-  if (TYPESET.원고) q.set("원고", TYPESET.원고);
+  const q = new URLSearchParams({ book: TYPESET.권, round: TYPESET.회, part: 판 === "해설" ? "exp" : "q" });   // 12/7 웹조판 주소 영문 (고르기 값 문제지 · 해설 → q · exp)
+  if (TYPESET.원고) q.set("ms", TYPESET.원고);
   window.open(`${SITE}/editor/typeset.html?${q}`, "_blank");
 };
 
@@ -513,7 +610,7 @@ function load(json, name){
   ["expBtn","bodyBtn","printBtn","finalBtn"].forEach(id => document.getElementById(id).disabled = false);
   render(); chatInit(); COMMENTS = []; for (const k in PENDING_APPLY) delete PENDING_APPLY[k]; loadComments();
   applyUrlPrint();
-  loadGyo().then(() => { if (VIEW !== "edit") showView(VIEW); });
+  loadGyo().then(() => { if (VIEW !== "edit") showView(VIEW); loadProofRecs(); });   // 12/8 지난 교정 이유 · 교 꼬리표
 }
 document.getElementById("openBtn").onclick = () => document.getElementById("file").click();
 document.getElementById("file").onchange = e => readFile(e.target.files[0]);
@@ -530,6 +627,7 @@ document.addEventListener("dragleave", () => drop && drop.classList.remove("over
 document.addEventListener("drop", e => {
   e.preventDefault(); drop && drop.classList.remove("over");
   const f = e.dataTransfer.files[0]; if (!f) return;
+  if (SITE) return alert("웹조판에서는 파일을 끌어다 넣지 않아요 — 원고는 교정 화면 [원고 넣기]로, 도표는 원고팀 원고에서 바꿔 주세요.");   // 12/7 (JSON 열기 · 도표 PNG 와 같은 이유 — 조판 원고와 안 이어짐)
   if (f.type.startsWith("image/")){
     const card = e.target.closest && e.target.closest("section.card");
     const ei = card ? ENVS.findIndex(x => "q" + qlabel(x) === card.id) : -1;
@@ -614,9 +712,12 @@ function graph(env, ei){
   if (env.graph_image && !env.chart_image){
     const svg = safeSvg(env.graph_image);
     return (svg ? `<div class="chartsvg">${svg}</div>` : `<div class="muted">도표 SVG(graph_image)를 그릴 수 없습니다 — [SVG 도표 다시 그리기]</div>`)
-      + `<div class="chartctl"><button class="btn" data-img="${ei}">도표 PNG 넣기</button> <span class="muted">PNG가 없어 SVG(보기용)를 보여 줍니다 — 조판에는 PNG가 쓰입니다</span></div>`;
+      + (SITE ? "" : `<div class="chartctl"><button class="btn" data-img="${ei}">도표 PNG 넣기</button> <span class="muted">PNG가 없어 SVG(보기용)를 보여 줍니다 — 조판에는 PNG가 쓰입니다</span></div>`);   // 12/7 웹조판에서는 넣기 숨김
   }
-  const ctl = `<div class="chartctl"><button class="btn" data-img="${ei}">${env.chart_image ? "도표 PNG 바꾸기" : "도표 PNG 넣기"}</button>`
+  // 12/7 웹조판에서 열면 (?site=) 도표 PNG 바꾸기 · 빼기 · 넣기 숨김 — 도표 그림 이름은 조판 원고에 들어가지 않아 (읽기만) 지면이 안 바뀜.
+  //   원고 그림 파일이 없으면 조판이 도표 수치로 그린 SVG 를 서버가 같은 이름으로 보내 줌 (proofing_link.도표그림) → 지면과 같은 도표
+  const ctl = SITE ? `<div class="chartctl"><span class="muted">조판 지면과 같은 도표예요 (원고 그림 파일이 없으면 조판이 도표 수치로 그려요). 도표를 바꾸려면 원고팀 원고에서 고쳐 [원고 넣기]</span></div>`
+    : `<div class="chartctl"><button class="btn" data-img="${ei}">${env.chart_image ? "도표 PNG 바꾸기" : "도표 PNG 넣기"}</button>`
     + (env.chart_image ? ` <button class="btn" data-imgdel="${ei}">PNG 빼기</button> <span class="muted">${esc(String(env.chart_image).split("/").pop())} — data/assets/ 폴더의 이 이름 파일</span>` : ` <span class="muted">PNG를 이 카드에 끌어다 놓아도 됩니다</span>`)
     + `</div>`;
   // 그림 파일이 없으면(깨진 그림) 안내 글로 바꾼다 — PDF 만들 때 깨진 그림 때문에 멈추지 않게
@@ -812,12 +913,12 @@ function renderLinkbar(ei){
   if (!STALE[ei]){ el.innerHTML = ""; return; }
   const items = linkage(ei);
   const api = SERVER && SERVER.api;
-  el.innerHTML = `<b>지문이 고쳐졌습니다 — 연계 요소 점검</b><ul>${items.map(x => `<li>${x}</li>`).join("")}</ul>`
+  el.innerHTML = `<b>지문 고친 뒤 해설 확인 필요 — 아래를 고친 지문에 맞춰 주세요</b><ul>${items.map(x => `<li>${x}</li>`).join("")}</ul>`
     + `<textarea id="note${ei}" placeholder="Claude에게 전할 메모(선택) — 예: 3번째 문장 어휘만 쉬운 말로 바꿈"></textarea><div style="margin-top:6px">`
     + `<button class="btn claude" data-refresh="${ei}" ${api ? "" : "disabled"}>Claude로 반영</button> `
     + (api ? `<span class="muted">${esc(SERVER.fake ? "가짜 응답 모드" : SERVER.model + " · effort " + SERVER.effort)} — 바뀐 곳을 보여 주고 적용 여부를 묻습니다</span>`
            : `<span class="muted">${SERVER ? "위쪽 ‘API 키’에서 키를 넣으면 쓸 수 있어요" : "로컬 서버(app/server.py)로 열면 쓸 수 있어요"}</span>`)
-    + ` <button class="btn" data-unstale="${ei}">표시 지우기</button></div>`;
+    + ` <button class="btn" data-unstale="${ei}">표시 지우기</button> <span class="muted">해설을 다 확인했으면 눌러 '지문 고친 뒤 해설 확인 필요' 표시를 지워요</span></div>`;   // 12/8 화면 글
 }
 
 // ---------- Claude 반영 ----------
@@ -886,7 +987,7 @@ function renderProposal(ei){
     + (ck.errors && ck.errors.length ? `<ul>${ck.errors.map(e => `<li>${esc(e)}</li>`).join("")}</ul>` : "")
     + (rp.vocab_changes ? `<div>어휘 변화: ${esc(JSON.stringify(rp.vocab_changes))}</div>` : "")
     + (p.reply ? `<div class="reply">${esc(p.reply)}</div>` : "")
-    + (body ? `<div class="muted">지문 수정안입니다(정답·어휘는 그대로). 적용하면 이 카드에 ‘연계 요소 점검’이 뜹니다 — <b>적용하고 해설까지 맞추기</b>를 누르면 이어서 Claude로 반영(${esc(SERVER && SERVER.model || "Sonnet")})이 해석·해설·구문 해설을 맞추고 정답 성립을 다시 봅니다.</div>` : "")
+    + (body ? `<div class="muted">지문 수정안입니다(정답·어휘는 그대로). 적용하면 이 카드에 ‘지문 고친 뒤 해설 확인 필요’가 뜹니다 — <b>적용하고 해설까지 맞추기</b>를 누르면 이어서 Claude로 반영(${esc(SERVER && SERVER.model || "Sonnet")})이 해석·해설·구문 해설을 맞추고 정답 성립을 다시 봅니다.</div>` : "")
     + `<table>${p.changes.map((c, i) => `<tr><td><input type="checkbox" data-pick="${ei}" value="${i}" ${c.path[0] === "_report" ? "checked disabled" : "checked"}></td><td class="p">${esc(proposalLabel(c.path))}<br><span class="muted">${esc(c.path.join("."))}</span></td><td>${cell(c)}</td></tr>`).join("")}</table>`
     + (body ? `<button class="btn primary" data-apply="${ei}" data-then="refresh" ${SERVER && SERVER.api ? "" : "disabled"}>적용하고 해설까지 맞추기</button> <button class="btn" data-apply="${ei}">지문만 적용</button>`
             : `<button class="btn primary" data-apply="${ei}">선택한 변경 적용</button>`)
@@ -957,14 +1058,19 @@ function applyEditing(){
 const needWho = () => WHO || askWho() || confirm("검토자 이름 없이 고치면 교정 기록에 이름이 남지 않습니다. 그래도 계속할까요?");
 document.getElementById("expBtn").onclick = () => { if (!mode.exp && !needWho()) return; mode.exp = !mode.exp; if (DOC) render(); else applyEditing(); chatShowSel(); };
 document.getElementById("bodyBtn").onclick = () => {
-  if (!mode.body && !confirm("지문·발문·선지를 고치면 해석·해설·구문 해설·어휘와 정답 성립에 영향을 줍니다.\n고친 카드는 연계 요소 점검이 표시되고, Claude로 반영하거나 직접 고쳐야 합니다. 계속할까요?")) return;
+  if (!mode.body && !confirm("지문·발문·선지를 고치면 해석·해설·구문 해설·어휘와 정답 성립에 영향을 줍니다.\n고친 카드는 '지문 고친 뒤 해설 확인 필요'가 표시되고, Claude로 반영하거나 직접 고쳐야 합니다. 계속할까요?")) return;
   if (!mode.body && !needWho()) return;
   mode.body = !mode.body; if (DOC) render(); else applyEditing();
   chatShowSel();
 };
 document.querySelectorAll("[data-cmd]").forEach(b => b.onmousedown = e => {
   e.preventDefault();
+  if (EDIT_RO) return;                                                    // 12/8 보기만 (편집권 없음)
   if (b.dataset.cmd === "hiliteColor" && unhighlight()) return;
+  if (b.dataset.cmd === "hiliteColor"){                                  // 12/7 형광 = 해설 '해석 핵심 근거' 만 (SKILL.md §4.7 · 원고JSON 정의서) — 문제 칸 (지문 · 발문 · 선지) 에서는 안 됨. 조판 문제지 (1도) 에 형광 색이 없어 검정 띠로 덮임
+    const s = getSelection(), n0 = s.rangeCount ? s.anchorNode : null, n = n0 && n0.nodeType === 3 ? n0.parentElement : n0;
+    if (n && n.closest && n.closest('[data-kind="body"]')){ alert("형광은 해설 칸 (해석의 핵심 근거) 에만 쓸 수 있어요.\n지문 · 발문 · 선지 같은 문제 칸에는 쓸 수 없어요."); return; }
+  }
   document.execCommand(b.dataset.cmd, false, b.dataset.val || null);
 });
 // 커서(또는 선택)가 하이라이트 안에 있으면 그 하이라이트를 벗긴다 — B·I처럼 같은 버튼으로 켜고 끔
@@ -1081,6 +1187,11 @@ document.addEventListener("focusout", e => {
   if (!el || el.contentEditable !== "true") return;
   const ei = +el.dataset.env, path = JSON.parse(el.dataset.path), env = ENVS[ei];
   const before = getPath(env, path);
+  if (el.dataset.kind === "body"){                                         // 12/7 문제 칸 (지문 · 발문 · 선지) 에는 형광 안 됨 — 붙여 넣은 형광 · 배경색도 벗김 (조판 문제지에서 검정 띠로 덮임)
+    let n = 0;
+    el.querySelectorAll("mark,[style*='background']").forEach(x => { n++; if (x.tagName === "MARK") x.replaceWith(...x.childNodes); else { x.style.background = ""; x.style.backgroundColor = ""; } });
+    if (n) setTimeout(() => alert("문제 칸 (지문 · 발문 · 선지) 에는 형광을 쓸 수 없어서 뺐어요.\n형광은 해설 칸 (해석의 핵심 근거) 에만 써요."), 0);
+  }
   let after = el.dataset.list ? el.innerText.split(",").map(s => s.trim()).filter(Boolean) : fromHTML(el);
   if (el.dataset.suffix != null){ const t = el.innerText.replace(/\s+/g, "").slice(0, +el.dataset.max || 99) || "0"; el.textContent = t; after = t + el.dataset.suffix; }
   if (typeof before === "string" && before.includes("<br>") && typeof after === "string") after = after.replace(/\n/g, "<br>");
@@ -1142,20 +1253,22 @@ function markEdited(){
   });
   redrawCommentLayer();
   const dirty = new Set(EDITS.map(x => x.q)), stale = new Set(Object.keys(STALE).map(i => qlabel(ENVS[i])));
-  document.querySelectorAll("#qnav a").forEach(a => { a.classList.toggle("dirty", dirty.has(a.textContent)); a.classList.toggle("stale", stale.has(a.textContent)); });
+  document.querySelectorAll("#qnav a").forEach(a => { a.classList.toggle("dirty", dirty.has(a.textContent)); a.classList.toggle("stale", stale.has(a.textContent));
+    if (!("t0" in a.dataset)) a.dataset.t0 = a.title || "";             // 12/8 '!' 에 설명 (원래 title 이 있으면 그대로)
+    a.title = stale.has(a.textContent) && !a.dataset.t0 ? "지문을 고쳤어요 — 해설을 확인하고 카드에서 [표시 지우기]" : a.dataset.t0; });
 }
 function updateStatus(extra = ""){
   const nStale = Object.keys(STALE).length;
-  document.getElementById("status").innerHTML = `${esc(FILE)}${PAIR ? ` <span class="muted" title="저장하면 두 파일로 나눠 씀">(${esc(PAIR.join(" + "))})</span>` : ""} · 봉투 ${ENVS.length}개`
+  document.getElementById("status").innerHTML = `${esc(FILE)}${PAIR ? ` <span class="muted" title="저장하면 두 파일로 나눠 씀">(${esc(PAIR.join(" + "))})</span>` : ""} · 문항 ${ENVS.length}개`   /* 12/8 화면 글 — 봉투 → 문항 */
     + (SERVER ? ` · <span class="ok">서버 연결</span>` : " · 서버 없음(다운로드 저장)")   // 웹조판: 서버에 API 키 없음 — AI 는 Claude Code (2026-12-01)
-    + (EDITS.length ? ` · <b>교정 ${EDITS.length}건 (미저장)</b>` : "") + (nStale ? ` · <b>연계 재작성 대기 ${nStale}</b>` : "") + extra;
+    + (EDITS.length ? ` · <b>교정 ${EDITS.length}건 (미저장)</b>` : "") + (nStale ? ` · <b>지문 고친 뒤 해설 확인 필요 ${nStale}</b>` : "") + (EDIT_RO ? ` · <b>보기만</b> (편집권 없음 — 교정 화면 위쪽 [편집하기])` : "") + extra;   // 12/8 회 편집 잠금
   saveBtnState();
 }
 // JSON 저장은 고친 것이 있을 때만, 조판용 JSON·PDF 파일은 파일을 열었으면 언제나
 function saveBtnState(){
   const b = document.getElementById("saveBtn");
   b.textContent = SAVE_LABEL[saveFmt()];
-  b.disabled = !DOC || (saveFmt() === "json" && !EDITS.length && !Object.keys(STALE).length);
+  b.disabled = !DOC || (saveFmt() === "json" && (EDIT_RO || (!EDITS.length && !Object.keys(STALE).length)));   // 12/8 보기만이면 JSON 저장 막음
 }
 
 // ---------- 저장 ----------
@@ -1170,20 +1283,24 @@ function stampEdits(){
   ENVS.forEach((env, i) => { if (STALE[i]) { env._report = env._report || {}; env._report.stale = STALE[i]; } });
 }
 async function save(){
+  if (EDIT_RO){ alert("보기만이에요 — 교정 화면 위쪽 [편집하기] 를 먼저 눌러 주세요.\n저장 안 한 고침은 이 화면에 그대로 남아요."); return; }   // 12/8 회 편집 잠금
   // 저장이 실패하면 교정 기록 도장을 되돌린다(다시 누를 때 두 번 찍히지 않게)
   const reports = ENVS.map(e => e._report === undefined ? undefined : clone(e._report));
   const unstamp = () => ENVS.forEach((e, i) => { if (reports[i] === undefined) delete e._report; else e._report = reports[i]; });
   stampEdits();
   if (SERVER){
     try {
-      const r = await fetch("/api/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ file: FILE, doc: DOC, base: BASE, by: WHO || "" }) });
+      const r = await fetch("/api/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ file: FILE, doc: DOC, base: BASE, by: WHO || "" }) });   // 12/8 편집 잠금은 교정툴 서버가 NE_SITE (켤 때 받은 웹조판 주소) 로 확인
       const j = await r.json(); if (!r.ok || j.error) throw new Error(j.error);
       if (j.base) BASE = j.base; if (j.typeset) TYPESET = j.typeset; updateJimyeon();
       const bad = j.checks.filter(c => c.errors.length);
-      EDITS = []; ORIG = ENVS.map(clone); clearDraft(); clearUndo(); render();
+      EDITS = []; ORIG = ENVS.map(clone); clearDraft(); clearUndo(); render(); loadProofRecs();   // 12/8 저장으로 교정 목록이 늘었음
+      PV_SIG = pvSig(); clearTimeout(PV_T); toParent({ 교정: "저장", 원고: j["원고"] || (TYPESET && TYPESET.원고), 반영: j["반영"] || 0 });   // 12/7 패널 — 바깥 지면을 진짜 원고로
       for (const id of Object.keys(PENDING_APPLY)) { markApplied(id, PENDING_APPLY[id].how, PENDING_APPLY[id].paths); delete PENDING_APPLY[id]; }
-      updateStatus((SERVER.typeset ? ` · 조판 원고에 저장함(문항 ${j["반영"] || 0}개 반영)` : ` · 저장함(백업 ${esc(j.backup)})`) + ` · 검증기 ` + (bad.length ? `<span class="bad">ERR 있는 봉투 ${bad.length}개: ${bad.map(c => esc(JSON.stringify(c.q))).join(", ")}</span>` : `<span class="ok">전부 ERR 0</span>`));
+      updateStatus((SERVER.typeset ? ` · 조판 원고에 저장함(문항 ${j["반영"] || 0}개 반영)` : ` · 저장함(백업 ${esc(j.backup)})`) + ` · 검증기 ` + (bad.length ? `<span class="bad">ERR 있는 문항 ${bad.length}개:${bad.map(c => esc(JSON.stringify(c.q))).join(", ")}</span>` : `<span class="ok">전부 ERR 0</span>`));
       if (bad.length) console.table(bad.flatMap(c => c.errors.map(e => ({ q: JSON.stringify(c.q), e }))));
+      // 12/7 웹조판 (조판 원고 잇기) — 저장 = 조판 원고에 바로 들어감을 알림 (사용자 요청). 바뀐 문항이 없으면 그렇다고
+      if (SERVER.typeset) setTimeout(() => alert(j["반영"] ? `조판에 반영되었습니다 — 문항 ${j["반영"]}개\n(조판 지면 · 내 작업 교정 목록에 바로 보여요)` : "저장했어요 — 조판 원고에서 바뀐 문항은 없어요"), 0);
       return true;
     } catch (e) { unstamp(); alert("저장 실패: " + e.message); return false; }
   }
@@ -1314,33 +1431,51 @@ async function exportPdf(){
 
 // ---------- 교(校) 마감 · 교 대조 · 모아보기 ----------
 // 교: [○교 마감]을 누를 때마다 저장된 원고+코멘트를 data/교/<회차>_<n>교.json 으로 보관 → 다음 교. 개수 제한 없음
+// 12/7 웹조판 잇기 (서버가 협업: true): 지금 교 = 웹조판 협업 단계 (1교 · 2교 · 3교 · 최종 — 교 정보 기준 한 곳). [n교 마감] = PM 만 · 그 단계 확정 (내 작업 [n교 확정] 과 같음).
+//   최종 확정은 웹조판 내 작업에서만 (인쇄용 출고가 열리는 일). 교정툴 단독이면 예전처럼 마감할 때마다 1교 · 2교 · … 를 셈
 const GYO = { current: 0, list: [] };
+const gyoName = n => GYO.협업 && +n === 4 ? "최종" : n + "교";               // 보관본 번호 → 이름 (협업: 4 = 최종)
+function gyoPaint(){
+  const b = document.getElementById("gyoCloseBtn"), 이름 = GYO.이름 || gyoName(GYO.current);
+  document.getElementById("gyoNow").textContent = 이름;
+  b.textContent = 이름 === "최종" && GYO.협업 ? "최종 확정은 내 작업에서" : 이름 + " 마감";
+  b.disabled = !!GYO.협업 && (!GYO.pm || 이름 === "최종");
+  b.title = !GYO.협업 ? "" : 이름 === "최종" ? "최종 확정은 웹조판 내 작업에서 해요 (인쇄용 출고가 열려요)" : GYO.pm ? `${이름}를 확정하고 다음 교로 — 지금 원고 · 코멘트를 ${이름}로 보관` : "확정은 PM이 해요";
+  b.hidden = !!GYO.협업;   // 12/7 웹조판과 이으면 교 확정은 내 작업 [n교 확정] 에서만 (같은 교보관) — 지금 교 표시 · 교 대조는 그대로
+}
 async function loadGyo(){
   const box = document.getElementById("gyoBox");
   if (!SERVER || !FILE) { box.hidden = true; GYO.current = 0; GYO.list = []; return; }
   try {
-    const j = await (await fetch("/api/gyo?file=" + encodeURIComponent(FILE))).json();
+    const j = await (await fetch("/api/gyo?file=" + encodeURIComponent(FILE) + "&who=" + encodeURIComponent(WHO || ""))).json();
     if (j.error) throw new Error(j.error);
-    GYO.current = j.current; GYO.list = j.list || [];
+    Object.assign(GYO, { current: j.current, list: j.list || [], 이름: j.이름 || "", 협업: !!j.협업, pm: !!j.pm, 끝: !!j.끝, 열린메모: j.열린메모 || 0, 열린코멘트: j.열린코멘트 || 0 });
   } catch (e) { GYO.current = 1; GYO.list = []; }
   box.hidden = false;
-  document.getElementById("gyoNow").textContent = GYO.current + "교";
-  document.getElementById("gyoCloseBtn").textContent = GYO.current + "교 마감";
+  gyoPaint();
   document.getElementById("viewSel").disabled = false;
 }
 document.getElementById("gyoCloseBtn").onclick = async () => {
-  const n = GYO.current;
-  if (!confirm(`지금 원고를 ${n}교로 마감할까요?\n\n저장된 원고와 코멘트를 '${n}교'로 따로 보관하고, 이제부터는 ${n + 1}교로 작업합니다.\n(보관한 ${n}교는 [화면: 교 대조]에서 지금 원고와 나란히 볼 수 있어요)`)) return;
-  if (!await ensureSaved(`${n}교 마감`)) return;
+  if (GYO.협업){
+    await loadGyo();                                                     // 다른 곳 (내 작업 · 다른 PC) 에서 이미 확정했을 수 있어 새로
+    if (!GYO.pm || GYO.이름 === "최종") return gyoPaint();
+    if (EDITS.length) return alert(`저장하지 않은 교정 ${EDITS.length}건이 있어요 — 먼저 [저장] 한 뒤 ${GYO.이름}를 확정해 주세요.`);
+    const 남은 = [GYO.열린메모 ? `확인 안 한 메모 ${GYO.열린메모}개` : "", GYO.열린코멘트 ? `열린 코멘트 ${GYO.열린코멘트}개` : ""].filter(Boolean).join(" · ");
+    if (!confirm((남은 ? `${남은}가 있어요.\n그래도 ` : "") + `${GYO.이름}를 확정할까요?\n확정하면 이 교의 교정은 더 뺄 수 없어요.\n(지금 원고 · 코멘트를 '${GYO.이름}'로 보관해서 [화면: 교 대조]에서 볼 수 있어요)`)) return;
+  } else {
+    const n = GYO.current;
+    if (!confirm(`지금 원고를 ${n}교로 마감할까요?\n\n저장된 원고와 코멘트를 '${n}교'로 따로 보관하고, 이제부터는 ${n + 1}교로 작업합니다.\n(보관한 ${n}교는 [화면: 교 대조]에서 지금 원고와 나란히 볼 수 있어요)`)) return;
+    if (!await ensureSaved(`${n}교 마감`)) return;
+  }
   try {
     const r = await fetch("/api/gyo_close", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ file: FILE, by: WHO || "" }) });
     const j = await r.json(); if (!r.ok || j.error) throw new Error(j.error || r.status);
-    GYO.current = j.current; GYO.list = j.list;
-    document.getElementById("gyoNow").textContent = GYO.current + "교";
-    document.getElementById("gyoCloseBtn").textContent = GYO.current + "교 마감";
-    updateStatus(` · <b>${j.closed}교 마감</b> — data/교/에 보관, 이제 ${j.current}교`);
+    GYO.current = j.current; GYO.list = j.list; if (j.이름) GYO.이름 = j.이름;
+    gyoPaint();
+    updateStatus(GYO.협업 ? ` · <b>${esc(j.이름닫음 || gyoName(j.closed))} 확정</b> — 보관함, 이제 ${esc(GYO.이름)}` : ` · <b>${j.closed}교 마감</b> — data/교/에 보관, 이제 ${j.current}교`);
+    toParent({ 교정: "교확정", 닫음: j.이름닫음 || "", 지금: GYO.이름 || "" });
     if (VIEW !== "edit") showView(VIEW);
-  } catch (e) { alert("교 마감 실패: " + e.message); }
+  } catch (e) { alert((GYO.협업 ? "확정 실패: " : "교 마감 실패: ") + e.message); }
 };
 
 // 다른 원고(지난 교)로 카드 HTML을 그린다 — 보기 전용(고치는 칸 표시를 뗀다)
@@ -1385,13 +1520,13 @@ document.getElementById("viewSel").onchange = e => showView(e.target.value);
 async function renderCompare(){
   const alt = document.getElementById("altView");
   if (!GYO.list.length){
-    alt.innerHTML = `<div class="altbar"><b>교 대조</b></div><div class="altempty">아직 마감한 교가 없어요. 위쪽 <b>[${GYO.current || 1}교 마감]</b>을 누르면 지금 저장된 원고가 ${GYO.current || 1}교로 보관되고, 그다음부터 이전 교와 나란히 볼 수 있어요.</div>`;
+    alt.innerHTML = `<div class="altbar"><b>교 대조</b></div><div class="altempty">아직 ${GYO.협업 ? "확정한" : "마감한"} 교가 없어요. ${GYO.협업 ? `PM 이 웹조판 내 작업에서 <b>[${esc(GYO.이름 || "1교")} 확정]</b> 을 하면` : `위쪽 <b>[${GYO.current || 1}교 마감]</b>을 누르면`} 지금 저장된 원고가 ${esc(GYO.이름 || (GYO.current || 1) + "교")}로 보관되고, 그다음부터 이전 교와 나란히 볼 수 있어요.</div>`;
     return;
   }
   const pick = CMP_OLD && GYO.list.some(g => g.n === CMP_OLD) ? CMP_OLD : GYO.list[GYO.list.length - 1].n;
   CMP_OLD = pick;
-  const opts = GYO.list.map(g => `<option value="${g.n}" ${g.n === pick ? "selected" : ""}>${g.n}교${g.closed_at ? " · " + esc(g.closed_at.slice(5, 16).replace("T", " ")) : ""}${g.by ? " · " + esc(g.by) : ""}</option>`).join("");
-  alt.innerHTML = `<div class="altbar"><b>교 대조</b> <select class="files" id="cmpOld">${opts}</select> ↔ <b>지금 ${GYO.current}교</b>(저장 안 한 고침 포함)
+  const opts = GYO.list.map(g => `<option value="${g.n}" ${g.n === pick ? "selected" : ""}>${gyoName(g.n)}${g.closed_at ? " · " + esc(g.closed_at.slice(5, 16).replace("T", " ")) : ""}${g.by ? " · " + esc(g.by) : ""}</option>`).join("");
+  alt.innerHTML = `<div class="altbar"><b>교 대조</b> <select class="files" id="cmpOld">${opts}</select> ↔ <b>지금 ${esc(GYO.이름 || GYO.current + "교")}</b>(저장 안 한 고침 포함)
     <label class="printopt"><input type="checkbox" id="cmpOnly" checked> 바뀐 문항만</label> <span class="muted" id="cmpCount"></span>
     <span class="muted">· <span class="dfdel">빨강</span> = 이전 교에서 빠진 글자 · <span class="dfadd">초록</span> = 지금 새로 들어온 글자</span></div><div id="cmpRows">불러오는 중…</div>`;
   document.getElementById("cmpOld").onchange = e => { CMP_OLD = +e.target.value; renderCompare(); };
@@ -1408,8 +1543,8 @@ async function renderCompare(){
     const row = document.createElement("div"); row.className = "cmprow";
     const L = document.createElement("section"), R = document.createElement("section");
     L.className = R.className = "card";
-    L.innerHTML = `<div class="cmphead">${pick}교 · ${esc(qlabel(cur))}번</div>` + (oi == null ? `<div class="muted">이 교에는 없던 문항</div>` : cardHTMLFor(old, oi));
-    R.innerHTML = `<div class="cmphead">지금 ${GYO.current}교 · ${esc(qlabel(cur))}번</div>` + cardHTMLFor(ENVS, ei);
+    L.innerHTML = `<div class="cmphead">${gyoName(pick)} · ${esc(qlabel(cur))}번</div>` + (oi == null ? `<div class="muted">이 교에는 없던 문항</div>` : cardHTMLFor(old, oi));
+    R.innerHTML = `<div class="cmphead">지금 ${esc(GYO.이름 || GYO.current + "교")} · ${esc(qlabel(cur))}번</div>` + cardHTMLFor(ENVS, ei);
     row.append(L, R); rows.appendChild(row);
     let n = 0;
     if (oi != null){
@@ -1837,7 +1972,7 @@ function applyDesignView(){
 // PDF 파일 만들기(Edge가 /render?…&design=0 으로 엶)는 주소의 값을 따른다
 document.getElementById("designView").checked = new URLSearchParams(location.search).get("design") === "0" ? false
   : new URLSearchParams(location.search).has("print") ? true
-  : (() => { try { return localStorage.getItem(DESIGN_KEY) !== "0"; } catch(e){ return true; } })();
+  : true;   // 12/8 열 때마다 기본 체크 (전엔 한 번 끄면 이 브라우저가 '끔' 을 기억해 다음에도 꺼진 채 열렸음)
 document.getElementById("designView").onchange = () => { try { localStorage.setItem(DESIGN_KEY, designViewOn() ? "1" : "0"); } catch(e){} applyDesignView(); };
 setTimeout(applyDesignView);
 window.addEventListener("afterprint", applyDesignView);
@@ -2030,7 +2165,9 @@ async function requestRevise(ei, instruction, selection, history, commentId, sel
 let COMMENTS = [];
 const CMT_BUSY = new Set();
 const PENDING_APPLY = {};   // 코멘트 id → {how, paths}: 원고에 적용했지만 아직 저장 전 — 저장하면 '반영됨'
-let WHO = (() => { try { return localStorage.getItem("akv2-reviewer") || ""; } catch(e){ return ""; } })();
+// 12/7 웹조판 — 교정 화면 (/proofing) 이 ?who= 로 넘긴 이름 (머리 이름 칩) 이 있으면 그것을 검토자로 씀 · 여기서 바꾸지 않음 (원고 이력 · 교정 목록 · 활동 기록의 '누가' 를 한 이름으로)
+const WHO_SITE = String(new URLSearchParams(location.search).get("who") || "").trim().slice(0, 40);
+let WHO = WHO_SITE || (() => { try { return localStorage.getItem("akv2-reviewer") || ""; } catch(e){ return ""; } })();
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const nowISO = () => new Date().toISOString();
 const fmtT = t => { const d = new Date(t); return isNaN(d) ? "" : `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
@@ -2042,32 +2179,50 @@ const PATH_LABEL = { interpretation: "해석", summary_interpretation: "요약�
 const pathLabel = parr => { const k = (parr || []).find(x => PATH_LABEL[x]); return k ? PATH_LABEL[k] : ""; };
 const cardIndex = label => ENVS.findIndex(e => String(qlabel(e)) === String(label));
 const SWATCH = { "#E5484D": "빨강", "#2F6FDE": "파랑", "#2E9E5B": "초록", "#8E4EC6": "보라", "#F08C00": "주황" };
-let MYCOLOR = (() => { try { return localStorage.getItem("akv2-reviewer-color") || ""; } catch(e){ return ""; } })();
+// 12/7 웹조판에서 열면 (?site=) 코멘트 색 = 계정 색 (웹조판 data/users.json '색') — 내 색 · 다른 사람 색 모두. 고르기 단추는 숨김
+//   ?color= (교정 화면이 넘긴 내 색) 를 먼저 쓰고, 웹조판 사용자 목록을 읽으면 모든 사람 색을 그걸로 맞춤 (render.py 가 교정툴 GET 을 허용)
+const COLOR_SITE = (() => { const c = String(new URLSearchParams(location.search).get("color") || ""); return SITE && /^#[0-9a-f]{6}$/i.test(c) ? c : ""; })();
+const ACCT_COLOR = {};
+let MYCOLOR = COLOR_SITE || (() => { try { return localStorage.getItem("akv2-reviewer-color") || ""; } catch(e){ return ""; } })();
+if (SITE) fetch(SITE + "/editor/users.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+  for (const u of [...(d.사용자들 || []), ...(d.다른사람 || [])]) if (u && u.이름 && /^#[0-9a-f]{6}$/i.test(u.색 || "")) ACCT_COLOR[u.이름] = u.색;
+  if (WHO_SITE && ACCT_COLOR[WHO_SITE]) MYCOLOR = ACCT_COLOR[WHO_SITE];
+  try { whoLabel(); renderComments(); } catch(e){}
+}).catch(() => {});
 // 검토자별 색 = 그 사람이 가장 최근에 쓴 코멘트의 색(색을 바꾸면 그 사람 코멘트가 모두 새 색으로 보임)
 function authorColors(){
   const m = {}, t = {};
   COMMENTS.forEach(c => { if (c.color && (!t[c.author] || String(c.updated) > t[c.author])) { m[c.author] = c.color; t[c.author] = String(c.updated); } });
+  Object.assign(m, ACCT_COLOR);                                             // 12/7 웹조판 계정 색이 있으면 그 색이 우선
   if (WHO && MYCOLOR) m[WHO] = MYCOLOR;
   return m;
 }
 const colorOf = (c, AC) => (AC || authorColors())[c.author] || c.color || "var(--kw)";
 function whoLabel(){
   chatEl("whoBtn").textContent = "검토자: " + (WHO || "이름 넣기"); chatEl("whoBtn").classList.toggle("on", !WHO);
+  if (WHO_SITE) chatEl("whoBtn").title = "웹조판 이름 칩에서 고른 이름";
   const AC = authorColors(), taken = {};
   Object.entries(AC).forEach(([a, col]) => { if (a !== WHO) taken[col] = a; });
+  if (SITE){                                                                // 12/7 웹조판: 색 고르기 대신 계정 색 점 하나
+    let d = document.getElementById("mySw");
+    if (!d){ d = document.createElement("span"); d.id = "mySw"; d.style.cssText = "display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:middle;margin-left:4px"; const first = document.querySelector("[data-sw]"); if (first) first.before(d); }
+    d.style.background = MYCOLOR || "#888"; d.title = "계정 색 — 웹조판 사용자 설정에서 정해요";
+  }
   document.querySelectorAll("[data-sw]").forEach(b => {
+    if (SITE) b.style.display = "none";
     b.classList.toggle("on", b.dataset.sw === MYCOLOR);
     b.classList.toggle("taken", !!taken[b.dataset.sw]);
     b.title = SWATCH[b.dataset.sw] + (taken[b.dataset.sw] ? ` — ${taken[b.dataset.sw]} 님이 쓰는 색` : "");
   });
 }
 function pickDefaultColor(){
-  if (MYCOLOR) return;
+  if (MYCOLOR || SITE) return;                                               // 12/7 웹조판에서는 계정 색 (고르지 않음)
   const used = new Set(Object.entries(authorColors()).filter(([a]) => a !== WHO).map(([, c]) => c));
   MYCOLOR = Object.keys(SWATCH).find(c => !used.has(c)) || "#E5484D";
   try { localStorage.setItem("akv2-reviewer-color", MYCOLOR); } catch(e){}
 }
 document.querySelectorAll("[data-sw]").forEach(b => b.onclick = () => {
+  if (SITE) return;                                                          // 12/7 웹조판에서는 계정 색 고정
   const AC = authorColors(), who = Object.entries(AC).find(([a, c]) => a !== WHO && c === b.dataset.sw);
   if (who && !confirm(`${SWATCH[b.dataset.sw]}은 ${who[0]} 님이 쓰는 색입니다. 그래도 고를까요?`)) return;
   MYCOLOR = b.dataset.sw; try { localStorage.setItem("akv2-reviewer-color", MYCOLOR); } catch(e){}
@@ -2077,6 +2232,7 @@ document.querySelectorAll("[data-sw]").forEach(b => b.onclick = () => {
   whoLabel(); renderComments();
 });
 function askWho(){
+  if (WHO_SITE){ alert(`검토자 이름은 웹조판 오른쪽 위 이름 칩을 따라요 (지금: ${WHO_SITE}). 바꾸려면 이름 칩에서 바꿔 주세요.`); return true; }
   const n = prompt("코멘트에 남길 내 이름(검토자)", WHO || ""); if (n == null) return false;
   WHO = n.trim(); try { localStorage.setItem("akv2-reviewer", WHO); } catch(e){}
   if (WHO) pickDefaultColor();
@@ -2290,6 +2446,40 @@ function oldEditGroups(list, p){
     .filter(g => !same([...sents(g.before)].sort(), [...sents(g.after)].sort()))
     .sort((a, b) => String(a.last.at || "").localeCompare(String(b.last.at || "")));
 }
+// 12/8 지난 교정이 지금 원고에 남아 있나 — PM [반영 안 함] · 되돌림 · 그 뒤 다른 고침으로 지금 칸에 그 글이 없으면 true (메모를 회색 · 취소선, '반영 안 함 — 지금 원고에 없음').
+// 고친 글 (문장마다) 이 지금 칸에 다 있으면 남아 있음 · 지우기만 한 교정은 지운 글이 다시 있으면 없어진 것. 기록 (_report.edits) 은 그대로
+function oldGone(env, path, g){
+  const cur = getPath(env, path);
+  if (typeof cur !== "string" || typeof g.after !== "string") return JSON.stringify(cur) !== JSON.stringify(g.after);
+  const plain = s => String(s || "").replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ");
+  const flat = s => plain(s).replace(/\s+/g, " ").trim();
+  const sents = s => plain(s).split(/(?<=[.!?…]["”’')\]]*)\s+|\n+/).map(t => t.replace(/\s+/g, " ").trim()).filter(Boolean);
+  const c = flat(cur), added = sents(g.after);
+  if (added.length) return !added.every(s => c.includes(s));
+  const removed = sents(g.before);
+  return removed.length > 0 && removed.every(s => c.includes(s));
+}
+// 12/8 왜 지금 원고에 없나 — 웹조판 협업 교정 목록 (/api/proof-records) 과 맞대 봄: 같은 사람 · 같은 문항 · 같은 칸 · 3분 안 시각.
+// 반영 안 함 (PM · 시각 · 사유) / 되돌림 / 그 뒤 같은 칸을 다른 고침이 바꿈 / 짝을 못 찾으면 '지금 원고에 없음'
+let PROOF_RECS = [];
+async function loadProofRecs(){
+  if (!SERVER || !SERVER.typeset || !FILE) { PROOF_RECS = []; return; }
+  try { PROOF_RECS = ((await (await fetch("/api/proof-records?file=" + encodeURIComponent(FILE), { cache: "no-store" })).json()).교정) || []; } catch (e) { PROOF_RECS = []; }
+  redrawCommentLayer();
+}
+if (PANEL) setInterval(() => { if (!document.hidden && (document.getElementById("showOld") || {}).checked) loadProofRecs(); }, 30000);   // 다른 곳 (내 작업) 에서 반영 안 함을 누르면 30초 안에 따라감
+const recT = s => Date.parse(String(s || "").replace(" ", "T") + "+09:00");   // 협업 기록 시각 = 이 PC (한국) 시각
+const recTail = r => (r.경로 || []).slice(2).join(".");
+function goneWhy(env, path, last){
+  const qn = +env.q_number || +qlabel(env), tail = (path || []).join("."), t = Date.parse(last.at || ""), md = s => String(s || "").slice(5, 16).replace("-", "/");
+  const same = PROOF_RECS.filter(r => +r.문항 === qn && recTail(r) === tail);
+  const mine = same.filter(r => r.누가 === last.who && Math.abs(recT(r.시각) - t) < 180000).sort((a, b) => Math.abs(recT(a.시각) - t) - Math.abs(recT(b.시각) - t))[0];
+  if (mine && mine.상태 === "반영 안 함") return `반영 안 함 · ${mine.처리 || ""}${mine.처리시각 ? " " + md(mine.처리시각) : ""}${mine.사유 ? " · 사유: " + mine.사유 : ""}`;
+  if (mine && (mine.상태 === "되돌림" || mine.상태 === "대기")) return `되돌림${mine.처리 ? " · " + mine.처리 : ""}`;
+  const later = same.filter(r => r.상태 === "반영됨" && recT(r.시각) > (mine ? recT(mine.시각) : t) + 1000).sort((a, b) => recT(a.시각) - recT(b.시각))[0];
+  if (later) return `다음 고침으로 바뀜 · ${later.누가} ${md(later.시각)}`;
+  return "지금 원고에 없음";
+}
 function drawEditLayer(){
   let layer = document.getElementById("edLayer");
   if (!layer){ layer = document.createElement("div"); layer.id = "edLayer"; document.body.appendChild(layer);
@@ -2304,7 +2494,12 @@ function drawEditLayer(){
       edits.forEach(x => (byPath[x.path] = byPath[x.path] || []).push(x));
       Object.entries(byPath).forEach(([p, list]) => {
         const path = p.split(".").map(k => /^\d+$/.test(k) ? +k : k), gs = oldEditGroups(list, p);
-        gs.forEach((g, gi) => items.push({ env: ei, path, before: g.before, after: g.after, at: g.last.at, by: g.last.by, who: g.last.who, color: g.last.color, old: true, latest: gi === gs.length - 1 }));
+        gs.forEach((g, gi) => {
+          const gone = oldGone(env, path, g), gyo = g.last.gyo;
+          if ((document.getElementById("thisGyoOnly") || {}).checked && gyo && GYO.current && +gyo !== +GYO.current) return;   // 12/8 이번 교만
+          items.push({ env: ei, path, before: g.before, after: g.after, at: g.last.at, by: g.last.by, who: g.last.who, color: g.last.color, old: true, latest: gi === gs.length - 1, gone, gyo,
+            why: gone ? goneWhy(env, path, g.last) : "" });
+        });
       });
     });
   const avail = (document.body.classList.contains("chat-open") && innerWidth > 1100 ? innerWidth - chatWidth() : innerWidth);
@@ -2312,11 +2507,11 @@ function drawEditLayer(){
   items.map(x => ({ x, el: editTarget(x.env, x.path) })).filter(o => o.el && o.el.isConnected)
     .sort((a, b) => a.el.getBoundingClientRect().top - b.el.getBoundingClientRect().top)
     .forEach(({ x, el }) => {
-      const cls = x.old ? " old" : "";
-      const col = editColor(x), ec = col ? `--ec:${esc(col)};` : "";
-      const rs = insertedRanges(el, x.before, x.after);
+      const cls = x.old ? (x.gone ? " old gone" : " old") + (x.gyo && GYO.current && +x.gyo < +GYO.current ? " prevgyo" : "") : "";   // 12/8 앞 교 기록은 옅게
+      const col = x.gone ? "#9ca3af" : editColor(x), ec = col ? `--ec:${esc(col)};` : "";   // 12/8 지금 원고에 없는 지난 교정 = 회색
+      const rs = x.gone ? [] : insertedRanges(el, x.before, x.after);
       // 앞선 기록은 고친 낱말이 지금 글에 남아 있을 때만 색칠(못 찾으면 칸 전체를 겹겹이 칠하지 않고 메모만)
-      const rects = rs.length ? rs.flatMap(r => [...r.getClientRects()]) : (x.old && !x.latest) ? [] : [...el.getClientRects()];
+      const rects = rs.length ? rs.flatMap(r => [...r.getClientRects()]) : (x.gone || (x.old && !x.latest)) ? [] : [...el.getClientRects()];   // 12/8 지금 원고에 없으면 칸을 칠하지 않음
       rects.filter(b => b.width > 1).forEach(b => layer.insertAdjacentHTML("beforeend",
         `<div class="edo-t${cls}" style="${ec}left:${b.left + scrollX}px;top:${b.top + scrollY}px;width:${b.width}px;height:${b.height}px"></div>`));
       const card = el.closest("section.card"), cr = card.getBoundingClientRect(), er = el.getBoundingClientRect();
@@ -2326,13 +2521,14 @@ function drawEditLayer(){
       const when = x.at ? new Date(x.at).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
       layer.insertAdjacentHTML("beforeend",
         `<div class="edo-l" style="${ec}left:${cr.right + scrollX - 4}px;top:${er.top + scrollY + 8}px;width:${(left - cr.right) + 4}px"></div>`
-        + `<div class="edo-m${cls}" data-env="${x.env}" style="${ec}left:${left + scrollX}px;top:${top}px;width:${w}px" title="${esc((x.path || []).join("."))}"><b>${x.who ? esc(x.who) + " · " : ""}${esc(BY_LABEL[x.by] || x.by || "고침")}</b> · ${esc(pathLabel(x.path) || x.path[0])}${x.old ? " · " + esc(when) : ""}<div class="w">${changeSummary(x.before, x.after, x.path)}</div></div>`);
+        + `<div class="edo-m${cls}" data-env="${x.env}" style="${ec}left:${left + scrollX}px;top:${top}px;width:${w}px" title="${esc((x.path || []).join("."))}"><b>${x.who ? esc(x.who) + " · " : ""}${esc(BY_LABEL[x.by] || x.by || "고침")}</b> · ${esc(pathLabel(x.path) || x.path[0])}${x.old && x.gyo ? ` · <span class="gyo-tag">${esc(gyoName(x.gyo))}</span>` : ""}${x.old ? " · " + esc(when) : ""}${x.gone ? ` · <span class="gone-tag">${esc(x.why || "지금 원고에 없음")}</span>` : ""}<div class="w">${changeSummary(x.before, x.after, x.path)}</div></div>`);
       const m = layer.lastElementChild; lanes[key] = top + m.offsetHeight + 6;
     });
 }
 let cmLayerT = null;
 const redrawCommentLayer = () => { clearTimeout(cmLayerT); cmLayerT = setTimeout(() => { drawCommentLayer(); drawEditLayer(); }, 60); };
 document.getElementById("showOld").onchange = redrawCommentLayer;
+document.getElementById("thisGyoOnly").onchange = redrawCommentLayer;   // 12/8
 addEventListener("resize", redrawCommentLayer);
 document.addEventListener("focusout", redrawCommentLayer);
 
@@ -2697,9 +2893,14 @@ document.getElementById("usageBtn").onclick = async () => {
         PAIR = j.pair || null;   // 본문·해설 두 파일 회차면 [본문 파일, 해설 파일]
         BASE = j.base || null; TYPESET = j.typeset || null; updateJimyeon();
         load(j.doc, j.file);
+        PV_SIG = "[]";                                                     // 12/7 패널 — 연 직후 고친 것이 없으면 미리 보기 없음. 되살린 교정 (restoreDraft — 새로고침 '이어서 할까요?') 이 있으면 바로 미리 보기 (예전엔 pvSig() 로 둬서 되살린 교정이 왼쪽 지면에 안 붙었음)
       };
       sel.onchange = () => open(sel.value);
-      if (st.files.length) open(st.files[0]);
+      // 12/7 패널 — 바깥 (웹조판 교정 화면) 이 고른 회차 (?file=) 를 열고, ?q= 가 있으면 그 문항 · 글로
+      const first = ASK_FILE && st.files.includes(ASK_FILE) ? ASK_FILE : st.files[0];
+      if (ASK_FILE && !st.files.includes(ASK_FILE)) toParent({ 교정: "회차없음", file: ASK_FILE });
+      if (first){ sel.value = first; await open(first); if (ASK_GOTO) setTimeout(() => gotoText(ASK_GOTO.문항, ASK_GOTO.글, ASK_GOTO.앞, ASK_GOTO.뒤), 300); }
+      toParent({ 교정: "준비", file: FILE });
     } catch(e){ /* 정적 파일로 연 경우 */ }
   }
 })();
