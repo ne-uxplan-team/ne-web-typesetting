@@ -27,7 +27,7 @@ T_NAMES = ['Ireland', 'Italy', 'Netherlands', 'Spain', 'Sweden']
 T_SERIES = ['2020', '2024']
 VAL_PT, TICK_PT, NAME_PT, LEG_PT, TITLE_PT, TITLE_H = 8, 8, 8.5, 7, 9.75, 0.98
 GAP_TOP, GAP_SIDE = 2.8, 2.3
-TITLE_F = 'Tinos-Regular.ttf'                             # 1차 피드백 T3-20 (11/26): 제목 볼드 해제 (전 Tinos-Bold)
+TITLE_F = 'Tinos-Bold.ttf'                                # 1차 수정 피드백 T4-04 (12/8): 제목 다시 볼드 (11/26 T3-20 에 Regular 로 뺐던 것 번복 — 주목도)
 LEG_CY = 48.9648 + 7.087 / 2                              # 범례 네모 가운데 y (템플릿 rect 12 · 13)
 
 _font = {}
