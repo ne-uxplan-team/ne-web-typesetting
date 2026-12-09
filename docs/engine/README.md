@@ -40,7 +40,7 @@ python3 server/serve.py                      # → http://127.0.0.1:8802/editor/
 
 ## 1. 브랜치
 
-각자 자기 브랜치에서 작업하고, **PR (병합 요청) 로 main 에 merge** 합니다. main 에 바로 push 하지 않습니다.
+각자 자기 브랜치에서 작업합니다. main 은 **PR (병합 요청) merge 로만** 바뀌고, 바로 push 하지 않습니다 (아래 흐름).
 
 | 브랜치 | 무엇 | 누가 고치나 |
 |---|---|---|
@@ -50,6 +50,11 @@ python3 server/serve.py                      # → http://127.0.0.1:8802/editor/
 
 - 작업 브랜치 이름: `dev-` + 이름 이니셜 소문자 (예: `dev-jy`).
 - merge 한 뒤 GitHub 의 **Delete branch** 는 누르지 않습니다 (작업 브랜치는 계속 씀).
+
+흐름 (12/9):
+
+- **박혜련** — `dev-hr` 에서 작업. 출고 전 · Render 목업을 바꿀 때 PR (`dev-hr` → `main`).
+- **김명진** — 작업 전에 `dev-hr` 을 `dev-mj` 로 받고 (`git pull origin dev-hr`), 자기 작업은 `dev-mj` 에 → 박혜련이 `dev-hr` 로 받음 (`git pull origin dev-mj`).
 
 ## 2. main 에 올리는 법
 
@@ -66,15 +71,15 @@ git switch dev-<이니셜>                  # 내 작업 브랜치로
 
 ```bash
 git switch dev-<이니셜>
-git pull origin main             # 먼저 main 최신 판 받기
+git pull origin dev-hr           # 먼저 받기 — 김명진: dev-hr · 박혜련: dev-mj
 # … 작업 …
 git status                       # 서체 · 자료 · _work 가 섞이지 않았는지
 git add -A
 git commit -m "무엇을 왜 고쳤나"
-git push
+git push                         # 자기 브랜치로
 ```
 
-일 하나가 끝나면 GitHub 에서 **PR (dev-<이니셜> → main)** 을 열고 **Merge pull request** 로 합칩니다. PR 은 작게, 자주.
+main 에는 박혜련이 출고 전 · Render 목업을 바꿀 때 GitHub 에서 **PR (dev-hr → main)** 을 열고 **Merge pull request** 로 합칩니다.
 
 ## 3. 올리면 안 되는 것
 

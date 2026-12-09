@@ -18,7 +18,12 @@
 | `dev-hr` | 박혜련 작업 브랜치 | 박혜련 |
 | `dev-mj` | 김명진 작업 브랜치 | 김명진 |
 
-작업 브랜치에서 커밋 → push → GitHub 에서 PR (`dev-<이니셜>` → `main`). main 에 바로 push 하지 않는다.
+흐름 (12/9):
+
+- **박혜련** — `dev-hr` 에서 작업. 출고 전 · Render 목업을 바꿀 때 GitHub 에서 PR (`dev-hr` → `main`).
+- **김명진** — 작업 전에 `dev-hr` 을 `dev-mj` 로 받고 (`git pull origin dev-hr`), 자기 작업은 `dev-mj` 에 커밋 · push → 박혜련이 `dev-hr` 로 받음 (`git pull origin dev-mj`).
+
+작업 순서: `git switch dev-<이니셜>` → 받기 (위) → 작업 → `git status` (서체 · 자료 · 중간 결과 없나) → commit → push (자기 브랜치). main 은 PR 로만 — 바로 push 하지 않는다.
 
 ## 켜기 (로컬)
 
