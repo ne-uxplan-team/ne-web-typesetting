@@ -29,8 +29,10 @@
 
 ```bash
 pip install -r requirements.txt
-python server/serve.py          # → http://127.0.0.1:8802/editor/books.html
+PORT=8810 python server/render.py   # → http://127.0.0.1:8810/ (교정툴 8780 도 같이 켬)
 ```
+
+- `python server/serve.py` (8802) 는 옛 방식 — 엔진 화면만, 교정툴 · 더한 메뉴 없음.
 
 - 윈도는 `start.bat` 을 더블클릭 — 서버 (8810) · 교정툴 (8780) 을 켜고 브라우저를 엶. 파일 안 `NE_USER` 에 그 PC 주인 이름.
 - PDF 출고 · 교정지에는 크롬 (없으면 엣지) 이 필요.

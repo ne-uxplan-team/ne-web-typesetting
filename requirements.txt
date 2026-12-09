@@ -4,4 +4,5 @@ pymupdf>=1.26      # 인쇄 PDF 읽기 · 재기 · 화면용 PDF
 pikepdf>=9.0       # 인쇄용 PDF — 판 나누기 · PDF/X · 재단선
 pillow>=11.0       # 그림 맞대기 · 간격 표시
 fonttools>=4.60    # 서체 파일 — 캡높이 · 글자 범위 · 서체 목록
+mcp>=2.3           # Claude Code 교정 MCP (tools/mcp/server.py, ne-typeset) — 연구원 PC 에서만 (12/9)
 anthropic          # 교정툴 (proofing/tool) — 불러오기에 필요 (12/9 Render 에서도 교정툴을 켬)
