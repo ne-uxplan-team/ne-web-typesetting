@@ -84,7 +84,10 @@ body{display:flex;flex-direction:column;margin:0;background:var(--쪽바탕);}
 <script>
 const $ = s => document.querySelector(s);
 const params = new URLSearchParams(location.search);
-const proofTool = `http://${location.hostname}:8780`;
+const onRender = !!window.NE_RENDER;                                       // 12/9 Render — 교정툴을 같은 주소 /proof/ 로 (server/render.py 가 안쪽 8780 으로 넘김)
+const proofTool = onRender ? location.origin + "/proof" : `http://${location.hostname}:8780`;
+const proofOrigin = onRender ? location.origin : proofTool;                 // postMessage 받는 곳 · 보낸 곳 확인 (주소가 아니라 출처)
+const panelWin = () => { const f = $("#panel-side iframe"); return f && f.contentWindow; };
 const api = (p, q) => fetch("/api/" + p, {method: "POST", body: JSON.stringify(q || {})}).then(r => r.json()).then(j => { if(j && j.오류) throw new Error(j.오류); return j; });
 let bookInfo = null, book = null, round = null, panelVal = null, realMs = "", viewedMs = "", preview = false, ZOOM = null, frameNo = 0, panelReady = false, pendingGo = null;
 const msg = (t, shape) => { const el = $("#msg"); el.textContent = t || ""; el.className = "msg" + (shape ? " " + ({오류: "err", 미리: "preview"}[shape] || shape) : ""); };   // 꼴 (한글) → 클래스 (12/8 영문)
@@ -258,7 +261,7 @@ function goTo(m){
   if(!m || (m.문항 == null && !m.글)) return;
   const f = $("#panel-side iframe");
   if(!f || !panelReady){ pendingGo = m; return; }
-  f.contentWindow.postMessage({교정: "가기", ...m}, proofTool);
+  f.contentWindow.postMessage({교정: "가기", ...m}, proofOrigin);
 }
 
 /* ---------- 오른쪽: 교정툴 패널 ---------- */
@@ -274,7 +277,7 @@ function openPanelView(){
   $("#panel-side").appendChild(f);
 }
 window.addEventListener("message", e => {                                    // 교정툴 → {교정: 준비 · 미리중 · 미리 · 미리실패 · 원본 · 저장 · 회차없음}
-  if(e.origin !== proofTool || !e.data || typeof e.data !== "object") return;
+  if(e.origin !== proofOrigin || e.source !== panelWin() || !e.data || typeof e.data !== "object") return;   // 12/9 같은 출처 (Render) 면 지면 iframe 글도 오므로 교정툴 창만
   const d = e.data;
   if(d.교정 === "준비"){ panelReady = true; tellViewer(); if(pendingGo){ const m = pendingGo; pendingGo = null; goTo(m); } }
   if(d.교정 === "저장결과" && saveWaiter){ const w = saveWaiter; saveWaiter = null; w(!!d.됨); }   // 12/8 [저장하고 끝내기]
@@ -319,7 +322,7 @@ $("#ms-file").onchange = async e => {
 let lockMine = false, lockState = null, unsavedN = 0;
 const escHtml = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const lockApi = (job, extra) => api("edit-lock", {일: job, 권: bookInfo.권, 회: String(round).padStart(2, "0"), 누가: (window.currentUser || {}).이름 || "", ...(extra || {})});
-function tellViewer(){ const f = $("#panel-side iframe"); if(f && panelReady) f.contentWindow.postMessage({교정: "편집권", 켬: lockMine}, proofTool); }
+function tellViewer(){ const f = $("#panel-side iframe"); if(f && panelReady) f.contentWindow.postMessage({교정: "편집권", 켬: lockMine}, proofOrigin); }
 function renderLock(){
   const el = $("#lock-bar"), me = window.currentUser || {}, s = lockState && lockState.잠금;
   if(!el || !bookInfo) return;
@@ -354,7 +357,7 @@ function renderLock(){
 let saveWaiter = null;
 function viewerSave(){
   const f = $("#panel-side iframe"); if(!f || !panelReady) return Promise.resolve(false);
-  return new Promise(res => { saveWaiter = res; f.contentWindow.postMessage({교정: "저장해"}, proofTool); setTimeout(() => { if(saveWaiter === res){ saveWaiter = null; res(false); } }, 90000); });
+  return new Promise(res => { saveWaiter = res; f.contentWindow.postMessage({교정: "저장해"}, proofOrigin); setTimeout(() => { if(saveWaiter === res){ saveWaiter = null; res(false); } }, 90000); });
 }
 function askEnd(n){
   return new Promise(res => {
@@ -401,7 +404,7 @@ addEventListener("resize", () => { clearTimeout(window._fitTimer); window._fitTi
   const pickedRound = +params.get("round"), first = (book.회 || []).find(r => r.BB_DB) || (book.회 || [])[0];
   round = (book.회 || []).some(r => +r.회 === pickedRound && r.BB_DB) ? pickedRound : first ? +first.회 : 1;
   const enabled = await fetch(proofTool + "/", {mode: "no-cors", cache: "no-store"}).then(() => true).catch(() => false);
-  if(!enabled){ $("#off").hidden = false; }
+  if(!enabled){ $("#off").hidden = false; if(onRender) $("#off").innerHTML = "<h2>교정툴이 꺼져 있어요</h2><p>목업 서버가 막 켜졌다면 잠시 뒤 새로고침해 주세요.</p>"; }
   renderRounds();
   if(!roundId()){ msg("이 책은 아직 조판 원고 (BB DB) 가 있는 회가 없어요", "오류"); $("#first-time").textContent = "조판 원고가 없어요"; return; }
   realMs = (await api("edit-read", {권: bookInfo.권, 회: String(round).padStart(2, "0")}).catch(() => ({}))).원고 || "";

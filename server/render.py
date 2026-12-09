@@ -4,7 +4,8 @@
 - 주소: Render = 0.0.0.0 · 로컬 = 127.0.0.1 · 포트 = 환경 변수 PORT (Render 가 줌, 없으면 10000)
 - '/' → 첫 화면 (/login → /editor/books.html)
 - PDF: Render 는 끔 (크롬 · 고스트스크립트 없음 — 막고 안내 글만). 로컬은 크롬이 있으면 켬 (2026-12-02)
-- 로컬이면 교정툴 서버 (proofing/, 8780) 도 같이 켬 (2026-12-02)
+- 교정툴 서버 (proofing/, 8780) 도 같이 켬 (2026-12-02 로컬 · 12/9 Render 도 — Render 는 /proof/… 로 넘겨 줌)
+- Render 만 (12/9): 서체 띠 안 띄움 · 사용자 추가 · 시연 초기화 막음 · 원고 파일이 없는 회 (2회) 는 '원고 없음' 으로
 - 서체 파일은 브라우저가 저장해 두게 (serve.py 는 모든 파일에 no-store → 글자 범위마다 같은 서체를 다시 받아 메모리가 모자람)
 - 저장은 서버 디스크 (_work/) — 서버가 다시 켜지면 처음 상태로 (목업이라 괜찮음)
 - 파일은 화면이 읽는 것만 내보냄 (아래 '내보낼_파일'). serve.py 는 저장소 폴더 전체를 보여 주므로
@@ -37,7 +38,12 @@ PDF_창구 = (set() if 크롬 else {"/api/job", "/api/job-status", "/api/annot",
 폴더_안내 = "폴더 열기는 이 PC 에서 켠 서버 (start.bat) 에서만 돼요"
 # 교정툴 (2026-12-02): 로컬이면 교정툴 서버 (proofing/, 포트 8780) 도 같이 켬 — 따로 교정툴_실행.bat 을 안 돌려도 됨
 교정툴 = ROOT / "proofing" / "tool" / "app" / "server.py"
-교정툴_포트 = 8780
+교정툴_포트 = int(os.environ.get("NE_PROOF_PORT") or 8780)          # 12/9 시험용으로만 바꿈 (로컬 화면은 8780 고정)
+# 12/9 Render 웹 교정 — Render 는 포트 하나 · https 라 교정툴 (안쪽 8780) 을 같은 주소 /proof/… 로 넘겨 줌 (로컬은 지금처럼 8780 을 바로 엶)
+교정길 = "/proof"
+막은_교정창구 = {"/api/key", "/api/pdf"}                     # 공개 서버에 API 키를 남기지 않게 · PDF (Edge) 없음
+# 12/9 Render 만 막는 쓰기 — 로그인이 없어 누구나 관리자를 고를 수 있으므로 (사용자 추가 · 시연 초기화)
+막은_안내 = {"/api/user-add": "목업에서는 사용자를 추가하지 않아요"}
 # PC 마다 이름 고정 (12/7) — 켜기 파일 (start.bat) 의 NE_USER. 있으면 화면이 고르기 없이 그 사람으로 (users.json 에 '고정' 을 실어 보냄) · 서버도 다른 이름의 쓰기를 거절 (serve_parts/api.py)
 고정 = os.environ.get("NE_USER", "").strip()
 사용자파일 = ("/editor/users.json", "/편집기/users.json")
@@ -82,6 +88,8 @@ WEB_파일 = re.compile(r"(mock/)?[^/]+\.(js|css|json)", re.I)          # /web/ 
 class 처리(serve.Quiet):
     def _보냄(self, 파일, 끼움=False):                              # 파일을 직접 읽어 보냄 (끼움 = 명진님 화면에 머리 덧붙이기)
         data = 파일.read_bytes()
+        if RENDER and 파일.name == "proofing.html":                     # 12/9 교정 화면이 교정툴을 /proof/ 로 부르게
+            data = data.replace(b"<head>", b"<head><script>window.NE_RENDER = true;</script>", 1)
         if 끼움 and b"ui/header.js" in data and 덧붙임 not in data:   # header.js (옛 머리.js) 를 부르는 화면만
             data = data.replace(b"</body>", 덧붙임 + b"</body>", 1)
         self.send_response(200)
@@ -136,35 +144,114 @@ class 처리(serve.Quiet):
             return SimpleHTTPRequestHandler.end_headers(self)
         return super().end_headers()                                      # 없는 서체 (404) 는 no-store — 전엔 404 도 하루 캐시라 서체를 나중에 넣어도 브라우저가 계속 '없음' 으로 기억했음 (12/7 SS4fit)
 
+    def _교정툴_길(self):
+        p = 길(self.path)
+        return RENDER and (p == 교정길 or p.startswith(교정길 + "/"))
+
+    def _교정툴로(self):
+        """12/9 Render — /proof/… 를 안쪽 교정툴 (127.0.0.1:8780) 로 넘김. 교정툴 화면은 /api/… 처럼 맨 앞 / 주소를 쓰므로 화면 html 의 주소 앞에 /proof 를 붙여 보냄"""
+        import urllib.request, urllib.error
+        p = self.path[len(교정길):]
+        p = p if p.startswith("/") else "/" + p
+        n = int(self.headers.get("Content-Length") or 0)
+        body = self.rfile.read(n) if n else None
+        if self.command == "POST":
+            o, host = self.headers.get("Origin"), self.headers.get("Host", "")
+            if o and o not in (f"https://{host}", f"http://{host}"):
+                return self._json(403, {"error": "다른 출처의 요청은 받지 않습니다"})
+            if 길(p) in 막은_교정창구:
+                return self._json(400, {"error": "목업 (Render) 에서는 쓰지 않아요 — API 키 · PDF 는 이 PC 에서 켠 교정툴에서"})
+        req = urllib.request.Request(f"http://127.0.0.1:{교정툴_포트}{p}", data=body, method=self.command)
+        if self.headers.get("Content-Type"):
+            req.add_header("Content-Type", self.headers["Content-Type"])
+        try:
+            r = urllib.request.urlopen(req, timeout=600); code = r.status
+        except urllib.error.HTTPError as e:
+            r, code = e, e.code
+        except Exception:
+            return self._json(502, {"error": "교정툴이 꺼져 있어요"})
+        data = r.read()
+        if 길(p) in ("/", "/index.html") and "text/html" in (r.headers.get("Content-Type") or ""):
+            t = data.decode("utf-8")
+            for a in ('"/api/', "`/api/", '"/assets/"'):
+                t = t.replace(a, a[0] + 교정길 + a[1:])
+            data = t.encode("utf-8")
+        self.send_response(code)
+        for h in ("Content-Type", "Content-Disposition", "Cache-Control"):
+            if r.headers.get(h): self.send_header(h, r.headers[h])
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(data)
+
+    def do_HEAD(self):
+        if self._교정툴_길(): return self._교정툴로()
+        return super().do_HEAD()
+
     def do_GET(self):
+        if self._교정툴_길(): return self._교정툴로()
         if 길(self.path) == "/":
             self.send_response(302); self.send_header("Location", urllib.parse.quote(첫화면)); self.end_headers(); return
         return super().do_GET()
 
     def do_POST(self):
-        if 길(self.path) in 막은_창구:
+        if self._교정툴_길(): return self._교정툴로()
+        if 길(self.path) in 막은_창구 or (RENDER and 길(self.path) in 막은_안내):
             n = int(self.headers.get("Content-Length") or 0)
             if n: self.rfile.read(n)
-            return self._json(400, {"오류": 폴더_안내 if 길(self.path) == "/api/open-folder" else 안내})
+            return self._json(400, {"오류": 막은_안내.get(길(self.path)) if RENDER and 길(self.path) in 막은_안내 else 폴더_안내 if 길(self.path) == "/api/open-folder" else 안내})
+        if RENDER and 길(self.path) == "/api/collab":                     # 12/9 Render 만 — 시연 초기화 막음 (나머지 협업 일은 그대로)
+            n = int(self.headers.get("Content-Length") or 0)
+            body = self.rfile.read(n) if n else b""
+            try:
+                import json
+                일 = (json.loads(body.decode("utf-8") or "{}") or {}).get("일")
+            except Exception:
+                일 = None
+            if 일 == "초기화":
+                return self._json(400, {"오류": "목업에서는 시연 초기화를 하지 않아요"})
+            self.rfile = io.BytesIO(body)
+        if RENDER and 길(self.path) == "/api/font-check":                # 12/9 Render 만 — 서체 일부를 안 올려서 (라이선스) 서체 없음 · 서체에 없는 글자 띠가 늘 뜸 → 띠 안 띄움 (로컬은 그대로 검사)
+            n = int(self.headers.get("Content-Length") or 0)
+            if n: self.rfile.read(n)
+            return self._json(200, {"없음": [], "빠짐": {}})
         return super().do_POST()
 
 
 def 교정툴_켜기():
-    """로컬에서만 — 8780 이 비어 있으면 교정툴 서버를 띄우고, 이 서버가 꺼질 때 같이 끔."""
+    """8780 이 비어 있으면 교정툴 서버를 띄우고, 이 서버가 꺼질 때 같이 끔. 12/9 Render 도 켬 (안쪽 127.0.0.1 만 · 바깥은 /proof/ 로 넘김)."""
     import socket, subprocess, atexit
-    if RENDER or not 교정툴.is_file():
+    if not 교정툴.is_file():
         return
     with socket.socket() as s:
         if s.connect_ex(("127.0.0.1", 교정툴_포트)) == 0:
             print(f"교정툴: 이미 켜져 있음 (포트 {교정툴_포트})", flush=True)
             return
-    p = subprocess.Popen([sys.executable, str(교정툴), "--typeset", str(ROOT), "--port", str(교정툴_포트)],   # 12/7 사본 (proofing/data) 대신 조판 원고 (pipeline/proofing_link.py)
+    p = subprocess.Popen([sys.executable, str(교정툴), "--typeset", str(ROOT), "--port", str(교정툴_포트)] + (["--edge", "none"] if RENDER else []),   # 12/7 사본 (proofing/data) 대신 조판 원고 (pipeline/proofing_link.py)
                          cwd=str(ROOT), env={**os.environ, "PYTHONIOENCODING": "utf-8", "NE_SITE": f"http://127.0.0.1:{PORT}"})   # 12/8 NE_SITE = 교정툴이 저장 전에 회 편집 잠금을 물을 곳
     atexit.register(p.terminate)
     print(f"교정툴: 같이 켬 (포트 {교정툴_포트})", flush=True)
 
 
+def 원고없는_회_감추기():
+    """12/9 Render 만 — 권 설정에 회 원고 (엔진입력) 가 있는데 그 파일이 서버에 없으면 (seed 에 없음 — 예: 2회) 그 회를 '원고 없음' 으로.
+    Render 는 켤 때마다 git 판에서 시작하므로 권 설정 파일을 그 자리에서 고쳐도 저장소에는 안 남음. 로컬은 손대지 않음"""
+    import json
+    for f in sorted((ROOT / "data" / "manuscripts").glob("권_*.json")):
+        d = json.loads(f.read_text(encoding="utf-8")); 감춤 = []
+        for i, r in enumerate(d.get("회") or []):
+            e = r.get("엔진입력")
+            if e and not (ROOT / e).is_file():
+                d["회"][i] = {"회": r.get("회"), "회차": r.get("회차"), "원고": None, "상태": "원고 없음", "시작쪽": r.get("시작쪽"), "확인문구": None}
+                감춤.append(r.get("회"))
+        if 감춤:
+            f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+            print(f"{f.name}: 원고 파일이 없는 회 {감춤} → 원고 없음 (Render)", flush=True)
+
+
 if __name__ == "__main__":
+    if RENDER:
+        원고없는_회_감추기()
     교정툴_켜기()
     if 고정:
         import json
