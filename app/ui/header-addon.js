@@ -235,7 +235,7 @@
     const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
     const where = x => `${x.판 || ""} ${x.문항.length ? x.문항.map(n => n + "번").join(" · ") : x.쪽.map(p => p + "쪽").join(" · ")}`.trim();
     band.innerHTML = `<b style="flex:none">⚠ 서체에 없는 글자</b><span>${rows.map(x => `<b style="font-size:16px">${esc(x.글자)}</b> (${esc(where(x))})`).join(" · ")}<br>`
-      + `<small>지금 서체로 그릴 수 없어 컴퓨터에 깔린 다른 서체로 그려져요. 이대로 두면 출고 검사 (Type 3 서체) 에서 걸려요. 다른 글자로 바꾸거나 디자인 담당에게 알려 주세요.</small></span>`;
+      + `<small>지금 서체로 그릴 수 없어 컴퓨터에 깔린 다른 서체로 그려져요. 이대로 두면 출고 검사 (Type 3 서체) 에서 걸려요. 이 글자를 지우거나 다른 글자로 바꿔 주세요.</small></span>`;
   });
 
   // 알림 읽음 (12/7) — 알림 종 '새 원고 도착' 은 사람마다 읽으면 사라짐 (서버 serve_parts/notice.py).

@@ -351,7 +351,7 @@ body.panel .status{font-size:12px;}
   <button class="btn" id="keyBtn">API 키</button>
   <button class="btn" id="usageBtn" hidden title="이 PC에서 이 툴로 부른 Claude API의 추정 비용(누르면 내역)">API 사용</button>
   <button class="btn claude" id="chatBtn" disabled title="오른쪽 창: 검토자 코멘트">코멘트</button>
-  <span class="ainote" title="서버에는 AI (API 키) 를 두지 않아요. 각자 PC 의 Claude Code 에 ne-typeset 을 연결해 고치면 PM 승인 대기로 올라가요">AI 수정: Claude Code 에서 (ne-typeset 연결)</span>
+  <span class="ainote" title="서버에는 AI (API 키) 를 두지 않아요. 각자 PC 의 Claude Code 에 ne-typeset 을 연결해 고치면 바로 반영되고 교정 목록에 'Claude' 로 표시돼요 (PM 은 반영 안 함으로 뺄 수 있음)">AI 수정: Claude Code 에서 (ne-typeset 연결)</span>
   <span class="status" id="status"></span>
   <span class="status" id="exportNote"></span>
   <nav class="qnav" id="qnav"></nav>
@@ -370,7 +370,7 @@ body.panel .status{font-size:12px;}
   <div class="drop" id="drop">
     <p><b>ver2 clean 봉투 JSON</b>을 여기에 끌어다 놓거나 <b>JSON 열기</b>를 누르세요.</p>
     <p class="muted">회차 컬렉션 <code>{"items":[…]}</code> · 봉투 배열 · 봉투 1개 모두 됩니다.<br>
-    <b>해설 교정</b>: 해설 요소를 바로 고침 · <b>지문 교정</b>: 지문·선지를 고치면 '지문 고친 뒤 해설 확인 필요'를 표시하고, 로컬 서버(app/server.py)로 열었으면 <b>Claude로 반영</b>으로 다시 쓰게 할 수 있음.</p>
+    <b>해설 교정</b>: 해설 요소를 바로 고침 · <b>지문 교정</b>: 지문·선지를 고치면 '지문 고친 뒤 해설 확인 필요'를 표시함. 해석 · 해설을 AI 로 맞추려면 저장한 뒤 <b>Claude Code</b> (ne-typeset 연결) 에 그 문항을 맞춰 달라고 함.</p>
   </div>
 </main>
 <div id="altView" hidden></div><!-- 교 대조 · 모아보기 화면(보기 전용) -->
@@ -903,7 +903,7 @@ function linkage(ei){
   });
   leaves(env).forEach((l, li) => {
     const ol = leaves(orig)[li] || {};
-    if (l.answer_index !== ol.answer_index) out.push(`<b>${l.q_number}번 정답이 ${mark(ol.answer_index)} → ${mark(l.answer_index)}로 바뀜</b> → 문제 해설(정답 번호·근거)·오답 분석(빈 칸 위치)·선지 해석 노출·순서 표 결론·해석 하이라이트를 새 정답 기준으로 다시 써야 함. Claude로 반영 권장`);
+    if (l.answer_index !== ol.answer_index) out.push(`<b>${l.q_number}번 정답이 ${mark(ol.answer_index)} → ${mark(l.answer_index)}로 바뀜</b> → 문제 해설(정답 번호·근거)·오답 분석(빈 칸 위치)·선지 해석 노출·순서 표 결론·해석 하이라이트를 새 정답 기준으로 다시 써야 함. Claude Code 로 맞추기 권장`);
   });
   out.push("해석·문제 해설·유형 블록은 고친 지문 기준으로 다시 써야 함(정답 근거 문장을 고쳤다면 정답 성립도 다시 확인)");
   return out;
@@ -914,10 +914,8 @@ function renderLinkbar(ei){
   const items = linkage(ei);
   const api = SERVER && SERVER.api;
   el.innerHTML = `<b>지문 고친 뒤 해설 확인 필요 — 아래를 고친 지문에 맞춰 주세요</b><ul>${items.map(x => `<li>${x}</li>`).join("")}</ul>`
-    + `<textarea id="note${ei}" placeholder="Claude에게 전할 메모(선택) — 예: 3번째 문장 어휘만 쉬운 말로 바꿈"></textarea><div style="margin-top:6px">`
-    + `<button class="btn claude" data-refresh="${ei}" ${api ? "" : "disabled"}>Claude로 반영</button> `
-    + (api ? `<span class="muted">${esc(SERVER.fake ? "가짜 응답 모드" : SERVER.model + " · effort " + SERVER.effort)} — 바뀐 곳을 보여 주고 적용 여부를 묻습니다</span>`
-           : `<span class="muted">${SERVER ? "위쪽 ‘API 키’에서 키를 넣으면 쓸 수 있어요" : "로컬 서버(app/server.py)로 열면 쓸 수 있어요"}</span>`)
+    + `<div style="margin-top:6px">`   // 12/8 'Claude로 반영' (서버 API 키) 은 숨김 — AI 는 각자 Claude Code (ne-typeset MCP). 메모 칸 · 키 안내도 뺌
+    + `<span class="muted">AI 로 맞추려면 저장한 뒤 Claude Code 에 「${esc(qlabel(ENVS[ei]))}번 지문 고친 것에 맞춰 해석 · 해설 맞춰 줘」 라고 하세요 (ne-typeset 연결)</span>`
     + ` <button class="btn" data-unstale="${ei}">표시 지우기</button> <span class="muted">해설을 다 확인했으면 눌러 '지문 고친 뒤 해설 확인 필요' 표시를 지워요</span></div>`;   // 12/8 화면 글
 }
 
