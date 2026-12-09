@@ -11,6 +11,10 @@ set "NE_USER="
 rem 작업 데이터 폴더 — 비우면 이 폴더 안 _work. 공유 폴더를 쓸 때 예: \\서버\공유\웹조판\_work
 set "NE_WORK_DIR="
 
+rem 사내망으로 열기 (12/9) — 비우면 이 PC 에서만. 0.0.0.0 이면 다른 PC 의 Claude Code (ne-typeset) · 브라우저가 붙음
+rem   (서버 PC 한 대만. 로그인이 없어 사내망 누구나 쓸 수 있으니 시험 · 베타 동안만)
+set "NE_HOST="
+
 set "PORT=8810"
 set "PYTHONUTF8=1"
 cd /d "%~dp0"

@@ -52,6 +52,11 @@
     "문제지:7"
    ],
    "마지막": "2026-12-08 09:17:49"
+  },
+  "박혜련": {
+   "상태": "보는 중",
+   "본쪽": [],
+   "마지막": "2026-12-09 15:16:05"
   }
  },
  "교정": [
@@ -471,6 +476,30 @@
     },
     "points": null
    }
+  },
+  {
+   "id": "c11",
+   "누가": "박혜련",
+   "문항": 25,
+   "칸이름": "지문",
+   "종류": "글",
+   "전": "in 2020. ③③③",
+   "후": "in 2020. ③",
+   "판": "본문",
+   "경로": [
+    "본문",
+    7,
+    "passage"
+   ],
+   "전체전": "The graph above compares the percentages of people aged 16–74 in five European countries who took an online course in the three months before the survey in each of two years, 2020 and 2024. ① Ireland had the highest percentage in 2024, which was more than twice its percentage in 2020. ② Italy recorded the lowest percentage among the five countries in both years, although its percentage was higher in 2024 than in 2020. ③③③ In 2020, the percentage for the Netherlands was lower than that for Spain, but in 2024 the Netherlands overtook Spain with a percentage of over 30%. ④ Spain, which ranked first in 2020, saw its percentage increase by more than five percentage points from 2020 to 2024. ⑤ Sweden was the only country whose percentage decreased from 2020 to 2024, but its percentage in 2024 was still higher than Italy's.",
+   "전체후": "The graph above compares the percentages of people aged 16–74 in five European countries who took an online course in the three months before the survey in each of two years, 2020 and 2024. ① Ireland had the highest percentage in 2024, which was more than twice its percentage in 2020. ② Italy recorded the lowest percentage among the five countries in both years, although its percentage was higher in 2024 than in 2020. ③ In 2020, the percentage for the Netherlands was lower than that for Spain, but in 2024 the Netherlands overtook Spain with a percentage of over 30%. ④ Spain, which ranked first in 2020, saw its percentage increase by more than five percentage points from 2020 to 2024. ⑤ Sweden was the only country whose percentage decreased from 2020 to 2024, but its percentage in 2024 was still higher than Italy's.",
+   "상태": "반영됨",
+   "시각": "2026-12-09 15:16:05",
+   "교": "1교",
+   "제출": true,
+   "도구": "Claude",
+   "처리": "박혜련",
+   "처리시각": "2026-12-09 15:16:05"
   }
  ],
  "반영기록": [],

@@ -19,9 +19,14 @@ def 협업(q):
     관리자 = H.관리자인가(누가)                                           # 12/7 교정툴 교 마감과 같은 확인 (users.json 역할 · 켜기 파일 이름 고정)
     if 일 not in ("읽기", "함께", "원문") and not 누가:                  # 12/7 — 이름 없는 쓰기는 받지 않음 (화면에서 이름을 안 고른 채)
         raise ValueError("누구인지 먼저 골라 주세요 — 오른쪽 위 이름 칩")
-    if 일 in ("올리기", "반영", "반영안함", "되돌리기", "초기화"):          # 12/8 회 편집 잠금 — 원고를 바꾸는 일은 남이 그 회를 편집 중이면 거절 (Claude 교정 · PM 반영 안 함 · 다시 반영 · 시연 초기화)
+    if 일 in ("올리기", "반영", "반영안함", "되돌리기", "초기화"):          # 12/8 회 편집 잠금 — 원고를 바꾸는 일은 남이 그 회를 편집 중이면 거절 (사람 올리기 · PM 반영 안 함 · 다시 반영 · 시연 초기화)
         from serve_parts import editlock
-        editlock.확인(권, 회, 누가)
+        if 일 == "올리기" and q.get("도구") == "Claude":                  # 12/9 Claude 교정도 사람과 같은 규칙 — 그 회를 [편집하기] 로 잡은 사람만 (원고 넣기 api.py 와 같은 엄격)
+            if not editlock.누가편집중(권, 회):                            # 잠금은 화면이 '살아 있음' 을 보내야 유지 — 교정 화면을 닫으면 풀림
+                raise ValueError("먼저 교정 화면에서 그 회를 [편집하기] 로 잡아 주세요 (교정 화면을 열어 둔 채로) — 편집권을 가진 사람만 Claude 교정을 올릴 수 있어요")
+            editlock.확인(권, 회, 누가, 엄격=True)                         # 남이 잡고 있으면 '○○ 님이 편집 중' 그대로
+        else:
+            editlock.확인(권, 회, 누가)
     if 일 == "함께":                                                     # 같은 교재를 보는 사람 (구글 시트처럼) — 5초마다 화면이 알림 · 30초 지나면 빠짐
         # 12/8 다시 켬 — users.json 사람만 (목록에 없는 이름 · 스크립트는 기록 · 돌려주기 모두 안 함) · 시연 사람 뺌 · 나도 돌려줌 · 나감 (창 닫기) · 협업 파일은 안 읽음 (메모리만)
         사람 = {u["이름"]: u for u in H.사용자들}
@@ -49,7 +54,11 @@ def 협업(q):
             bank = json.loads((ne_paths.P("_work") / "문제은행_시연" / "시연.json").read_text(encoding="utf-8"))["은행"]
             x = next((x for L in bank.values() for x in L if x["id"] == q["은행"]), {})
             q["출처"] = f"{re.sub(r' 학력평가.*| 시험지', '', x.get('출처', ''))} · {x.get('번호', '')}번" if x else q["은행"]
-        새 = H.교정올리기(D, 누가, q)                                     # 12/7 바로 반영이 기본 — 올리자마자 반영 (PM 은 내 작업에서 '반영 안 함' 만 고름)
+        검사 = []
+        if q.get("종류") != "교체" and D.get("회차"):                     # 12/9 글 검사 (pipeline/text_check.py) — 도구 Claude = MCP 막은 칸 · 정답도 막음, 사람 = 정답 바뀜은 경고. 막음이면 원고 · 협업 파일 쓰기 전에 400
+            import text_check as TC
+            검사 = TC.check_db_changes(D["회차"], q.get("바뀜") or [], "claude" if q.get("도구") == "Claude" else "human", 권, 문항=q.get("문항"))
+        새 = H.교정올리기(D, 누가, q)                                    # 12/7 바로 반영이 기본 — 올리자마자 반영 (PM 은 내 작업에서 '반영 안 함' 만 고름)
         for c in 새:
             c["제출"] = True
             if q.get("도구") == "Claude": c["도구"] = "Claude"           # 12/7 Claude Code (MCP) 로 고친 것 — 교정 목록 · 이력에 'Claude' 표시
@@ -61,7 +70,7 @@ def 협업(q):
             _교체반영(qq)                                                # 교체된 문항이 있으면 고친 원고로 다시 짬
         H.쓰기(D, 권, 회)
         E = _edit(qq)
-        return {"올림": [c for c in 새 if c["id"] in 한], "막힘": 막힘, "원고": E.get("원고") if E.get("바꿈") else _orig_bb(qq), "저장": E.get("저장"), **_협업보기(H, D, qq, 누가)}
+        return {"올림": [c for c in 새 if c["id"] in 한], "막힘": 막힘, "검사": 검사, "원고": E.get("원고") if E.get("바꿈") else _orig_bb(qq), "저장": E.get("저장"), **_협업보기(H, D, qq, 누가)}
     if 일 == "제출":
         n = H.제출(D, 누가); H.쓰기(D, 권, 회)
         return {"제출": n, **_협업보기(H, D, qq, 누가)}

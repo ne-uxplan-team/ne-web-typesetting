@@ -58,6 +58,25 @@ def 사용자추가(q):
     return {"됨": True, "사람": 새}
 
 
+def _글검사(회차, q, 통째=False, 오탈자=False):
+    """12/9 원고 글 검사 (pipeline/text_check.py — 교정툴 저장 · Claude 교정과 같은 기준). 사람 길이라 정답 바뀜은 경고.
+    막음 = TC.Blocked (ValueError → 400 {오류}) · 돌려줌 = 경고 목록. 오탈자 = /api/typo-fix (바꿀 글은 이름 글자로 들어가 태그가 안 생김 — 글 잎만 미리 봄)"""
+    import text_check as TC
+    권 = q.get("권", "파이널")
+    if 오탈자:
+        if not q.get("바꿀"): return []                                   # 지우기만 — 새 글자 없음
+        import bbdb, html as _h
+        try:
+            A, H = bbdb.읽기(회차); 경로 = q["경로"]
+            it = (A if 경로[0] == "본문" else H)["items"][경로[1]]
+            x = it
+            for k in 경로[2:]: x = x[k]
+            return [{**w, "판": 경로[0]} for w in TC.path_issues(it, 경로[2:], x, x + " " + _h.escape(q.get("바꿀", ""), quote=False), 경로[0], "human", 권) if not w["막음"]]
+        except Exception:  # noqa: BLE001 — 오탈자 길 경고는 덤 (저장은 bbdb.고치기 가 판단)
+            return []
+    return TC.check_db_changes(회차, q.get("바뀜") or [], "human", 권, 통째=통째)
+
+
 def edit_api(path, q):
     if (path in _이름필요 or (path == "/api/ms-reset" and not q.get("미리"))) and not q.get("누가"):
         raise ValueError("누구인지 먼저 골라 주세요 — 오른쪽 위 이름 칩")
@@ -148,8 +167,9 @@ def edit_api(path, q):
         if path == "/api/typo-find":
             return {"후보": bbdb.찾기(회차, q.get("문항"), q.get("글", ""), q.get("앞", ""), q.get("뒤", ""))}
         if path == "/api/typo-fix":
+            검사 = _글검사(회차, q, 오탈자=True)                              # 12/9 바꿀 글은 이름 글자로 들어가 태그는 못 넣음 — 경고만
             rec, 엔진입력 = bbdb.고치기(회차, q["경로"], int(q["자리"]), q["글"], q.get("바꿀", ""), q.get("누가", ""))
-            return {"기록": rec, "원고": 엔진입력}
+            return {"기록": rec, "원고": 엔진입력, "검사": 검사}
         if path == "/api/item-source":                                      # 원고 수정 창 = 문항 JSON 원문 (본문 · 해설 덩어리) + 받은 원고 (11/25)
             원문 = bbdb.문항원문(회차, q.get("문항"))
             자리 = {(d["판"], d["차례"]) for d in 원문}
@@ -164,17 +184,21 @@ def edit_api(path, q):
             except Exception: pass
             return {"원문": 원문, "받은": bbdb.문항원문(회차, q.get("문항"), 받은=True), "버전": 버전}
         if path == "/api/item-save":
+            검사 = _글검사(회차, q, 통째=True)                                # 12/9 글 검사 — 막음이면 여기서 거절 (TC.Blocked = 400)
             recs, 엔진입력 = bbdb.문항저장(회차, q.get("바뀜") or [], q.get("누가", ""))
             if _edit(q).get("바꿈"): 엔진입력 = _교체반영(q)["원고"]
             import hyeobeop as HB                                        # PM 직접 수정도 교정 목록에 '반영됨' 으로 (한 목록 — 11/25 명진)
             HD = HB.읽기(q.get("권", "파이널"), q.get("회", "01")); HB.직접수정기록(HD, recs, q.get("누가", "")); HB.쓰기(HD, q.get("권", "파이널"), q.get("회", "01"))
-            return {"기록": [{k: v for k, v in r.items() if k not in ("전체전", "전체후")} for r in recs], "원고": 엔진입력}
+            return {"기록": [{k: v for k, v in r.items() if k not in ("전체전", "전체후")} for r in recs], "원고": 엔진입력, "검사": 검사}
         if path == "/api/q-field":
             return {"칸": bbdb.칸목록(회차, q.get("문항"))}
         if path == "/api/q-save":
-            recs, 엔진입력 = bbdb.칸저장(회차, q.get("바뀜") or [], q.get("누가", ""))
+            검사 = _글검사(회차, q)                                          # 12/9 글 검사 — 막음이면 여기서 거절 (TC.Blocked = 400)
+            import text_check as TC
+            서식 = all(TC.plain(c.get("전")) == TC.plain(c.get("후")) for c in q.get("바뀜") or [] if c.get("전") != c.get("후"))
+            recs, 엔진입력 = bbdb.칸저장(회차, q.get("바뀜") or [], q.get("누가", ""), "서식" if 서식 else "")   # 12/9 서식만 바뀜 = 이력 종류 '서식'
             if _edit(q).get("바꿈"): 엔진입력 = _교체반영(q)["원고"]          # 교체된 문항이 있으면 고친 원고로 다시 짬 (교정 협업 11/25)
-            return {"기록": recs, "원고": 엔진입력}
+            return {"기록": recs, "원고": 엔진입력, "검사": 검사}
         if path == "/api/ms-reset":                                    # 이 문항만 원고팀에게 받은 그대로 (한 번의 반영 — 되돌리기로 다시 살림)
             if q.get("미리"):
                 return {"칸": bbdb.받은원고로(회차, q.get("문항"), 미리=True)}

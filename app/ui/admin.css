@@ -41,6 +41,12 @@ td .turn-on{display:inline-block;vertical-align:middle;}   /* 표 칸 안에서 
 .role-chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;background:var(--회-옅음);font-size:13px;white-space:nowrap;}
 .role-chip b{font-weight:700;color:var(--제목);}
 .row-btn{display:flex;gap:6px;justify-content:flex-end;}
+/* 활동 기록 — 누르면 그 일 화면으로 가는 줄 (12/9). 키보드는 줄 안 링크 (내용 칸) 로 */
+table.table tr.go{cursor:pointer;}
+table.table tr.go:hover td,table.table tr.go:focus-within td{background:var(--회-옅음);}
+table.table tr.go a.go-link{color:inherit;text-decoration:none;}
+table.table tr.go:hover a.go-link,table.table tr.go a.go-link:focus-visible{text-decoration:underline;}
+table.table tr.go .go-arrow{margin-left:6px;color:var(--보조);}
 .blank,table.table td.blank{padding:40px;text-align:center;color:var(--보조);}   /* 12/7 table.표 td (ne.css, 왼쪽 정렬) 에 져서 가운데가 안 됐음 */
 
 /* 창 안 입력 */

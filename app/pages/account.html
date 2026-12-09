@@ -20,14 +20,19 @@
 <script src="/web/admin-common.js"></script>
 <script>
 const $ = s => document.querySelector(s);
-const {esc, J, 색: color, 책목록: bookCatalog, 시안알림: draftNotice} = window.adminKit;
+const {esc, J, 색: color, 책목록: bookCatalog} = window.adminKit;
 $("#exit").onclick = () => { try { localStorage.removeItem("사용자"); localStorage.removeItem("교정자"); } catch(e){} location.href = "/login"; };
 (async () => {
   const account = ((await J("/web/mock/accounts.json")) || {}).계정 || [], bookList = await bookCatalog();
   const bookTitle = book => (bookList.find(b => b.권 === book) || {}).이름 || book;
-  const me = account.find(a => a.이름 === (window.currentUser || {}).이름) || account[0];
+  const cu = window.currentUser || {};
+  const band = '<div class="range-band"><span>로그인 전 시안이에요 — 비밀번호 바꾸기는 저장되지 않고, 역할은 관리 › 사용자 · 권한에서 정해요.</span></div>';   // 12/9 관리 화면 '로그인 전 임시 운영' 띠와 같은 꼴 (옛 노란 draft-band 대신)
+  if(cu.선택안함){ $("#body-text").innerHTML = band + '<div class="range-band"><span>누구인지 먼저 골라 주세요 — 오른쪽 위 이름 칩</span></div>'; return; }
+  // 12/9 시안 계정 (mock) 에 없는 사람은 이름 칩 사용자 (users.json) 로 채움 — 전엔 첫 계정 (김명진) 을 보여 줘 남의 정보가 '내 계정' 에 떴음
+  const me = account.find(a => a.이름 === cu.이름) || {이름: cu.이름, 소속: cu.소속 || "—", 직급: cu.역할이름 || "", 아이디: cu.계정 || "—", 최고관리자: !!cu.최고관리자,
+    책역할: cu.최고관리자 ? [] : [{역할: cu.역할이름 || "편집자", 권: "전체"}], 마지막로그인: ""};
   $("#body-text").innerHTML = `
-    <div class="draft-band">화면 시안 — 가짜 데이터예요. 비밀번호를 바꿔도 저장되지 않아요.</div>
+    ${band}
     <section><h2 class="section-title">내 정보</h2>
       <div class="card"><div class="person" style="margin-bottom:20px"><div><b style="font-size:20px">${esc(me.이름)}</b><small>${esc(me.소속)} · ${esc(me.직급)}</small></div></div>
         <table class="table"><tbody>
@@ -65,7 +70,7 @@ function passwordModal(){
     if(fresh.length < 8) return error("새 비밀번호는 8자 이상이에요");
     if(fresh === current) return error("지금과 다른 비밀번호로 정해 주세요");
     if(fresh !== again) return error("새 비밀번호 두 칸이 서로 달라요");
-    closeIt(); draftNotice("비밀번호를 바꿨어요");
+    closeIt(); window.toast ? window.toast("시안이라 저장하지 않아요") : alert("시안이라 저장하지 않아요");   // 12/9 '바꿨어요' 처럼 저장한 듯 보이지 않게
   };
 }
 </script>

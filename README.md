@@ -5,7 +5,7 @@
 
 - 조판 엔진 · 화면: 김명진 (UX기획팀)
 - 저장소 · 구조 정리 · 교정 연결 · 사용자 화면: 박혜련 (UX기획팀)
-- 교정툴 v0.4: 이선영 (`proofing/`)
+- 교정툴 1208 판 (12/9): 이선영 (`proofing/`)
 
 자세한 지도는 [`docs/구조.md`](docs/구조.md) — 폴더 역할 · 논리 경로 ↔ 실제 폴더 · 켜는 법.
 엔진 쪽 안내 (작업 규칙 · 브랜치 · PR) 는 [`docs/engine/README.md`](docs/engine/README.md).
@@ -45,7 +45,7 @@ PORT=8810 python server/render.py   # → http://127.0.0.1:8810/ (교정툴 8780
 | `server/` | 서버 — `serve.py` (입구) · `serve_parts/` (기능별) · `render.py` (Render · LAN) |
 | `engine/` | 조판 엔진 (브라우저 JS) |
 | `pipeline/` | 파이썬 도구 — 원고 입구 · 템플릿 만들기 · 교정지 · PDF 출고 · 경로 표 `ne_paths.py` |
-| `proofing/` | 교정툴 v0.4 |
+| `proofing/` | 교정툴 1208 판 (12/9) |
 | `data/` | `formats/` 디자인틀 정본 · `formats-built/` 만든 결과 (손으로 고치지 않음) · `manuscripts/` 권 설정 · `seed/` 작업 데이터 처음 상태 · `users.json` |
 | `tools/` | `checks/` 검사 · `mcp/` AI 교정 · `refactor/` 구조 정리 스크립트 |
 | `docs/` | 문서 — `engine/` 은 김명진 문서 |

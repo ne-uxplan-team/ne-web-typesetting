@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render 목업 서버 — 명진님 프로토타입 (2026-11-25 zip) 의 편집기/serve.py 를 고치지 않고 불러와 바깥에서 열리게만 한다.
 
-- 주소: Render = 0.0.0.0 · 로컬 = 127.0.0.1 · 포트 = 환경 변수 PORT (Render 가 줌, 없으면 10000)
+- 주소: Render = 0.0.0.0 · 로컬 = 127.0.0.1 · 사내망 = 환경 변수 NE_HOST=0.0.0.0 (12/9) · 포트 = 환경 변수 PORT (Render 가 줌, 없으면 10000)
 - '/' → 첫 화면 (/login → /editor/books.html)
 - PDF: Render 는 끔 (크롬 · 고스트스크립트 없음 — 막고 안내 글만). 로컬은 크롬이 있으면 켬 (2026-12-02)
 - 교정툴 서버 (proofing/, 8780) 도 같이 켬 (2026-12-02 로컬 · 12/9 Render 도 — Render 는 /proof/… 로 넘겨 줌)
@@ -41,7 +41,7 @@ PDF_창구 = (set() if 크롬 else {"/api/job", "/api/job-status", "/api/annot",
 교정툴_포트 = int(os.environ.get("NE_PROOF_PORT") or 8780)          # 12/9 시험용으로만 바꿈 (로컬 화면은 8780 고정)
 # 12/9 Render 웹 교정 — Render 는 포트 하나 · https 라 교정툴 (안쪽 8780) 을 같은 주소 /proof/… 로 넘겨 줌 (로컬은 지금처럼 8780 을 바로 엶)
 교정길 = "/proof"
-막은_교정창구 = {"/api/key", "/api/pdf"}                     # 공개 서버에 API 키를 남기지 않게 · PDF (Edge) 없음
+막은_교정창구 = {"/api/key", "/api/revise", "/api/refresh", "/api/usage", "/api/pdf"}   # 공개 서버에 API 키를 남기지 않게 · Claude 호출 (12/9 GAP-05 — 교정툴도 403) · PDF (Edge) 없음
 # 12/9 Render 만 막는 쓰기 — 로그인이 없어 누구나 관리자를 고를 수 있으므로 (사용자 추가 · 시연 초기화)
 막은_안내 = {"/api/user-add": "목업에서는 사용자를 추가하지 않아요"}
 # PC 마다 이름 고정 (12/7) — 켜기 파일 (start.bat) 의 NE_USER. 있으면 화면이 고르기 없이 그 사람으로 (users.json 에 '고정' 을 실어 보냄) · 서버도 다른 이름의 쓰기를 거절 (serve_parts/api.py)
@@ -79,7 +79,7 @@ PAGES = ROOT / "app" / "pages"
 WEB = ROOT / "app" / "ui"
 화면길 = {"/login": "login.html", "/account": "account.html", "/admin/users": "admin-users.html",
          "/admin/activity": "admin-activity.html", "/no-access": "no-access.html",
-         "/proofing": "proofing.html"}                             # 교정 (교정툴 v0.4 를 띄움, 12/2 편집기/교정.html 에서 옮김)
+         "/proofing": "proofing.html"}                             # 교정 (교정툴 1208 판 (12/9) 을 띄움, 12/2 편집기/교정.html 에서 옮김)
 WEB_파일 = re.compile(r"(mock/)?[^/]+\.(js|css|json)", re.I)          # /web/ 아래 내보낼 것 (html 은 짧은 주소로만)
 덧붙임 = '<script src="/web/header-addon.js"></script>\n'.encode("utf-8")
 글꼴 = {".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json"}
@@ -159,8 +159,10 @@ class 처리(serve.Quiet):
             o, host = self.headers.get("Origin"), self.headers.get("Host", "")
             if o and o not in (f"https://{host}", f"http://{host}"):
                 return self._json(403, {"error": "다른 출처의 요청은 받지 않습니다"})
-            if 길(p) in 막은_교정창구:
-                return self._json(400, {"error": "목업 (Render) 에서는 쓰지 않아요 — API 키 · PDF 는 이 PC 에서 켠 교정툴에서"})
+        if 길(p) in 막은_교정창구:                                        # 12/9 GET (/api/usage) 도 막음
+            if 길(p) == "/api/pdf":
+                return self._json(400, {"error": "목업 (Render) 에서는 PDF 를 만들지 않아요 — 이 PC 에서 켠 교정툴에서"})
+            return self._json(403, {"error": "웹조판 교정툴에서는 API 키 · Claude 호출을 쓰지 않아요 — AI 교정은 Claude Code (ne-typeset) 로 해 주세요"})
         req = urllib.request.Request(f"http://127.0.0.1:{교정툴_포트}{p}", data=body, method=self.command)
         if self.headers.get("Content-Type"):
             req.add_header("Content-Type", self.headers["Content-Type"])
@@ -257,6 +259,6 @@ if __name__ == "__main__":
         import json
         이름들 = [u["이름"] for u in json.loads((ROOT / "data" / "users.json").read_text(encoding="utf-8"))["사용자들"]]
         print(f"이 PC 사용자: {고정}" if 고정 in 이름들 else f"⚠ NE_USER '{고정}' 가 data/users.json 사용자들에 없음 — 화면에서 고르기로 둠", flush=True)
-    주소 = "0.0.0.0" if RENDER else "127.0.0.1"            # 로컬은 이 PC 에서만
+    주소 = "0.0.0.0" if RENDER else (os.environ.get("NE_HOST") or "127.0.0.1")   # 로컬은 이 PC 에서만 · 12/9 NE_HOST=0.0.0.0 이면 사내망 (연구원 PC 의 Claude Code · ne-typeset 이 붙음)
     print(f"목업 서버 http://{주소}:{PORT}/ · PDF {'됨 (' + str(크롬) + ')' if 크롬 else '끔'}", flush=True)
     ThreadingHTTPServer((주소, PORT), 처리).serve_forever()

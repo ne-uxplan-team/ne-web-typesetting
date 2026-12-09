@@ -4,11 +4,13 @@
 - 읽기: 본문 + 해설 → 교정툴 회차 꼴 {set, guide, items: [봉투]} (proofing/tool/scripts/merge_split.py 의 merge 그대로)
 - 교정툴만 쓰는 칸 (_report · _answer_key · _trace · graph_image · id …) 은 원고에 넣지 않고 옆 파일 _work/교정툴/<회차>.json 에
 - 쓰기: 연 때 원고와 비교해 고친 칸만 지금 원고에 얹음 (그 사이 같은 칸을 다른 사람이 고쳤으면 거절).
-  문항마다 bbdb 이력 한 줄 (종류 '교정툴') · 반영 한 번 = 묶음 하나 (조판 화면 [되돌리기] 단위) · 교정 목록 '반영됨' (hyeobeop.직접수정기록) · 엔진 입력 BB_r<n> 다시 지음
+  쓰기 전에 글 검사 (pipeline/text_check.py, 12/9 — 막음이면 거절 · 경고는 응답 '검사') ·
+  문항마다 bbdb 이력 한 줄 (종류 '교정툴' · 서식만 바뀌면 '서식' · 칸마다 전 · 후 글 = '칸들') · 반영 한 번 = 묶음 하나 (조판 화면 [되돌리기] 단위) · 교정 목록 '반영됨' (hyeobeop.직접수정기록) · 엔진 입력 BB_r<n> 다시 지음
 - 승인 대기는 아직 안 거침 (12/7 — 바로 쓰고 기록만). 문제 교체가 있는 회의 편집 상태 (_교체반영) 는 다시 짜지 않음 — 조판 화면을 다시 열면 맞음
 """
 import os, re, sys, json, copy, time, shutil, hashlib, threading
 import ne_paths, bbdb
+import text_check as TC                                                  # 12/9 글 검사 — 저장 길마다 같은 기준
 
 SIDE = ne_paths.at('_work', '교정툴')                                  # 교정툴 옆 파일 · 코멘트 · 교 · 내보내기
 sys.path.insert(0, os.path.join(ne_paths.ROOT_S, 'proofing', 'tool', 'scripts'))
@@ -18,7 +20,7 @@ ID = ('type', 'q_number', 'group_range')
 # 원고팀 새 형식에서 어느 파일 칸인지 (원고에 아직 없는 칸을 교정툴이 새로 넣을 때만 씀 — 있는 칸은 있는 쪽으로)
 본문칸 = {'answer', 'answer_index', 'band', 'chart_image', 'choice_translations', 'choices', 'engine_type', 'footnote', 'genre', 'mc_sa', 'origin_passage',
        'passage', 'passage_blocks', 'points', 'render_code', 'sample_answer', 'shared', 'source_data', 'source_title', 'source_url', 'stem',
-       'summary_passage', 'topic_phrase', 'vocabulary'}
+       'summary_passage', 'topic_phrase', 'type_label', 'vocabulary'}   # type_label: 해설 머리 유형 이름을 고친 값 (교정툴 1208 판, 12/9 — q_type 옆 · 없으면 q_type)
 해설칸 = {'background', 'choice_translations_shown', 'correction', 'distractor_rationale', 'explanation', 'flow_table', 'insertion_guide',
        'interpretation', 'order_table', 'summary_interpretation', 'syntax_notes'}
 교정툴칸 = {'graph_image', 'id'}                                        # 교정툴만 씀 (+ _ 로 시작하는 칸)
@@ -49,23 +51,102 @@ def 권회(회차):
     return None
 
 
-def 교정기록(name):
-    """12/8 이 회차 협업 교정 목록 (읽기만) — 교정툴 '지난 교정' 메모에 왜 지금 원고에 없는지 (반영 안 함 · 누가 · 사유 / 되돌림 / 다음 고침) 붙이려고.
-    협업 파일이 없으면 빈 목록 (새로 만들지 않음)"""
-    try: kh = 권회(회차이름(name))
-    except Exception:  # noqa: BLE001 — 없는 회차
-        return []
+def _협업교정(회차):
+    """이 회차 협업 교정 목록 _work/협업/<권>_<회>.json › 교정 (읽기만, 줄 그대로). 파일이 없거나 못 읽으면 빈 목록"""
+    kh = 권회(회차)
     if not kh:
         return []
     f = os.path.join(ne_paths.at('_work', '협업'), f"{kh['권']}_{kh['회']}.json")
     if not os.path.isfile(f):
         return []
     try:
-        D = json.load(open(f, encoding='utf-8'))
+        return json.load(open(f, encoding='utf-8')).get('교정', [])
     except Exception:  # noqa: BLE001
         return []
+
+
+def 교정기록(name):
+    """12/8 이 회차 협업 교정 목록 (읽기만) — 교정툴 '지난 교정' 메모에 왜 지금 원고에 없는지 (반영 안 함 · 누가 · 사유 / 되돌림 / 다음 고침) 붙이려고.
+    협업 파일이 없으면 빈 목록 (새로 만들지 않음)"""
+    try: 회차 = 회차이름(name)
+    except Exception:  # noqa: BLE001 — 없는 회차
+        return []
     keep = ('id', '누가', '문항', '칸이름', '경로', '상태', '처리', '처리시각', '사유', '시각', '교', '종류')
-    return [{k: c.get(k) for k in keep if k in c} for c in D.get('교정', [])]
+    return [{k: c.get(k) for k in keep if k in c} for c in _협업교정(회차)]
+
+
+# 12/9 교정툴 밖에서 고친 것 (Claude · 사람 '올리기' · 조판 화면 원고 수정 창) 도 교정툴 '지난 교정' 메모로 — 교정툴은 _report.edits 만 그리므로
+# 연 문서에만 그 꼴로 끼움 (옆 파일엔 안 씀 · 저장 때 SRC 표시로 걸러 냄). 교정툴 저장에서 온 줄 (이력 종류 '교정툴' · '서식') 은 이미 _report.edits 에 있음
+SRC = '협업:'                                                            # 끼운 기록 표시 — {'src': '협업:c15'}
+_도구이름 = {'Claude': 'Claude 교정'}                                     # 메모 머리 '<누가> · Claude 교정 · 해석 · 1교 · 시각' (who 는 누가 그대로 — 교정툴이 반영 안 함 사유를 누가 · 시각으로 찾음)
+_교번호 = {'1교': '1', '2교': '2', '3교': '3', '최종': '4'}
+
+
+def _utc(시각):
+    """협업 시각 (이 PC 한국 시각 'YYYY-MM-DD HH:MM:SS') → 교정툴 기록 꼴 UTC ISO ('…T…000Z' — 교정툴은 at 을 글자 순으로도 견줌)"""
+    import datetime as dt
+    try:
+        t = dt.datetime.strptime(str(시각)[:19], '%Y-%m-%d %H:%M:%S') - dt.timedelta(hours=9)
+    except Exception:  # noqa: BLE001
+        return ''
+    return t.strftime('%Y-%m-%dT%H:%M:%S.000Z')
+
+
+def _밖교정(doc, 회차, A, H):
+    """협업 교정 목록 중 교정툴 밖에서 온 글 칸 교정 → 그 봉투 _report.edits 꼴 {path, before, after, at, by, who, gyo, src} 로 끼움 (doc 만 바꿈).
+    같은 기록 (src 같음 · 또는 같은 칸 · 같은 고친 글) 이 이미 있으면 건너뜀. 넣는 자리 = 시각 차례 (있던 기록 차례는 그대로)"""
+    목록 = _협업교정(회차)
+    if not 목록:
+        return 0
+    종류 = {}                                                            # BB 묶음 → 이력 종류 (교정툴 저장인지)
+    for r in bbdb.이력(회차):
+        if r.get('묶음'):
+            종류[r['묶음']] = r.get('종류')
+    봉투 = {_key(e): e for e in doc['items']}
+    n = 0
+    for c in 목록:
+        경로 = c.get('경로') or []
+        if c.get('종류') != '글' or len(경로) < 3 or c.get('제출') is False or c.get('상태') == '대기':
+            continue                                                     # 문항 통째 (칸을 짚을 수 없음) · 안 올린 것 · 아직 반영 전
+        if c.get('직접') and 종류.get(c.get('BB묶음')) in ('교정툴', '서식'):
+            continue                                                     # 교정툴 저장 — 교정툴이 이미 _report.edits 에 적음
+        판, i, tail = 경로[0], 경로[1], 경로[2:]
+        D = A if 판 == '본문' else H if 판 == '해설' else None
+        if D is None or not isinstance(i, int) or not 0 <= i < len(D.get('items') or []):
+            continue
+        env = 봉투.get(_key(D['items'][i]))
+        if env is None:
+            continue
+        x = env
+        try:
+            for k in tail:
+                x = x[k]
+        except (KeyError, IndexError, TypeError):
+            continue                                                     # 지금 문서에 없는 칸
+        path, src = '.'.join(map(str, tail)), SRC + str(c.get('id'))
+        edits = env.setdefault('_report', {}).setdefault('edits', [])
+        if any(e.get('src') == src or (e.get('path') == path and e.get('after') == c.get('전체후')) for e in edits):
+            continue
+        at = _utc(c.get('시각'))
+        e = {'path': path, 'before': c.get('전체전'), 'after': c.get('전체후'), 'at': at,
+             'by': _도구이름.get(c.get('도구')) or ('조판 화면 고침' if c.get('직접') else '교정 올림'),
+             'who': str(c.get('누가') or ''), **({'gyo': _교번호[c['교']]} if c.get('교') in _교번호 else {}), 'src': src}
+        k = next((j for j, y in enumerate(edits) if str(y.get('at') or '') > at), len(edits))
+        edits.insert(k, e)
+        n += 1
+    return n
+
+
+def _밖교정빼기(ex):
+    """저장 때 옆 파일로 갈 교정툴 칸에서 _밖교정 이 끼운 기록을 뺌 (원본은 협업 교정 목록 — 옆 파일엔 교정툴 기록만)"""
+    rp = ex.get('_report')
+    if not isinstance(rp, dict) or not isinstance(rp.get('edits'), list):
+        return
+    rp['edits'] = [e for e in rp['edits'] if not str((e or {}).get('src') or '').startswith(SRC)]
+    if not rp['edits']:
+        del rp['edits']
+    if not rp:
+        del ex['_report']
 
 
 def 지금교(회차):
@@ -101,6 +182,20 @@ def 교보관(회차, n, 이름, 누가=''):
         os.makedirs(os.path.join(d, 'comments'), exist_ok=True)
         shutil.copy2(cp, os.path.join(d, 'comments', f'{회차}_{int(n)}교.json'))
     return p
+
+
+def 최초본(name):
+    """교 대조 '최초본' (교정툴 1208 판 n=0, 12/9) — 원고팀에게 받은 그대로 (BB_DB/<회차>/받은_본문 · 받은_해설) 를 교정툴 회차 꼴로.
+    교정툴 서버는 _work/교정툴/교/<회차>_최초본.json 이 있으면 그것을 먼저 씀. 받은 파일이 없거나 합칠 수 없으면 None (파일은 만들지 않음)"""
+    try: 회차 = 회차이름(name)
+    except Exception:  # noqa: BLE001
+        return None
+    ps = [os.path.join(bbdb.폴더(회차), f'받은_{f}.json') for f in ('본문', '해설')]
+    if not all(os.path.isfile(p) for p in ps):
+        return None
+    A, H = (json.load(open(p, encoding='utf-8')) for p in ps)
+    doc, problems = merge_split.merge(A, H)
+    return None if problems else doc
 
 
 def 도표그림(이름):
@@ -183,6 +278,10 @@ def load(name):
     for env in doc['items']:
         _덧입힘(env, side['items'].get(_ks(_key(env))))
     doc.update(side.get('top') or {})
+    try:
+        _밖교정(doc, 회차, A, H)                                         # 12/9 Claude · 올리기 · 조판 화면 고침도 '지난 교정' 메모로 (연 문서에만)
+    except Exception as e:  # noqa: BLE001 — 메모만 못 붙임. 여는 것은 막지 않음
+        print(f'[교정툴 잇기] 밖 교정 기록 못 붙임: {e}', file=sys.stderr)
     with _LOCK:
         base = _기억(A, H)
     return doc, {'base': base, 'pair': [f'_work/BB_DB/{회차}/본문.json', f'_work/BB_DB/{회차}/해설.json'], 'typeset': 지면(회차)}
@@ -299,7 +398,8 @@ def _고친원고(회차, doc, base):
     hi = {_key(o): i for i, o in enumerate(SH['items'])}
     items = doc['items'] if isinstance(doc, dict) and isinstance(doc.get('items'), list) else doc
     side = {'top': {k: v for k, v in (doc.items() if isinstance(doc, dict) else []) if str(k).startswith('_')}, 'items': {}}
-    recs = []
+    recs, 검사 = [], []
+    kh = 권회(회차)
     for env in items:
         k = _key(env)
         if k not in bi:
@@ -307,6 +407,7 @@ def _고친원고(회차, doc, base):
         i, j = bi[k], hi.get(k)
         b, h = SA['items'][i], (SH['items'][j] if j is not None else None)
         bn, hn, ex = _나눔(env, b, h)
+        _밖교정빼기(ex)                                                  # 12/9 연 때 끼운 밖 교정 기록은 옆 파일에 안 씀
         if ex:
             side['items'][_ks(k)] = ex
         for 판, 차례, 전, 후, D in (('본문', i, b, bn, A), ('해설', j, h, hn, H)):
@@ -319,9 +420,30 @@ def _고친원고(회차, doc, base):
             새 = _얹기(cur, 전, 후, f'{q}번 {판}')
             if 새 != cur:
                 D['items'][차례] = 새
-                recs.append({'경로': [판, 차례], '이름': f'{q}번 · {판} · 교정툴', '전': '(교정툴 저장 전)', '후': '(교정툴 고침)', '앞뒤': '',
-                             '전체전': cur, '전체후': 새})
-    return A, H, recs, side
+                검사 += TC.item_issues(cur, 새, 판, 'human', (kh or {}).get('권'))   # 12/9 글 검사 — 이번 고침이 새로 만든 문제만 (pipeline/text_check.py)
+                recs.append({'경로': [판, 차례], **_이력글(q, 판, TC.changes(cur, 새)), '전체전': cur, '전체후': 새})
+    return A, H, recs, side, 검사
+
+
+def _이력글(q, 판, 칸들):
+    """12/9 이력 한 줄 (문항 덩어리) 의 이름 · 전 · 후 — 전엔 '(교정툴 저장 전)' → '(교정툴 고침)' 자리 글만 남았음.
+    다른 길 (bbdb.칸저장) 처럼 전 · 후 = 바뀐 곳 조각 (화면 글) · 앞뒤, 칸들 = 칸마다 전 · 후 글 그대로 (CAP 자까지 — 활동 기록 · 교정 목록에서 보이려고)"""
+    짧게 = []
+    for c in 칸들:
+        a, b = c['전'], c['후']
+        if c['서식만']:
+            짧게.append((c['칸'], '(서식)', '(서식 바뀜)', ''))
+        elif isinstance(a, str) and isinstance(b, str):
+            x, y, 앞 = bbdb._다른곳(TC.plain(a), TC.plain(b))
+            짧게.append((c['칸'], x or '(없음)', y or '(지움)', 앞))
+    이름 = f"{q}번 · {판} · " + (칸들[0]['칸'] if len(칸들) == 1 else f"교정툴 ({len(칸들)}칸)")
+    if len(짧게) == 1:
+        _, 전, 후, 앞 = 짧게[0]
+    else:
+        전 = ' / '.join(f'{k}: {x}' for k, x, _, _ in 짧게)[:500] or '(교정툴 저장 전)'
+        후 = ' / '.join(f'{k}: {y}' for k, _, y, _ in 짧게)[:500] or '(교정툴 고침)'
+        앞 = ''
+    return {'이름': 이름, '전': 전, '후': 후, '앞뒤': 앞, '칸들': 칸들, '서식만': TC.format_only(칸들)}
 
 
 def 미리(name, doc, base=None, 누가=''):
@@ -330,25 +452,28 @@ def 미리(name, doc, base=None, 누가=''):
     회차 = 회차이름(name)
     사람 = re.sub(r'[\\/:*?"<>|\s]', '_', str(누가 or '이름없음'))[:40]
     with _LOCK:
-        A, H, recs, _ = _고친원고(회차, doc, base)
+        A, H, recs, _, 검사 = _고친원고(회차, doc, base)
     if not recs:                                                         # 고친 게 없으면 지금 원고 그대로
         return {'원고': bbdb.엔진입력({'BB_DB': 회차}), '고친수': 0}
     out = os.path.join(ne_paths.at('_work', '미리보기'), f'{회차}_{사람}.json')
-    return {'원고': bbdb.미리짓기(회차, A, H, out), '고친수': len(recs)}
+    return {'원고': bbdb.미리짓기(회차, A, H, out), '고친수': len(recs), '검사': 검사}   # 12/9 미리 보기는 막지 않고 검사만 같이
 
 
 def save(name, doc, base=None, 누가=''):
-    """교정툴 저장 → 조판 원고. 반환 {base, 반영, 원고 (엔진 입력), 기록}"""
+    """교정툴 저장 → 조판 원고. 반환 {base, 반영, 원고 (엔진 입력), 기록, 검사}.
+    12/9 글 검사 (pipeline/text_check.py) — 막음이 하나라도 있으면 아무것도 쓰지 않고 TC.Blocked (옆 파일도 그대로). 경고는 '검사' 로 돌려줌"""
     회차 = 회차이름(name)
     누가 = str(누가 or '교정툴')[:40]
     with _LOCK:
-        A, H, recs, side = _고친원고(회차, doc, base)
+        A, H, recs, side, 검사 = _고친원고(회차, doc, base)
+        if any(x['막음'] for x in 검사):
+            raise TC.Blocked(검사)
         _옆쓰기(회차, side)
         엔진입력 = None
         if recs:
             bbdb.쓰기(회차, A, H)
             묶음 = f"b{int(time.time() * 1000)}"
-            bbdb._이력쓰기(회차, [{**r, '묶음': 묶음, '종류': '교정툴'} for r in recs], 누가, recs)
+            bbdb._이력쓰기(회차, [{**{k: v for k, v in r.items() if k != '서식만'}, '묶음': 묶음, '종류': '서식' if r['서식만'] else '교정툴'} for r in recs], 누가, recs)   # 12/9 서식만 바뀐 문항 = '서식'
             엔진입력 = bbdb.짓기(회차)
             kh = 권회(회차)
             if kh:                                                       # 교정 목록에 '반영됨' (조판 화면 원고 수정 창과 같은 길)
@@ -361,4 +486,4 @@ def save(name, doc, base=None, 누가=''):
                     print(f'[교정툴 잇기] 교정 목록 기록 실패: {e}', file=sys.stderr)
         new_base = _기억(A, H)
     return {'base': new_base, '반영': len(recs), '원고': 엔진입력 or bbdb.엔진입력({'BB_DB': 회차}),
-            '기록': [r['이름'] for r in recs], 'typeset': 지면(회차)}
+            '기록': [r['이름'] for r in recs], 'typeset': 지면(회차), '검사': 검사}

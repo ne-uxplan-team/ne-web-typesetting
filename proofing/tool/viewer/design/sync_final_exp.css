@@ -85,12 +85,15 @@ body.dz-a .col.a .shown .sh { display: inline-block; min-width: 32.6mm; padding-
 body.dz-a .col.a .ab-head { color: var(--sp-ink); font-size: 7.5pt; padding-left: 4mm; gap: 12mm; }
 body.dz-a .col.a .given { border: .25pt solid var(--sp-gray); border-radius: 0; padding: 1.5mm 2mm; margin: 1.5mm 0; }
 
-/* ---- 오답 분석: 2칸 표(왼쪽 선지 영어+해석 39.5mm / 오른쪽 → 설명) ---- */
-body.dz-a .col.a .oaitem { display: grid; grid-template-columns: 39.5mm 1fr; border: .25pt solid var(--sp-gray); border-top: none; font: 400 7.5pt/13pt var(--sp-ko-s); break-inside: avoid; }
-body.dz-a .col.a .pill.oa + .oaitem, body.dz-a .col.a .subq + .pill.oa + .oaitem { border-top: .25pt solid var(--sp-gray); }
-body.dz-a .col.a .oarow { margin: 0; padding: 1.2mm 1.5mm 1.4mm; text-indent: -3.5mm; padding-left: 5mm; }
-body.dz-a .col.a .oarow .ko { margin: .4mm 0 0; color: var(--sp-ink); text-indent: 0; }
-body.dz-a .col.a .oaarrow { margin: 0; padding: 1.2mm 1.5mm 1.4mm 2mm; color: var(--sp-ink); border-left: .5pt solid #b1b3b5; text-indent: 0; text-align: left; }
+/* ---- 오답 분석: 2칸 표 (시안 1차 수정 2026-12-03)
+   이름표 연보라 바탕(#dccfdf)+자주 글자 · 왼쪽 선지 영어+해석 39.5mm 연보라 바탕(#ece4ed) · 가운데 회색 점선 · 오른쪽 설명(→ 없음, 왼쪽 여백 4mm) · 행간 3.9mm ---- */
+body.dz-a .col.a .pill.oa { background: var(--sp-mark); color: #7b3069; }
+body.dz-a .col.a .oaitem { display: grid; grid-template-columns: 39.5mm 1fr; border: .25pt solid #b1b3b5; border-top: none; font: 400 7.5pt/3.9mm var(--sp-ko-s); break-inside: avoid; }
+body.dz-a .col.a .pill.oa + .oaitem, body.dz-a .col.a .subq + .pill.oa + .oaitem { border-top: .25pt solid #b1b3b5; }
+body.dz-a .col.a .oarow { margin: 0; padding: 1.2mm 1.5mm 1.5mm 5mm; text-indent: -3.5mm; background: var(--sp-bg); }
+body.dz-a .col.a .oarow .ko { margin: .6mm 0 0; color: var(--sp-ink); text-indent: 0; }
+body.dz-a .col.a .oaarrow { margin: 0; padding: 1.2mm 1.5mm 1.5mm 4mm; color: var(--sp-ink); border-left: .6pt dotted #b1b3b5; text-indent: 0; text-align: justify; font-size: 0; line-height: 0; }
+body.dz-a .col.a .oaarrow > * { display: block; font: 400 7.5pt/3.9mm var(--sp-ko-s); text-align: justify; }   /* 뷰어가 넣는 '→ '는 글자 크기 0으로 숨김(시안에 없음) */
 body.dz-a .col.a .oaitem + p, body.dz-a .col.a .oaitem + .subq { margin-top: 1mm; }
 
 /* ---- 순서 표·삽입 표·흐름도 ---- */
@@ -113,11 +116,15 @@ body.dz-a .col.a .syn { margin: 0; font: 400 7.5pt/13pt var(--sp-ko-s); text-ali
 body.dz-a .col.a .syn .line { display: inline-block; box-sizing: border-box; min-width: 6.5mm; padding: 0 .6mm !important; white-space: nowrap; height: 3.2mm; margin-right: .8mm; border: .3pt solid #221f1f; border-radius: 1.6mm;
   font: 500 6.5pt/3mm var(--sp-ko-s); text-align: center; vertical-align: .1mm; padding: 0; }
 body.dz-a .col.a .syn .syncol { display: none; }
+/* 설명은 문장 아래 새 줄에서 '▶ '로 시작 (2026-12-08) */
+body.dz-a .col.a .syn .syncol + * { display: block; }
+body.dz-a .col.a .syn .syncol + *::before { content: "▶ "; }
 
-/* ---- 어휘: □(3mm) 표제어 뜻 — 이어 붙이기 ---- */
-body.dz-a .col.a .vocablist { columns: auto; column-count: auto; margin: 0; padding: 0; font: 400 7.5pt/13pt var(--sp-ko-s); }
-body.dz-a .col.a .vocablist li { display: inline; margin-right: 1.4mm; white-space: nowrap; word-spacing: -.04em; }
-body.dz-a .col.a .vocablist .vbox { display: inline-block; width: 3mm; height: 3mm; border: .3pt solid #221f1f; font-size: 0; vertical-align: -.5mm; margin-right: -.35mm; }
+/* ---- 어휘: 표제어(영어 Inter 8.5pt) 뜻(한글 7.5pt) — □ 없이 흐르게 이어 붙이기 (시안 1차 수정 2026-12-03) ---- */
+body.dz-a .col.a .vocablist { columns: auto; column-count: auto; margin: 0; padding: 0; font: 400 7.5pt/13pt var(--sp-ko-s); color: var(--sp-ink); text-align: left; word-break: keep-all; overflow-wrap: break-word; }
+body.dz-a .col.a .vocablist li { display: inline; margin-right: 2mm; white-space: normal; word-spacing: normal; }
+body.dz-a .col.a .vocablist li [data-vm] { margin-left: -.2mm; }
+body.dz-a .col.a .vocablist .vbox { display: none; }
 body.dz-a .col.a .vocablist .gone { text-decoration: none; color: inherit; }
 
 /* ---- 배경지식: 연보라 상자, 안에 [배경지식] 이름표 + 제목 ---- */

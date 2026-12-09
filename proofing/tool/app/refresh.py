@@ -15,7 +15,10 @@ import sys
 import threading
 import time
 
-import anthropic
+try:
+    import anthropic
+except ImportError:   # 12/9 웹조판 — 검증기 (check) 만 쓰므로 anthropic 없이도 켜지게. AI 창구는 server.py 가 막음 (GAP-05)
+    anthropic = None
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.normpath(os.path.join(HERE, ".."))
@@ -96,9 +99,16 @@ def body_diff(before, after):
 
 
 def extract_json(text):
-    m = re.search(r"```json\s*(.*?)```", text, re.S)
-    raw = m.group(1) if m else text[text.find("{"): text.rfind("}") + 1]
-    return json.loads(raw)
+    """응답에서 봉투 JSON 하나를 읽는다. ```json 뒤 첫 { 부터 JSON 하나를 통째로 읽고 그 뒤 글은 버린다.
+    (코드 블록 끝 ``` 를 찾지 않는다 — 25번 render_code 안의 "```python" 줄에서 잘리던 문제, 11/27)"""
+    m = re.search(r"```json\s*", text)
+    start = text.find("{", m.end()) if m else -1
+    if start < 0:
+        start = text.find("{")
+    if start < 0:
+        raise ValueError("응답에서 JSON을 찾지 못했습니다")
+    obj, _end = json.JSONDecoder().raw_decode(text, start)
+    return obj
 
 
 DEFAULT_3PT = {24, 30, 32, 34, 37, 39, 41}
@@ -269,6 +279,43 @@ def keep_syntax(proposed, after):
     return []
 
 
+def _leaves(env):
+    if not isinstance(env, dict):
+        return []
+    return (env.get("problems") or []) if env.get("type") == "set" else [env]
+
+
+def _has_rationale(leaf):
+    dr = leaf.get("distractor_rationale") if isinstance(leaf, dict) else None
+    return isinstance(dr, list) and any(c is not None for c in dr)
+
+
+def rationale_hint(after):
+    """지금 오답 분석이 채워진 문항 = 3점 대상(봉투에 3점 표시가 없을 수 있음) — 비우지 말라고 요청문에 덧붙인다."""
+    qs = [l.get("q_number") for l in _leaves(after) if _has_rationale(l)]
+    if not qs:
+        return ""
+    nums = ", ".join(f"{q}번" for q in qs)
+    return (f"\n\n## 오답 분석 유지\n지금 오답 분석(distractor_rationale)이 채워진 문항({nums})은 3점 대상이니 비우지 말고 "
+            "정답 칸만 null, 나머지 4칸은 고친 본체에 맞춰 고쳐 쓴다.")
+
+
+def keep_rationale(proposed, after):
+    """오답 분석이 있던 문항을 Claude가 통째로 비워 오면 원래 오답 분석으로 되돌린다. 되돌린 문항 번호 목록.
+    사람이 ✕로 뺀 문항은 after에서 이미 전부 null이라 대상이 아니다."""
+    kept = []
+    for p, a in zip(_leaves(proposed), _leaves(after)):
+        if not isinstance(p, dict) or not _has_rationale(a) or _has_rationale(p):
+            continue
+        dr = copy.deepcopy(a["distractor_rationale"])
+        idx = p.get("answer_index")
+        if isinstance(idx, int) and 1 <= idx <= len(dr):
+            dr[idx - 1] = None   # 정답 칸은 늘 null
+        p["distractor_rationale"] = dr
+        kept.append(a.get("q_number"))
+    return kept
+
+
 def syntax_to_warn(report):
     """구문 해설이 고친 지문과 안 맞는 ERR는 사람이 직접 고칠 몫 — 경고로 내려서 다시 보내기(비용 두 배)를 막는다."""
     syn = [e for e in report.get("errors", []) if "구문" in e and "본문과 불일치" in e]
@@ -290,6 +337,7 @@ def refresh(before, after, note="", client=None, fake=None):
     level = "style"   # 구문 해설은 사람이 직접 고친다 — 구문 문서를 보내지 않는다
     user = (f"{TASK}\n\n## 사람이 고친 본체(전→후)\n```json\n{json.dumps(diff, ensure_ascii=False, indent=1)}\n```\n"
             + (f"\n## 교정자 메모\n{note}\n" if note else "")
+            + rationale_hint(after)
             + f"\n## 고친 봉투(현재 상태)\n```json\n{json.dumps(after, ensure_ascii=False)}\n```")
     messages = [{"role": "user", "content": user}]
     usage_all = []
@@ -301,6 +349,7 @@ def refresh(before, after, note="", client=None, fake=None):
     usage_all.append(usage)
     proposed = extract_json(text)
     locked = lock_body(proposed, after) + keep_syntax(proposed, after)
+    kept = keep_rationale(proposed, after)
     report = syntax_to_warn(check(proposed))
     if report["errors"] and fake is None:
         # 응답 블록(thinking 포함)을 그대로 돌려줘야 다음 턴이 이어진다
@@ -310,8 +359,10 @@ def refresh(before, after, note="", client=None, fake=None):
         usage_all.append(usage)
         proposed = extract_json(text)
         locked += lock_body(proposed, after) + keep_syntax(proposed, after)
+        kept = keep_rationale(proposed, after)
         report = syntax_to_warn(check(proposed))
-    return {"proposed": proposed, "check": report, "body_diff": diff, "body_locked": sorted(set(locked)), "usage": usage_all}
+    return {"proposed": proposed, "check": report, "body_diff": diff, "body_locked": sorted(set(locked)),
+            "rationale_kept": kept, "usage": usage_all}
 
 
 REVISE_TASK = """너는 위 스킬(passage-generation-answer-key)의 해설 교정자다.
