@@ -12,6 +12,7 @@ usage:
 - API 키: 화면의 "API 키" 버튼으로 넣는다(이 서버 메모리에만 둠). "이 PC에 기억"을 고르면
   사용자 폴더 ~/.ne_answer_key_tool/api_key 에 저장해 다음 실행 때 자동으로 읽는다.
   환경변수 ANTHROPIC_API_KEY가 있으면 그것을 먼저 쓴다. 키는 화면으로 되돌려 보내지 않는다(끝 4자리만 표시).
+  ※ 웹조판 (12/9 GAP-05): /api/key · /api/revise · /api/refresh · /api/usage 는 늘 403 (AI_막은창구). 키 파일도 읽지 않음 — AI 교정은 Claude Code + ne-typeset MCP.
 - --fake: API 없이 흐름만 시험(가짜 응답).
 - 코멘트: 회차 파일마다 같은 폴더 comments/<파일 이름>.json 에 따로 저장(원고 봉투는 그대로 clean).
   여러 검토자가 같은 공유 폴더를 열어도 코멘트 단위로 합쳐 저장한다(같은 코멘트는 나중에 고친 쪽, 삭제는 표시만 남김).
@@ -47,6 +48,18 @@ def check(env, stage="final"):
     if PL:
         r = {**r, "errors": [x for x in r.get("errors") or [] if not re.search(r"옛 키/금지 키 points\b", str(x))]}
     return r
+
+def _server_checks(envs, issues):
+    """12/9 저장 응답 checks = 검증기 (check) ERR + 서버 글 검사 (pipeline/text_check.py) 의 막음 · 경고를 같은 꼴 [{q, errors, warnings}] 로.
+    화면 (setChecks) 은 errors 만 문항 카드 빨간 상자 · 위 상태 줄에 보이므로 서버 검사 줄도 errors 에 '막음 · ' / '경고 · ' 를 붙여 넣음"""
+    out = []
+    for e in envs:
+        q = e.get("q_number") or e.get("group_range")
+        r = check(e)
+        mine = PL.TC.check_lines([x for x in issues if x.get("q") == q or (isinstance(q, list) and x.get("q") == list(q))]) if PL else []
+        out.append({"q": q, **r, "errors": list(r.get("errors") or []) + mine})
+    return out
+
 
 VIEWER = os.path.normpath(os.path.join(HERE, "..", "viewer", "answer_key_viewer.html"))
 FONTS = os.path.normpath(os.path.join(HERE, "..", "viewer", "fonts"))   # 조판 디자인 글꼴(@font-face로 불러 씀)
@@ -170,9 +183,15 @@ rf.USAGE_HOOK = log_usage
 rf.COST_HOOK = usage_cost   # 제안 아래 요청 금액도 같은 단가로
 
 
+# 12/9 GAP-05 (docs/spec/09_구현_차이.md) — 웹조판에서는 교정툴의 API 키 · Claude 호출 창구를 막음. AI 교정은 각자 Claude Code + ne-typeset MCP 로만.
+# 창구 코드는 1208 판 그대로 두고 (다음 판을 받을 때 맞대기 쉽게) 여기서 먼저 거절. 키 파일 (~/.ne_answer_key_tool/api_key) 도 읽지 않음
+AI_막은창구 = {"/api/key", "/api/revise", "/api/refresh", "/api/usage"}
+AI_막은안내 = "웹조판 교정툴에서는 API 키 · Claude 호출을 쓰지 않아요 — AI 교정은 Claude Code (ne-typeset) 로 해 주세요"
+
+
 def key_status():
     v = KEY["value"]
-    return {"api": bool(v) or ARGS.fake, "key_set": bool(v), "key_source": KEY["source"],
+    return {"api": False, "key_set": bool(v), "key_source": KEY["source"],   # 12/9 GAP-05 — 화면이 AI 단추를 켜지 않게 늘 False
             "key_hint": ("…" + v[-4:]) if v else None, "remembered": os.path.isfile(KEY_FILE)}
 
 
@@ -278,6 +297,18 @@ def gyo_path(name, n, comments=False):
     return os.path.join(d, "comments", f"{stem}_{n}교.json") if comments else os.path.join(d, f"{stem}_{n}교.json")
 
 
+def original_path(name):
+    """최초본(교정 전 원고) — data/교/<회차>_최초본.json, 없으면 data/이전/<회차>_최초본.json. 없으면 None.
+    교 대조에서 '최초본'으로 고를 수 있게만 쓰고, 교 번호(마감 목록)에는 넣지 않는다."""
+    stem = os.path.splitext(os.path.basename(resolve(name)))[0]
+    base = os.path.dirname(resolve(name))
+    for d in (gyo_dir(name), os.path.join(base, "이전")):
+        p = os.path.join(d, f"{stem}_최초본.json")
+        if os.path.isfile(p):
+            return p
+    return None
+
+
 def gyo_close(name, by=""):
     """지금 저장된 회차 파일과 코멘트를 '<n>교'로 보관하고 다음 교 번호를 돌려준다."""
     lst = gyo_list(name)
@@ -298,7 +329,7 @@ def gyo_close(name, by=""):
 
 def asset_path(name):
     """assets/ 아래 파일 이름만 허용(경로 이동 차단)."""
-    if not re.fullmatch(r"[\w.\-가-힣]+\.(png|jpg|jpeg)", name, flags=re.I):
+    if not re.fullmatch(r"[\w.\-+가-힣]+\.(png|jpg|jpeg)", name, flags=re.I):   # +: 원고 이름(본문+해설)에 쓰임
         raise ValueError("이미지 파일 이름이 올바르지 않습니다")
     p = os.path.join(data_dir(), "assets", name)
     if PL and not os.path.isfile(p):   # 조판 원고 그림 (BB DB 폴더 · 자료/샘플_1회) 도 찾아봄
@@ -320,7 +351,7 @@ def export_dir():
 
 def export_path(name):
     """exports/ 아래 파일 이름만 허용(경로 이동 차단)."""
-    if name != os.path.basename(name) or not re.fullmatch(r"[\w.\-가-힣 ]+\.(json|pdf)", name, flags=re.I) or name.startswith("."):
+    if name != os.path.basename(name) or not re.fullmatch(r"[\w.\-+가-힣 ]+\.(json|pdf)", name, flags=re.I) or name.startswith("."):
         raise ValueError("내보낸 파일 이름이 올바르지 않습니다")
     return os.path.join(export_dir(), name)
 
@@ -453,6 +484,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         u = urlparse(self.path)
+        if u.path in AI_막은창구:                                          # 12/9 GAP-05
+            self.send_json({"error": AI_막은안내}, 403)
+            return
         try:
             if u.path in ("/", "/index.html"):
                 body = open(VIEWER, "rb").read()
@@ -546,7 +580,14 @@ class Handler(BaseHTTPRequestHandler):
             elif u.path == "/api/gyo":
                 # 교 목록 + 지금 교 번호. &n=<번호> 이면 그 교의 원고(대조용, 보기 전용)
                 q = parse_qs(u.query); name = q.get("file", [""])[0]
-                if q.get("n"):
+                if q.get("n") and q["n"][0] == "0":   # 0 = 최초본
+                    p = original_path(name)
+                    doc = json.load(open(p, encoding="utf-8")) if p else (PL.최초본(name) if PL else None)   # 12/9 조판 원고 잇기 — 파일이 없으면 받은 원고 (받은_본문 + 받은_해설)
+                    if doc is None:
+                        self.send_json({"error": "최초본이 없습니다"}, 404)
+                        return
+                    self.send_json({"n": 0, "doc": doc})
+                elif q.get("n"):
                     p = gyo_path(name, q["n"][0])
                     if not os.path.isfile(p):
                         self.send_json({"error": "그 교가 없습니다"}, 404)
@@ -554,15 +595,17 @@ class Handler(BaseHTTPRequestHandler):
                     self.send_json({"n": int(q["n"][0]), "doc": json.load(open(p, encoding="utf-8"))})
                 else:
                     lst = gyo_list(name)
+                    op = original_path(name)                             # 12/9 1208 판 — 최초본 (교 대조 n=0) 이름, 없으면 ""
+                    orig = os.path.basename(op) if op else ("받은 원고" if PL and PL.최초본(name) is not None else "")
                     g = PL.지금교(os.path.splitext(name)[0]) if PL else None
                     if g:   # 12/7 조판 원고 잇기 — 지금 교 = ① 웹조판 협업 단계 (pipeline/hyeobeop.py). pm = 이 이름이 [교 마감] (= 단계 확정) 을 할 수 있나
                         import hyeobeop as HB
                         who = q.get("who", [""])[0]
                         cmts = sum(1 for c in read_comments(name) if not c.get("deleted") and c.get("status", "open") == "open")
                         self.send_json({"list": lst, "current": g["n"], "이름": g["이름"], "끝": g["끝"], "pm": HB.관리자인가(who),
-                                        "열린메모": g["열린메모"], "열린코멘트": cmts, "협업": True})
+                                        "열린메모": g["열린메모"], "열린코멘트": cmts, "협업": True, "original": orig})
                     else:
-                        self.send_json({"list": lst, "current": (lst[-1]["n"] if lst else 0) + 1})
+                        self.send_json({"list": lst, "current": (lst[-1]["n"] if lst else 0) + 1, "original": orig})
             else:
                 self.send_json({"error": "not found"}, 404)
         except Exception as e:  # noqa: BLE001 — 화면에 원인 표시
@@ -572,6 +615,9 @@ class Handler(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         if not same_origin(self):
             self.send_json({"error": "다른 출처의 요청은 받지 않습니다"}, 403)
+            return
+        if u.path in AI_막은창구:                                          # 12/9 GAP-05 — 본문을 읽지 않고 거절
+            self.send_json({"error": AI_막은안내}, 403)
             return
         try:
             req = self.read_json()
@@ -629,11 +675,14 @@ class Handler(BaseHTTPRequestHandler):
                 if 막힘:
                     self.send_json({"error": 막힘, "잠금": True}, 409)
                     return
-                out = PL.save(req["file"], req["doc"], req.get("base"), req.get("by") or "")
                 envs = req["doc"]["items"] if isinstance(req["doc"], dict) and "items" in req["doc"] else (
                     req["doc"] if isinstance(req["doc"], list) else [req["doc"]])
-                checks = [{"q": e.get("q_number") or e.get("group_range"), **check(e)} for e in envs]
-                self.send_json({"saved": out["원고"], "backup": "", "checks": checks, **out})
+                try:
+                    out = PL.save(req["file"], req["doc"], req.get("base"), req.get("by") or "")
+                except PL.TC.Blocked as b:                               # 12/9 글 검사 막음 (pipeline/text_check.py) — 아무것도 안 씀. 화면은 error 를 알림창으로
+                    self.send_json({"error": str(b), "막힘": b.issues, "checks": _server_checks(envs, b.issues)}, 400)
+                    return
+                self.send_json({"saved": out["원고"], "backup": "", "checks": _server_checks(envs, out.get("검사") or []), **out})
             elif u.path == "/api/save":
                 path = resolve(req["file"])
                 bdir = os.path.join(os.path.dirname(path), ".backup")
@@ -737,9 +786,9 @@ def main():
         sys.exit("--data 또는 --typeset 이 필요합니다")
     if not data_files():
         sys.exit(f"JSON 파일이 없습니다: {ARGS.data}")
-    load_key()
+    # load_key() — 12/9 GAP-05: 키를 읽지 않음 (AI 창구는 AI_막은창구 로 막음)
     srv = ThreadingHTTPServer((ARGS.host, ARGS.port), Handler)
-    state = "가짜 응답" if ARGS.fake else (f"API 키 {KEY['source']}" if KEY["value"] else "API 키 없음 — 화면의 'API 키'에서 넣기")
+    state = "API · Claude 호출 막음 (AI 교정은 Claude Code)"
     url = f"http://127.0.0.1:{ARGS.port}"
     print(f"정답 및 해설 교정 툴: {url}  (파일 {len(data_files())}개, {state})")
     edge = find_edge()

@@ -177,8 +177,8 @@
     new MutationObserver(insertTabs).observe(document.body, {childList: true, subtree: true});
   })();
   const dropdown = document.getElementById("me-menu");
-  // 12/7 숨김 (사용자) — 진짜 로그인 · 계정 (개발 작업) 을 붙일 때 true. 지우지 않고 값 하나로
-  const SHOW_ACCOUNT = false;                                                // 이름 칩 차림 '내 계정 · 로그아웃' (화면 /account · /login 은 주소로 그대로 열림)
+  // 12/7 숨김 (사용자) → 12/9 다시 켬 (사용자 요청) — /account · /login 은 아직 시안 (화면 위 안내 띠). 진짜 로그인 · 계정은 시스템화 (AX팀) 때
+  const SHOW_ACCOUNT = true;                                              // 이름 칩 차림 '내 계정 · 로그아웃' (화면 /account · /login 은 주소로 그대로 열림)
   const SHOW_DEMO_RESET = false;                                          // 이름 칩 차림 '시연 초기화' (header.js 가 관리자에게 그림 — 여기서 감춤)
   if(dropdown){
     const old = dropdown.querySelector('a[href="admin-settings.html"]');

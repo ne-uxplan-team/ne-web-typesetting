@@ -14,17 +14,52 @@
    교정 표시 (지난 교정 · 코멘트 강조) 는 오른쪽 패널에만 (지면 위에 덧그리지 않음) */
 html,body{height:100%;}
 body{display:flex;flex-direction:column;margin:0;background:var(--쪽바탕);}
-.proof-tool{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 16px;background:var(--바탕);border-bottom:1px solid var(--선);}
+/* 12/9 위쪽 줄 다시 짬 — [회] · 편집 상태 (점 + 글 + 단추 한 덩어리) · 상태 글 · 오른쪽 = 보기 설정 ([조판 지면] 켬/끔) + [⋯] (원고 넣기).
+   높이는 아래 교정툴 도구 줄과 같게 36px (app/ui/proofing-ui.css --높이). 주 단추 (먹) 는 [편집하기] 하나만 */
+.proof-tool{--높이:36px;display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;padding:8px 16px;background:var(--바탕);border-bottom:1px solid var(--선);}
+.proof-tool .btn{min-height:var(--높이);height:var(--높이);padding:0 14px;font-size:14px;gap:6px;}
+.proof-tool .btn[aria-disabled="true"]{opacity:.45;cursor:default;background:var(--바탕);}
+.proof-tool .btn .ic{width:16px;height:16px;}
+.proof-tool :focus-visible{outline:2px solid var(--금-진함,#A9843A);outline-offset:2px;}
 .proof-tool .rounds{display:flex;gap:4px;}
-.proof-tool .rounds button{min-width:44px;height:34px;border:1px solid var(--선);border-radius:999px;background:var(--바탕);font-weight:600;color:var(--본문);cursor:pointer;}
+.proof-tool .rounds button{min-width:44px;height:var(--높이);border:1px solid var(--선);border-radius:999px;background:var(--바탕);font-weight:600;color:var(--본문);cursor:pointer;}
 .proof-tool .rounds button.on{background:var(--먹);border-color:var(--먹);color:#fff;}
+.proof-tool .rounds button.empty:not(.on){border-style:dashed;color:var(--보조);}   /* 원고가 아직 없는 회 — 골라서 [원고 넣기] */
 .proof-tool .rounds button:disabled{opacity:.4;cursor:default;}
-.proof-tool select{height:34px;}
+.proof-tool select{height:var(--높이);min-height:var(--높이);width:auto;padding:0 8px;font-size:14px;}
 .proof-tool .zoom{display:flex;align-items:center;gap:2px;}
-.proof-tool .zoom button{width:34px;height:34px;border:0;border-radius:999px;background:none;cursor:pointer;font-size:18px;color:var(--제목);}
+.proof-tool .zoom button{width:var(--높이);height:var(--높이);border:0;border-radius:999px;background:none;cursor:pointer;font-size:18px;color:var(--제목);}
 .proof-tool .zoom button:hover,.proof-tool .zoom .val:hover{background:var(--회-옅음);}
 .proof-tool .zoom .val{width:auto;min-width:56px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;}
-.proof-tool .msg{margin-left:auto;font-size:13px;color:var(--보조);white-space:nowrap;}
+.proof-tool .msg{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:var(--보조);white-space:nowrap;text-align:right;}   /* 길면 … (전체는 title) — 단추를 밀지 않게 */
+.proof-tool .view-set{display:flex;align-items:center;gap:8px;flex:none;}
+/* [조판 지면] = 켬/끔 (aria-pressed) — 켜면 옅은 회색 면 + 먹 선 + 체크 (먹 채움은 [편집하기] 에만) */
+.proof-tool .toggle .box{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border:1.5px solid var(--선-진함);border-radius:4px;background:var(--바탕);}
+.proof-tool .toggle .box svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;visibility:hidden;}
+.proof-tool .toggle[aria-pressed="true"]{background:var(--회-면);border-color:var(--먹);}
+.proof-tool .toggle[aria-pressed="true"] .box{background:var(--먹);border-color:var(--먹);}
+.proof-tool .toggle[aria-pressed="true"] .box svg{visibility:visible;}
+/* [⋯] 더 보기 메뉴 */
+.proof-tool .more{position:relative;}
+.proof-tool .more > .btn{width:var(--높이);padding:0;font-size:18px;letter-spacing:1px;}
+.proof-tool .more-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;width:300px;padding:6px;background:var(--바탕);border-radius:var(--둥글-작은);box-shadow:var(--그림자-강);}
+.proof-tool .more-menu[hidden]{display:none;}
+.proof-tool .more-menu [role="menuitem"]{display:flex;align-items:flex-start;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:var(--둥글-단추);background:none;font:inherit;text-align:left;color:var(--제목);cursor:pointer;}
+.proof-tool .more-menu [role="menuitem"]:hover,.proof-tool .more-menu [role="menuitem"]:focus-visible{background:var(--회-옅음);outline:0;}
+.proof-tool .more-menu [role="menuitem"][aria-disabled="true"]{cursor:default;}
+.proof-tool .more-menu [role="menuitem"][aria-disabled="true"] .t{opacity:.45;}
+.proof-tool .more-menu [role="menuitem"] .ic{flex:none;width:18px;height:18px;margin-top:1px;}
+.proof-tool .more-menu .t{display:block;font-size:14px;font-weight:700;}
+.proof-tool .more-menu .why{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:var(--주의);}
+.proof-tool .more-menu .why:empty{display:none;}
+.proof-tool .more-menu .info{margin:2px 0 0;padding:8px 12px 6px;border-top:1px solid var(--선);font-size:12.5px;line-height:1.6;color:var(--보조);}
+.proof-tool .more-menu .info b{color:var(--본문);}
+/* 원고가 없는 회 — 지면 · 교정툴 자리에 안내 */
+.split{position:relative;}
+.split .empty-round{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--쪽바탕);color:var(--보조);text-align:center;padding:24px;}
+.split .empty-round[hidden]{display:none;}
+.split .empty-round h2{margin:0;font-size:18px;color:var(--제목);}
+.split .empty-round p{margin:0;line-height:1.6;}
 .proof-tool .msg.preview{color:var(--주의);font-weight:700;}
 .proof-tool .msg.err{color:var(--위험);font-weight:700;}
 .split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 6px var(--패널폭,46%);}
@@ -44,13 +79,25 @@ body{display:flex;flex-direction:column;margin:0;background:var(--쪽바탕);}
 .off code{background:var(--쪽바탕);padding:2px 6px;border-radius:4px;}
 @media (max-width:900px){.split{grid-template-columns:1fr;grid-template-rows:1fr 1fr;} .handle{display:none;}}
 /* 12/7 B안: 기본은 교정툴 (예전 UI) 화면 가득 — [조판 지면] 을 켜면 왼쪽에 엔진 지면 (고치면 미리 보기) */
-.lock-bar{display:inline-flex;align-items:center;gap:8px;}   /* 12/8 회 편집 잠금 */
-.lock-bar .lock-msg{font-size:13px;font-weight:600;color:var(--보조);white-space:nowrap;}
+.lock-bar{display:inline-flex;align-items:center;gap:10px;padding-left:12px;margin-left:2px;border-left:1px solid var(--선);min-height:var(--높이);}   /* 12/8 회 편집 잠금 · 12/9 점 + 글 + 단추 한 덩어리 */
+.lock-bar .lock-msg{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--보조);white-space:nowrap;}
+.lock-bar .lock-msg::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#A3A3A3;}   /* 보기만 = 회색 */
 .lock-bar .lock-msg.mine{color:var(--제목);}
+.lock-bar .lock-msg.mine::before{background:#16A34A;box-shadow:0 0 0 3px #D1F5DE;}   /* 편집 중 (나) = 초록 */
 .lock-bar .lock-msg.other{color:var(--주의);}
+.lock-bar .lock-msg.other::before{background:#D97706;box-shadow:0 0 0 3px #FFE8AA;}  /* 다른 사람 편집 중 = 주황 */
+.lock-bar .lock-msg small{font-size:12.5px;font-weight:500;}
 .split.page-off{grid-template-columns:1fr;grid-template-rows:1fr;}
 .split.page-off .page,.split.page-off .handle{display:none;}
 .proof-tool.page-off .page-only{display:none;}
+/* 12/9 [Claude로 맞추기] 결과 창 */
+.claude-modal{max-width:640px;}
+.claude-modal .modal-body{max-height:65vh;overflow:auto;}
+.claude-modal .claude-err{color:var(--위험);font-weight:600;line-height:1.6;}
+.claude-modal .claude-list{margin:6px 0 10px;padding-left:18px;line-height:1.6;font-size:13.5px;}
+.claude-modal .claude-label{margin:10px 0 4px;font-size:13px;font-weight:700;color:var(--보조);}
+.claude-modal .claude-answer{white-space:pre-wrap;line-height:1.6;font-size:13.5px;padding:10px 12px;border-radius:var(--둥글-작은);background:var(--쪽바탕);}
+.claude-modal .claude-note{margin-top:10px;font-size:12.5px;color:var(--보조);}
 </style>
 </head>
 <body>
@@ -58,13 +105,22 @@ body{display:flex;flex-direction:column;margin:0;background:var(--쪽바탕);}
 <nav class="book-band" data-on="교정"></nav>
 <div class="proof-tool" role="toolbar" aria-label="교정 지면">
   <div class="rounds" id="rounds" role="tablist" aria-label="회"></div>
-  <button class="btn ink" id="ms-import" style="padding-right:44px" title="원고팀 원고 JSON (본문 · 해설 두 파일) 을 넣어요 — 회는 파일 안 회차 (set) 가 정해요"><svg class="ic" viewBox="0 0 20 20"><path d="M10 3v10M6 9l4 4 4-4M4 16h12"/></svg>원고 넣기</button>
-  <input type="file" id="ms-file" accept=".json,application/json" multiple hidden>
   <span class="lock-bar" id="lock-bar" aria-live="polite"></span><!-- 12/8 회 편집 잠금 — [편집하기] · 편집 중 (나) · 보기만 — 누가 편집 중 · PM [넘겨받기] -->
-  <button class="btn" id="page-on" aria-pressed="false" title="왼쪽에 조판 엔진 지면 — 줄바꿈 · 쪽 나눔 · 넘침 확인. 고치면 저장 없이 미리 보기">조판 지면</button>
-  <select class="input page-only" id="panel" aria-label="보는 판"></select>
-  <div class="zoom page-only" aria-label="확대"><button id="small" title="작게" aria-label="작게">−</button><button class="val" id="fit" title="화면에 맞춤">맞춤</button><button id="large" title="크게" aria-label="크게">+</button></div>
+  <button class="btn" id="ms-import-bar" hidden><svg class="ic" viewBox="0 0 20 20"><path d="M10 3v10M6 9l4 4 4-4M4 16h12"/></svg>원고 넣기</button><!-- 12/9 원고가 없는 회에서만 줄에 보임 (그때 할 일이 이것뿐) — 평소엔 [⋯] 안 -->
+  <input type="file" id="ms-file" accept=".json,application/json" multiple hidden>
   <span class="msg" id="msg" aria-live="polite"></span>
+  <div class="view-set">
+    <select class="input page-only" id="panel" aria-label="보는 판"></select>
+    <div class="zoom page-only" aria-label="확대"><button id="small" title="작게" aria-label="작게">−</button><button class="val" id="fit" title="화면에 맞춤">맞춤</button><button id="large" title="크게" aria-label="크게">+</button></div>
+    <button class="btn toggle" id="page-on" aria-pressed="false" title="왼쪽에 조판 엔진 지면 — 줄바꿈 · 쪽 나눔 · 넘침 확인. 고치면 저장 없이 미리 보기"><span class="box" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.3 2.3 4.7-4.9"/></svg></span>조판 지면</button>
+    <div class="more">
+      <button class="btn" id="more-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="more-menu" aria-label="더 보기" title="더 보기 — 원고 넣기">⋯</button>
+      <div class="more-menu" id="more-menu" role="menu" aria-label="더 보기" hidden>
+        <button type="button" role="menuitem" id="ms-import" aria-describedby="ms-import-why ms-import-hint"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M6 9l4 4 4-4M4 16h12"/></svg><span><span class="t" id="ms-import-label">원고 넣기</span><span class="why" id="ms-import-why"></span></span></button>
+        <div class="info" id="ms-import-hint">한 회에 <b>본문 · 해설 두 파일</b>을 같이 넣어 주세요. 어느 회로 들어갈지는 <b>파일 안의 회차 (set)</b> 가 정해요 (예: FINAL-02 → 2회).<br>원고가 이미 있는 회에 다시 넣으면 새 원고로 바뀌고, 지금까지 고친 기록은 보관돼요 — <b>다시 넣기는 PM (관리자) 만</b>.</div><!-- id ms-import-hint 가 있으면 header-addon.js 가 단추에 ⓘ 를 덧달지 않음 -->
+      </div>
+    </div>
+  </div>
 </div>
 <div class="split" id="split">
   <section class="page" id="page" aria-label="조판 지면 (엔진)"><div class="first-time" id="first-time">지면을 불러오는 중…</div></section>
@@ -76,8 +132,10 @@ body{display:flex;flex-direction:column;margin:0;background:var(--쪽바탕);}
       <p>교정툴은 이 PC 에서만 열려요.</p>
     </div>
   </section>
+  <div class="empty-round" id="empty-round" hidden><h2 id="empty-title">이 회는 아직 원고가 없어요</h2><p>위쪽 [원고 넣기] 로 원고팀 원고 JSON (본문 · 해설 두 파일) 을 넣어 주세요.<span id="empty-step"><br>먼저 [편집하기] 를 눌러야 넣을 수 있어요.</span></p></div><!-- 12/9 원고 (BB DB) 가 없는 회 -->
 </div>
 <div class="cover" id="end-cover" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="end-title" id="end-modal"></div></div><!-- 12/8 [편집 끝내기] 묻는 창 -->
+<div class="cover" id="claude-cover" hidden><div class="modal claude-modal" role="dialog" aria-modal="true" aria-labelledby="claude-title" id="claude-modal"></div></div><!-- 12/9 [Claude로 맞추기] 결과 창 -->
 <script src="ui/header.js"></script>
 <script src="ui/book-bar.js"></script>
 <script src="/web/header-addon.js"></script>
@@ -90,10 +148,11 @@ const proofOrigin = onRender ? location.origin : proofTool;                 // p
 const panelWin = () => { const f = $("#panel-side iframe"); return f && f.contentWindow; };
 const api = (p, q) => fetch("/api/" + p, {method: "POST", body: JSON.stringify(q || {})}).then(r => r.json()).then(j => { if(j && j.오류) throw new Error(j.오류); return j; });
 let bookInfo = null, book = null, round = null, panelVal = null, realMs = "", viewedMs = "", preview = false, ZOOM = null, frameNo = 0, panelReady = false, pendingGo = null;
-const msg = (t, shape) => { const el = $("#msg"); el.textContent = t || ""; el.className = "msg" + (shape ? " " + ({오류: "err", 미리: "preview"}[shape] || shape) : ""); };   // 꼴 (한글) → 클래스 (12/8 영문)
+const msg = (t, shape) => { const el = $("#msg"); el.textContent = t || ""; el.title = t || ""; el.className = "msg" + (shape ? " " + ({오류: "err", 미리: "preview"}[shape] || shape) : ""); };   // 꼴 (한글) → 클래스 (12/8 영문)
 // 12/7 위쪽 상태 글은 계속 남는 상태만 (미리 보기 · 저장 안 함 / 오류) — 자꾸 바뀌지 않게. 잠깐 일어난 일 (저장 · 원고 넣기 · 확정 · 다른 곳 변경) 은 아래 알림으로
 const notify = (t, ms) => window.toast ? window.toast(t, ms || 4000) : null;
-const stateText = () => msg(preview ? `미리 보기 — 저장 안 함 (고친 문항 ${previewCount}개) · 원고에 넣으려면 ${lockMine ? "오른쪽 교정툴 [저장]" : "먼저 위쪽 [편집하기] → 오른쪽 교정툴 [저장]"}` : "", preview ? "미리" : "");   // 12/8 편집권이 없으면 [저장] 이 잠겨 있어 순서를 알려 줌
+let claudeJob = null, claudeText = "";                                      // 12/9 [Claude로 맞추기] 도는 중 — 위쪽 상태 글을 그것으로 (아래 '교정툴 띠 [Claude로 맞추기]')
+const stateText = () => claudeJob ? msg(claudeText, "미리") : msg(preview ? `미리 보기 — 저장 안 함 (고친 문항 ${previewCount}개) · 원고에 넣으려면 ${lockMine ? "오른쪽 교정툴 [저장]" : "먼저 위쪽 [편집하기] → 오른쪽 교정툴 [저장]"}` : "", preview ? "미리" : "");   // 12/8 편집권이 없으면 [저장] 이 잠겨 있어 순서를 알려 줌
 let previewCount = 0;
 
 /* ---------- 폭 조절 (오른쪽 교정툴 폭 — 이 브라우저에 기억) ---------- */
@@ -121,8 +180,17 @@ const currentPanel = () => panelList().find(v => v.값 === panelVal) || panelLis
 const roundId = () => ((book.회 || []).find(r => +r.회 === +round) || {}).BB_DB || "";
 
 function renderRounds(){
-  $("#rounds").innerHTML = (book.회 || []).map(r => `<button role="tab" data-round="${r.회}" aria-selected="${+r.회 === +round}" class="${+r.회 === +round ? "on" : ""}"${r.BB_DB ? "" : ' disabled title="이 회는 아직 조판 원고 (BB DB) 가 없어요"'}>${r.회}회</button>`).join("");
+  // 12/9 원고가 없는 회도 고를 수 있게 (점선) — 고르면 줄에 [원고 넣기] 가 보임
+  $("#rounds").innerHTML = (book.회 || []).map(r => `<button role="tab" data-round="${r.회}" aria-selected="${+r.회 === +round}" class="${[+r.회 === +round ? "on" : "", r.BB_DB ? "" : "empty"].filter(Boolean).join(" ")}"${r.BB_DB ? "" : ' title="이 회는 아직 원고가 없어요 — 골라서 [원고 넣기]"'}>${r.회}회</button>`).join("");
   $("#rounds").querySelectorAll("[data-round]").forEach(b => b.onclick = () => { if(+b.dataset.round !== +round) changeRound(+b.dataset.round); });
+  renderEmpty();
+}
+/* 12/9 원고 (BB DB) 가 없는 회 — 지면 · 교정툴 자리에 안내, 줄에 [원고 넣기] */
+function renderEmpty(){
+  const none = !!book && !roundId();
+  $("#empty-round").hidden = !none;
+  if(none) $("#empty-title").textContent = `${round}회는 아직 원고가 없어요`;
+  $("#ms-import-bar").hidden = !none;
 }
 function renderPanel(){
   $("#panel").innerHTML = panelList().map(v => `<option value="${v.값}"${v.값 === currentPanel().값 ? " selected" : ""}>${v.이름}</option>`).join("");
@@ -134,11 +202,17 @@ async function changeRound(n){
   if(lockMine){ try { await lockApi("놓기"); } catch(e){} lockMine = false; } lockState = null; unsavedN = 0;
   round = n; preview = false; ZOOM = null;
   history.replaceState(null, "", location.pathname + "?" + new URLSearchParams({book: bookInfo.권, round: String(round).padStart(2, "0")}));
-  renderRounds();
-  if(!roundId()){ msg("이 회는 아직 조판 원고 (BB DB) 가 없어요", "오류"); return; }
+  renderRounds(); renderLock(); pollLock();
+  if(!roundId()){ clearRound(); msg(""); return; }                        // 12/9 원고 없는 회 — 안내 + [원고 넣기] (renderEmpty)
   realMs = (await api("edit-read", {권: bookInfo.권, 회: String(round).padStart(2, "0")}).catch(() => ({}))).원고 || "";
   buildPage(realMs);
   openPanelView();
+}
+function clearRound(){                                                     // 12/9 앞 회 지면 · 교정툴을 치움 (원고 없는 회로 갔을 때)
+  realMs = viewedMs = ""; frameNo++;
+  for(const f of document.querySelectorAll("#page iframe")) dropFrame(f);
+  building(false); $("#first-time").hidden = false; $("#first-time").textContent = "지면을 불러오는 중…";
+  const old = $("#panel-side iframe"); if(old) old.remove(); panelReady = false;
 }
 
 /* ---------- 왼쪽: 조판 엔진 지면 (typeset.html — 조판 탭과 같음). 새 틀에 짜 두고 다 짜면 바꿔 끼움 (깜빡이지 않게 · 보던 자리 그대로) ---------- */
@@ -154,7 +228,8 @@ let pageOn = false;
 try { pageOn = localStorage.getItem("교정_지면") === "1"; } catch(e){}
 function renderPage(){
   $("#split").classList.toggle("page-off", !pageOn); $(".proof-tool").classList.toggle("page-off", !pageOn);
-  $("#page-on").setAttribute("aria-pressed", String(pageOn)); $("#page-on").classList.toggle("ink", pageOn);
+  $("#page-on").setAttribute("aria-pressed", String(pageOn));               // 12/9 켬/끔은 체크 표시로 (먹 채움은 [편집하기] 에만)
+  $("#page-on").title = (pageOn ? "조판 지면 켜짐 — 누르면 끔. " : "조판 지면 꺼짐 — 누르면 켬. ") + "왼쪽에 조판 엔진 지면 (줄바꿈 · 쪽 나눔 · 넘침 확인). 고치면 저장 없이 미리 보기";
 }
 $("#page-on").onclick = () => {
   pageOn = !pageOn; try { localStorage.setItem("교정_지면", pageOn ? "1" : "0"); } catch(e){}
@@ -294,10 +369,39 @@ window.addEventListener("message", e => {                                    // 
 /* ---------- 원고 넣기 (12/7 조판 화면에서 옮김 — 수정은 교정에서만) ----------
    원고팀 새 형식 본문 · 해설 두 파일 → /api/ms-import. 회는 파일 안 회차 (set) 가 정함 · 다시 넣기 (이미 원고가 있는 회) 는 PM 만 + 확인 창 (header-addon.js 가 미리 물어봄).
    넣은 뒤 그 회로 옮겨 지면 · 교정툴을 새 원고로 다시 엶. 옛 BB 꼴 한 파일 넣기는 조판 화면에만 있던 것이라 여기서는 받지 않음 */
-$("#ms-import").onclick = () => {
+/* 12/9 [원고 넣기] 는 [⋯] 메뉴 안 (#ms-import) — 원고가 없는 회에서만 줄에도 (#ms-import-bar). 못 누르는 이유는 메뉴 항목 아래 · title 에 */
+const startImport = btn => {
+  if(btn.getAttribute("aria-disabled") === "true"){ notify(btn.title); return; }
+  closeMore();
   if(preview && !confirm("교정툴에 저장 안 한 고침이 있어요. 원고를 새로 넣으면 그 고침은 사라져요.\n계속할까요?")) return;
   $("#ms-file").click();
 };
+$("#ms-import").onclick = () => startImport($("#ms-import"));
+$("#ms-import-bar").onclick = () => startImport($("#ms-import-bar"));
+function renderImport(){                                                   // 편집권 · 역할 · 이 회에 원고가 있는지로 [원고 넣기] 상태
+  const me = window.currentUser || {}, has = !!(book && roundId()), pm = me.역할 === "관리자";
+  const why = !lockMine ? "[편집하기] 를 누른 뒤 원고를 넣을 수 있어요"
+    : has && !pm ? `${round}회에는 이미 원고가 있어요 — 다시 넣기는 PM (관리자) 만 할 수 있어요` : "";
+  const tip = why || "원고팀 원고 JSON (본문 · 해설 두 파일) 을 넣어요 — 회는 파일 안 회차 (set) 가 정해요";
+  $("#ms-import-label").textContent = has ? "원고 다시 넣기" : "원고 넣기";
+  $("#ms-import-why").textContent = why;
+  for(const b of [$("#ms-import"), $("#ms-import-bar")]){ b.setAttribute("aria-disabled", String(!!why)); b.title = tip; }
+  $("#empty-step").hidden = lockMine;
+}
+/* [⋯] 메뉴 — 누르면 열고 첫 항목에 초점 · 바깥 누르기 · Esc · Tab 으로 닫음 */
+const moreBtn = $("#more-btn"), moreMenu = $("#more-menu");
+function openMore(){ renderImport(); moreMenu.hidden = false; moreBtn.setAttribute("aria-expanded", "true"); $("#ms-import").focus(); }
+function closeMore(back){ if(moreMenu.hidden) return; moreMenu.hidden = true; moreBtn.setAttribute("aria-expanded", "false"); if(back) moreBtn.focus(); }
+moreBtn.onclick = () => moreMenu.hidden ? openMore() : closeMore();
+moreBtn.addEventListener("keydown", e => { if(e.key === "ArrowDown" && moreMenu.hidden){ e.preventDefault(); openMore(); } });
+moreMenu.addEventListener("keydown", e => {
+  if(e.key === "Escape"){ e.preventDefault(); closeMore(true); }
+  else if(e.key === "Tab") closeMore();
+  else if(["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)){ e.preventDefault(); const items = [...moreMenu.querySelectorAll('[role="menuitem"]')]; const i = items.indexOf(document.activeElement); const n = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1 : (i + (e.key === "ArrowUp" ? -1 : 1) + items.length) % items.length; items[n].focus(); }
+});
+document.addEventListener("pointerdown", e => { if(!moreMenu.hidden && !e.target.closest(".more")) closeMore(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape" && !moreMenu.hidden) closeMore(true); });
+window.addEventListener("blur", () => closeMore());                       // iframe (지면 · 교정툴) 을 누르면 이 창이 초점을 잃음
 $("#ms-file").onchange = async e => {
   const fs = [...e.target.files]; e.target.value = ""; if(!fs.length) return;
   try {
@@ -311,7 +415,7 @@ $("#ms-file").onchange = async e => {
     const imported = (book.회 || []).find(x => x.BB_DB === r.회차 || x.회차 === r.회차);
     preview = false;
     if(imported && +imported.회 !== +round) await changeRound(+imported.회);
-    else { renderRounds(); realMs = r.원고 || realMs; buildPage(realMs, true); openPanelView(); }
+    else { renderRounds(); realMs = r.원고 || realMs; buildPage(realMs, true); openPanelView(); renderImport(); }
     stateText(); notify(`원고를 넣었어요 — ${r.회차} v${r.버전} · ${r.문항}문항${r.경고 && r.경고.length ? " · " + r.경고.join(" · ") : ""}`, 6000);
   } catch(err){ msg("원고를 넣지 못했어요: " + err.message, "오류"); }
 };
@@ -326,12 +430,17 @@ function tellViewer(){ const f = $("#panel-side iframe"); if(f && panelReady) f.
 function renderLock(){
   const el = $("#lock-bar"), me = window.currentUser || {}, s = lockState && lockState.잠금;
   if(!el || !bookInfo) return;
-  if(me.선택안함) el.innerHTML = '<span class="lock-msg">보기만 — 이름을 골라야 편집할 수 있어요</span>';
-  else if(lockMine) el.innerHTML = '<span class="lock-msg mine">편집 중 (나)</span><button class="btn small" id="lock-off">편집 끝내기</button>';
-  else if(s) el.innerHTML = `<span class="lock-msg other">보기만 — ${escHtml(s.누가)} 님 편집 중${s.고침 ? ` (저장 안 한 고침 ${s.고침}곳)` : ""}</span>${me.역할 === "관리자" ? '<button class="btn small" id="lock-take">넘겨받기</button>' : ""}`;
-  else el.innerHTML = '<button class="btn ink" id="lock-on">편집하기</button><span class="lock-msg">보기만</span>';
+  // 12/9 점 + 글 + 단추 한 덩어리 — 편집 중 (나) 초록 · 보기만 회색 · 다른 사람 편집 중 주황. 주 단추 (먹) 는 [편집하기] 하나
+  let html;
+  if(me.선택안함) html = '<span class="lock-msg">보기만 — 이름을 골라야 편집할 수 있어요</span>';
+  else if(lockMine) html = '<span class="lock-msg mine">편집 중 (나)</span><button class="btn" id="lock-off" title="편집을 끝내고 다른 사람이 편집할 수 있게 놓아요">편집 끝내기</button>';
+  else if(s) html = `<span class="lock-msg other" title="보기만 — ${escHtml(s.누가)} 님이 편집 중이에요">${escHtml(s.누가)} 님 편집 중${s.고침 ? ` <small>(저장 안 한 고침 ${s.고침}곳)</small>` : ""}</span>${me.역할 === "관리자" ? '<button class="btn" id="lock-take" title="PM — 편집을 넘겨받아요 (편집 중인 사람은 보기만이 돼요)">넘겨받기</button>' : ""}`;
+  else html = '<span class="lock-msg">보기만</span><button class="btn ink" id="lock-on" title="이 회 원고를 고치려면 — 한 회에 한 사람만 편집해요">편집하기</button>';
+  const changed = el._html !== html;                                       // 12/9 5초마다 다시 그리지 않게 (단추 초점 · 누르는 중이 풀리지 않게)
+  if(changed){ const had = el.contains(document.activeElement); el.innerHTML = html; el._html = html; if(had){ const b = el.querySelector("button"); if(b) b.focus(); } }
   stateText();                                                            // 12/8 편집권이 바뀌면 위쪽 상태 글 (저장 안내) 도 맞춤
-  $("#ms-import").disabled = !lockMine; $("#ms-import").title = lockMine ? "원고팀 원고 JSON (본문 · 해설 두 파일) 을 넣어요 — 회는 파일 안 회차 (set) 가 정해요" : "[편집하기] 를 누른 뒤 원고를 넣을 수 있어요";
+  renderImport();
+  if(!changed) return;
   const on = $("#lock-on"), off = $("#lock-off"), take = $("#lock-take");
   if(on) on.onclick = async () => {
     try { const r = await lockApi("잡기", {고침: unsavedN}); lockState = r; lockMine = !!r.됨; if(!r.됨) notify(`${(r.잠금 || {}).누가 || "다른 사람"} 님이 먼저 편집 중이에요`); }
@@ -386,6 +495,77 @@ document.addEventListener("visibilitychange", () => { if(!document.hidden) pollL
 addEventListener("pagehide", () => { if(lockMine) try { navigator.sendBeacon("/api/edit-lock", JSON.stringify({일: "놓기", 권: bookInfo.권, 회: String(round).padStart(2, "0"), 누가: (window.currentUser || {}).이름 || ""})); } catch(e){} });
 addEventListener("beforeunload", e => { if(lockMine && unsavedN){ e.preventDefault(); e.returnValue = ""; } });
 
+/* ---------- 12/9 교정툴 띠 [Claude로 맞추기] — 지문을 고친 뒤 해석 · 해설을 이 PC 의 Claude Code 가 맞춤 (저장 전 안) ----------
+   교정툴 원본 [Claude로 반영] 과 같은 길 — 저장하지 않고 · 올리지 않음 (12/9 박혜련 결정).
+   단추는 교정툴 안 (/web/proofing-design.js 가 '지문 고친 뒤 해설 확인 필요' 띠에 넣음) → {ne: "claude-run", 문항, 화면 (지금 문항 · 저장 안 한 지문 고침)} 을 여기로 →
+   POST /api/claude-run → 3초마다 상태 → 끝나면 교정툴에 {ne: "claude-apply", 제안} → 교정툴이 저장 안 한 고침으로 넣고 {ne: "claude-applied"} →
+   요약 창 (넣은 칸 · 뺀 칸 · Claude 메모). 교정툴 · 지면은 다시 읽지 않음 (다시 읽으면 저장 안 한 고침이 사라짐). 넣은 고침은 사람이 보고 [저장]. [표시 지우기] 도 사람이 */
+const padRound = () => String(round).padStart(2, "0");
+const tellClaude = (on, item) => { const w = panelWin(); if(w) w.postMessage({ne: "claude-run-state", 도는중: on, 문항: item}, proofOrigin); };
+let applyWaiter = null;
+window.addEventListener("message", e => {
+  if(e.origin !== proofOrigin || e.source !== panelWin() || !e.data) return;
+  if(e.data.ne === "claude-run") claudeFix(String(e.data.문항 || ""), e.data.화면);
+  if(e.data.ne === "claude-applied" && applyWaiter && applyWaiter.id === e.data.id){ const w = applyWaiter; applyWaiter = null; w.res(e.data); }
+});
+function viewerApply(job){                                                   // 교정툴에 Claude 안을 저장 안 한 고침으로 넣게 함 → {넣음, 못넣음} | {오류}
+  const w = panelWin(); if(!w || !panelReady) return Promise.resolve({오류: "교정툴이 열려 있지 않아 넣지 못했어요"});
+  return new Promise(res => {
+    applyWaiter = {id: job.id, res};
+    w.postMessage({ne: "claude-apply", id: job.id, 문항: job.문항, 파일: job.파일, 제안: job.제안 || []}, proofOrigin);
+    setTimeout(() => { if(applyWaiter && applyWaiter.res === res){ applyWaiter = null; res({오류: "교정툴이 답하지 않아 넣었는지 모르겠어요 — 교정툴 상태 줄 '교정 n건 (미저장)' 을 확인해 주세요"}); } }, 15000);
+  });
+}
+async function claudeFix(item, screen){
+  if(claudeJob){ notify("Claude 가 이미 맞추는 중이에요 — 끝난 뒤 다시 눌러 주세요"); return; }
+  if(!screen || !screen.봉투){ showClaude({상태: "막힘", 문항: item, 오류: "교정툴에서 그 문항을 읽지 못했어요 — 교정툴을 새로 고친 뒤 다시 눌러 주세요"}); return; }
+  const at = {권: bookInfo.권, 회: padRound()}, file = screen.파일;
+  let r;
+  try { r = await api("claude-run", {일: "지문맞춤", ...at, 문항: item, 누가: (window.currentUser || {}).이름 || "", 화면: {봉투: screen.봉투, 지문고침: screen.지문고침 || []}}); }
+  catch(err){ showClaude({상태: "막힘", 문항: item, 오류: err.message}); return; }
+  claudeJob = r.id; tellClaude(true, item);
+  const t0 = Date.now(), tick = () => { claudeText = `Claude 가 ${item}번 해석 · 해설을 맞추는 중… (저장 전 · 보통 1~3분 · ${Math.round((Date.now() - t0) / 1000)}초)`; stateText(); };
+  tick();
+  let s = null;
+  while(!s){
+    await new Promise(res => setTimeout(res, 3000));
+    try {
+      const j = await fetch("/api/claude-run?id=" + encodeURIComponent(r.id), {cache: "no-store"}).then(x => x.json());
+      if(!j.상태) s = {상태: "실패", 문항: item, 오류: j.오류 || "상태를 읽지 못했어요"};
+      else if(j.상태 === "도는 중") tick();
+      else s = j;
+    } catch(e){ tick(); }
+  }
+  claudeJob = null; claudeText = ""; tellClaude(false, item); stateText();
+  if(s.상태 === "끝" && (s.제안 || []).length){
+    if(+at.회 !== +round || at.권 !== bookInfo.권) s.넣기 = {오류: "그 사이 다른 회로 옮겨서 교정툴에 넣지 않았어요 — 그 회로 돌아가 다시 눌러 주세요"};
+    else s.넣기 = await viewerApply({id: r.id, 문항: item, 파일: file, 제안: s.제안});
+  }
+  showClaude(s);
+}
+function showClaude(s){
+  const cover = $("#claude-cover"), box = $("#claude-modal"), A = s.넣기 || {};
+  const 넣음 = A.넣음 || [], 못넣음 = [...(A.못넣음 || []), ...(s.뺀것 || [])];
+  const head = s.상태 === "끝" ? (A.오류 ? "교정툴에 넣지 못했어요" : 넣음.length ? `고친 칸 ${넣음.length}곳을 교정툴에 넣었어요 — 아직 저장 전이에요` : "고칠 칸이 없어요")
+    : ({실패: "Claude 가 끝내지 못했어요", 막힘: "Claude 를 돌리지 않았어요"}[s.상태] || s.상태);
+  const why = new Map((s.제안 || []).map(c => [c.칸, c]));
+  box.innerHTML = `<div class="modal-head"><h2 id="claude-title">Claude 맞춤 — ${escHtml(s.문항 || "")}번</h2></div>
+    <div class="modal-body"><p><b>${escHtml(head)}</b>${s.걸림 != null ? ` <small>(${s.걸림}초)</small>` : ""}</p>
+      ${s.오류 || A.오류 ? `<p class="claude-err">${escHtml(s.오류 || A.오류)}</p>` : ""}
+      ${넣음.length ? `<ul class="claude-list">${넣음.map(c => { const p = why.get(c.칸) || {}; return `<li><b>${escHtml(c.칸 || "")}</b>${p.이유 ? ` — ${escHtml(p.이유)}` : ""}${(p.경고 || []).length ? ` <small>(${escHtml(p.경고.join(" · "))})</small>` : ""}</li>`; }).join("")}</ul>` : ""}
+      ${못넣음.length ? `<p class="claude-label">넣지 않은 칸</p><ul class="claude-list">${못넣음.map(c => `<li><b>${escHtml(c.칸 || "")}</b> — ${escHtml(c.이유 || "")}</li>`).join("")}</ul>` : ""}
+      ${s.메모 ? `<p class="claude-label">Claude 메모</p><div class="claude-answer">${escHtml(s.메모)}</div>` : ""}
+      ${s.답 ? `<p class="claude-label">Claude 답</p><div class="claude-answer">${escHtml(s.답)}</div>` : ""}
+      ${넣음.length ? `<p class="claude-note">교정툴에 바뀐 곳 (전→후) 과 여백 메모 '· Claude' 로 보여요. 확인한 뒤 교정툴 [저장] 을 눌러야 원고에 들어가요 — 마음에 안 들면 되돌리기 (Ctrl+Z) 한 번이면 Claude 고침이 모두 빠져요. 해설을 다 확인했으면 띠의 [표시 지우기] 를 눌러 주세요.</p>` : ""}</div>
+    <div class="modal-foot"><button class="btn ink" data-close>닫기</button></div>`;
+  cover.hidden = false; box.querySelector("[data-close]").focus();
+  const done = () => { cover.hidden = true; box.innerHTML = ""; document.removeEventListener("keydown", onKey); };
+  const onKey = e => { if(e.key === "Escape") done(); };
+  document.addEventListener("keydown", onKey);
+  box.querySelector("[data-close]").onclick = done;
+  cover.onclick = e => { if(e.target === cover) done(); };
+}
+
 /* ---------- 다른 곳 (다른 사람 · 조판 탭 · 내 작업 반영 안 함) 에서 원고가 바뀌면 — 미리 보기 중이 아닐 때만 다시 짬 ---------- */
 setInterval(async () => {
   if(document.hidden || !bookInfo || !roundId() || preview) return;
@@ -402,11 +582,11 @@ addEventListener("resize", () => { clearTimeout(window._fitTimer); window._fitTi
   try { panelVal = localStorage.getItem("교정_판:" + bookInfo.권); } catch(e){}
   renderPanel();
   const pickedRound = +params.get("round"), first = (book.회 || []).find(r => r.BB_DB) || (book.회 || [])[0];
-  round = (book.회 || []).some(r => +r.회 === pickedRound && r.BB_DB) ? pickedRound : first ? +first.회 : 1;
+  round = (book.회 || []).some(r => +r.회 === pickedRound) ? pickedRound : first ? +first.회 : 1;   // 12/9 원고 없는 회도 주소로 열 수 있게 (안내 + [원고 넣기])
   const enabled = await fetch(proofTool + "/", {mode: "no-cors", cache: "no-store"}).then(() => true).catch(() => false);
   if(!enabled){ $("#off").hidden = false; if(onRender) $("#off").innerHTML = "<h2>교정툴이 꺼져 있어요</h2><p>목업 서버가 막 켜졌다면 잠시 뒤 새로고침해 주세요.</p>"; }
   renderRounds();
-  if(!roundId()){ msg("이 책은 아직 조판 원고 (BB DB) 가 있는 회가 없어요", "오류"); $("#first-time").textContent = "조판 원고가 없어요"; return; }
+  if(!roundId()){ renderLock(); pollLock(); return; }                       // 12/9 원고 없는 회 — 안내 (renderEmpty) + [편집하기] → [원고 넣기]
   realMs = (await api("edit-read", {권: bookInfo.권, 회: String(round).padStart(2, "0")}).catch(() => ({}))).원고 || "";
   buildPage(realMs);
   if(enabled) openPanelView();

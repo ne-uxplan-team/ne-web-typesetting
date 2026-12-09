@@ -38,7 +38,17 @@ def _blocks(o):
 def _foot(o): return [f"* {f['term']}: {f['meaning']}" for f in o.get('footnote') or []]
 def _ch(o): return [f'{C[i]} {x}' for i, x in enumerate(o.get('choices') or [])]
 def _ans(o): return C[o['answer_index'] - 1] if isinstance(o.get('answer_index'), int) and 1 <= o['answer_index'] <= 5 else None
-def _pts(o): return o.get('points') or o.get('배점')
+def _pts(o, 세트=None):
+    """배점 — points / 배점 칸, 없으면 교정툴 1208 꼴 _report.three_point {value, source} (12/9). value: true · 3 = 3점, 세트는 3점 번호 목록 (세트 = 하위 문항이 든 세트 덩어리)"""
+    p = o.get('points') or o.get('배점')
+    if p:
+        return p
+    for x, q in ((o, None), (세트, o.get('q_number'))):
+        v = ((x or {}).get('_report') or {}).get('three_point')
+        v = v.get('value') if isinstance(v, dict) else None
+        if v is True or v in (3, '3') or (isinstance(v, list) and q is not None and q in v):
+            return 3
+    return None
 
 
 def to_old(A, H):
@@ -70,7 +80,7 @@ def to_old(A, H):
             sub = []
             for p in o['problems']:
                 st = p.get('stem') or ''
-                if _pts(p) in (3, '3') and '[3점]' not in st: st += ' [3점]'
+                if _pts(p, o) in (3, '3') and '[3점]' not in st: st += ' [3점]'
                 sub.append({'번호': str(p['q_number']), '발문': st, **({'선지': _ch(p)} if p.get('choices') else {})})
             m = {'번호': f'{a}~{b}', '공통 발문': f'[{a}~{b}] 다음 글을 읽고, 물음에 답하시오.', '지문': _blocks(o), '문항': sub}
             if _foot(o): m['각주'] = _foot(o)
@@ -116,14 +126,14 @@ def to_old(A, H):
     for h in H['items']:
         if h['type'] == 'problem':
             a = AQ[h['q_number']]
-            해설['문항'].append({'머리': {'번호': str(h['q_number']), '정답': _ans(a), '유형': a.get('q_type'), **({'유형코드': a['q_type_code']} if a.get('q_type_code') else {})},
+            해설['문항'].append({'머리': {'번호': str(h['q_number']), '정답': _ans(a), '유형': a.get('type_label') or a.get('q_type'), **({'유형코드': a['q_type_code']} if a.get('q_type_code') else {})},
                               '코너': [solve(h), *wrong(h, a), interp(h, [(h, a)]), syn(h), voc(a), *bg(h)]})
         else:
             g = tuple(h['group_range']); s = AS[g]; ps = [(p, AQ[p['q_number']]) for p in h['problems']]
             sol = []
             for p, a in ps:
                 x = solve(p); x.pop('라벨'); x['번호'] = str(p['q_number']); sol.append(x)
-            해설['문항'].append({'머리': {'번호·정답': [{'번호': str(p['q_number']), '정답': _ans(a)} for p, a in ps], '유형': '단일 장문' if g[1] - g[0] == 1 else '순서 장문'},
+            해설['문항'].append({'머리': {'번호·정답': [{'번호': str(p['q_number']), '정답': _ans(a)} for p, a in ps], '유형': ps[0][1].get('type_label') or ('단일 장문' if g[1] - g[0] == 1 else '순서 장문')},   # 12/9 교정툴 type_label (세트는 첫 문항 칸)
                               '코너': [{'라벨': '문제 해설', '문항': sol}, interp(h, ps), syn(h), voc(s), *bg(h)]})
     해설['정답표'] = [{'번호': str(q), '정답': _ans(a)} for q, a in sorted(AQ.items())]
     return 본문, 해설, note

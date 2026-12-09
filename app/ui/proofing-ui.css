@@ -1,0 +1,102 @@
+/* 교정툴 (proofing/tool/viewer) 위쪽 도구 줄을 웹조판 화면 결 (app/ui/ne.css) 로 — 2026-12-09
+   웹조판에서 열 때만 (?site= → /web/proofing-design.js 가 <html class="ne-ui"> 를 달고 이 파일을 불러옴). 교정툴 주소로 바로 열면 그대로.
+   교정툴 원본 (answer_key_viewer.html · design/*.css) 은 고치지 않음 — 다음 판을 그대로 받을 수 있게. 문항 지면 (카드) 모양은 건드리지 않음.
+   높이: 교정툴은 일하는 화면이라 도구 줄이 세 줄이 되므로 단추 · 고르기 칸을 36px 로 (ne.css .btn 은 44px). 둥글기 · 서체 · 색은 ne.css 와 같게. */
+@import url("https://front.neungyule.com/css/pretendardvariable.css");
+
+html.ne-ui{
+  --바탕:#FFFFFF; --띠:#F6F6F6; --채움:#EDEDED; --선:#E1E1E1; --선-진함:#C8C8C8;
+  --제목:#1D1717; --본문:#323232; --보조:#6B6B6B; --먹:#1A1A1A; --회-옅음:#F3F3F1; --회-면:#E6E6E3;
+  --금:#C3A15A; --금-진함:#A9843A; --빨강:#C32E20; --빨강-글:#A8261B; --빨강-옅음:#FBEDEB; --성공:#024409; --주의:#634900;
+  --둥글-단추:5px; --서체:"Pretendard Variable","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+  --높이:36px;
+}
+
+/* 줄 */
+html.ne-ui header.top{background:var(--바탕);border-bottom:1px solid var(--선);padding:10px 16px;gap:8px 10px;font-family:var(--서체);letter-spacing:-.2px;color:var(--본문);-webkit-font-smoothing:antialiased;}
+html.ne-ui body.panel header.top{padding:8px 10px;gap:6px 8px;}
+html.ne-ui header.top [hidden]{display:none!important;}
+html.ne-ui header.top h1{font-size:16px;font-weight:700;color:var(--제목);letter-spacing:-.025em;margin:0 6px 0 0;}
+html.ne-ui header.top :focus-visible{outline:2px solid var(--금-진함);outline-offset:2px;}
+
+/* 단추 — ne.css .btn (흰 바탕 · 선 · 굵게) */
+html.ne-ui header.top .btn{min-height:var(--높이);height:var(--높이);padding:0 14px;border-radius:var(--둥글-단추);border:1px solid var(--선);background:var(--바탕);color:var(--제목);
+  font:700 14px/1 var(--서체);letter-spacing:-.2px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;cursor:pointer;transition:background .12s;}
+html.ne-ui header.top .btn:hover{background:var(--띠);}
+html.ne-ui header.top .btn:disabled{opacity:.45;cursor:default;background:var(--바탕);}
+/* 저장 = 먹 단추 (교정 화면 [편집하기] 와 같은 주 단추) */
+html.ne-ui header.top .btn.primary{background:var(--먹);border-color:var(--먹);color:#fff;}
+html.ne-ui header.top .btn.primary:hover{background:#3a3333;}
+html.ne-ui header.top .btn.primary:disabled{background:var(--먹);}
+/* 조판용 JSON 받기 = 보조 단추 (흰 바탕) */
+html.ne-ui header.top .btn.final{background:var(--바탕);border-color:var(--선-진함);color:var(--제목);font-weight:700;}
+html.ne-ui header.top .btn.final:hover{background:var(--띠);}
+/* 코멘트 — 켜면 먹 */
+html.ne-ui header.top .btn.claude{border-color:var(--선);color:var(--제목);}
+html.ne-ui header.top .btn.claude.on{background:var(--먹);border-color:var(--먹);color:#fff;}
+
+/* 해설 교정 · 지문 교정 = 교정 화면 회 고르기 (1회 · 2회) 와 같은 알약 — 켜면 먹 */
+html.ne-ui header.top #expBtn,html.ne-ui header.top #bodyBtn{border-radius:999px;padding:0 16px;font-weight:600;color:var(--본문);}
+html.ne-ui header.top #expBtn.on,html.ne-ui header.top #bodyBtn.on{background:var(--먹);border-color:var(--먹);color:#fff;font-weight:700;}
+html.ne-ui header.top #bodyBtn{margin-left:-4px;}
+
+/* 되돌리기 · 다시 · B I U 형광 — 작은 단추 */
+html.ne-ui header.top #undoBtn,html.ne-ui header.top #redoBtn{padding:0 10px;font-weight:500;}
+html.ne-ui header.top #redoBtn{margin-left:-6px;}
+html.ne-ui header.top .fmt{gap:2px;}
+html.ne-ui header.top .fmt .btn{min-width:var(--높이);padding:0 8px;font-weight:500;}
+html.ne-ui header.top .fmt mark{background:#C5ECFB;padding:0 3px;border-radius:2px;}
+
+/* 고르기 칸 — ne.css .input 결 */
+html.ne-ui header.top select.files{height:var(--높이);border:1px solid var(--선);border-radius:var(--둥글-단추);background-color:var(--바탕);color:var(--제목);
+  padding:0 8px;font:500 14px/1 var(--서체);letter-spacing:-.2px;cursor:pointer;}
+html.ne-ui header.top select.files:hover{border-color:var(--선-진함);}
+html.ne-ui header.top select.files:disabled{opacity:.45;cursor:default;}
+
+/* 체크 칸 */
+html.ne-ui header.top .printopt{display:inline-flex;align-items:center;gap:6px;height:var(--높이);font-size:14px;color:var(--본문);cursor:pointer;white-space:nowrap;}
+html.ne-ui header.top .printopt input{width:16px;height:16px;margin:0;accent-color:var(--먹);cursor:pointer;}
+
+/* 지금 1교 · 교 마감 */
+html.ne-ui header.top .gyobox{font-size:14px;color:var(--보조);gap:6px;}
+html.ne-ui header.top .gyobox b{color:var(--제목);}
+
+/* 저장 묶음 (형식 고르기 + 저장) · 인쇄 묶음 */
+html.ne-ui header.top .savegrp select.files{border-radius:var(--둥글-단추) 0 0 var(--둥글-단추);border-right:0;}
+html.ne-ui header.top .savegrp .btn{border-radius:0 var(--둥글-단추) var(--둥글-단추) 0;}
+html.ne-ui header.top .printgrp{border:1px solid var(--선);border-radius:var(--둥글-단추);background:var(--바탕);height:var(--높이);}
+html.ne-ui header.top .printgrp .printlbl{font-size:13px;font-weight:500;color:var(--보조);background:var(--띠);border-right:1px solid var(--선);padding:0 10px;}
+html.ne-ui header.top .printgrp select.files,html.ne-ui header.top .printgrp .btn{height:calc(var(--높이) - 2px);min-height:0;border:0;border-radius:0;}
+html.ne-ui header.top .printgrp .btn{border-left:1px solid var(--선);}
+
+/* AI 안내 */
+html.ne-ui header.top .ainote{display:inline-flex;align-items:center;height:var(--높이);font-size:13px;color:var(--보조);border:1px dashed var(--선-진함);border-radius:var(--둥글-단추);padding:0 12px;background:var(--바탕);}
+
+/* 상태 줄 — 보조 글 · 경고 빨강 */
+html.ne-ui header.top .status{font-size:13px;color:var(--보조);line-height:1.5;}
+html.ne-ui header.top .status b{color:var(--빨강-글);font-weight:700;}
+html.ne-ui header.top .status .ok{color:var(--성공);}
+html.ne-ui header.top .status .bad,html.ne-ui header.top .status .bad a{color:var(--빨강-글);}
+html.ne-ui header.top .badge{display:inline-flex;align-items:center;height:20px;padding:0 8px;border:0;border-radius:999px;font-size:12px;font-weight:700;vertical-align:1px;}
+html.ne-ui header.top .badge.ok{background:#D1F5DE;color:var(--성공);}
+html.ne-ui header.top .badge.bad{background:var(--빨강-옅음);color:var(--빨강-글);}
+html.ne-ui header.top .badge.warn{background:#FFE8AA;color:var(--주의);}
+
+/* 문항 번호 줄 */
+html.ne-ui header.top nav.qnav{gap:4px 4px;padding-top:2px;}
+html.ne-ui header.top nav.qnav a{display:inline-flex;align-items:center;min-width:30px;height:26px;padding:0 6px;justify-content:center;border-radius:999px;
+  color:var(--본문);font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;}
+html.ne-ui header.top nav.qnav a:hover{background:var(--회-옅음);color:var(--제목);}
+html.ne-ui header.top nav.qnav a.dirty::after{color:var(--금-진함);font-weight:700;}
+html.ne-ui header.top nav.qnav a.stale::after{color:var(--빨강);}
+html.ne-ui header.top nav.qnav a[data-c]::before{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;margin-right:3px;
+  border-radius:999px;background:var(--빨강);color:#fff;font-size:10.5px;font-weight:700;line-height:1;}
+
+/* 보기만 (편집권 없음) 일 때 막은 단추 — proofing-design.js 가 disabled 를 닮 */
+html.ne-ui body.ro header.top .ne-ro-lock{cursor:not-allowed;}
+
+/* 12/9 [조판용 JSON 받기] 숨김 — 웹조판에서는 [저장] 이 바로 조판 원고에 들어가 파일로 넘길 일이 없음 (교정툴 단독으로 열면 그대로 보임) */
+html.ne-ui #finalBtn{display:none !important;}
+
+/* 12/9 배율 — 교정툴은 본문 (main) 에만 걸어 교 대조 · 모아보기 (#altView) 는 그대로였음 → 우리 화면에서는 같이 */
+@media screen{html.ne-ui #altView{zoom:var(--vz,1);}}

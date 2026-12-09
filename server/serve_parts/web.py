@@ -87,6 +87,16 @@ class Quiet(SimpleHTTPRequestHandler):
         b = json.dumps(obj, ensure_ascii=False).encode("utf-8")
         self.send_response(code); self.send_header("Content-Type", "application/json; charset=utf-8"); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
 
+    def do_GET(self):                                                  # 12/9 GET /api/claude-run (?check=1 · ?id=) — 나머지는 파일 (send_head)
+        u = urllib.parse.urlsplit(self.path)
+        if urllib.parse.unquote(u.path) == "/api/claude-run":
+            from serve_parts import claude_run
+            try:
+                return self._json(200, claude_run.GET(self, urllib.parse.parse_qs(u.query)))
+            except Exception as e:
+                return self._json(400, {"오류": str(e)})
+        return super().do_GET()
+
     def do_POST(self):                                                 # 이 컴퓨터(127.0.0.1)에서만 — 로그인 · 권한은 나중 단계 (문서/기본세팅_안내.md)
         try:
             if urllib.parse.unquote(self.path) == "/api/annot":
@@ -133,6 +143,9 @@ class Quiet(SimpleHTTPRequestHandler):
                     activity.남기기("디자인", activity.누구(q), f"디자인 반영 — 피그마 판 ({X['덩어리']}) · 바뀐 칸 {len(j['바꿈'])}", q.get("권", ""))
                     return self._json(200, {**j, "적용": res, "정본": "피그마"})
                 return self._json(200, j)
+            if path == "/api/claude-run":                              # 12/9 교정 화면 [Claude로 맞추기] — 이 PC 의 Claude Code 를 뒤에서 (serve_parts/claude_run.py)
+                from serve_parts import claude_run
+                return self._json(200, claude_run.시작(q, self))
             if path == "/api/log":
                 return self._json(200, json.loads(LOG.read_text(encoding="utf-8")) if LOG.exists() else [])
             if path == "/api/line-diff":                                 # 세트로 문제지를 찍어 영어 줄 % (1분쯤)

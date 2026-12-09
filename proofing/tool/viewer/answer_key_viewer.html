@@ -94,11 +94,20 @@ body.edit-body [data-kind="body"]{outline-color:var(--warn)}
 #edLayer .edo-m .gyo-tag{display:inline-block;padding:0 5px;border-radius:4px;background:var(--bg);color:var(--ink);font-weight:700;font-size:10.5px} #edLayer .edo-m.prevgyo{opacity:.55}   /* 12/8 교 꼬리표 · 앞 교 기록 옅게 */
 #edLayer .edo-m.gone{opacity:.8} #edLayer .edo-m.gone b{color:var(--muted)} #edLayer .edo-m.gone .w{text-decoration:line-through} #edLayer .edo-m.gone .gone-tag{color:var(--muted);font-weight:700}   /* 12/8 지금 원고에 없는 지난 교정 (반영 안 함 · 되돌림) — 회색 · 취소선 */
 #edLayer .edo-l{position:absolute;border-top:1px dashed var(--ec,#f59e0b);opacity:.7}
+/* 메모 ↔ 본문 짚기: 고른 메모와 그 칠만 진하게, 나머지는 흐리게 */
+#edLayer.sel .edo-t:not(.on),#edLayer.sel .edo-l:not(.on){opacity:.06}
+#edLayer.sel .edo-m:not(.on){opacity:.35}
+#edLayer .edo-t.on{opacity:.45;outline:2px solid var(--ec,#f59e0b);outline-offset:1px}
+#edLayer .edo-l.on{opacity:1;border-top-style:solid}
+#edLayer .edo-m.on{z-index:3;outline:2px solid var(--ec,#f59e0b);box-shadow:0 2px 10px rgba(0,0,0,.25)}
+#edLayer .edo-m.pin{z-index:4}
+#edLayer .edo-m .lg{float:right;margin-left:6px;font-size:10.5px;color:var(--muted);text-decoration:underline;cursor:pointer}
+#edLayer .edo-m .lg:hover{color:var(--ink)}
 .editlog details summary{cursor:pointer;color:var(--muted)}
 /* 본문 양쪽 정렬(#6) — 교재 조판과 같게. 화면·PDF 공통 */
 .col.q p,.col.q .given,.col.a p,.col.a div[data-path],.col.a .given,.bg>div[data-path]{text-align:justify}
 .vocablist li{position:relative} .vmvs{display:none;position:absolute;right:22px;top:-2px;background:var(--paper);border:1px solid var(--line);border-radius:4px;z-index:3}
-/* [해설 교정]에서 ▲▼는 글자 위에 띄우지 않고 ✕ 옆 제자리에 늘 보이게 → 단어·뜻 글자를 가리지 않음 */
+/* [해설 교정]에서 ▲▼는 글자 위에 띄우지 않고 뜻 바로 뒤에 자리를 늘 두되(visibility:hidden) 마우스를 올릴 때만 보이게 → 커서·글자를 가리지 않고 밀리지도 않음(순서: 뜻 ▲▼ ✕) */
 body.edit-exp .vocablist .vmvs{display:inline-flex;position:static;vertical-align:middle;margin-left:4px} .vx.vmv{color:var(--blue);padding:0 5px}
 .wd del{background:#fde2e1;color:#991b1b;text-decoration:line-through} .wd ins{background:#dcfce7;color:#166534;text-decoration:none}
 .proposal .reply{margin:6px 0;padding:6px 8px;background:var(--bg);border-radius:4px;white-space:pre-wrap}
@@ -127,6 +136,10 @@ nav.qnav a[data-cs="✓"]::before{color:var(--ok)} nav.qnav a[data-cs="–"]::be
 /* 어휘 넣고 빼기(해설 교정 모드) */
 .vx{display:none;border:none;background:none;color:var(--bad);cursor:pointer;padding:0 4px;font-size:12px}
 body.edit-exp .vocablist .vx,body.edit-exp .syn .vx{display:inline}
+/* 오답 분석·배경지식 코너 빼기 ✕ / 배경지식 넣기(+) — [해설 교정]에서만, 인쇄·PDF에는 안 나옴(.vx·.bgadd 인쇄 규칙) */
+.pill.oa,.pill.bgpill{position:relative} .vx.pillx{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:2px;font-weight:400;line-height:1}
+body.edit-exp #main .vx.pillx{display:inline} body.edit-exp.dz-a #main .vx.bgx{display:inline;vertical-align:.2mm;margin-right:1mm}
+.bgadd{display:none;margin:8px 0 0;font-size:12.5px} body.edit-exp #main .bgadd{display:inline-block}
 body.edit-exp .vocablist [data-vt],body.edit-exp .vocablist [data-vm]{outline:1px dashed var(--line);background:var(--edit);cursor:text;padding:0 2px}
 .vadd{display:none;gap:4px;margin:4px 0 0;font-size:12.5px} body.edit-exp .vadd{display:flex}
 .vadd input{flex:1;min-width:0;border:1px solid var(--line);border-radius:4px;padding:1px 6px;background:var(--paper)}
@@ -207,8 +220,9 @@ body.regionpick header.top::after{content:"카드 위를 끌어서 영역을 지
 .cmprow{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:1500px;margin:0 auto 14px;align-items:start}
 #altView .cmprow .card{zoom:.62;width:auto;max-width:none;margin:0}
 .cmphead{column-span:all;font-weight:700;font-size:15px;margin:0 0 4mm;color:var(--muted)}
-.onlychg .cmprow:not(.haschg){display:none}
+.onlychg .cmprow:not(.haschg){display:none} .cmprow{scroll-margin-top:calc(var(--hdrh,118px) + 64px)}
 .dfdel{background:#fde2e1;color:#991b1b;text-decoration:line-through} .dfadd{background:#dcfce7;color:#166534}
+.dfadd.dfnone,.dfdel.dfnone{background:#e5e7eb;color:inherit}   /* 교 대조: 고친 사람을 기록으로 못 가린 글자 */
 .dfchg{outline:2px solid #f59e0b;outline-offset:1px} .dfaddli{background:#dcfce7} .dfdelli{background:#fde2e1;text-decoration:line-through}
 .seg{display:inline-flex;gap:0} .seg .btn{border-radius:0} .seg .btn:first-child{border-radius:6px 0 0 6px} .seg .btn:last-child{border-radius:0 6px 6px 0}
 #allFind{min-width:260px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--paper)}
@@ -231,7 +245,7 @@ body.pm-a-screen .expstrip .answers{column-span:none;width:auto;max-width:none;m
 body.pm-a-screen .expstrip .answers > *{width:auto}
 body.pm-a-screen .expstrip :is(.ahead,.pill){break-after:avoid}
 body.pm-a-screen .expstrip :is(.flowrow,.ordtab tr,.steptab tr,.oaitem,.given,.bg){break-inside:avoid}
-body.pm-a-screen .expstrip :is(.syn .mod,.bg .src,.coltitle,.flags,.cbadge,.chartctl,.vx,.vadd,.vmvs){display:none!important}
+body.pm-a-screen .expstrip :is(.syn .mod,.bg .src,.coltitle,.flags,.cbadge,.chartctl,.vx,.vadd,.vmvs,.bgadd){display:none!important}
 .pgqs{display:inline-flex;flex-wrap:wrap;gap:3px;margin-left:6px;vertical-align:middle} .pgq{cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:0 6px;font-size:11.5px;background:var(--paper)} .pgq small{color:var(--muted);margin-left:3px}
 .hitq{cursor:pointer}
 mark.srch{background:#fde047;color:inherit;outline:1px solid #ca8a04}
@@ -244,9 +258,25 @@ mark.srch{background:#fde047;color:inherit;outline:1px solid #ca8a04}
 p.syn.needcheck{outline:2px dashed #f59e0b;outline-offset:2px}
 @media print{.syncheck{display:none!important} p.syn.needcheck{outline:none!important}}
 #altView .syncheck{display:none!important} #altView p.syn.needcheck{outline:none!important}
+/* 검증기 ERR 상자(교정 화면 전용 — 인쇄·PDF·모아보기에는 안 나옴) */
+.errbox{display:none;margin:0 0 12px;padding:8px 12px 9px;border:1px solid #fca5a5;border-radius:6px;background:#fef2f2;color:#b91c1c;font:13px/1.6 "Noto Sans KR",sans-serif;scroll-margin-top:90px}
+.errbox.on{display:block} .errbox .errpill{display:inline-block;background:#dc2626;color:#fff;font-weight:700;font-size:12px;line-height:1;padding:4px 7px;border-radius:4px;letter-spacing:.02em}
+.errbox ul{margin:6px 0 0;padding-left:20px} .errbox li{cursor:help} .errbox li::marker{color:#b91c1c}
+.errbox.flash{animation:errflash 1.2s ease}
+.errbox{break-inside:avoid} .errbox summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-width:0} .errbox summary::-webkit-details-marker{display:none}
+.errbox summary::after{content:"▸ 펼치기";margin-left:auto;flex:none;font-size:11.5px;color:#b91c1c;opacity:.8} .errbox details[open] summary::after{content:"▾ 접기"}
+.errbox .errsum{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .errbox details[open] .errsum{display:none}
+@keyframes errflash{0%,60%{box-shadow:0 0 0 4px rgba(220,38,38,.35)}100%{box-shadow:none}}
+.cmpwho{display:inline-block;margin-left:5px;padding:0 6px;border-radius:9px;font:600 11px/1.6 "Noto Sans KR",sans-serif;color:#fff;background:#6b7280;vertical-align:1px;white-space:nowrap;text-indent:0}
+@media print{.cmpwho{display:none!important}}
+#status a.errq{color:inherit;text-decoration:underline;cursor:pointer}
+@media print{.errbox{display:none!important}}
+#altView .errbox, body.pm-a-screen .errbox{display:none!important}
 
 /* ---------- 화면 '교재 디자인' 켜기: 카드 = 왼쪽 문제(88.5mm) | 오른쪽 해설(89.5mm), 흰 종이 ---------- */
 @media screen {
+  /* 화면 배율(맨 위 '배율') — 본문(main)만. 단추 줄은 그대로, 인쇄·PDF에는 영향 없음 */
+  main{zoom:var(--vz,1)}
   /* 실제 크기(8pt)는 화면에서 작아서 1.25배로 확대만(줄 바꿈·단 폭은 인쇄와 같음) */
   body.design-view .card,body.design-view .answers{zoom:1.25}
   /* 교재 판형(225mm) 한 장처럼: 여백 20/18mm, 2단(89.5mm, 단 사이 8mm) — 문제 → 정답·해설이 왼단에서 오른단으로 흐름 */
@@ -266,7 +296,7 @@ p.syn.needcheck{outline:2px dashed #f59e0b;outline-offset:2px}
   :root{--ink:#000;--muted:#555;--line:#bbb;--paper:#fff;--bg:#f2f2f2;--blue:#2d63a8;--blue-l:#dbe7f6;--rose:#a2475b;--beige:#f1e7e2;--trap:#1f6fd6;--kw:#c2410c;--brown:#8a5a44}
   html,body{background:#fff} body{font-size:9pt;line-height:1.55}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  header.top,.linkbar,.proposal,.editlog,.report,.flags,.drop,.coltitle,.chartctl,.bg .src,.syn .mod,.chat,.vx,.vadd,.cbadge{display:none!important}
+  header.top,.linkbar,.proposal,.editlog,.report,.flags,.drop,.coltitle,.chartctl,.bg .src,.syn .mod,.chat,.vx,.vadd,.bgadd,.cbadge{display:none!important}
   .cmark{box-shadow:none!important} #cmLayer,#edLayer{display:none!important}
   body.chat-open{padding-right:0}
   /* 쪽마다 2단, 지문들이 끊김 없이 이어서 흐름(교재 정답 및 해설처럼) */
@@ -297,7 +327,8 @@ p.syn.needcheck{outline:2px dashed #f59e0b;outline-offset:2px}
 .ainote{font-size:13px;color:#6B7280;padding:4px 10px;border:1px dashed #C9CED6;border-radius:6px;white-space:nowrap;}
 /* 12/7 웹조판 교정 화면 패널 (?panel=1&compact=1 — B안 뒤로는 compact 일 때만) — 좁은 폭 · 지면 · 교정지 · 내보내기는 웹조판 쪽이라 자체 디자인 · 인쇄 · 내보내기 · 교 마감 · 회차 고르기 숨김 */
 body.panel #title,body.panel #fileSel,body.panel #openBtn,body.panel label.printopt,body.panel #viewSel,body.panel #jimyeonSel,
-body.panel #saveFmt,body.panel #finalBtn,body.panel #printMode,body.panel #printBtn,body.panel .ainote,body.panel #exportNote{display:none!important;}
+body.panel #saveFmt,body.panel #finalBtn,body.panel #printMode,body.panel #printBtn,body.panel .ainote,body.panel #exportNote,
+body.panel #viewScale,body.panel #showOldQ{display:none!important;}   /* 12/9 1208 판 배율 · 지난 교정 문항 고르기 — 좁은 패널엔 자리가 없음 (지난 교정 표시 칸도 숨겨져 있음) */
 body.ro [contenteditable]:not([contenteditable="false"]){-webkit-user-modify:read-only;cursor:default;}   /* 12/8 회 편집 잠금 — 보기만 (교정 화면 패널, 편집권 없음) */
 body.panel .printgrp{display:none!important;}   /* 12/8 인쇄 묶음 틀도 숨김 (안의 #printMode · #printBtn 은 위 줄이 숨김) */
 body.panel header.top{gap:6px;padding:8px 10px;}
@@ -307,7 +338,7 @@ body.panel .status{font-size:12px;}
 </style>
 <!-- 교재 디자인(인쇄 '정답·해설만'에만 적용) — 글꼴과 디자인은 파일로 따로 둔다(웹스택 조판에 그대로 넘길 수 있게) -->
 <link rel="stylesheet" href="fonts/fonts.css?v=20261125b">
-<link rel="stylesheet" href="design/sync_final_exp.css?v=20261125b">
+<link rel="stylesheet" href="design/sync_final_exp.css?v=20261208a">
 <link rel="stylesheet" href="design/sync_final_q.css?v=20261125b">
 </head>
 <body>
@@ -320,9 +351,12 @@ body.panel .status{font-size:12px;}
   <button class="btn" id="bodyBtn" disabled title="지문·발문·선지 고치기 — 고친 뒤 해설 확인 필요">지문 교정</button>
   <button class="btn" id="undoBtn" disabled title="되돌릴 교정 없음">↶ 되돌리기</button><button class="btn" id="redoBtn" disabled title="다시 할 교정 없음">↷</button>
   <span class="fmt"><button class="btn" data-cmd="bold"><b>B</b></button><button class="btn" data-cmd="italic"><i>I</i></button><button class="btn" data-cmd="underline"><u>U</u></button><button class="btn" data-cmd="hiliteColor" data-val="#C5ECFB" title="해석 핵심 근거 하이라이트 — 하이라이트 안에 커서를 두고 누르면 지움"><mark>형광</mark></button></span>
-  <label class="printopt" title="저장된 회차 파일에 남아 있는 지난 교정(_report.edits)도 보라색으로 표시"><input type="checkbox" id="showOld" checked> 지난 교정 표시</label><!-- 12/8 기본 체크 -->
+  <label class="printopt" title="저장된 회차 파일에 남아 있는 지난 교정(_report.edits)도 보라색으로 표시"><input type="checkbox" id="showOld" checked> 지난 교정 표시</label><select class="files" id="showOldQ" title="지난 교정을 띄울 문항 — 툴이 느리면 '보고 있는 문항'이나 번호 하나만 고르세요"><option value="view">보고 있는 문항</option><option value="all">전체 문항</option></select><!-- 12/8 기본 체크 · 12/9 1208 판 문항 고르기 -->
   <label class="printopt" title="지난 교정 중 지금 교에서 고친 것만 (앞 교 기록은 숨김 — 보관본은 [화면: 교 대조])"><input type="checkbox" id="thisGyoOnly"> 이번 교만</label><!-- 12/8 -->
   <label class="printopt" title="카드를 교재 디자인 모양으로: 왼쪽 문제(문제지 시안) · 오른쪽 해설(해설 시안). 글꼴·크기·단 폭이 실제 교재와 같음 — 그대로 고칠 수 있음. 쪽 나눔은 PDF에서"><input type="checkbox" id="designView"> 교재 디자인</label>
+  <select class="files" id="viewScale" title="화면 배율 — 본문만 줄이고 키움(단추 줄은 그대로). 브라우저 축소(Ctrl −) 대신 쓰세요. 이 브라우저에 기억 · 인쇄·PDF에는 영향 없음">
+    <option value="70">배율 70%</option><option value="80">배율 80%</option><option value="90">배율 90%</option><option value="100" selected>배율 100%</option><option value="110">배율 110%</option>
+  </select>
   <select class="files" id="viewSel" disabled title="화면 고르기 — 교정(고치기) · 교 대조(이전 교와 나란히) · 모아보기(본문·해설 전체, 검색, 분량)">
     <option value="edit">화면: 교정</option>
     <option value="cmp">화면: 교 대조</option>
@@ -603,12 +637,12 @@ function load(json, name){
   else { alert("봉투 JSON 형식이 아닙니다."); return; }
   const k = e => e.q_number || (e.group_range || [99])[0];
   ENVS = [...ENVS].sort((a, b) => k(a) - k(b));
-  ORIG = ENVS.map(clone); EDITS = []; STALE = {}; PROPOSALS = {};
+  ORIG = ENVS.map(clone); EDITS = []; STALE = {}; PROPOSALS = {}; CHECKS = null; LAST_STATUS_EXTRA = "";
   ENVS.forEach((e, i) => { const s = (e._report || {}).stale; if (s && s.length) STALE[i] = s; });
   restoreDraft();
   document.getElementById("title").textContent = (json.set ? json.set + " · " : "") + "정답 및 해설 교정";
   ["expBtn","bodyBtn","printBtn","finalBtn"].forEach(id => document.getElementById(id).disabled = false);
-  render(); chatInit(); COMMENTS = []; for (const k in PENDING_APPLY) delete PENDING_APPLY[k]; loadComments();
+  render(); chatInit(); COMMENTS = []; for (const k in PENDING_APPLY) delete PENDING_APPLY[k]; loadComments(); runChecks();
   applyUrlPrint();
   loadGyo().then(() => { if (VIEW !== "edit") showView(VIEW); loadProofRecs(); });   // 12/8 지난 교정 이유 · 교 꼬리표
 }
@@ -781,10 +815,12 @@ function insertion(ei, base, g){
 function rationale(ei, base, l){
   const dr = l.distractor_rationale || []; if (!dr.some(Boolean)) return "";
   const ch = l.choices || [], ct = l.choice_translations || [];
+  // [해설 교정]의 ✕(data-oadel): 이름표 안에 두고 오른쪽 바깥에 띄움 — .pill.oa + .oaitem 구분선 규칙이 깨지지 않게
+  const pill = `<div class="pill oa">오답 분석<button class="vx pillx" data-oadel="${ei}" data-li="${base.length ? base[1] : ""}" title="오답 분석 코너 통째로 빼기">✕</button></div>`;
   // 파이널 포맷: 칸마다 문자열 한 문단. 선지(영어/한글) → 청록 문단 / 선지 없는 28·29는 "① 문단"
   if (!ch.length || l.q_type_code === "notice_match" || l.q_type_code === "grammar")
-    return `<div class="pill oa">오답 분석</div>` + dr.map((c,i)=> c ? `<p>${ORD[i]} ${ed(ei,[...base,"distractor_rationale",i],c)}</p>` : "").join("");
-  return `<div class="pill oa">오답 분석</div>` + dr.map((c,i) => !c ? "" :
+    return pill + dr.map((c,i)=> c ? `<p>${ORD[i]} ${ed(ei,[...base,"distractor_rationale",i],c)}</p>` : "").join("");
+  return pill + dr.map((c,i) => !c ? "" :
     `<div class="oaitem"><div class="oarow">${ORD[i]} ${ed(ei,[...base,"choices",i],ch[i]||"","span","","body")}${ed(ei,[...base,"choice_translations",i],ct[i]||"","div","ko")}</div><p class="oaarrow">→ ${ed(ei,[...base,"distractor_rationale",i],c)}</p></div>`).join("");
 }
 function shown(l, pre, ei, base){
@@ -829,18 +865,23 @@ function vocabFromDom(ei){
   return [...document.querySelectorAll(`[data-vocab="${ei}"] li`)].map(li => [li.querySelector("[data-vt]").innerText.trim(), li.querySelector("[data-vm]").innerText.trim()]).filter(([k]) => k);
 }
 function background(ei, bg){
-  if (!bg) return "";
+  // 배경지식 없는 문항: [해설 교정]에서 어휘 아래 + 배경지식 단추(인쇄·PDF에는 안 나옴)
+  if (!bg) return `<button class="btn bgadd" data-bgadd="${ei}" title="이 문항에 배경지식 칸 넣기(출처 없음 → 사실 확인 필요로 표시)">+ 배경지식</button>`;
   const src = (bg.sources || []).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a>`).join(" · ");
   const flag = bg.checked === "web" ? "출처 확인됨" : "사실 확인 필요";
-  return `<div class="pill bgpill">배경지식</div><div class="bg"><div class="bgtitle"><span class="bglab">배경지식</span>${ed(ei,["background","title"],bg.title)}</div>${ed(ei,["background","text"],bg.text,"div")}`
+  // ✕(data-bgdel): 화면 이름표(.bgpill) 오른쪽 · 교재 디자인 이름표(.bglab) 바로 뒤 — 보이는 쪽 하나만 보임
+  const x = `<button class="vx pillx" data-bgdel="${ei}" title="배경지식 칸 통째로 빼기">✕</button>`;
+  return `<div class="pill bgpill">배경지식${x}</div><div class="bg"><div class="bgtitle"><span class="bglab">배경지식</span>${x.replace("vx pillx", "vx bgx")}${ed(ei,["background","title"],bg.title)}</div>${ed(ei,["background","text"],bg.text,"div")}`
     + `<div class="src">${esc(flag)}${src ? " — " + src : ""}</div></div>`;
 }
+// 해설 머리의 유형 이름표: 고친 값(type_label)이 있으면 그것, 없으면 유형 코드 기본 이름
+const typeLabel = l => l.type_label != null ? l.type_label : (TYPE_LABEL[l.q_type_code] || l.q_type || "");
 function answer(env, ei){
   const ls = leaves(env), isSet = env.type === "set";
   const ansv = (l, li) => (mode.body || mode.exp)   // 정답 번호: 해설 교정·지문 교정 어디서든 바꿀 수 있음(바꾸면 연계 재작성 표시)
     ? `<select class="anssel" data-ans="${ei}" data-li="${li}" title="정답 바꾸기 — 바꾸면 해설·오답 분석 등을 다시 써야 함">${[1,2,3,4,5].map(i => `<option value="${i}" ${i === l.answer_index ? "selected" : ""}>${ORD[i-1]}</option>`).join("")}</select>`
     : mark(l.answer_index);
-  let o = `<div class="ahead"><span class="anum">${ls.map((l, li)=>`<span class="n">${l.q_number}</span> ${ansv(l, li)}`).join("&nbsp;&nbsp;&nbsp;")}</span><span class="atype">${esc(TYPE_LABEL[ls[0].q_type_code] || ls[0].q_type || "")}</span></div>`;
+  let o = `<div class="ahead"><span class="anum">${ls.map((l, li)=>`<span class="n">${l.q_number}</span> ${ansv(l, li)}`).join("&nbsp;&nbsp;&nbsp;")}</span>${ed(ei,[...lpath(env,0),"type_label"],typeLabel(ls[0]),"span","atype")}</div>`;
   o += `<div class="pill">문제 해설</div>`;
   ls.forEach((l, li) => {
     const b = lpath(env, li);
@@ -982,6 +1023,7 @@ function renderProposal(ei){
     + (ck.errors && ck.errors.length ? `<span class="badge bad">ERR ${ck.errors.length}</span>` : `<span class="badge ok">ERR 0</span>`)
     + (ac ? ` · 정답 성립 <span class="badge ${ac.status === "OK" ? "ok" : "warn"}">${esc(ac.status)}</span> ${esc(ac.note || "")}` : "")
     + (p.body_locked && p.body_locked.length ? ` · <span class="badge warn">본체 변경 되돌림: ${esc(p.body_locked.join(", "))}</span>` : "")
+    + (p.rationale_kept && p.rationale_kept.length ? ` · <span class="badge warn">오답 분석을 비워 와서 원래 것으로 되돌림: ${esc(p.rationale_kept.join(", "))}번</span>` : "")
     + (ck.errors && ck.errors.length ? `<ul>${ck.errors.map(e => `<li>${esc(e)}</li>`).join("")}</ul>` : "")
     + (rp.vocab_changes ? `<div>어휘 변화: ${esc(JSON.stringify(rp.vocab_changes))}</div>` : "")
     + (p.reply ? `<div class="reply">${esc(p.reply)}</div>` : "")
@@ -1039,12 +1081,137 @@ function render(){
   const ttl = `<div class="ttl"><span class="rno">${esc(ts.round_no)}</span><span class="rhoe">회</span><span class="rslash"></span><span class="rtitle">${esc(ts.round_title)}</span><span class="rpage">${ts.body_page ? "본문 p." + esc(ts.body_page) : ""}</span></div>`;
   main.innerHTML = `<div class="answers"><div class="head"><span>${esc(DOC.set || "")} 실전 모의고사</span><span>정답</span></div>${ttl}${ans}</div>`
     + ENVS.map((e, ei) => `<section class="card" id="q${qlabel(e)}"><div class="col q"><div class="coltitle">문제</div>${question(e, ei)}</div>`
-      + `<div class="col a"><div class="coltitle">정답 및 해설 <span class="cbadge" id="cb${ei}" data-cbadge="${ei}"></span> <span class="flags" id="flags${ei}">${esc(lint(e).join(" · "))}</span></div>${answer(e, ei)}</div>`
+      + `<div class="col a"><div class="coltitle">정답 및 해설 <span class="cbadge" id="cb${ei}" data-cbadge="${ei}"></span> <span class="flags" id="flags${ei}">${esc(lint(e).join(" · "))}</span></div><div class="errbox" id="err${ei}"></div>${answer(e, ei)}</div>`
       + `<div class="linkbar" id="link${ei}"></div><div class="proposal" id="prop${ei}"></div><div class="editlog" id="log${ei}"></div>${report(e)}</section>`).join("");
   document.getElementById("qnav").innerHTML = ENVS.map(e => `<a href="#q${qlabel(e)}">${qlabel(e)}</a>`).join("");
+  fillOldScope();
   ENVS.forEach((_, ei) => { renderLinkbar(ei); renderProposal(ei); });
-  applyEditing(); markEdited(); updateStatus(); renderComments();
+  applyEditing(); markEdited(); updateStatus(); renderComments(); fillErrBoxes();
 }
+// ---------- 검증기 ERR 화면 표시 ----------
+// 파일을 열 때와 저장할 때 검증기 결과를 받아, 상태줄(번호·말풍선·이동)과 카드의 빨간 상자에 보여 준다.
+let CHECKS = null; const ERR_OPEN = new Set();   // ERR_OPEN: 펼쳐 둔 ERR 상자(봉투 키)   // { 봉투 키: [ERR 문구…] } — null이면 아직 안 돌림
+const ckey = e => JSON.stringify(e.q_number || e.group_range || null);
+const ERR_EASY = [
+  [/^answer ≠ choices\[answer_index-1\]$/, "정답 문구(answer)가 정답 선지 글과 다름 — 선지를 고친 뒤 생김"],
+  [/^answer_index 정수 아님$/, "정답 번호(answer_index)가 숫자가 아님"],
+  [/^choice_translations는 5개$/, "선지 해석이 5개가 아님"],
+  [/^line이 '0행'이 아님$/, "구문 해설의 line 칸이 '0행'이 아님"],
+  [/^<(\w+)> 태그 짝 불일치$/, "<$1> 서식 태그의 여닫이 짝이 맞지 않음"],
+  [/^\[ \] 안에 \[ \] 중첩 — 안쪽은 \{ \}$/, "[ ] 안에 또 [ ]가 있음 — 안쪽 괄호는 { }로"],
+  [/^\[ \] 짝 불일치$/, "괄호의 여는 것과 닫는 것 개수가 다름"],
+  [/^\{ \}가 \[ \] 밖에 있음$/, "{ }가 [ ] 밖에 있음 — { }는 [ ] 안에서만"],
+  [/^괄호 짝 불일치$/, "괄호의 여는 것과 닫는 것 개수가 다름"],
+  [/^(.+) (\d+)개인데 '첫 번째\/두 개의' 구분 없음$/, "문장에 $1가 $2개인데 설명에 '첫 번째·두 번째' 구분이 없음"],
+  [/^(.+) 1개인데 '첫 번째' 사용$/, "문장에 $1가 1개뿐인데 설명에 '첫 번째'를 씀"],
+  [/^(.+)가 문장에 있는데 설명에 없음$/, "문장에 $1를 쳤는데 설명에서 다루지 않음"],
+  [/^note 비어 있음$/, "구문 해설 설명이 비어 있음"],
+  [/^본문과 불일치\(고친 곳은 modified 필요\): (.*)$/, "구문 해설 문장이 지금 지문과 다름 — 지문을 고쳤으면 구문 해설 문장도 맞추세요: $1"],
+  [/^syntax_notes 비어 있음$/, "구문 해설이 하나도 없음"],
+  [/^syntax_notes 순서 (.*) — 지문 순서\(오름차순\)로$/, "구문 해설 순서가 지문 순서와 다름($1)"],
+  [/^<mark> 태그 짝 불일치$/, "해석 형광(<mark>)의 여닫이 짝이 맞지 않음"],
+  [/^해석 핵심 하이라이트 (\d+)곳\(1~2곳\)$/, "해석 형광이 $1곳 — 1~2곳이어야 함"],
+  [/^이 유형은 해석 하이라이트 없음$/, "이 유형은 해석에 형광을 쓰지 않음 — 형광을 지우세요"],
+  [/^하이라이트 안에 정답 밑줄 <u>가 겹침$/, "해석 형광 안에 정답 밑줄이 겹침"],
+  [/^요약문 해석에는 하이라이트 없음$/, "요약문 해석에는 형광을 쓰지 않음 — 형광을 지우세요"],
+  [/^background는 \{title, text, sources, checked\}$/, "배경지식 칸 형식이 맞지 않음(제목·본문·출처·확인 여부)"],
+  [/^배경지식 checked=web인데 출처 URL 없음$/, "배경지식을 웹으로 확인했다고 했는데 출처 주소가 없음"],
+  [/^배경지식 unverified인데 _report.issues에 fact_check 없음$/, "배경지식이 미확인인데 '사실 확인 필요' 표시가 없음"],
+  [/^배경지식 checked는 web\|unverified$/, "배경지식 확인 여부 값이 이상함(web 또는 unverified)"],
+  [/^flow_table 없음$/, "흐름표가 없음"],
+  [/^awkward 칸이 (\d+)개\(1개여야 함\)$/, "흐름표에서 '문맥상 어색' 칸이 $1개 — 1개여야 함"],
+  [/^label\/cell 비어 있음$/, "흐름표 칸이 비어 있음"],
+  [/^칸 문자열에 '\(→ 문맥상 어색\)' — 렌더러가 칸 끝에 붙임$/, "흐름표 칸에 '(→ 문맥상 어색)'을 직접 씀 — 툴이 자동으로 붙이니 지우세요"],
+  [/^awkward 칸에 정답 (.+)가 없음$/, "흐름표 '문맥상 어색' 칸에 정답 $1가 없음"],
+  [/^distractor_rationale는 5칸$/, "오답 분석이 5칸이 아님"],
+  [/^정답 칸이 null이 아님$/, "오답 분석에 정답 선지 칸이 채워져 있음 — 정답 칸은 비워야 함"],
+  [/^이 유형은 오답 분석 없음 — 5칸 전부 null$/, "이 유형은 오답 분석을 쓰지 않음 — 오답 분석을 빼세요"],
+  [/^오답 분석이 필요한 유형인데 전부 null$/, "오답 분석이 필요한 유형인데 비어 있음"],
+  [/^(.) 칸은 문자열 한 문단.*$/, "오답 분석 $1 칸이 한 문단 글이 아님"],
+  [/^(.) 칸이 비어 있거나 번호·→로 시작$/, "오답 분석 $1 칸이 비어 있거나 번호·→로 시작함"],
+  [/^(.+) — 파이널 포맷에서 빠진 블록$/, "$1 — 파이널 해설에서는 쓰지 않는 칸"],
+  [/^흐름표는 30·42에서만 씀\(파이널 포맷\)$/, "흐름표는 30·42번에서만 씀"],
+  [/^order_table 행은 \(A\)\(B\)\(C\) 순서 — 지금 (.*)$/, "순서 단서 표의 줄이 (A)(B)(C) 순서가 아님(지금 $1)"],
+  [/^order_table (.+) content\/clues 비어 있음$/, "순서 단서 표 $1 줄이 비어 있음"],
+  [/^order_table (.+) 단서 '(.*)'가 지문에 없음$/, "순서 단서 표 $1의 단서 '$2'가 지문에 없음 — 지문을 고쳤으면 단서도 맞추세요"],
+  [/^순서 유형 explanation\(단서 문단\) 비어 있음$/, "순서 문항 문제 해설이 비어 있음"],
+  [/^순서 결론이 .* 형식 아님$/, "순서 해설 마지막 문장이 '따라서 글의 순서로 가장 적절한 것은 ⑤ (C)－(B)－(A)이다.' 형식이 아님"],
+  [/^explanation 정답 (.+) (\d+)회\(1회\)$/, "문제 해설에 정답 번호 $1가 $2번 나옴 — 1번이어야 함"],
+  [/^삽입 explanation 정답 (.+) (\d+)회\(1~2회\)$/, "문제 해설에 정답 번호 $1가 $2번 나옴 — 1~2번이어야 함"],
+  [/^explanation 비어 있음$/, "문제 해설이 비어 있음"],
+  [/^insertion_guide 키 .*$/, "삽입 표 칸 형식이 맞지 않음"],
+  [/^'따라서,' — 교재는 쉼표 없음$/, "'따라서,' — 쉼표를 빼세요"],
+  [/^29번 explanation에 \[ \] 금지$/, "29번 문제 해설에는 [ ]를 쓰지 않음"],
+  [/^43번 explanation에 화살표 금지$/, "43번 문제 해설에는 화살표를 쓰지 않음"],
+  [/^(.+)에 <i> — 한국어 필드 작품명은 「 」$/, "$1에 기울임 — 한국어 칸의 작품명은 「 」로"],
+  [/^choice_translations\[(\d+)\]에 <i> — 「 」로$/, "선지 해석에 기울임 — 「 」로"],
+  [/^선지 해석이 없는데 노출 표시$/, "선지 해석이 없는데 보이게 표시됨"],
+  [/^정답 자리 선지 해석 노출$/, "정답 선지 해석이 보이게 되어 있음"],
+  [/^이 유형·배점은 선지 해석 비노출$/, "이 유형·배점은 선지 해석을 보이지 않음"],
+  [/^오답 선지 해석 노출이 필요한 유형$/, "이 유형은 오답 선지 해석을 보여야 함"],
+  [/^내부 필드 (.+) 잔존$/, "내부용 칸 $1가 남아 있음"],
+  [/^_answer_key 도장 없음$/, "해설 완료 표시(_answer_key)가 없음"],
+  [/^하위 문항 _answer_key 도장 없음$/, "세트 안 문항에 해설 완료 표시가 없음"],
+  [/^_report\.three_point .* 없음$/, "3점 표시(three_point)가 없음"],
+  [/^interpretation 비어 있음$/, "해석이 비어 있음"],
+  [/^graph_image: (.*)$/, "도표 그림 문제: $1"],
+  [/^3점 (.*) ≠ 확정 목록 (.*)$/, "3점 문항이 확정 목록과 다름(지금 $1 / 확정 $2)"],
+];
+function errEasy(line){
+  const m = /^ERR\s+(\S+(?: [^:]+)?):\s*(.*)$/.exec(line);
+  const where = m ? m[1] : "", msg = m ? m[2] : line;
+  for (const [re, to] of ERR_EASY) if (re.test(msg)) return { where, text: msg.replace(re, to) };
+  return { where, text: msg };
+}
+function setChecks(list){   // list: [{q, errors}]
+  CHECKS = {};
+  for (const c of list) CHECKS[JSON.stringify(c.q || null)] = c.errors || [];
+  fillErrBoxes(); updateStatus(LAST_STATUS_EXTRA);
+}
+async function runChecks(){
+  if (!SERVER || !ENVS.length) return;
+  const file = FILE;
+  try {
+    const list = await Promise.all(ENVS.map(async e => {
+      const j = await (await fetch("/api/check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ envelope: e }) })).json();
+      return { q: e.q_number || e.group_range, errors: j.errors || [] };
+    }));
+    if (file === FILE) setChecks(list);
+  } catch(x){ console.warn("검증기 확인 실패", x); }
+}
+// 어디 문제인지 머리말: "Q22 구문 S7" → "구문 해설 S7: ", 세트 안 문항 "Q41" → "41번: ", 봉투 자체면 없음
+function errWhere(where, e){
+  if (!where || where === "Q" + qlabel(e)) return "";
+  const m = /^Q[\d-]+(?:\/Q(\d+))? (구문|후보) S(\d+)$/.exec(where);
+  if (m) return (m[1] ? m[1] + "번 " : "") + (m[2] === "구문" ? "구문 해설" : "구문 후보") + " S" + m[3] + ": ";
+  const k = /^Q[\d-]+\/Q(\d+)$/.exec(where) || /^Q(\d+)$/.exec(where);
+  return k ? k[1] + "번: " : where + ": ";
+}
+function fillErrBoxes(){
+  ENVS.forEach((e, ei) => {
+    const box = document.getElementById("err" + ei); if (!box) return;
+    const errs = CHECKS ? (CHECKS[ckey(e)] || []) : [];
+    box.classList.toggle("on", errs.length > 0);
+    // 접었다 펴기: 기본은 접힌 채 첫 ERR 한 줄만, 누르면 전체. 펼친 상태는 다시 그려도 유지
+    const lines = errs.map(x => { const t = errEasy(x); return { raw: x, text: errWhere(t.where, e) + t.text }; });
+    box.innerHTML = errs.length ? `<details${ERR_OPEN.has(ckey(e)) ? " open" : ""}><summary><span class="errpill">ERR ${errs.length}</span><span class="errsum">${esc(lines[0].text)}${lines.length > 1 ? ` 외 ${lines.length - 1}개` : ""}</span></summary><ul>` + lines.map(l => `<li title="${esc(l.raw)}">${esc(l.text)}</li>`).join("") + `</ul></details>` : "";
+    const dt = box.querySelector("details"); if (dt) dt.ontoggle = () => { if (dt.open) ERR_OPEN.add(ckey(e)); else ERR_OPEN.delete(ckey(e)); };
+  });
+}
+function errStatus(){
+  if (!CHECKS) return "";
+  const bad = ENVS.map((e, ei) => ({ e, ei, errs: CHECKS[ckey(e)] || [] })).filter(x => x.errs.length);
+  if (!bad.length) return ` · 검증기 <span class="ok">전부 ERR 0</span>`;
+  return ` · 검증기 <span class="bad">ERR 있는 문항 ${bad.length}개: ` + bad.map(x => `<a class="errq" data-errei="${x.ei}" title="${esc(x.errs.map(l => "· " + errEasy(l).text).join("\n"))}">${esc(qlabel(x.e))}</a>`).join(", ") + `</span>`;
+}
+document.addEventListener("click", ev => {
+  const a = ev.target.closest && ev.target.closest("a.errq"); if (!a) return;
+  ev.preventDefault();
+  const box = document.getElementById("err" + a.dataset.errei); if (!box) return;
+  const dt = box.querySelector("details"); if (dt) dt.open = true;   // 상태줄에서 누르면 펼쳐서 보여 줌
+  box.scrollIntoView({ behavior: "smooth", block: "start" });
+  box.classList.remove("flash"); void box.offsetWidth; box.classList.add("flash");
+});
 function applyEditing(){
   document.body.classList.toggle("edit-exp", mode.exp);
   document.body.classList.toggle("edit-body", mode.body);
@@ -1104,6 +1271,9 @@ ${String(n.sentence || "").replace(/<[^>]+>/g, "").slice(0, 80)}`)) return;
     if (prev) prev.after = clone(env.syntax_notes);
     else EDITS.push({ key, env: ei, q: qlabel(env), path: ["syntax_notes"], before, after: clone(env.syntax_notes), at: new Date().toISOString(), who: WHO, color: MYCOLOR, by: "viewer" });
     saveDraft(); render(); return; }
+  if (t.dataset.bgdel) { delBackground(+t.dataset.bgdel); return; }
+  if (t.dataset.bgadd) { addBackground(+t.dataset.bgadd); return; }
+  if (t.dataset.oadel) { delRationale(+t.dataset.oadel, t.dataset.li === "" ? null : +t.dataset.li); return; }
   if (t.dataset.vdel) { const ei = +t.dataset.vdel, items = vocabItems(ENVS[ei].vocabulary); items.splice(+t.dataset.i, 1); setVocab(ei, items); }
   if (t.dataset.vmv) { const ei = +t.dataset.vmv, i = +t.dataset.i, j = i + +t.dataset.d, items = vocabItems(ENVS[ei].vocabulary);
     if (j < 0 || j >= items.length) return; [items[i], items[j]] = [items[j], items[i]]; setVocab(ei, items); }
@@ -1117,6 +1287,67 @@ ${String(n.sentence || "").replace(/<[^>]+>/g, "").slice(0, 80)}`)) return;
   if (t.dataset.discard) { delete PROPOSALS[+t.dataset.discard]; renderProposal(+t.dataset.discard); }
   if (t.dataset.unstale) { const i = +t.dataset.unstale; delete STALE[i]; if (ENVS[i]._report) delete ENVS[i]._report.stale; renderLinkbar(i); markEdited(); saveDraft(); }
 });
+
+// ---------- 코너 통째로 빼기·넣기(배경지식 · 오답 분석) ----------
+// base 아래 칸을 고친 저장 전 기록(background.title 등)을 지우고, 그 기록들의 '전'으로 되돌린 원래 값을 돌려준다
+function foldSubEdits(ei, base){
+  const pre = JSON.stringify(base).slice(0, -1) + ",";
+  const subs = EDITS.filter(x => x.env === ei && x.path.length > base.length && JSON.stringify(x.path).startsWith(pre));
+  const orig = clone(getPath(ENVS[ei], base) ?? null);
+  [...subs].reverse().forEach(x => {
+    const rel = x.path.slice(base.length), parent = getPath(orig, rel.slice(0, -1));
+    if (parent && typeof parent === "object") { if (x.before === undefined) delete parent[rel[rel.length - 1]]; else parent[rel[rel.length - 1]] = clone(x.before); }
+  });
+  EDITS = EDITS.filter(x => !subs.includes(x));
+  return orig;
+}
+// 경로 전체 한 건으로 기록(구문 해설 빼기처럼). 같은 경로 기록이 있으면 그 '전'을 살려 합치고, 전 = 후가 되면 지움
+function wholeEdit(ei, path, before, after){
+  const key = ei + "|" + JSON.stringify(path), prev = EDITS.find(x => x.key === key);
+  if (prev) { prev.after = clone(after); if (JSON.stringify(prev.before ?? null) === JSON.stringify(after ?? null)) EDITS.splice(EDITS.indexOf(prev), 1); }
+  else EDITS.push({ key, env: ei, q: qlabel(ENVS[ei]), path, before: clone(before ?? null), after: clone(after ?? null), at: new Date().toISOString(), who: WHO, color: MYCOLOR, by: "viewer" });
+}
+const isViewerBgIssue = i => i && i.kind === "fact_check" && i.where === "background" && i.by === "viewer";
+function delBackground(ei){
+  const env = ENVS[ei], bg = env.background; if (!bg) return;
+  if (!confirm(`배경지식 칸(${String(bg.title || "제목 없음").replace(/<[^>]+>/g, "").slice(0, 40)})을 통째로 뺄까요?`)) return;
+  checkpoint(ei, "배경지식 빼기");
+  const before = foldSubEdits(ei, ["background"]);
+  delete env.background;
+  // 넣을 때 함께 넣은 사실 확인 항목도 지움
+  const rp = env._report;
+  if (rp && Array.isArray(rp.issues)) { rp.issues = rp.issues.filter(i => !isViewerBgIssue(i)); if (!rp.issues.length) delete rp.issues; }
+  wholeEdit(ei, ["background"], before, null);
+  saveDraft(); render();
+}
+function addBackground(ei){
+  const env = ENVS[ei]; if (env.background) return;
+  checkpoint(ei, "배경지식 넣기");
+  const bg = { title: "", text: "", sources: [], checked: "unverified" };
+  env.background = bg;
+  // 출처가 없으므로 검증기 규칙(G9)대로 사실 확인 항목을 함께
+  env._report = env._report || {}; env._report.issues = env._report.issues || [];
+  if (!env._report.issues.some(isViewerBgIssue)) env._report.issues.push({ kind: "fact_check", where: "background", by: "viewer" });
+  wholeEdit(ei, ["background"], null, bg);
+  saveDraft(); render();
+  const el = [...document.querySelectorAll(`#main [data-env="${ei}"][data-path]`)].find(x => x.dataset.path === JSON.stringify(["background", "title"]));
+  if (el) { el.scrollIntoView({ block: "center" }); el.focus(); }
+}
+function delRationale(ei, li){
+  const env = ENVS[ei], l = li == null ? env : (env.problems || [])[li]; if (!l) return;
+  const dr = l.distractor_rationale || []; if (!dr.some(Boolean)) return;
+  const must = ["implied_meaning", "notice_match", "grammar"].includes(l.q_type_code);
+  const blank3 = ["blank_word", "blank_phrase"].includes(l.q_type_code);
+  const warn = must ? `\n\n⚠ ${l.q_number}번은 검증기 규칙상 오답 분석이 꼭 있어야 하는 유형입니다(21·28·29번). 빼면 "오답 분석이 필요한 유형인데 전부 null" 오류가 납니다.`
+    : blank3 ? `\n\n⚠ 3점 빈칸이면 검증기가 "오답 분석이 필요한 유형인데 전부 null" 오류를 낼 수 있습니다.` : "";
+  if (!confirm(`${l.q_number}번 오답 분석(${dr.map((c, i) => c ? ORD[i] : "").join("")})을 통째로 뺄까요?${warn}`)) return;
+  checkpoint(ei, "오답 분석 빼기");
+  const path = [...(li == null ? [] : ["problems", li]), "distractor_rationale"];
+  const before = foldSubEdits(ei, path);
+  l.distractor_rationale = [null, null, null, null, null];   // 5칸 형식은 그대로, 전부 null이면 코너가 사라짐
+  wholeEdit(ei, path, before, l.distractor_rationale);
+  saveDraft(); render();
+}
 
 // 정답 바꾸기: answer_index(1~5)와 answer(선지 있으면 그 선지 글, 없으면 번호 글자)를 같이
 document.addEventListener("change", e => {
@@ -1178,11 +1409,72 @@ document.addEventListener("keydown", e => {
 });
 
 // ---------- 교정 반영 ----------
+// 한글 조합 상태 — 입력기는 마지막 글자를 '조합 중'으로 들고 있다가 다음 키·클릭에서 확정한다.
+// 조합 중에 칸을 벗어나면(크롬) 그 글자가 focusout 뒤에 확정되거나 입력기가 취소해 화면에서 지울 수 있다 → settleAfterIme
+let COMPOSING = null;
+const IME_WAIT = [];   // 조합 중에 벗어난 칸들: compositionend 뒤 다시 맞춤
+document.addEventListener("compositionstart", e => { COMPOSING = e.target; }, true);
+document.addEventListener("compositionend", () => {
+  COMPOSING = null;
+  const els = IME_WAIT.splice(0);
+  els.forEach(f => setTimeout(f, 0));
+}, true);
+const wasComposingIn = el => !!(COMPOSING && (COMPOSING === el || (el.contains && el.contains(COMPOSING))));
+// 칸 화면 글 → 저장할 값(기록과 같은 모양)
+function fieldValue(el, before){
+  let after = el.dataset.list ? el.innerText.split(",").map(s => s.trim()).filter(Boolean) : fromHTML(el);
+  if (el.dataset.suffix != null) after = (el.innerText.replace(/\s+/g, "").slice(0, +el.dataset.max || 99) || "0") + el.dataset.suffix;
+  if (typeof before === "string" && before.includes("<br>") && typeof after === "string") after = after.replace(/\n/g, "<br>");
+  return after;
+}
+// 정답 선지의 글을 고치면 정답 문장 칸(answer)도 그 글로 맞춘다(정답 번호를 바꿀 때처럼) — 교정 기록도 같은 칸 1건으로
+function syncAnswerText(ei, path){
+  const n = path.length; if (n < 2 || path[n - 2] !== "choices" || typeof path[n - 1] !== "number") return;
+  const env = ENVS[ei], base = path.slice(0, n - 2), l = base.length ? getPath(env, base) : env;
+  if (!l || l.answer_index !== path[n - 1] + 1 || !Array.isArray(l.choices)) return;
+  const before = l.answer, after = l.choices[path[n - 1]];
+  if (typeof after !== "string" || before === after) return;
+  l.answer = after;
+  const apath = [...base, "answer"], key = ei + "|" + JSON.stringify(apath), prev = EDITS.find(x => x.key === key);
+  if (prev) { prev.after = after; if (JSON.stringify(prev.before) === JSON.stringify(after)) EDITS.splice(EDITS.indexOf(prev), 1); }
+  else EDITS.push({ key, env: ei, q: qlabel(env), path: apath, before, after, at: new Date().toISOString(), who: WHO, color: MYCOLOR, by: "viewer-body" });
+}
+// 같은 칸이 다시 그려졌으면(render) 지금 화면의 그 칸을 찾는다
+function liveField(el){
+  if (el.isConnected) return el;
+  return [...document.querySelectorAll(`#main [data-env="${el.dataset.env}"][data-path]`)].find(x => x.dataset.path === el.dataset.path) || null;
+}
+// 조합 중에 벗어난 칸: 화면 글과 기록을 다시 맞춘다. 화면이 짧아졌으면(끝 글자가 지워짐) 기록대로 화면을 되돌리고,
+// 늘었으면(늦게 확정됨) 다시 기록. 그 칸에 다시 들어가 쓰는 중이면 손대지 않음(벗어날 때 다시 기록됨)
+function settleAfterIme(el0){
+  const el = liveField(el0); if (!el || el.contentEditable !== "true") return;
+  if (document.activeElement === el || el.contains(document.activeElement)) return;
+  const env = ENVS[+el.dataset.env]; if (!env) return;
+  const path = JSON.parse(el.dataset.path), rec = getPath(env, path), now = fieldValue(el, rec);
+  if (JSON.stringify(rec) === JSON.stringify(now)) return;
+  const len = v => Array.isArray(v) ? v.join(", ").length : String(v ?? "").replace(/<[^>]+>/g, "").length;
+  if (len(now) < len(rec)) {
+    el.innerHTML = el.dataset.list ? esc((rec || []).join(", ")) : el.dataset.suffix != null ? esc(String(rec ?? "").replace(new RegExp(el.dataset.suffix + "$"), "")) : rich(rec);
+    redrawCommentLayer();
+  } else commitField(el);
+}
 document.addEventListener("focusout", e => {
   const vl = e.target.closest && e.target.closest("[data-vocab]");
-  if (vl && (e.target.hasAttribute("data-vt") || e.target.hasAttribute("data-vm"))) { setTimeout(() => setVocab(+vl.dataset.vocab, vocabFromDom(+vl.dataset.vocab)), 0); return; }
+  if (vl && (e.target.hasAttribute("data-vt") || e.target.hasAttribute("data-vm"))) {
+    // 조합 중이면 확정(compositionend)을 기다렸다가 어휘를 읽는다(다시 그리면 늦게 확정된 글자가 사라지므로) — 늦어도 0.4초 뒤
+    const ei = +vl.dataset.vocab;
+    if (wasComposingIn(e.target)) { let done = false; const go = () => { if (done) return; done = true; setVocab(ei, vocabFromDom(ei)); }; IME_WAIT.push(go); setTimeout(go, 400); }
+    else setTimeout(() => setVocab(ei, vocabFromDom(ei)), 0);
+    return;
+  }
   const el = e.target.closest && e.target.closest("[data-path]");
   if (!el || el.contentEditable !== "true") return;
+  const composing = wasComposingIn(el);
+  commitField(el);
+  if (composing) { IME_WAIT.push(() => settleAfterIme(el)); [0, 80, 400].forEach(ms => setTimeout(() => settleAfterIme(el), ms)); }
+});
+// 칸을 벗어날 때 화면 글을 읽어 교정 기록을 만든다
+function commitField(el){
   const ei = +el.dataset.env, path = JSON.parse(el.dataset.path), env = ENVS[ei];
   const before = getPath(env, path);
   if (el.dataset.kind === "body"){                                         // 12/7 문제 칸 (지문 · 발문 · 선지) 에는 형광 안 됨 — 붙여 넣은 형광 · 배경색도 벗김 (조판 문제지에서 검정 띠로 덮임)
@@ -1190,9 +1482,8 @@ document.addEventListener("focusout", e => {
     el.querySelectorAll("mark,[style*='background']").forEach(x => { n++; if (x.tagName === "MARK") x.replaceWith(...x.childNodes); else { x.style.background = ""; x.style.backgroundColor = ""; } });
     if (n) setTimeout(() => alert("문제 칸 (지문 · 발문 · 선지) 에는 형광을 쓸 수 없어서 뺐어요.\n형광은 해설 칸 (해석의 핵심 근거) 에만 써요."), 0);
   }
-  let after = el.dataset.list ? el.innerText.split(",").map(s => s.trim()).filter(Boolean) : fromHTML(el);
-  if (el.dataset.suffix != null){ const t = el.innerText.replace(/\s+/g, "").slice(0, +el.dataset.max || 99) || "0"; el.textContent = t; after = t + el.dataset.suffix; }
-  if (typeof before === "string" && before.includes("<br>") && typeof after === "string") after = after.replace(/\n/g, "<br>");
+  const after = fieldValue(el, before);
+  if (el.dataset.suffix) el.textContent = after.slice(0, -el.dataset.suffix.length);
   if (JSON.stringify(before) === JSON.stringify(after)) return;
   checkpoint(ei, (pathLabel(path) || path[0]) + " 고침");
   setPath(env, path, after);
@@ -1200,10 +1491,11 @@ document.addEventListener("focusout", e => {
   const prev = EDITS.find(x => x.key === key);
   if (prev) { prev.after = after; if (JSON.stringify(prev.before) === JSON.stringify(after)) EDITS.splice(EDITS.indexOf(prev), 1); }
   else EDITS.push({ key, env: ei, q: qlabel(env), path, before, after, at: new Date().toISOString(), who: WHO, color: MYCOLOR, by: el.dataset.kind === "body" ? "viewer-body" : "viewer" });
+  syncAnswerText(ei, path);
   if (el.dataset.kind === "body"){ STALE[ei] = ["body_edited"]; renderLinkbar(ei); }
   document.getElementById("flags" + ei).textContent = lint(env).join(" · ");
   markEdited(); updateStatus(); saveDraft();
-});
+}
 document.addEventListener("keydown", e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s" && DOC){ e.preventDefault(); save(); }
   if (e.key === "Enter" && /^v(term|mean)\d+$/.test(e.target.id || "")) document.querySelector(`[data-vadd="${e.target.id.replace(/\D/g, "")}"]`).click();
@@ -1255,11 +1547,13 @@ function markEdited(){
     if (!("t0" in a.dataset)) a.dataset.t0 = a.title || "";             // 12/8 '!' 에 설명 (원래 title 이 있으면 그대로)
     a.title = stale.has(a.textContent) && !a.dataset.t0 ? "지문을 고쳤어요 — 해설을 확인하고 카드에서 [표시 지우기]" : a.dataset.t0; });
 }
+let LAST_STATUS_EXTRA = "";
 function updateStatus(extra = ""){
+  LAST_STATUS_EXTRA = extra;
   const nStale = Object.keys(STALE).length;
   document.getElementById("status").innerHTML = `${esc(FILE)}${PAIR ? ` <span class="muted" title="저장하면 두 파일로 나눠 씀">(${esc(PAIR.join(" + "))})</span>` : ""} · 문항 ${ENVS.length}개`   /* 12/8 화면 글 — 봉투 → 문항 */
     + (SERVER ? ` · <span class="ok">서버 연결</span>` : " · 서버 없음(다운로드 저장)")   // 웹조판: 서버에 API 키 없음 — AI 는 Claude Code (2026-12-01)
-    + (EDITS.length ? ` · <b>교정 ${EDITS.length}건 (미저장)</b>` : "") + (nStale ? ` · <b>지문 고친 뒤 해설 확인 필요 ${nStale}</b>` : "") + (EDIT_RO ? ` · <b>보기만</b> (편집권 없음 — 교정 화면 위쪽 [편집하기])` : "") + extra;   // 12/8 회 편집 잠금
+    + (EDITS.length ? ` · <b>교정 ${EDITS.length}건 (미저장)</b>` : "") + (nStale ? ` · <b>지문 고친 뒤 해설 확인 필요 ${nStale}</b>` : "") + (EDIT_RO ? ` · <b>보기만</b> (편집권 없음 — 교정 화면 위쪽 [편집하기])` : "") + extra + errStatus();   // 12/8 회 편집 잠금 · 12/9 검증기 ERR (1208 판)
   saveBtnState();
 }
 // JSON 저장은 고친 것이 있을 때만, 조판용 JSON·PDF 파일은 파일을 열었으면 언제나
@@ -1295,7 +1589,8 @@ async function save(){
       EDITS = []; ORIG = ENVS.map(clone); clearDraft(); clearUndo(); render(); loadProofRecs();   // 12/8 저장으로 교정 목록이 늘었음
       PV_SIG = pvSig(); clearTimeout(PV_T); toParent({ 교정: "저장", 원고: j["원고"] || (TYPESET && TYPESET.원고), 반영: j["반영"] || 0 });   // 12/7 패널 — 바깥 지면을 진짜 원고로
       for (const id of Object.keys(PENDING_APPLY)) { markApplied(id, PENDING_APPLY[id].how, PENDING_APPLY[id].paths); delete PENDING_APPLY[id]; }
-      updateStatus((SERVER.typeset ? ` · 조판 원고에 저장함(문항 ${j["반영"] || 0}개 반영)` : ` · 저장함(백업 ${esc(j.backup)})`) + ` · 검증기 ` + (bad.length ? `<span class="bad">ERR 있는 문항 ${bad.length}개:${bad.map(c => esc(JSON.stringify(c.q))).join(", ")}</span>` : `<span class="ok">전부 ERR 0</span>`));
+      updateStatus(SERVER.typeset ? ` · 조판 원고에 저장함(문항 ${j["반영"] || 0}개 반영)` : ` · 저장함(백업 ${esc(j.backup)})`);   // 검증기 결과는 errStatus (setChecks) 가 붙임
+      setChecks(j.checks);
       if (bad.length) console.table(bad.flatMap(c => c.errors.map(e => ({ q: JSON.stringify(c.q), e }))));
       // 12/7 웹조판 (조판 원고 잇기) — 저장 = 조판 원고에 바로 들어감을 알림 (사용자 요청). 바뀐 문항이 없으면 그렇다고
       if (SERVER.typeset) setTimeout(() => alert(j["반영"] ? `조판에 반영되었습니다 — 문항 ${j["반영"]}개\n(조판 지면 · 내 작업 교정 목록에 바로 보여요)` : "저장했어요 — 조판 원고에서 바뀐 문항은 없어요"), 0);
@@ -1431,8 +1726,8 @@ async function exportPdf(){
 // 교: [○교 마감]을 누를 때마다 저장된 원고+코멘트를 data/교/<회차>_<n>교.json 으로 보관 → 다음 교. 개수 제한 없음
 // 12/7 웹조판 잇기 (서버가 협업: true): 지금 교 = 웹조판 협업 단계 (1교 · 2교 · 3교 · 최종 — 교 정보 기준 한 곳). [n교 마감] = PM 만 · 그 단계 확정 (내 작업 [n교 확정] 과 같음).
 //   최종 확정은 웹조판 내 작업에서만 (인쇄용 출고가 열리는 일). 교정툴 단독이면 예전처럼 마감할 때마다 1교 · 2교 · … 를 셈
-const GYO = { current: 0, list: [] };
-const gyoName = n => GYO.협업 && +n === 4 ? "최종" : n + "교";               // 보관본 번호 → 이름 (협업: 4 = 최종)
+const GYO = { current: 0, list: [], original: "" };   // original: 최초본 파일 이름(data/교 또는 data/이전의 <회차>_최초본.json) — 교 대조에서 n=0으로 고름 (12/9 1208 판)
+const gyoName = n => +n === 0 ? "최초본" : GYO.협업 && +n === 4 ? "최종" : n + "교";   // 보관본 번호 → 이름 (0 = 최초본 · 협업: 4 = 최종)
 function gyoPaint(){
   const b = document.getElementById("gyoCloseBtn"), 이름 = GYO.이름 || gyoName(GYO.current);
   document.getElementById("gyoNow").textContent = 이름;
@@ -1443,12 +1738,12 @@ function gyoPaint(){
 }
 async function loadGyo(){
   const box = document.getElementById("gyoBox");
-  if (!SERVER || !FILE) { box.hidden = true; GYO.current = 0; GYO.list = []; return; }
+  if (!SERVER || !FILE) { box.hidden = true; GYO.current = 0; GYO.list = []; GYO.original = ""; return; }
   try {
     const j = await (await fetch("/api/gyo?file=" + encodeURIComponent(FILE) + "&who=" + encodeURIComponent(WHO || ""))).json();
     if (j.error) throw new Error(j.error);
-    Object.assign(GYO, { current: j.current, list: j.list || [], 이름: j.이름 || "", 협업: !!j.협업, pm: !!j.pm, 끝: !!j.끝, 열린메모: j.열린메모 || 0, 열린코멘트: j.열린코멘트 || 0 });
-  } catch (e) { GYO.current = 1; GYO.list = []; }
+    Object.assign(GYO, { current: j.current, list: j.list || [], original: j.original || "", 이름: j.이름 || "", 협업: !!j.협업, pm: !!j.pm, 끝: !!j.끝, 열린메모: j.열린메모 || 0, 열린코멘트: j.열린코멘트 || 0 });
+  } catch (e) { GYO.current = 1; GYO.list = []; GYO.original = ""; }
   box.hidden = false;
   gyoPaint();
   document.getElementById("viewSel").disabled = false;
@@ -1513,20 +1808,81 @@ async function showView(v){
   if (v === "cmp") await renderCompare(); else await renderAll();
 }
 document.getElementById("viewSel").onchange = e => showView(e.target.value);
+// 위쪽 번호 줄: 교 대조 화면에서는 그 문항의 대조 줄로 이동(교정 화면 카드는 숨어 있으므로)
+document.getElementById("qnav").addEventListener("click", e => {
+  const a = e.target.closest("a"); if (!a || VIEW !== "cmp") return;
+  e.preventDefault();
+  const row = document.getElementById("cmpq" + a.textContent.trim()), info = document.getElementById("cmpCount");
+  if (!row) return;
+  if (!row.offsetParent) { if (info) { const was = info.dataset.was || info.textContent; info.dataset.was = was; info.textContent = `· ${a.textContent.trim()}번은 바뀐 곳이 없어요('바뀐 문항만'을 끄면 보임)`; clearTimeout(info._t); info._t = setTimeout(() => { info.textContent = was; delete info.dataset.was; }, 3000); } return; }
+  row.scrollIntoView({ behavior: "smooth", block: "start" });
+});
 
+// 교 대조: 고친 사람 색 — 지금 원고의 교정 기록(+저장 안 한 교정) 중 경로가 겹치는 기록(시간순). since = 비교 대상 교 번호(0 = 최초본 → 전부)
+function cmpEdits(ei, env, path, since){
+  const P = path.map(String), out = [];
+  // 구문 해설은 중간 것을 빼면 번호가 밀리므로, 번호는 보지 않고 같은 칸(sentence/note)이면 후보로 넣는다(글자·문맥 비교로 가려짐)
+  const syn = (a, b) => { const k = a.indexOf("syntax_notes"); if (k < 0 || b[k] !== "syntax_notes") return false;
+    return a.slice(0, k).join("/") === b.slice(0, k).join("/") && (a.length <= k + 2 || b.length <= k + 2 || a[k + 2] === b[k + 2]); };
+  const hit = (xp, x) => { const n = Math.min(xp.length, P.length); if (xp.slice(0, n).join("/") !== P.slice(0, n).join("/") && !syn(xp, P)) return;
+    if (since && !(x.gyo > since)) return; out.push({ who: x.who || "", color: x.who ? editColor(x) : "", before: x.before, after: x.after, at: x.at || "" }); };   // 이름 없는 옛 기록도 넣되 색은 없음
+  ((env._report || {}).edits || []).forEach(x => hit(String(x.path || "").split("."), x));
+  out.sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  EDITS.forEach(x => { if (x.env === ei && x.path[0] !== "_report") hit(x.path.map(String), { ...x, gyo: GYO.current }); });
+  return out;
+}
+const cmpTint = c => { const m = /^#?([0-9a-f]{6})$/i.exec(c || ""); if (!m) return ""; const v = parseInt(m[1], 16); return `rgba(${v >> 16},${(v >> 8) & 255},${v & 255},.28)`; };
+const cmpCount = (s, t) => { let n = 0, i = 0; while ((i = s.indexOf(t, i)) >= 0) { n++; i += t.length; } return n; };
+// 바뀐 글자 조각마다, 그 글자를 넣은(+) / 뺀(-) 마지막 기록의 사람 색으로 칠한다. 못 찾으면 그 칸을 마지막으로 고친 사람 색
+function cmpPaint(root, sel, list, side){
+  if (!list.length) { root.querySelectorAll(sel).forEach(sp => { if (sp.textContent.trim()) { sp.classList.add("dfnone"); sp.title = "고친 사람 기록 없음"; } }); return; }
+  const txt = v => plainTxt(typeof v === "string" ? v : JSON.stringify(v ?? ""));
+  const norm = s => s.replace(/\s+/g, " ");
+  root.querySelectorAll(sel).forEach(sp => {
+    const t = sp.textContent.trim(); if (!t) return;
+    let w = null;
+    // 1) 그 글자 수가 늘어난(+) / 줄어든(-) 마지막 기록
+    for (const x of list){ const a = cmpCount(txt(x.before), t), b = cmpCount(txt(x.after), t); if (side === "+" ? b > a : a > b) w = x; }
+    // 2) 글자 수는 그대로인데 앞뒤가 바뀐 경우(낱말이 자리만 옮겨짐 등): 앞뒤 몇 글자를 붙인 문맥이 새로 생긴(+) / 사라진(-) 마지막 기록
+    if (!w){
+      const r = document.createRange(); r.selectNodeContents(root); r.setEndBefore(sp); const pre = norm(r.toString());
+      r.selectNodeContents(root); r.setStartAfter(sp); const post = norm(r.toString());
+      for (const n of [10, 5, 2]){
+        const ctx = (pre.slice(-n) + norm(sp.textContent) + post.slice(0, n)).trim(); if (ctx.length <= t.length) continue;
+        for (const x of list){ const a = norm(txt(x.before)).includes(ctx), b = norm(txt(x.after)).includes(ctx); if (side === "+" ? b && !a : a && !b) w = x; }
+        if (w) break;
+      }
+    }
+    // 누가 했는지 기록으로 가릴 수 없거나 이름 없는 기록이면 → 회색(원희 초록과 헷갈리지 않게)
+    if (!w || !w.who) { sp.classList.add("dfnone"); sp.title = "고친 사람 기록 없음"; return; }
+    const bg = cmpTint(w.color); if (bg) { sp.style.background = bg; sp.style.color = "inherit"; sp.title = w.who; }
+  });
+}
+// 위쪽 막대의 색 안내(누가 무슨 색인지 — 이 회차 교정 기록에 나온 사람만)
+function cmpLegend(){
+  const seen = new Map();
+  const add = x => { if (x.who && !seen.has(x.who)) seen.set(x.who, editColor(x)); };
+  ENVS.forEach(e => ((e._report || {}).edits || []).forEach(add)); EDITS.forEach(add);
+  const chip = (bg, label, tip) => `<span style="display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;background:${bg};font-size:12px"${tip ? ` title="${tip}"` : ""}>${label}</span>`;
+  return [...seen].map(([w, c]) => chip(cmpTint(c) || "#eee", esc(w))).join("")
+    + chip("#e5e7eb", "기록 없음", "교정 기록으로 고친 사람을 가릴 수 없는 글자(최초본과 첫 기록 사이에 바뀐 것 등)");
+}
 // ---- 교 대조: 이전 교 | 지금 교, 카드마다 나란히 ----
 async function renderCompare(){
   const alt = document.getElementById("altView");
-  if (!GYO.list.length){
-    alt.innerHTML = `<div class="altbar"><b>교 대조</b></div><div class="altempty">아직 ${GYO.협업 ? "확정한" : "마감한"} 교가 없어요. ${GYO.협업 ? `PM 이 웹조판 내 작업에서 <b>[${esc(GYO.이름 || "1교")} 확정]</b> 을 하면` : `위쪽 <b>[${GYO.current || 1}교 마감]</b>을 누르면`} 지금 저장된 원고가 ${esc(GYO.이름 || (GYO.current || 1) + "교")}로 보관되고, 그다음부터 이전 교와 나란히 볼 수 있어요.</div>`;
+  // 12/9 1208 판: 최초본 (n=0) 도 고를 수 있음 — 이름은 gyoName (협업이면 4 = 최종)
+  const cands = [...(GYO.original ? [{ n: 0, label: "최초본" }] : []), ...GYO.list.map(g => ({ n: g.n, label: `${gyoName(g.n)}${g.closed_at ? " · " + g.closed_at.slice(5, 16).replace("T", " ") : ""}${g.by ? " · " + g.by : ""}` }))];
+  if (!cands.length){
+    alt.innerHTML = `<div class="altbar"><b>교 대조</b></div><div class="altempty">아직 ${GYO.협업 ? "확정한" : "마감한"} 교도, 최초본도 없어요. ${GYO.협업 ? `PM 이 웹조판 내 작업에서 <b>[${esc(GYO.이름 || "1교")} 확정]</b> 을 하면` : `위쪽 <b>[${GYO.current || 1}교 마감]</b>을 누르면`} 지금 저장된 원고가 ${esc(GYO.이름 || (GYO.current || 1) + "교")}로 보관되고, 그다음부터 이전 교와 나란히 볼 수 있어요.</div>`;
     return;
   }
-  const pick = CMP_OLD && GYO.list.some(g => g.n === CMP_OLD) ? CMP_OLD : GYO.list[GYO.list.length - 1].n;
+  const pick = CMP_OLD != null && cands.some(g => g.n === CMP_OLD) ? CMP_OLD : cands[cands.length - 1].n;
   CMP_OLD = pick;
-  const opts = GYO.list.map(g => `<option value="${g.n}" ${g.n === pick ? "selected" : ""}>${gyoName(g.n)}${g.closed_at ? " · " + esc(g.closed_at.slice(5, 16).replace("T", " ")) : ""}${g.by ? " · " + esc(g.by) : ""}</option>`).join("");
-  alt.innerHTML = `<div class="altbar"><b>교 대조</b> <select class="files" id="cmpOld">${opts}</select> ↔ <b>지금 ${esc(GYO.이름 || GYO.current + "교")}</b>(저장 안 한 고침 포함)
+  const pickName = gyoName(pick), nowName = esc(GYO.이름 || GYO.current + "교");
+  const opts = cands.map(g => `<option value="${g.n}" ${g.n === pick ? "selected" : ""}>${esc(g.label)}</option>`).join("");
+  alt.innerHTML = `<div class="altbar"><b>교 대조</b> <select class="files" id="cmpOld">${opts}</select> ↔ <b>지금 ${nowName}</b>(저장 안 한 고침 포함)
     <label class="printopt"><input type="checkbox" id="cmpOnly" checked> 바뀐 문항만</label> <span class="muted" id="cmpCount"></span>
-    <span class="muted">· <span class="dfdel">빨강</span> = 이전 교에서 빠진 글자 · <span class="dfadd">초록</span> = 지금 새로 들어온 글자</span></div><div id="cmpRows">불러오는 중…</div>`;
+    <span class="muted">· 왼쪽 <span class="dfdel">줄 그은 글자</span> = 빠진 글자 · 오른쪽 <span class="dfadd">칠한 글자</span> = 새로 들어온 글자 · 색 = 고친 사람</span> ${cmpLegend()}</div><div id="cmpRows">불러오는 중…</div>`;
   document.getElementById("cmpOld").onchange = e => { CMP_OLD = +e.target.value; renderCompare(); };
   document.getElementById("cmpOnly").onchange = e => document.getElementById("cmpRows").classList.toggle("onlychg", e.target.checked);
   let old;
@@ -1538,29 +1894,61 @@ async function renderCompare(){
   let changed = 0;
   ENVS.forEach((cur, ei) => {
     const oi = oldBy[qlabel(cur)];
-    const row = document.createElement("div"); row.className = "cmprow";
+    const row = document.createElement("div"); row.className = "cmprow"; row.id = "cmpq" + qlabel(cur);   // 위쪽 번호 줄로 이동할 때 씀
     const L = document.createElement("section"), R = document.createElement("section");
     L.className = R.className = "card";
-    L.innerHTML = `<div class="cmphead">${gyoName(pick)} · ${esc(qlabel(cur))}번</div>` + (oi == null ? `<div class="muted">이 교에는 없던 문항</div>` : cardHTMLFor(old, oi));
-    R.innerHTML = `<div class="cmphead">지금 ${esc(GYO.이름 || GYO.current + "교")} · ${esc(qlabel(cur))}번</div>` + cardHTMLFor(ENVS, ei);
+    L.innerHTML = `<div class="cmphead">${pickName} · ${esc(qlabel(cur))}번</div>` + (oi == null ? `<div class="muted">이 교에는 없던 문항</div>` : cardHTMLFor(old, oi));
+    R.innerHTML = `<div class="cmphead">지금 ${nowName} · ${esc(qlabel(cur))}번</div>` + cardHTMLFor(ENVS, ei);
     row.append(L, R); rows.appendChild(row);
     let n = 0;
     if (oi != null){
       const oEnv = old[oi];
+      // 구문 해설은 순서 번호가 아니라 같은 문장(sent_idx)끼리 짝짓는다(중간 것을 빼면 번호가 밀리므로)
+      const synMap = (from, to, path) => {
+        const k = path.indexOf("syntax_notes");
+        if (k < 0 || typeof path[k + 1] !== "number") return path;
+        const fn = (getPath(from, path.slice(0, k + 2)) || {}), tl = getPath(to, path.slice(0, k + 1));
+        const j = Array.isArray(tl) ? tl.findIndex(x => x && x.sent_idx === fn.sent_idx) : -1;
+        return j < 0 ? null : [...path.slice(0, k + 1), j, ...path.slice(k + 2)];
+      };
+      const lq = p => L.querySelector(`[data-path='${JSON.stringify(p).replace(/'/g, "&#39;")}']`);
       R.querySelectorAll("[data-path]").forEach(el => {
-        const path = JSON.parse(el.dataset.path), a = getPath(oEnv, path), b = getPath(cur, path);
+        const path = JSON.parse(el.dataset.path), opath = synMap(cur, oEnv, path);
+        const a = opath ? getPath(oEnv, opath) : undefined, b = getPath(cur, path);
         if (JSON.stringify(a ?? "") === JSON.stringify(b ?? "")) return;
         n++;
-        const lel = L.querySelector(`[data-path='${el.dataset.path.replace(/'/g, "&#39;")}']`);
+        const lel = opath ? lq(opath) : null;
         if (typeof a === "string" || typeof b === "string"){
           el.innerHTML = diffSide(a, b, "+"); if (lel) lel.innerHTML = diffSide(a, b, "-");
         } else { el.classList.add("dfchg"); if (lel) lel.classList.add("dfchg"); }
+        const eds = cmpEdits(ei, cur, path, pick);
+        cmpPaint(el, ".dfadd", eds, "+"); if (lel) cmpPaint(lel, ".dfdel", eds, "-");
+        const lastW = eds.filter(x => x.who).pop(); if (el.classList.contains("dfchg") && lastW) { const bg = cmpTint(lastW.color); if (bg) el.style.background = bg; }
+      });
+      // 지금은 빠진 구문 해설(최초본에만 있는 문장): 왼쪽에서 통째로 빨강
+      L.querySelectorAll("[data-path]").forEach(el => {
+        const p = JSON.parse(el.dataset.path);
+        if (!p.includes("syntax_notes") || synMap(oEnv, cur, p)) return;
+        const a = getPath(oEnv, p); if (typeof a !== "string" || !a) return;
+        el.innerHTML = diffSide(a, "", "-");
+        cmpPaint(el, ".dfdel", cmpEdits(ei, cur, p.slice(0, p.indexOf("syntax_notes") + 1), pick), "-");
+        if (p[p.length - 1] === "note") n++;
       });
       // 어휘: 새로 들어온 표제어 초록, 빠진 표제어 빨강
       const terms = env => new Set(vocabItems(env.vocabulary).map(([k, m]) => k + "\u0001" + m));
       const ot = terms(oEnv), nt = terms(cur);
       R.querySelectorAll(".vocablist li").forEach(li => { const k = li.querySelector("[data-vt]"), m = li.querySelector("[data-vm]"); if (k && !ot.has(k.textContent + "\u0001" + m.textContent)) { li.classList.add("dfaddli"); n++; } });
       L.querySelectorAll(".vocablist li").forEach(li => { const k = li.querySelector("[data-vt]"), m = li.querySelector("[data-vm]"); if (k && !nt.has(k.textContent + "\u0001" + m.textContent)) li.classList.add("dfdelli"); });
+      // 어휘 색: 그 표제어·뜻을 넣은(+) / 뺀(-) 마지막 기록의 사람 색
+      const veds = cmpEdits(ei, cur, ["vocabulary"], pick).filter(x => x.after && typeof x.after === "object" || x.before && typeof x.before === "object");
+      const vpaint = (root, cls, side) => root.querySelectorAll(".vocablist li." + cls).forEach(li => {
+        const k = li.querySelector("[data-vt]")?.textContent, m = li.querySelector("[data-vm]")?.textContent;
+        let w = null;
+        for (const x of veds){ const inA = (x.after || {})[k] === m, inB = (x.before || {})[k] === m; if (side === "+" ? inA && !inB : inB && !inA) w = x; }
+        if (!w || !w.who) { li.title = w ? "고친 사람 기록 없음" : ""; return; }
+        const bg = cmpTint(w.color); if (bg) { li.style.background = bg; li.title = w.who; }
+      });
+      vpaint(R, "dfaddli", "+"); vpaint(L, "dfdelli", "-");
       // 정답 번호
       leaves(cur).forEach((l, li) => { const ol = leaves(oEnv)[li] || {}; if (ol.answer_index !== l.answer_index) { n++; R.querySelector(".ahead")?.classList.add("dfchg"); L.querySelector(".ahead")?.classList.add("dfchg"); } });
     } else n = 1;
@@ -1568,7 +1956,7 @@ async function renderCompare(){
     freeze(L); freeze(R);
   });
   document.getElementById("cmpCount").textContent = `· 바뀐 문항 ${changed}개 / ${ENVS.length}`;
-  if (!changed) rows.insertAdjacentHTML("afterbegin", `<div class="altempty">${pick}교와 지금 원고가 같아요.</div>`);
+  if (!changed) rows.insertAdjacentHTML("afterbegin", `<div class="altempty">${pickName}와 지금 원고가 같아요.</div>`);
 }
 
 // ---- 모아보기: PDF와 같은 쪽 보기 — 문제지 쪽 / 정답 및 해설 쪽 + 찾기 + 쪽 수 ----
@@ -1974,6 +2362,20 @@ document.getElementById("designView").checked = new URLSearchParams(location.sea
 document.getElementById("designView").onchange = () => { try { localStorage.setItem(DESIGN_KEY, designViewOn() ? "1" : "0"); } catch(e){} applyDesignView(); };
 setTimeout(applyDesignView);
 window.addEventListener("afterprint", applyDesignView);
+// 화면 배율 — 본문(main)만 zoom:var(--vz). 이 브라우저에 기억(akv2-view-scale). @media screen 안이라 인쇄·PDF는 그대로
+const VIEW_SCALE_KEY = "akv2-view-scale";
+function applyViewScale(remember){
+  const sel = document.getElementById("viewScale"), v = +sel.value || 100;
+  document.documentElement.style.setProperty("--vz", String(v / 100));
+  if (remember) { try { localStorage.setItem(VIEW_SCALE_KEY, String(v)); } catch(e){} }
+  setTimeout(() => { try { redrawCommentLayer(); } catch(e){} });
+}
+(() => {
+  const sel = document.getElementById("viewScale");
+  try { const v = localStorage.getItem(VIEW_SCALE_KEY); if (v && [...sel.options].some(o => o.value === v)) sel.value = v; } catch(e){}
+  sel.onchange = () => applyViewScale(true);
+  applyViewScale(false);
+})();
 function preparePrint(mode){
   // 인쇄·PDF는 모두 교재 디자인(판형 225×300) — 예전 A4 디자인은 없앰
   //  함께 = 문제 → 정답·해설(문항마다 새 쪽) · 따로 = 문제지(표지+본문) → 해설 · 문제만 · 정답·해설만
@@ -2040,7 +2442,7 @@ function chatReady(){ return !!(SERVER && SERVER.api); }
 let TAB = "cmt";
 function chatInit(){
   chatEl("chatBtn").disabled = !DOC; whoLabel();
-  chatEl("chatTarget").innerHTML = ENVS.map((e, i) => `<option value="${i}">${esc(qlabel(e))}번 ${esc(TYPE_LABEL[leaves(e)[0].q_type_code] || "")}</option>`).join("");
+  chatEl("chatTarget").innerHTML = ENVS.map((e, i) => `<option value="${i}">${esc(qlabel(e))}번 ${esc(typeLabel(leaves(e)[0]))}</option>`).join("");
   chatStatus();
 }
 function chatStatus(){
@@ -2173,7 +2575,7 @@ const ST_LABEL = { open: "열림", resolved: "닫힘(안 고침)", applied: "고
 const PATH_LABEL = { interpretation: "해석", summary_interpretation: "요약문 해석", explanation: "문제 해설", distractor_rationale: "오답 분석", syntax_notes: "구문 해설",
   background: "배경지식", vocabulary: "어휘", passage: "지문", passage_blocks: "지문", summary_passage: "요약문", choices: "선지", stem: "발문", flow_table: "흐름표",
   order_table: "순서 표", insertion_guide: "삽입 표", choice_translations: "선지 해석", footnote: "각주",
-  answer_index: "정답", answer: "정답", chart_image: "도표 이미지", graph_image: "도표 SVG", choice_translations_shown: "선지 해석 노출", correction: "고친 말" };
+  answer_index: "정답", answer: "정답", chart_image: "도표 이미지", graph_image: "도표 SVG", choice_translations_shown: "선지 해석 노출", correction: "고친 말", type_label: "유형 이름" };   // 12/9 type_label (1208 판 해설 머리 유형)
 const pathLabel = parr => { const k = (parr || []).find(x => PATH_LABEL[x]); return k ? PATH_LABEL[k] : ""; };
 const cardIndex = label => ENVS.findIndex(e => String(qlabel(e)) === String(label));
 const SWATCH = { "#E5484D": "빨강", "#2F6FDE": "파랑", "#2E9E5B": "초록", "#8E4EC6": "보라", "#F08C00": "주황" };
@@ -2275,7 +2677,8 @@ function quoteHost(c){
 }
 // root 안에서 quote 글자 범위 찾기(공백 차이는 무시). 못 찾으면 null
 // 낱말 경계에서만 맞는 정규식(짧은 낱말이 다른 낱말 속에 걸리지 않게)
-const wordRe = q => new RegExp("(?<![\\p{L}\\p{N}])" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\p{L}\\p{N}])", "gu");
+// 낱말 경계: 글자·아라비아 숫자만 막음(①~⑤ 같은 동그라미 숫자 바로 뒤 낱말도 찾도록 \p{N} 대신 \p{Nd})
+const wordRe = q => new RegExp("(?<![\\p{L}\\p{Nd}])" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\p{L}\\p{Nd}])", "gu");
 function findQuote(root, quote, nth = 0, whole = false){
   const q = String(quote || "").replace(/\s+/g, " ").trim(); if (!q || !root) return null;
   const nodes = [], tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -2348,6 +2751,19 @@ function editTarget(ei, path){
   if (k === "_report" || k === "_answer_key") return null;
   if (k === "vocabulary") return card.querySelector(`[data-vocab="${ei}"]`);
   if (k === "syntax_notes" && path.length === 1) return card.querySelector(`[data-synhead="${ei}"]`);
+  // 배경지식 통째로 빼기·넣기: 배경지식 이름표(화면 .bgpill / 교재 디자인 .bglab) 또는 + 배경지식 단추
+  if (k === "background" && path.length === 1){
+    const c = [card.querySelector(".pill.bgpill"), card.querySelector(".bg .bglab"), card.querySelector(`[data-bgadd="${ei}"]`)].filter(Boolean);
+    return c.find(x => x.getClientRects().length) || c[0] || null;
+  }
+  // 오답 분석 통째로 빼기: 코너 이름표, 코너가 사라졌으면 그 문항의 문제 해설
+  if (k === "distractor_rationale" && path[path.length - 1] === "distractor_rationale"){
+    const li = path[0] === "problems" ? String(path[1]) : "";
+    const x = card.querySelector(`[data-oadel="${ei}"][data-li="${li}"]`);
+    if (x) return x.closest(".pill");
+    const ex = [...card.querySelectorAll("[data-path]")].find(e => e.dataset.path === JSON.stringify([...path.slice(0, -1), "explanation"]));
+    return ex || card.querySelector(".ahead");
+  }
   if (k === "answer" || k === "answer_index") return card.querySelector(".ahead");
   if (k === "chart_image" || k === "graph_image") return card.querySelector(".chartsvg, .chartimg, .chart");
   for (let n = path.length; n > 0; n--){
@@ -2367,12 +2783,33 @@ function changeSummary(before, after, path){
       !add.length && !del.length && !moved ? "뜻 고침" : ""].filter(Boolean).join("<br>");
   }
   if (k === "syntax_notes" && (path || []).length === 1 && Array.isArray(before)){
-    const sig = n => String(n.line ?? "") + "|" + String(n.sentence ?? ""), keep = new Set((after || []).map(sig));
-    const gone = before.filter(n => !keep.has(sig(n)));
-    return gone.length ? "뺌: " + gone.map(n => esc(String(n.line ?? "")) + " " + esc(String(n.sentence || "").replace(/<[^>]+>/g, "").slice(0, 30)) + "…").join("<br>") : "구문 해설 고침";
+    // 구문 해설 전체를 한 건으로 기록한 경우: 몇 번째 문장(sent_idx)끼리 짝지어 뺌·고침·넣음을 나눠 보여 줌
+    // (예전엔 '행+문장 글자'만 비교해서, 커티스 반영 등으로 예문 글자가 바뀐 줄도 '뺌'으로 나오고 해설 문구 고친 것은 안 보였음 — 12/8)
+    const aft = after || [], strip = t => String(t || "").replace(/<[^>]+>/g, "");
+    const lab = n => (n.sent_idx != null ? `${n.sent_idx}번째 문장 ` : (n.line ? esc(String(n.line)) + " " : "")) + esc(strip(n.sentence).slice(0, 30)) + "…";
+    const key = n => n.sent_idx != null ? "i" + n.sent_idx : "s" + String(n.line ?? "") + "|" + strip(n.sentence);
+    const bm = new Map(before.map(n => [key(n), n])), am = new Map(aft.map(n => [key(n), n]));
+    const out = [];
+    before.forEach(n => { if (!am.has(key(n))) out.push("뺌: " + lab(n)); });
+    aft.forEach(n => { const o = bm.get(key(n)); if (!o) { out.push("넣음: " + lab(n)); return; }
+      const what = [strip(o.sentence) !== strip(n.sentence) ? "예문" : (o.sentence !== n.sentence ? "예문 서식" : ""), o.note !== n.note ? "해설" : ""].filter(Boolean);
+      if (what.length) out.push("고침(" + what.join("·") + "): " + lab(n)); });
+    return out.length ? out.join("<br>") : "구문 해설 고침";
+  }
+  if (k === "background" && (path || []).length === 1){
+    const ttl = v => esc(String((v && v.title) || "").replace(/<[^>]+>/g, "").slice(0, 40)) || "(제목 없음)";
+    if (after == null && before != null) return "뺌: " + ttl(before);
+    if (before == null && after != null) return "넣음: " + ttl(after);
+    return "배경지식 고침";
+  }
+  if (k === "distractor_rationale" && path[path.length - 1] === "distractor_rationale" && Array.isArray(before)){
+    const gone = before.map((c, i) => c != null && !(after || [])[i] ? ORD[i] : "").join("");
+    return gone ? "뺌: 오답 분석 " + gone : "오답 분석 고침";
   }
   if (k === "answer_index") return `${mark(before)} → <span class="nw">${mark(after)}</span>`;
   if (typeof before !== "string" || typeof after !== "string") return esc(shortVal(before));
+  const fd = fmtDiff(before, after);
+  if (fd) return fd.map(x => !x.tag ? "서식 바뀜(글자는 그대로)" : `${x.on ? "넣음" : "뺌"}: ${({ b: "굵게", i: "기울임", u: "밑줄", mark: "형광" })[x.tag] || "서식"} <span class="nw">${esc(x.w.length > 40 ? x.w.slice(0, 40) + "…" : x.w)}</span>`).join("<br>");
   const ops = wordDiffOps(before.replace(/<[^>]+>/g, ""), after.replace(/<[^>]+>/g, "")); if (!ops) return esc(shortVal(before));
   const parts = []; let cur = null;
   ops.forEach(o => { if (o.t === "=") { if (cur && !/^\s*$/.test(o.s)) { parts.push(cur); cur = null; } else if (cur) { cur.a += o.s; cur.b += o.s; } return; }
@@ -2381,10 +2818,23 @@ function changeSummary(before, after, path){
   const cut = t => { t = t.trim(); return t.length > 40 ? t.slice(0, 40) + "…" : t; };
   return parts.slice(0, 3).map(x => `<s>${esc(cut(x.a)) || "∅"}</s> → <span class="nw">${esc(cut(x.b)) || "(삭제)"}</span>`).join("<br>") + (parts.length > 3 ? `<br>외 ${parts.length - 3}곳` : "");
 }
+// 글자는 그대로이고 굵게·기울임·밑줄·형광만 바뀐 경우: 바뀐 서식 낱말 목록(글자가 바뀌었으면 null)
+function fmtDiff(before, after){
+  if (typeof before !== "string" || typeof after !== "string" || before === after) return null;
+  const plain = t => t.replace(/<[^>]+>/g, "");
+  if (plain(before) !== plain(after)) return null;
+  const marks = t => { const out = []; for (const tag of ["b", "i", "u", "mark"]) for (const m of t.matchAll(new RegExp("<" + tag + ">([\\s\\S]*?)</" + tag + ">", "g"))) { const w = plain(m[1]).trim(); if (w) out.push(tag + "|" + w); } return out; };
+  const a = marks(before), b = marks(after), res = [];
+  b.forEach(k => { const i = a.indexOf(k); if (i >= 0) a.splice(i, 1); else res.push({ tag: k.slice(0, k.indexOf("|")), w: k.slice(k.indexOf("|") + 1), on: true }); });
+  a.forEach(k => res.push({ tag: k.slice(0, k.indexOf("|")), w: k.slice(k.indexOf("|") + 1), on: false }));
+  return res.length ? res : [{ tag: "", w: "", on: true }];   // 어떤 서식인지 못 가림(태그 속성 등) → 메모엔 "서식 바뀜"만
+}
 function shortVal(v){ const t = typeof v === "string" ? v.replace(/<[^>]+>/g, "") : v == null ? "(없음)" : JSON.stringify(v); return t.length > 160 ? t.slice(0, 160) + "…" : t; }
 // 바뀐 낱말 묶음(새 글 쪽)을 요소 안에서 찾아 색칠할 글자 범위들
 function insertedRanges(el, before, after){
   if (typeof before !== "string" || typeof after !== "string") return [];
+  const fd = fmtDiff(before, after);
+  if (fd) return fd.map(x => findQuote(el, x.w.replace(/\s+/g, " "), 0, true)).filter(Boolean);
   const ops = wordDiffOps(before.replace(/<[^>]+>/g, ""), after.replace(/<[^>]+>/g, "")); if (!ops) return [];
   // 새 글에서 그 낱말 묶음이 몇 번째로 나오는지 세어 화면에서도 같은 번째를 찾는다
   const out = []; let text = "";
@@ -2402,13 +2852,18 @@ function insertedRanges(el, before, after){
 // 교정 표시 색 = 고친 사람의 지금 검토자 색(코멘트와 같음) → 없으면 기록에 남은 색 → 없으면 기본(주황/보라)
 function editColor(x){ const AC = authorColors(); return (x.who && AC[x.who]) || x.color || ""; }
 // 한 칸의 저장된 교정(시간순)을 여백 메모 단위로 묶음. 파일 기록(_report.edits)은 그대로 두고 화면에서만 묶는다.
-// - 글(문자열) 칸: 한 번에 고친 문장들은 메모 하나. 같은 문장을 나중에 또 고쳤으면 그 메모에 합쳐 '처음 → 최종'만 보임.
+// - 글(문자열) 칸: 한 번에 고친 문장들은 메모 하나. 같은 사람이 같은 문장을 나중에 또 고쳤으면 그 메모에 합쳐 '처음 → 최종'만 보임.
+//   다른 사람이 고친 것은 사람별로 메모를 따로 둔다.
 //   넣었다가 다시 빼서 처음과 같아진 묶음은 숨김. 메모의 이름·시각은 그 묶음을 마지막으로 고친 기록.
 // - 어휘: 문항당 메모 하나(처음 → 최종). 그 밖의 값(목록·정답 등): 앞선 상태로 되돌린 기록 묶음만 숨김.
 function oldEditGroups(list, p){
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const latestOf = es => es.reduce((a, b) => String(b.at || "") >= String(a.at || "") ? b : a);
-  if (p === "vocabulary") return list.length && !same(list[0].before, list[list.length - 1].after) ? [{ before: list[0].before, after: list[list.length - 1].after, last: list[list.length - 1] }] : [];
+  if (p === "vocabulary") {   // 어휘: 고친 사람별로 메모 하나(같은 사람이 잇달아 고친 기록은 처음 → 최종으로 합침)
+    const runs = [];
+    list.forEach(x => { const r = runs[runs.length - 1]; if (r && (r.last.who || "") === (x.who || "")) { r.after = x.after; r.last = x; } else runs.push({ before: x.before, after: x.after, last: x }); });
+    return runs.filter(r => !same(r.before, r.after));
+  }
   if (!list.every(x => typeof x.before === "string" && typeof x.after === "string")) {
     const st = [];
     list.forEach(x => { const k = st.findIndex(y => same(y.before, x.after)); if (k >= 0) st.splice(k); else st.push(x); });
@@ -2429,8 +2884,9 @@ function oldEditGroups(list, p){
   const groups = [];
   list.forEach(x => {
     const { del, add } = diff(sents(x.before), sents(x.after));
-    if (!del.length && !add.length) return;
-    const hit = groups.filter(g => del.some(s => g.add.includes(s)));   // 앞선 묶음이 만든 문장을 또 고침 → 그 묶음에 합침
+    if (!del.length && !add.length) { if (fmtDiff(x.before, x.after)) groups.push({ edits: [x], del: [], add: [], fmt: x }); return; }
+    // 같은 사람이 앞선 묶음에서 만든 문장을 또 고침 → 그 묶음에 합침(다른 사람이 고친 것은 메모를 따로 둠)
+    const hit = groups.filter(g => !g.fmt && (latestOf(g.edits).who || "") === (x.who || "") && del.some(s => g.add.includes(s)));
     const g = hit[0] || { edits: [], del: [], add: [] };
     if (!hit.length) groups.push(g);
     hit.slice(1).forEach(h => { g.edits.push(...h.edits); g.del.push(...h.del); g.add.push(...h.add); groups.splice(groups.indexOf(h), 1); });
@@ -2439,9 +2895,10 @@ function oldEditGroups(list, p){
     g.add.push(...add);
   });
   const byPos = (arr, text) => { const ref = sents(text); return [...arr].sort((a, b) => (ref.indexOf(a) + 1 || 1e9) - (ref.indexOf(b) + 1 || 1e9)); };
-  return groups.map(g => { const last = latestOf(g.edits), first = g.edits.reduce((a, b) => String(b.at || "") < String(a.at || "") ? b : a);
+  return groups.map(g => { if (g.fmt) return { before: g.fmt.before, after: g.fmt.after, last: g.fmt, fmt: true };
+      const last = latestOf(g.edits), first = g.edits.reduce((a, b) => String(b.at || "") < String(a.at || "") ? b : a);
       return { before: byPos(g.del, first.before).join(" "), after: byPos(g.add, last.after).join(" "), last }; })
-    .filter(g => !same([...sents(g.before)].sort(), [...sents(g.after)].sort()))
+    .filter(g => g.fmt || !same([...sents(g.before)].sort(), [...sents(g.after)].sort()))
     .sort((a, b) => String(a.last.at || "").localeCompare(String(b.last.at || "")));
 }
 // 12/8 지난 교정이 지금 원고에 남아 있나 — PM [반영 안 함] · 되돌림 · 그 뒤 다른 고침으로 지금 칸에 그 글이 없으면 true (메모를 회색 · 취소선, '반영 안 함 — 지금 원고에 없음').
@@ -2478,55 +2935,208 @@ function goneWhy(env, path, last){
   if (later) return `다음 고침으로 바뀜 · ${later.누가} ${md(later.시각)}`;
   return "지금 원고에 없음";
 }
+const OLD_GROUPS_CACHE = new WeakMap();   // 봉투 → 저장된 교정 묶음(drawEditLayer가 글자마다 다시 묶지 않게) — 묶음만 기억, gone (지금 원고에 남았나) 은 그릴 때마다 (12/9)
+let MEMO_INFO = [], SEL_MEMO = "", PIN_MEMO = "";   // 메모 ↔ 본문 짚기(아래 selectMemo) · PIN_MEMO = 글자 높이로 끌어온 메모(pinMemo)
 function drawEditLayer(){
   let layer = document.getElementById("edLayer");
   if (!layer){ layer = document.createElement("div"); layer.id = "edLayer"; document.body.appendChild(layer);
-    layer.addEventListener("click", e => { const m = e.target.closest(".edo-m"); if (m) { const card = document.querySelectorAll("main section.card")[+m.dataset.env]; const lg = card && card.querySelector(".editlog details"); if (lg) { lg.open = true; lg.scrollIntoView({ behavior: "smooth", block: "center" }); } } }); }
-  layer.innerHTML = "";
+    // 메모 안 '기록' → 카드 아래 교정 목록 열기 / 메모 나머지 → 본문에서 그 메모가 가리키는 곳 강조
+    layer.addEventListener("click", e => { const m = e.target.closest(".edo-m"); if (!m) return;
+      if (e.target.closest(".lg")) { const card = document.querySelectorAll("main section.card")[+m.dataset.env]; const lg = card && card.querySelector(".editlog details"); if (lg) { lg.open = true; lg.scrollIntoView({ behavior: "smooth", block: "center" }); } return; }
+      selectMemo(+m.dataset.mi, "text"); }); }
+  layer.innerHTML = ""; layer.classList.remove("sel"); MEMO_INFO = [];
   if (!DOC) return;
   const items = EDITS.map(x => ({ ...x, old: false }));
+  const oldSet = oldEditScope();
   if ((document.getElementById("showOld") || {}).checked)
     ENVS.forEach((env, ei) => {
+      if (oldSet && !oldSet.has(ei)) return;   // 고른 문항만(툴이 느려지지 않게)
       // 저장된 교정을 칸마다 묶어 메모로(oldEditGroups 참고). 칸에서 가장 나중 묶음만 latest
-      const edits = (env._report || {}).edits || [], byPath = {};
-      edits.forEach(x => (byPath[x.path] = byPath[x.path] || []).push(x));
-      Object.entries(byPath).forEach(([p, list]) => {
-        const path = p.split(".").map(k => /^\d+$/.test(k) ? +k : k), gs = oldEditGroups(list, p);
-        gs.forEach((g, gi) => {
-          const gone = oldGone(env, path, g), gyo = g.last.gyo;
-          if ((document.getElementById("thisGyoOnly") || {}).checked && gyo && GYO.current && +gyo !== +GYO.current) return;   // 12/8 이번 교만
-          items.push({ env: ei, path, before: g.before, after: g.after, at: g.last.at, by: g.last.by, who: g.last.who, color: g.last.color, old: true, latest: gi === gs.length - 1, gone, gyo,
-            why: gone ? goneWhy(env, path, g.last) : "" });
+      // 저장된 기록은 저장 전에는 안 바뀌므로 묶은 결과를 봉투마다 기억해 두고, 기록 수·마지막 시각이 바뀔 때만 다시 묶는다
+      const edits = (env._report || {}).edits || [];
+      const sig = edits.length + "|" + (edits.length ? (edits[edits.length - 1].at || "") + (edits[edits.length - 1].who || "") : "");
+      let cached = OLD_GROUPS_CACHE.get(env);
+      if (!cached || cached.sig !== sig || cached.edits !== edits){
+        const byPath = {}, list = [];
+        edits.forEach(x => (byPath[x.path] = byPath[x.path] || []).push(x));
+        Object.entries(byPath).forEach(([p, lst]) => {
+          const path = p.split(".").map(k => /^\d+$/.test(k) ? +k : k), gs = oldEditGroups(lst, p);
+          gs.forEach((g, gi) => list.push({ path, before: g.before, after: g.after, at: g.last.at, by: g.last.by, who: g.last.who, color: g.last.color, old: true, latest: gi === gs.length - 1, gyo: g.last.gyo, last: g.last }));
         });
+        cached = { sig, edits, list }; OLD_GROUPS_CACHE.set(env, cached);
+      }
+      // 12/8 gone (지금 원고에 남았나) · 이번 교만 · 사유는 지금 글 · 협업 기록에 따라 바뀌므로 기억하지 않고 그릴 때마다
+      const thisGyo = (document.getElementById("thisGyoOnly") || {}).checked;
+      cached.list.forEach(g => {
+        if (thisGyo && g.gyo && GYO.current && +g.gyo !== +GYO.current) return;   // 12/8 이번 교만
+        const gone = oldGone(env, g.path, g);
+        items.push({ ...g, env: ei, gone, why: gone ? goneWhy(env, g.path, g.last) : "" });
       });
     });
   const avail = (document.body.classList.contains("chat-open") && innerWidth > 1100 ? innerWidth - chatWidth() : innerWidth);
-  const lanes = {};   // 카드별 메모 쌓는 높이
+  const lanes = {};   // 여백 줄별 메모 쌓는 높이
   items.map(x => ({ x, el: editTarget(x.env, x.path) })).filter(o => o.el && o.el.isConnected)
     .sort((a, b) => a.el.getBoundingClientRect().top - b.el.getBoundingClientRect().top)
     .forEach(({ x, el }) => {
       const cls = x.old ? (x.gone ? " old gone" : " old") + (x.gyo && GYO.current && +x.gyo < +GYO.current ? " prevgyo" : "") : "";   // 12/8 앞 교 기록은 옅게
       const col = x.gone ? "#9ca3af" : editColor(x), ec = col ? `--ec:${esc(col)};` : "";   // 12/8 지금 원고에 없는 지난 교정 = 회색
+      const mi = MEMO_INFO.length; MEMO_INFO.push({ el, at: x.at || "9999", key: [x.env, (x.path || []).join("."), x.at || "", x.who || "", x.old ? 1 : 0].join("|") });
       const rs = x.gone ? [] : insertedRanges(el, x.before, x.after);
       // 앞선 기록은 고친 낱말이 지금 글에 남아 있을 때만 색칠(못 찾으면 칸 전체를 겹겹이 칠하지 않고 메모만)
       const rects = rs.length ? rs.flatMap(r => [...r.getClientRects()]) : (x.gone || (x.old && !x.latest)) ? [] : [...el.getClientRects()];   // 12/8 지금 원고에 없으면 칸을 칠하지 않음
       rects.filter(b => b.width > 1).forEach(b => layer.insertAdjacentHTML("beforeend",
-        `<div class="edo-t${cls}" style="${ec}left:${b.left + scrollX}px;top:${b.top + scrollY}px;width:${b.width}px;height:${b.height}px"></div>`));
+        `<div class="edo-t${cls}" data-mi="${mi}" style="${ec}left:${b.left + scrollX}px;top:${b.top + scrollY}px;width:${b.width}px;height:${b.height}px"></div>`));
       const card = el.closest("section.card"), cr = card.getBoundingClientRect(), er = el.getBoundingClientRect();
       const left = cr.right + 10, w = Math.min(230, avail - left - 12);
       if (w < 140) return;   // 여백이 좁으면 메모는 생략(카드 아래 '교정 N건' 목록에서 봄)
-      const key = x.env, top = Math.max(er.top + scrollY, lanes[key] || 0);
+      // 쌓은 높이는 카드별이 아니라 오른쪽 여백 줄(메모 x 위치)별로 기억 → 앞 카드 메모가 넘쳐 내려와도 다음 카드 메모가 그 아래에 붙음
+      const key = Math.round(left), top = Math.max(er.top + scrollY, lanes[key] || 0);
       const when = x.at ? new Date(x.at).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
       layer.insertAdjacentHTML("beforeend",
-        `<div class="edo-l" style="${ec}left:${cr.right + scrollX - 4}px;top:${er.top + scrollY + 8}px;width:${(left - cr.right) + 4}px"></div>`
-        + `<div class="edo-m${cls}" data-env="${x.env}" style="${ec}left:${left + scrollX}px;top:${top}px;width:${w}px" title="${esc((x.path || []).join("."))}"><b>${x.who ? esc(x.who) + " · " : ""}${esc(BY_LABEL[x.by] || x.by || "고침")}</b> · ${esc(pathLabel(x.path) || x.path[0])}${x.old && x.gyo ? ` · <span class="gyo-tag">${esc(gyoName(x.gyo))}</span>` : ""}${x.old ? " · " + esc(when) : ""}${x.gone ? ` · <span class="gone-tag">${esc(x.why || "지금 원고에 없음")}</span>` : ""}<div class="w">${changeSummary(x.before, x.after, x.path)}</div></div>`);
+        `<div class="edo-l" data-mi="${mi}" style="${ec}left:${cr.right + scrollX - 4}px;top:${er.top + scrollY + 8}px;width:${(left - cr.right) + 4}px"></div>`
+        + `<div class="edo-m${cls}" data-env="${x.env}" data-mi="${mi}" style="${ec}left:${left + scrollX}px;top:${top}px;width:${w}px" title="누르면 본문에서 이 교정 위치 표시 · ${esc((x.path || []).join("."))}">${x.old ? "" : `<span class="lg" title="카드 아래 '저장 전 교정' 목록 열기">기록</span>`}<b>${x.who ? esc(x.who) + " · " : ""}${esc(BY_LABEL[x.by] || x.by || "고침")}</b> · ${esc(pathLabel(x.path) || x.path[0])}${x.old && x.gyo ? ` · <span class="gyo-tag">${esc(gyoName(x.gyo))}</span>` : ""}${x.old ? " · " + esc(when) : ""}${x.gone ? ` · <span class="gone-tag">${esc(x.why || "지금 원고에 없음")}</span>` : ""}<div class="w">${changeSummary(x.before, x.after, x.path)}</div></div>`);
       const m = layer.lastElementChild; lanes[key] = top + m.offsetHeight + 6;
     });
+  // 다시 그린 뒤에도 고른 메모 강조 유지(스크롤은 안 함)
+  if (SEL_MEMO) { const k = MEMO_INFO.findIndex(o => o.key === SEL_MEMO), pin = PIN_MEMO === SEL_MEMO; if (k >= 0) { selectMemo(k, ""); if (pin) pinMemo(k); } else SEL_MEMO = PIN_MEMO = ""; }
 }
+// ---------- 메모 ↔ 본문 짚기 ----------
+// 메모를 누르면 그 교정이 칠한 글자를 강조(화면 밖이면 그리로), 칠한 글자를 누르면 그 메모를 강조(화면 밖이면 그리로)
+function selectMemo(mi, scrollTo){
+  const layer = document.getElementById("edLayer"), info = MEMO_INFO[mi]; if (!layer || !info) return;
+  layer.querySelectorAll(".on").forEach(n => n.classList.remove("on")); unpinMemo();
+  const els = layer.querySelectorAll(`[data-mi="${mi}"]`); els.forEach(n => n.classList.add("on"));
+  layer.classList.add("sel"); SEL_MEMO = info.key;
+  const inView = n => { const r = n.getBoundingClientRect(); return r.bottom > 60 && r.top < innerHeight - 20; };
+  if (scrollTo === "text"){ const t = layer.querySelector(`.edo-t[data-mi="${mi}"]`) || info.el; if (t && !inView(t)) t.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  // 본문을 눌렀을 때: 화면은 그대로 두고 메모만 누른 글자 높이로 끌어옴(12/8 23번 — 예전엔 메모 쪽으로 스크롤해서 보던 자리를 놓침)
+  if (scrollTo === "memo") pinMemo(mi);
+}
+// 메모를 그 교정이 칠한 글자 높이로 옮겨 화면 안에 띄움(화면 아래쪽이면 메모가 화면 밖으로 안 나가게 맞춤). 원래 자리는 data-top에 기억
+function pinMemo(mi){
+  const layer = document.getElementById("edLayer"), info = MEMO_INFO[mi]; if (!layer || !info) return;
+  const m = layer.querySelector(`.edo-m[data-mi="${mi}"]`); if (!m) return;
+  const t = layer.querySelector(`.edo-t[data-mi="${mi}"]`) || info.el; if (!t) return;
+  if (m.dataset.top == null) m.dataset.top = m.style.top;
+  const hdr = document.querySelector("header.top"), minY = (hdr ? hdr.getBoundingClientRect().bottom : 0) + 6;
+  const want = t.getBoundingClientRect().top, maxY = innerHeight - m.offsetHeight - 8;
+  m.style.top = (Math.max(minY, Math.min(want, maxY)) + scrollY) + "px";
+  m.classList.add("pin"); PIN_MEMO = info.key;
+}
+function unpinMemo(){   // 끌어온 메모를 원래 자리로
+  const layer = document.getElementById("edLayer"); PIN_MEMO = ""; if (!layer) return;
+  layer.querySelectorAll(".edo-m.pin").forEach(m => { if (m.dataset.top != null) m.style.top = m.dataset.top; delete m.dataset.top; m.classList.remove("pin"); });
+}
+function clearMemoSel(){ const layer = document.getElementById("edLayer"); SEL_MEMO = ""; unpinMemo(); if (!layer) return; layer.classList.remove("sel"); layer.querySelectorAll(".on").forEach(n => n.classList.remove("on")); }
+// 본문·해설을 누른 자리가 칠한 글자 위면 그 메모를 강조(여럿 겹치면 가장 나중 교정). 커서 놓기는 그대로 둔다
+document.addEventListener("click", e => {
+  const layer = document.getElementById("edLayer"); if (!layer || !e.target.closest || e.target.closest("#edLayer")) return;
+  if (!e.target.closest("main")) return;
+  const hit = [...layer.querySelectorAll(".edo-t")].filter(n => { const r = n.getBoundingClientRect(); return e.clientX >= r.left - 1 && e.clientX <= r.right + 1 && e.clientY >= r.top - 1 && e.clientY <= r.bottom + 1; });
+  if (!hit.length) { if (SEL_MEMO) clearMemoSel(); return; }
+  const ks = [...new Set(hit.map(n => +n.dataset.mi))].sort((a, b) => String(MEMO_INFO[a].at).localeCompare(String(MEMO_INFO[b].at)));
+  const withMemo = ks.filter(k => layer.querySelector(`.edo-m[data-mi="${k}"]`));
+  // 같은 자리를 다시 누르면 겹친 메모를 차례로 돌아가며 강조
+  const pool = withMemo.length ? withMemo : ks, cur = pool.findIndex(k => MEMO_INFO[k].key === SEL_MEMO);
+  const mi = cur >= 0 ? pool[(cur + pool.length - 1) % pool.length] : pool[pool.length - 1];
+  selectMemo(mi, withMemo.length ? "memo" : "");
+}, true);
+addEventListener("keydown", e => { if (e.key === "Escape" && SEL_MEMO) clearMemoSel(); });
 let cmLayerT = null;
-const redrawCommentLayer = () => { clearTimeout(cmLayerT); cmLayerT = setTimeout(() => { drawCommentLayer(); drawEditLayer(); }, 60); };
+// 다시 그리는 동안 층을 비우면 문서 높이가 잠깐 줄어 화면 위치가 끌려 올라갈 수 있다 → 그리기 전 위치를 기억했다가 달라졌으면 되돌림
+const redrawCommentLayer = () => { clearTimeout(cmLayerT); cmLayerT = setTimeout(() => {
+  const sx = scrollX, sy = scrollY;
+  drawCommentLayer(); drawEditLayer();
+  if (scrollX !== sx || scrollY !== sy) scrollTo(sx, sy);
+}, 60); };
+// ---------- 입력 중 커서 지키기 ----------
+// 글자를 칠 때 화면이 튀어 고치는 곳(커서)이 화면 밖(맨 위 단추 줄 뒤 포함)으로 나가면: 먼저 입력 직전 위치로 되돌리고,
+// 그래도 안 보이면 커서를 화면 가운데로. 입력 뒤 0.6초 안의 움직임만 — 휠·터치·클릭으로 직접 옮긴 것은 따라가지 않음
+const TYPING = { at: 0, x: 0, y: 0, user: 0, raf: 0 };
+function noteTyping(e){
+  const t = e.target; if (!t || !t.closest || !t.closest("#main")) return;
+  if (!(t.isContentEditable || /^(INPUT|TEXTAREA)$/.test(t.tagName))) return;
+  // 0.6초 안에 이어 치는 중이면 처음 위치를 그대로 둔다(튀어 오른 위치를 기준으로 삼지 않게)
+  const now = performance.now();
+  if (now - TYPING.at > 600) { TYPING.x = scrollX; TYPING.y = scrollY; }
+  TYPING.at = now;
+}
+document.addEventListener("beforeinput", noteTyping, true);
+document.addEventListener("compositionstart", noteTyping, true);
+["wheel", "touchstart", "touchmove", "mousedown", "pointerdown"].forEach(ev => addEventListener(ev, () => { TYPING.user = performance.now(); }, { passive: true, capture: true }));
+addEventListener("keydown", e => { if (/^(PageUp|PageDown|Home|End)$/.test(e.key) && !(e.target && (e.target.isContentEditable || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)))) TYPING.user = performance.now(); }, true);
+function caretRect(){
+  const a = document.activeElement; if (!a || !a.closest || !a.closest("#main")) return null;
+  if (a.isContentEditable){
+    const sel = getSelection(); if (!sel.rangeCount) return null;
+    const r = sel.getRangeAt(0).cloneRange(); r.collapse(false);
+    // 커서가 요소 사이(텍스트 밖)에 있으면 바로 앞(없으면 뒤) 글자 노드로 옮겨 잰다 — 요소 전체 상자를 커서로 오인하지 않게
+    let n = r.startContainer, o = r.startOffset;
+    if (n.nodeType === 1){
+      let c = n.childNodes[o - 1], back = true;
+      if (!c) { c = n.childNodes[o]; back = false; }
+      while (c && c.nodeType === 1 && (back ? c.lastChild : c.firstChild)) c = back ? c.lastChild : c.firstChild;
+      if (c && c.nodeType === 3) { n = c; o = back ? c.length : 0; }
+    }
+    if (n.nodeType === 3){
+      const q = document.createRange();
+      if (o > 0) { q.setStart(n, o - 1); q.setEnd(n, o); } else if (n.length) { q.setStart(n, 0); q.setEnd(n, 1); } else q.setStart(n, 0);
+      const rs = q.getClientRects(); if (rs.length) return rs[o > 0 ? rs.length - 1 : 0];
+    }
+    const rs = r.getClientRects(); if (rs.length) return rs[rs.length - 1];
+    const b = r.getBoundingClientRect(); if (b.height) return b;
+  }
+  return a.getBoundingClientRect();
+}
+function caretVisible(){
+  const r = caretRect(); if (!r) return true;
+  const hdr = document.querySelector("header.top"), top = hdr ? hdr.getBoundingClientRect().bottom : 0;
+  return r.bottom > top + 2 && r.top < innerHeight - 2;
+}
+function keepCaretInView(){
+  if (caretVisible()) return;
+  scrollTo(TYPING.x, TYPING.y);
+  if (caretVisible()) return;
+  const r = caretRect(); if (!r) return;
+  const hdr = document.querySelector("header.top"), top = hdr ? hdr.getBoundingClientRect().bottom : 0;
+  scrollBy(0, (r.top + r.bottom) / 2 - (top + innerHeight) / 2);
+  TYPING.x = scrollX; TYPING.y = scrollY;
+}
+addEventListener("scroll", () => {
+  const now = performance.now();
+  if (now - TYPING.at > 600 || TYPING.user > TYPING.at) return;
+  cancelAnimationFrame(TYPING.raf); TYPING.raf = requestAnimationFrame(keepCaretInView);
+}, { passive: true });
 document.getElementById("showOld").onchange = redrawCommentLayer;
 document.getElementById("thisGyoOnly").onchange = redrawCommentLayer;   // 12/8
+// ---------- 지난 교정: 띄울 문항 고르기(보고 있는 문항 / 전체 / 번호 하나) ----------
+const OLDQ_KEY = "akv2-old-scope";
+function oldEditScope(){   // null = 전체, Set(봉투 번호) = 그 문항만
+  const v = (document.getElementById("showOldQ") || {}).value || "view";
+  if (v === "all") return null;
+  if (v === "view") return visibleCards();
+  const i = ENVS.findIndex(e => qlabel(e) === v);
+  return new Set(i >= 0 ? [i] : []);
+}
+function visibleCards(){   // 화면에 조금이라도 보이는 카드(위아래 반 화면 여유)
+  const out = new Set(), pad = innerHeight / 2;
+  document.querySelectorAll("main section.card").forEach((c, i) => { const r = c.getBoundingClientRect(); if (r.bottom > -pad && r.top < innerHeight + pad) out.add(i); });
+  return out;
+}
+function fillOldScope(){   // 번호 목록은 파일을 열 때마다 새로
+  const sel = document.getElementById("showOldQ"); if (!sel) return;
+  const keep = sel.value || localStorage.getItem(OLDQ_KEY) || "view";
+  sel.innerHTML = `<option value="view">보고 있는 문항</option><option value="all">전체 문항</option>` + ENVS.map(e => `<option value="${esc(qlabel(e))}">${esc(qlabel(e))}번</option>`).join("");
+  sel.value = [...sel.options].some(o => o.value === keep) ? keep : "view";
+}
+document.getElementById("showOldQ").value = localStorage.getItem(OLDQ_KEY) || "view";
+document.getElementById("showOldQ").onchange = e => { localStorage.setItem(OLDQ_KEY, e.target.value); redrawCommentLayer(); };
+// '보고 있는 문항'이면 스크롤해서 보이는 카드가 바뀔 때만 다시 그림
+let OLD_VIEW_SIG = "", OLD_VIEW_T = null;
+addEventListener("scroll", () => {
+  if (!(document.getElementById("showOld") || {}).checked || (document.getElementById("showOldQ") || {}).value !== "view") return;
+  clearTimeout(OLD_VIEW_T); OLD_VIEW_T = setTimeout(() => { const s = [...visibleCards()].join(","); if (s !== OLD_VIEW_SIG) { OLD_VIEW_SIG = s; redrawCommentLayer(); } }, 200);
+}, { passive: true });
 addEventListener("resize", redrawCommentLayer);
 document.addEventListener("focusout", redrawCommentLayer);
 
@@ -2552,7 +3162,12 @@ function setChatWidth(w, remember){
   });
   grip.addEventListener("dblclick", () => setChatWidth(CHAT_W_DEFAULT, true));
 })();
-document.addEventListener("input", redrawCommentLayer);
+// 글자를 치는 동안에는 다시 그리지 않고, 입력이 0.35초 멈추면 한 번만 그린다(칸을 벗어나거나 저장할 때는 예전처럼 바로)
+document.addEventListener("input", () => { clearTimeout(cmLayerT); cmLayerT = setTimeout(() => {
+  const sx = scrollX, sy = scrollY;
+  drawCommentLayer(); drawEditLayer();
+  if (scrollX !== sx || scrollY !== sy) scrollTo(sx, sy);
+}, 350); });
 function renderCommentMarks(){
   const open = {}, AC = authorColors(), live = COMMENTS.filter(c => !c.deleted && c.status === "open");
   live.forEach(c => open[c.card] = (open[c.card] || 0) + 1);
@@ -2840,7 +3455,7 @@ const usd = v => "$" + (v < 0.01 && v > 0 ? v.toFixed(4) : v.toFixed(2));
 const ktok = n => n >= 1e6 ? (n / 1e6).toFixed(2) + "M" : n >= 1e3 ? (n / 1e3).toFixed(1) + "K" : String(n);
 let USAGE = null;
 async function loadUsage(){
-  if (!SERVER || SERVER.fake) return;
+  if (!SERVER || SERVER.fake || !SERVER.api) return;   // 12/9 GAP-05 — 웹조판 교정툴은 /api/usage 를 막음 (api 늘 false)
   try {
     const r = await fetch("/api/usage"), b = document.getElementById("usageBtn"); b.hidden = false;
     const j = r.ok ? await r.json() : null;
