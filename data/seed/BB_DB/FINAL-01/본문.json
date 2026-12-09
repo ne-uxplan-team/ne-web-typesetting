@@ -22,7 +22,6 @@
    ],
    "answer": "모금에 동참한 후원자들에게 감사를 표하려고",
    "answer_index": 2,
-   "points": null,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": null,
@@ -40,7 +39,8 @@
     "wig": "가발",
     "attach": "첨부하다",
     "figure": "수치"
-   }
+   },
+   "points": null
   },
   {
    "type": "problem",
@@ -70,7 +70,6 @@
    ],
    "answer": "anxious → glad",
    "answer_index": 1,
-   "points": null,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": null,
@@ -89,7 +88,8 @@
     "ticket booth": "매표소",
     "figure": "(사람의) 형체, 모습",
     "let out a breath": "숨을 내쉬다"
-   }
+   },
+   "points": null
   },
   {
    "type": "problem",
@@ -112,7 +112,6 @@
    ],
    "answer": "광고는 여러 매체를 통해 일관된 핵심 메시지를 전달해야 한다.",
    "answer_index": 5,
-   "points": null,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": null,
@@ -137,7 +136,8 @@
     "depict": "보여 주다, 묘사하다",
     "glance at": "~을 흘끗 보다",
     "demonstration": "시연"
-   }
+   },
+   "points": null
   },
   {
    "type": "problem",
@@ -167,7 +167,6 @@
    ],
    "answer": "treats only the top-ranked option as a rational choice",
    "answer_index": 2,
-   "points": 3,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": null,
@@ -196,7 +195,8 @@
     "measure": "기준, 척도",
     "count as": "~로 간주되다",
     "serve": "~에게 도움이 되다"
-   }
+   },
+   "points": 3
   },
   {
    "type": "problem",
@@ -219,7 +219,6 @@
    ],
    "answer": "완성된 그림의 구도에는 제작 중 화가의 선택이 담겨 있다.",
    "answer_index": 3,
-   "points": null,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": null,
@@ -245,7 +244,8 @@
     "unity": "통일감",
     "owe A to B": "A를 B에 힘입다",
     "abandon": "버리다, 포기하다"
-   }
+   },
+   "points": null
   },
   {
    "type": "problem",
@@ -275,7 +275,6 @@
    ],
    "answer": "the concealment of conceptual origins through habitual language use",
    "answer_index": 2,
-   "points": null,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": null,
@@ -306,7 +305,8 @@
     "stamped": "새겨진, 찍힌",
     "wear away": "닳아 없어지다",
     "plain": "그저 ~인, 평범한"
-   }
+   },
+   "points": null
   },
   {
    "type": "problem",
@@ -336,7 +336,6 @@
    ],
    "answer": "When a Learning Curve Looks Like a Flight of Stairs",
    "answer_index": 5,
-   "points": null,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": null,
@@ -366,7 +365,8 @@
     "development": "발달",
     "transition": "전환",
     "witness": "목격하다"
-   }
+   },
+   "points": null
   },
   {
    "type": "problem",
@@ -379,11 +379,10 @@
    "engine_type": "Type 1 - Skill",
    "origin_passage": null,
    "stem": "다음 도표의 내용과 일치하지 <u>않는</u> 것은?",
-   "passage": "The graph above compares the percentages of people aged 16–74 in five European countries who took an online course in the three months before the survey in each of two years, 2020 and 2024. ① Ireland had the highest percentage in 2024, which was more than twice its percentage in 2020. ② Italy recorded the lowest percentage among the five countries in both years, although its percentage was higher in 2024 than in 2020. ③ In 2020, the percentage for the Netherlands was lower than that for Spain, but in 2024 the Netherlands overtook Spain with a percentage of over 30%. ④ Spain, which ranked first in 2020, saw its percentage increase by more than five percentage points from 2020 to 2024. ⑤ Sweden was the only country whose percentage decreased from 2020 to 2024, but its percentage in 2024 was still higher than Italy's.",
+   "passage": "The graph above compares the percentages of people aged 16–74 in five European countries who took an online course in the three months before the survey in each of two years, 2020 and 2024. ① Ireland had the highest percentage in 2024, which was more than twice its percentage in 2020. ② Italy recorded the lowest percentage among the five countries in both years, although its percentage was higher in 2024 than in 2020. ③③③ In 2020, the percentage for the Netherlands was lower than that for Spain, but in 2024 the Netherlands overtook Spain with a percentage of over 30%. ④ Spain, which ranked first in 2020, saw its percentage increase by more than five percentage points from 2020 to 2024. ⑤ Sweden was the only country whose percentage decreased from 2020 to 2024, but its percentage in 2024 was still higher than Italy's.",
    "choices": [],
    "answer": "4",
    "answer_index": 4,
-   "points": null,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": null,
@@ -452,7 +451,8 @@
     "fig = render(CHART_CSV, CFG)",
     "```"
    ],
-   "chart_image": "q25_25.png"
+   "chart_image": "q25_25.png",
+   "points": null
   },
   {
    "type": "problem",
@@ -475,7 +475,6 @@
    ],
    "answer": "Juilliard School에서 가르치며 안무 활동을 중단했다.",
    "answer_index": 5,
-   "points": null,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": null,
@@ -497,7 +496,8 @@
     "choreograph": "안무하다"
    },
    "source_url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Lim%C3%B3n",
-   "source_title": "José Limón"
+   "source_title": "José Limón",
+   "points": null
   },
   {
    "type": "problem",
@@ -520,7 +520,6 @@
    ],
    "answer": "행사 전날까지 온라인으로 참가 신청을 할 수 있다.",
    "answer_index": 4,
-   "points": null,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": null,
@@ -539,7 +538,8 @@
     "permit": "허용하다",
     "participant": "참가자",
     "borrow": "빌리다"
-   }
+   },
+   "points": null
   },
   {
    "type": "problem",
@@ -562,7 +562,6 @@
    ],
    "answer": "15km 코스는 16세 이상만 참가할 수 있다.",
    "answer_index": 3,
-   "points": null,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": null,
@@ -583,7 +582,8 @@
     "entrance": "입구",
     "request": "요청",
     "switch": "바꾸다, 전환하다"
-   }
+   },
+   "points": null
   },
   {
    "type": "problem",
@@ -600,7 +600,6 @@
    "choices": [],
    "answer": "5",
    "answer_index": 5,
-   "points": null,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": [
@@ -635,7 +634,8 @@
     "brightness": "밝기",
     "blend into": "~에 섞여 들다",
     "constant": "일정한"
-   }
+   },
+   "points": null
   },
   {
    "type": "problem",
@@ -652,7 +652,6 @@
    "choices": [],
    "answer": "4",
    "answer_index": 4,
-   "points": 3,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": null,
@@ -675,7 +674,8 @@
     "by contrast": "대조적으로",
     "intensify": "심화시키다",
     "sea level": "해수면"
-   }
+   },
+   "points": 3
   },
   {
    "type": "problem",
@@ -705,7 +705,6 @@
    ],
    "answer": "limits",
    "answer_index": 3,
-   "points": null,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": [
@@ -739,7 +738,8 @@
     "work out": "알아내다",
     "relative": "상대적인",
     "laboratory": "실험실"
-   }
+   },
+   "points": null
   },
   {
    "type": "problem",
@@ -769,7 +769,6 @@
    ],
    "answer": "treat other people's judgments as her own",
    "answer_index": 1,
-   "points": null,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": null,
@@ -794,7 +793,8 @@
     "sue": "고소하다",
     "regard A as B": "A를 B로 여기다",
     "effectively": "사실상"
-   }
+   },
+   "points": null
   },
   {
    "type": "problem",
@@ -824,7 +824,6 @@
    ],
    "answer": "one aspect is altered to improve accuracy elsewhere",
    "answer_index": 5,
-   "points": 3,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": [
@@ -854,7 +853,8 @@
     "scale": "축척",
     "horizontal": "수평의",
     "copper": "구리"
-   }
+   },
+   "points": 3
   },
   {
    "type": "problem",
@@ -884,7 +884,6 @@
    ],
    "answer": "carry its source's influence while changing roles",
    "answer_index": 1,
-   "points": 3,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": [
@@ -912,7 +911,8 @@
     "unaltered": "변하지 않은",
     "defining": "규정하는, 결정적인",
     "overlook": "간과하다"
-   }
+   },
+   "points": 3
   },
   {
    "type": "problem",
@@ -929,7 +929,6 @@
    "choices": [],
    "answer": "4",
    "answer_index": 4,
-   "points": null,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": null,
@@ -954,7 +953,8 @@
     "disposal": "폐기",
     "litter": "쓰레기",
     "overall": "전반적인"
-   }
+   },
+   "points": null
   },
   {
    "type": "problem",
@@ -998,7 +998,6 @@
    ],
    "answer": "(B) - (A) - (C)",
    "answer_index": 2,
-   "points": null,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": null,
@@ -1026,7 +1025,8 @@
     "intake": "섭취량",
     "subsequently": "이어서, 그 후에",
     "assortment": "여러 가지, 모음"
-   }
+   },
+   "points": null
   },
   {
    "type": "problem",
@@ -1070,7 +1070,6 @@
    ],
    "answer": "(B) - (C) - (A)",
    "answer_index": 3,
-   "points": 3,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": null,
@@ -1096,7 +1095,8 @@
     "split": "분열",
     "illusion": "착시, 환상",
     "likewise": "마찬가지로"
-   }
+   },
+   "points": 3
   },
   {
    "type": "problem",
@@ -1124,7 +1124,6 @@
    "choices": [],
    "answer": "2",
    "answer_index": 2,
-   "points": null,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": null,
@@ -1150,7 +1149,8 @@
     "transmit": "전송하다",
     "compensate for": "~을 보정하다, 보상하다",
     "microsecond": "마이크로초(백만분의 1초)"
-   }
+   },
+   "points": null
   },
   {
    "type": "problem",
@@ -1178,7 +1178,6 @@
    "choices": [],
    "answer": "4",
    "answer_index": 4,
-   "points": 3,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": null,
@@ -1218,7 +1217,8 @@
     "exploit": "활용하다",
     "carry-over": "이월, 넘어옴",
     "highlight": "가장 중요한 부분"
-   }
+   },
+   "points": 3
   },
   {
    "type": "problem",
@@ -1249,7 +1249,6 @@
    ],
    "answer": "proportions …… reverse",
    "answer_index": 1,
-   "points": null,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": null,
@@ -1273,7 +1272,8 @@
     "handle": "다루다",
     "proportion": "비율",
     "reverse": "뒤집다"
-   }
+   },
+   "points": null
   },
   {
    "type": "set",

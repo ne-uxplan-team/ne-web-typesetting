@@ -1,0 +1,103 @@
+2026-12-08 11:07:44 수능 파이널 인쇄용 출고
+원고 _work/BB_DB/FINAL-01/BB_r11.json (판 8016951e) · 포맷 3e400cbd · 엔진 9dac78db · 세트 D · 크롬 HeadlessChrome/158.0.4370.61
+회 [1]
+PDF/X 출력 조건: JapanColor2001Coated.icc
+{
+ "학생용": {
+  "TrimBox 225×300": true,
+  "BleedBox 사방 3 mm": true,
+  "모든 쪽 같은 상자": true,
+  "재단선이 도련 바깥": true,
+  "재단선 조각": 40,
+  "서체 미포함 0": true,
+  "서체": 31,
+  "Type 3 0": false,
+  "투명 0 (PDF/X-1a)": true,
+  "투명 개체": 0,
+  "OutputIntent": true,
+  "쪽": 22,
+  "도련까지 나가는 그림 (쪽: 수)": {
+   "19": 1,
+   "20": 1
+  },
+  "판 토큰": {
+   "먹-75": 36,
+   "먹-100": 16236,
+   "종이": 84,
+   "먹-15": 4,
+   "먹-60": 16,
+   "먹-20": 12,
+   "먹-80": 2
+  },
+  "별색": {},
+  "토큰 밖": {},
+  "책갈피(문항)": 28
+ },
+ "교사용": {
+  "TrimBox 225×300": true,
+  "BleedBox 사방 3 mm": true,
+  "모든 쪽 같은 상자": true,
+  "재단선이 도련 바깥": true,
+  "재단선 조각": 40,
+  "서체 미포함 0": true,
+  "서체": 31,
+  "Type 3 0": false,
+  "투명 0 (PDF/X-1a)": true,
+  "투명 개체": 0,
+  "OutputIntent": true,
+  "쪽": 22,
+  "도련까지 나가는 그림 (쪽: 수)": {
+   "19": 1,
+   "20": 1
+  },
+  "판 토큰": {
+   "먹-75": 36,
+   "먹-100": 16236,
+   "종이": 84,
+   "먹-15": 4,
+   "교사용-별색": 56,
+   "먹-60": 16,
+   "먹-20": 12,
+   "먹-80": 2
+  },
+  "별색": {
+   "교사용": 56
+  },
+  "토큰 밖": {},
+  "책갈피(문항)": 28
+ },
+ "해설": {
+  "TrimBox 225×300": true,
+  "BleedBox 사방 3 mm": true,
+  "모든 쪽 같은 상자": true,
+  "재단선이 도련 바깥": true,
+  "재단선 조각": 40,
+  "서체 미포함 0": true,
+  "서체": 18,
+  "Type 3 0": true,
+  "투명 0 (PDF/X-1a)": true,
+  "투명 개체": 0,
+  "OutputIntent": true,
+  "쪽": 16,
+  "도련까지 나가는 그림 (쪽: 수)": {},
+  "판 토큰": {
+   "먹-75": 2,
+   "종이": 660,
+   "먹-100": 62502,
+   "해설-별색": 754,
+   "먹-80": 6,
+   "해설-별색-10": 22,
+   "해설-별색-20": 2340,
+   "해설-별색-15": 36,
+   "해설-별색-8": 34,
+   "먹-70": 148,
+   "먹-35": 48
+  },
+  "별색": {
+   "PANTONE 234 U": 3186
+  },
+  "토큰 밖": {},
+  "책갈피(문항)": 28
+ }
+}
+검사: {"본책 총쪽수 = 앞부속 4 + 14 × 회 + OMR + 메모 (+ 끝 빈 쪽 → 짝수)": true, "본책 총쪽수 짝수": true, "회 표지 = 홀수 (오른쪽) 쪽 (편집배열표)": true, "차례 숫자 = 회 표지 쪽": {"1": 5}, "6회면 92쪽 (편집배열표: 앞부속 4 + 84 + OMR 2 + 메모 2)": "해당 없음 (회 수 1)", "책갈피 = 회차 × 28": true, "TrimBox · BleedBox · 재단선": true, "서체 미포함 0": true, "넘침 0": true, "Type 3 0": false, "교사용 별색판에는 정답 체크만": true, "쓰인 서체 = IDML 서체 + 대체 목록": {"PDF 서체": {"판정": false, "쓰인 서체": ["D-DIN", "D-DIN-Bold", "EliceDXNeolli-Md", "GothicA1-Bold", "GothicA1-ExtraBold", "GothicA1-Medium", "GothicA1-Regular", "GothicA1-SemiBold", "Inter18pt-Black", "Inter18pt-Bold", "Inter18pt-Italic", "Inter18pt-Medium", "Inter18pt-Regular", "Inter18pt-SemiBold", "NanumGothicBold", "NanumGothicExtraBold", "NanumMyeongjo", "NanumMyeongjoExtraBold", "Noto Sans KR Medium", "NotoSansKR-Bold", "NotoSansKR-Medium", "NotoSansKR-Regular", "NotoSansKR-SemiBold", "NotoSerifKR-Regular", "PyeongChang-Bold", "PyeongChang-Regular", "SS4fit-Bold", "SS4fit-BoldItalic", "SS4fit-Italic", "SS4fit-Regular", "Tinos-Regular"], "허용 밖": {}, "Type 3": 2}, "대체": {"판정": false, "대체 글자": ["→ → Tinos-Regular.ttf", "점 → NotoSerifKR-Regular.ttf"], "목록 밖": [{"서체": "영문 본문 보통", "글자": "→", "파일": "Tinos-Regular.ttf", "수": 5}, {"서체": "영문 본문 보통", "글자": "→", "파일": "Tinos-Regular.ttf", "수": 5}]}}}
