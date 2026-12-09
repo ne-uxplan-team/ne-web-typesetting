@@ -1,60 +1,55 @@
-# 교재 웹 조판 — 수능SYNC 파이널 (프로토타입)
+# 교재 웹 조판 — 수능SYNC 파이널
 
-원고 JSON 을 브라우저에서 디자인 규칙대로 자동 조판하고, 검수 · 교정 · 확정을 거쳐 인쇄용 PDF 를 만드는 도구.
+원고 JSON 을 브라우저에서 디자인 규칙대로 자동 조판하고, 교정 · 확정을 거쳐 인쇄용 PDF 를 만드는 도구.
 첫 책은 수능SYNC 파이널 독해 모의고사.
 
-- 조판 엔진 · 화면: 김명진 (2026-11-25 프로토타입)
-- 저장소 · 구조 정리 · Render 목업: 박혜련 (UX기획팀)
+- 조판 엔진 · 화면: 김명진 (UX기획팀)
+- 저장소 · 구조 정리 · 교정 연결 · 사용자 화면: 박혜련 (UX기획팀)
+- 교정툴 v0.4: 이선영 (`proofing/`)
+
+자세한 지도는 [`docs/구조.md`](docs/구조.md) — 폴더 역할 · 논리 경로 ↔ 실제 폴더 · 켜는 법.
+엔진 쪽 안내 (작업 규칙 · 브랜치 · PR) 는 [`docs/engine/README.md`](docs/engine/README.md).
 
 ## 브랜치
 
 | 브랜치 | 무엇 | 누가 |
 |---|---|---|
-| `main` | 기준 — 11/25 프로토타입 원본 + Render 목업용으로 더한 파일 | |
-| `dev-mj` | 명진님 새 판. **`main` 에서 따서** 그 위에 커밋 | 김명진 |
-| `dev-hr` | 구조 정리 · 로그인 · 권한 화면 · 명진님 판 합치기 도구 | 박혜련 |
+| `main` | 기준 — PR merge 로만 바뀜 | (PR 로) 모두 |
+| `dev-hr` | 박혜련 작업 브랜치 | 박혜련 |
+| `dev-mj` | 김명진 작업 브랜치 | 김명진 |
 
-`dev-mj` 는 `dev-hr` 에 바로 `git merge` 하지 않고 합치기 도구로 받는다 (`dev-hr` 은 폴더 구조가 다름).
+흐름 (12/9):
+
+- **박혜련** — `dev-hr` 에서 작업. 출고 전 · Render 목업을 바꿀 때 GitHub 에서 PR (`dev-hr` → `main`).
+- **김명진** — 작업 전에 `dev-hr` 을 `dev-mj` 로 받고 (`git pull origin dev-hr`), 자기 작업은 `dev-mj` 에 커밋 · push → 박혜련이 `dev-hr` 로 받음 (`git pull origin dev-mj`).
+
+작업 순서: `git switch dev-<이니셜>` → 받기 (위) → 작업 → `git status` (서체 · 자료 · 중간 결과 없나) → commit → push (자기 브랜치). main 은 PR 로만 — 바로 push 하지 않는다.
 
 ## 켜기 (로컬)
 
 ```bash
-pip install -r requirements.txt          # Python 3.12 이상
-python 편집기/serve.py                   # → http://127.0.0.1:8802/편집기/교재.html
+pip install -r requirements.txt
+python server/serve.py          # → http://127.0.0.1:8802/editor/books.html
 ```
 
-- PDF 출고 · 교정지에는 **Google Chrome** 이 필요.
-- 처음 보는 사람은 `★ 처음 열어 보세요.html` 부터.
+- 윈도는 `start.bat` 을 더블클릭 — 서버 (8810) · 교정툴 (8780) 을 켜고 브라우저를 엶. 파일 안 `NE_USER` 에 그 PC 주인 이름.
+- PDF 출고 · 교정지에는 크롬 (없으면 엣지) 이 필요.
 
 ## 폴더
 
-| 폴더 · 파일 | 무엇 |
+| 폴더 | 무엇 |
 |---|---|
-| `편집기/` | 화면 (HTML) · 서버 `serve.py` · 조판 엔진 `편집기/엔진/` · 화면 공통 `편집기/ui/` |
-| `편집기/포맷/` | `포맷/` 에서 **만든 결과** (`만들기/template_build.py`) — 손으로 고치지 않음 |
-| `포맷/` | 디자인틀 정본 (색 · 서체 · 스타일 · 지면 · 컴포넌트). 피그마와 짝 |
-| `원고/` | 권 설정 · 조립표 · 원고 |
-| `만들기/` | 파이썬 도구 — 원고 입구 · 템플릿 만들기 · 교정지 · PDF 출고 · 피그마 반영 |
-| `도구/` | 검사 도구 — 엔진 검사 · 줄 대조 · 판 검사 |
-| `문서/` | 안내 문서 (명진님) — 구조는 `문서/조판_구조_개발자.md`, 화면은 `문서/화면_지도.md` |
-| `자료/` | 참고 표지 그림 |
-| `_work/` | 서버가 쓰는 작업 결과 (편집 상태 · 교정 · 출력) |
-| `serve_render.py` · `Dockerfile` · `.dockerignore` | Render 목업 입구 · 빌드 → `RENDER_목업.md` |
-| `서체_라이선스.md` | 저장소에 넣은 무료 서체와 라이선스 |
+| `app/pages/` · `app/ui/` | 화면 HTML · 화면 공통 (JS · CSS) |
+| `server/` | 서버 — `serve.py` (입구) · `serve_parts/` (기능별) · `render.py` (Render · LAN) |
+| `engine/` | 조판 엔진 (브라우저 JS) |
+| `pipeline/` | 파이썬 도구 — 원고 입구 · 템플릿 만들기 · 교정지 · PDF 출고 · 경로 표 `ne_paths.py` |
+| `proofing/` | 교정툴 v0.4 |
+| `data/` | `formats/` 디자인틀 정본 · `formats-built/` 만든 결과 (손으로 고치지 않음) · `manuscripts/` 권 설정 · `seed/` 작업 데이터 처음 상태 · `users.json` |
+| `tools/` | `checks/` 검사 · `mcp/` AI 교정 · `refactor/` 구조 정리 스크립트 |
+| `docs/` | 문서 — `engine/` 은 김명진 문서 |
+| `_work/` | 실행 중 데이터 — git 밖 |
 
 ## 커밋하지 않는 것
 
-`.gitignore` 가 막음. 회사 GitHub 이라도 아래는 올리지 않는다.
-
-| 무엇 | 이유 |
-|---|---|
-| 서체 파일 (`.otf` · `.ttf` · `.ttc`) | 상용 서체는 외부 서버에 둘 수 없음. 무료 서체를 새로 넣을 때만 `서체_라이선스.md` 에 적고 `git add -f` |
-| 원고 내용 (`원고/원고 */`) · `자료/` · `_work/` | 출간 전 원고 · 작업 데이터 |
-| `.pdf` · `.idml` · `.indd` | 출력물 · 원본 디자인 파일 |
-| 설치 파일 (`설치/` 등) · `__pycache__/` | PC 마다 다름 |
-
-이미 들어 있는 `_work/` · `자료/참고_표지/` · `원고/원고 1125/` · 무료 서체는 Render 목업의 처음 상태라 그대로 둔다.
-
-## Render 목업
-
-`serve_render.py` 가 `편집기/serve.py` 를 고치지 않고 불러와 바깥에서 열리게 한다 — PDF 는 끔. 로그인 없음 (시연용). 저장은 서버가 다시 켜지면 처음 상태로. 자세한 것은 `RENDER_목업.md`.
+`.gitignore` 가 막음: 서체 파일 · 원고 내용 · `_work/` · `data/assets/` · `.pdf` · `.idml` · `.indd` · 개인 설정.
+이미 들어 있는 무료 서체 · `data/seed/` · `data/assets/` · `data/manuscripts/원고 1125/` 는 Render 목업의 처음 상태라 그대로 둔다 (11/30 결정).

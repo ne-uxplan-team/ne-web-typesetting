@@ -21,7 +21,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
  <br><small>'Windows의 PC 보호' 파란 창이 뜨면 <b>추가 정보 → 실행</b>. 방화벽 창이 뜨면 <b>취소</b> 해도 됩니다 (이 컴퓨터 안에서만 씀).</small></li>
 <li><b>끝낼 때</b> — 검은 창을 닫으면 꺼집니다. 켜 둔 동안은 창을 닫지 마세요.</li>
 </ol>
-<p class="sub">맥: <span class="f">편집기 열기.command</span> 더블클릭 (막히면 오른쪽 클릭 → 열기). 직접 켜기: <code>python 편집기/serve.py</code> → <code>http://127.0.0.1:8802/편집기/교재.html</code></p>
+<p class="sub">맥: <span class="f">편집기 열기.command</span> 더블클릭 (막히면 오른쪽 클릭 → 열기). 직접 켜기: <code>python server/serve.py</code> → <code>http://127.0.0.1:8802/editor/books.html</code></p>
 
 <h2><span class="tag">2</span>시연 순서 (처음 상태: 1교 · 2교 확정, 3교 진행 중)</h2>
 <ol>
@@ -37,10 +37,10 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 
 <h2>퍼블리셔가 볼 곳</h2>
 <table>
-<tr><th>화면 (HTML 한 파일 = CSS · JS 포함, 빌드 없음)</th><td><span class="f">편집기/교재.html</span> · <span class="f">시리즈.html</span> · <span class="f">권편집기.html</span> (조판 · 검수) · <span class="f">내작업.html</span> · <span class="f">관리자.html</span> · <span class="f">시스템시트.html</span> · <span class="f">틀관리.html</span> (교재 설정)</td></tr>
-<tr><th>화면 공통</th><td><span class="f">편집기/ui/ne.css</span> (화면 토큰 — 색 · 둥글기 · 그림자) · <span class="f">ui/머리.js</span> (머리) · <span class="f">ui/책띠.js</span> (책 띠)</td></tr>
+<tr><th>화면 (HTML 한 파일 = CSS · JS 포함, 빌드 없음)</th><td><span class="f">편집기/books.html</span> · <span class="f">series.html</span> · <span class="f">book-editor.html</span> (조판 · 검수) · <span class="f">my-work.html</span> · <span class="f">admin-settings.html</span> · <span class="f">design-system.html</span> · <span class="f">templates.html</span> (교재 설정)</td></tr>
+<tr><th>화면 공통</th><td><span class="f">편집기/ui/ne.css</span> (화면 토큰 — 색 · 둥글기 · 그림자) · <span class="f">ui/header.js</span> (머리) · <span class="f">ui/book-bar.js</span> (책 띠)</td></tr>
 <tr><th>화면 지도 · 말</th><td><span class="f">문서/화면_지도.md</span> (화면 · 데이터 · API) · <span class="f">화면_용어.md</span> (버튼 말 · 배지 색) · <span class="f">화면_안내.md</span> · <span class="f">이름_짝표.md</span> (우리말 ↔ 영문) · <span class="f">검수_흐름_안.md</span></td></tr>
-<tr><th>손대지 않을 곳</th><td><span class="f">편집기/엔진/</span> (조판 엔진 — 쪽이 바뀜) · <span class="f">포맷/</span> · <span class="f">편집기/포맷/</span> (디자인 값 · 서체) · <span class="f">만들기/</span> (원고 · PDF · 판 나누기). 서버 <span class="f">편집기/serve.py</span> 는 시제품 (로그인 · 권한은 화면에서만 흉내).</td></tr>
+<tr><th>손대지 않을 곳</th><td><span class="f">engine/</span> (조판 엔진 — 쪽이 바뀜) · <span class="f">data/formats/</span> · <span class="f">data/formats-built/</span> (디자인 값 · 서체) · <span class="f">pipeline/</span> (원고 · PDF · 판 나누기). 서버 <span class="f">server/serve.py</span> 는 시제품 (로그인 · 권한은 화면에서만 흉내).</td></tr>
 </table>
 
 <h2>잘 안 될 때</h2>
@@ -58,10 +58,10 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 <table>
 <tr><td>편집기 열기.bat / .command</td><td>켜기 (윈도우 / 맥)</td></tr>
 <tr><td>설치/</td><td>파이썬 설치 파일 (python.org 공식 3.13, 윈도우 64비트) · PDF 꾸러미 설치</td></tr>
-<tr><td>편집기/</td><td>화면 · 엔진 · 서버 · 서체</td></tr>
-<tr><td>만들기/ · 포맷/ · 원고/</td><td>원고 · PDF 처리 · 디자인틀 · 책조립틀 (원고/원고 1125 = 원고팀 새 원고 JSON — 내 작업 › 새 원고 로 넣어 볼 수 있음)</td></tr>
+<tr><td>app/ · server/ · engine/</td><td>화면 (pages · ui) · 서버 · 조판 엔진 (2026-12-02 폴더 정리 · 화면 주소 영문 /editor/… — 옛 /편집기/… 주소도 넘어감)</td></tr>
+<tr><td>pipeline/ · data/</td><td>원고 · PDF 처리 · 디자인틀 (data/formats) · 만든 포맷 · 서체 (data/formats-built) · 책조립틀 (data/manuscripts — 원고 1125 = 원고팀 새 원고 JSON, 내 작업 › 새 원고 로 넣어 볼 수 있음)</td></tr>
 <tr><td>_work/</td><td>시연 데이터 — 원고 DB · 협업 (교정 · 메모 · 단계) · 문제은행</td></tr>
-<tr><td>문서/</td><td>화면 관련 문서만</td></tr>
+<tr><td>docs/engine/</td><td>화면 관련 문서만</td></tr>
 </table>
 <p class="sub">뺀 것: 원본 IDML · INDD · 인쇄 PDF · 참고 교재 · 실측 도구 · 피그마 플러그인 · 내부 기획 문서 · 지난 PDF 결과 · git 기록.</p>
 </div></html>

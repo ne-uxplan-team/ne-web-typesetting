@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NE능률 교재 Web stack System</title>
+<link rel="stylesheet" href="ui/ne.css">
+<style>
+/* 관리자 설정 (2026-11-17 새로) — 웹스택 전체 공통 (책마다 다른 값은 각 책 › 교재 시스템). 이름 칩 차림에서 · 관리자만.
+   지금은 보기만: 사용자 · 권한 (자리 — 진짜 권한은 나중 백엔드) · 서체 목록 · 분류표 · 줄 나눔 규칙 */
+.card + .card{margin-top:32px;}
+.card > .sub{margin:-12px 0 16px;font-size:14px;}
+table.table td b{color:var(--제목);}
+.blocked{padding:48px;border-radius:var(--둥글-카드);background:var(--바탕);text-align:center;color:var(--보조);font-size:16px;}
+</style>
+</head>
+<body class="browse">
+<header class="head"></header>
+<div class="band-head"><div class="in"><h1 class="screen-title">관리자 설정</h1></div></div>
+<main class="body-frame" id="body-text"></main>
+<script src="ui/header.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const J = u => fetch(u, {cache: "no-store"}).then(r => r.ok ? r.json() : null);
+(async () => {
+  if((window.currentUser || {}).역할 !== "관리자"){ $("#body-text").innerHTML = '<div class="blocked">관리자만 볼 수 있어요</div>'; return; }
+  const F = (await J("../포맷/목록.json")).포맷, seriesList = F.filter(f => f.갈래 === "시리즈");
+  const font = {}, layout = [];
+  for(const f of seriesList){                                                 // 서체 목록 · 줄 나눔 규칙 = 시리즈 포맷마다 (도구/seoche_mokrok.py · 스타일.json › 짜기)
+    Object.assign(font, ((await J(`../${f.폴더}서체세트/_서체목록.json`)) || {}).서체 || {});
+    const z = ((await J(`../${f.폴더}스타일.json`)) || {}).짜기; if(z) layout.push([f.이름, z]);
+  }
+  const category = (await J("../포맷/분류표.json")).영어, row = [];
+  for(const [branch, o] of Object.entries(category)) for(const [cell, v] of Object.entries(o)){
+    const seriesEntries = Object.entries(v.시리즈 || {}).filter(([n]) => !n.startsWith("_"));
+    row.push(`<tr><td><b>${esc(branch)}</b></td><td>${esc(cell)}</td><td>${seriesEntries.map(([n, s]) => `${esc(n)} ${(s.권 || []).length}권`).join(" · ") || "—"}</td></tr>`);
+  }
+  const layoutName = {좁힘배수: "좁히기 비용 배수", 글자늘림: "글자 사이 늘림 (em)", 하이픈뒤끊기: "글자 하이픈 뒤에서 줄 끊기", 한글옆좁힘: "한글 옆 좁힘", 넘침허용: "넘침 허용"};
+  $("#body-text").innerHTML = `
+    <section class="card"><h2 class="section-title">사용자 · 권한</h2><p class="sub">사용자 · 역할 · 할 수 있는 일은 <a href="/admin/users">관리 › 사용자</a> 에서 봐요</p></section><!-- 12/8 옛 역할 표 (관리자 · 편집자 둘) 지움 — 관리 › 사용자 표 (admin-common.js) 하나로 -->
+    <section class="card"><h2 class="section-title">서체 목록</h2><p class="sub">교재 시스템 › 서체에서 고를 수 있는 서체 — 상용 서체는 공유 · PDF 배포 금지</p>
+      <table class="table"><tr><th>서체</th><th>갈래</th><th>글자</th><th>라이선스</th></tr>
+        ${Object.entries(font).map(([n, c]) => `<tr><td><b>${esc(n)}</b></td><td>${esc(c.갈래)}</td><td>${esc((c.글자 || []).join(" · ") || c._없음 || "")}</td><td>${esc(c.라이선스 || "")}</td></tr>`).join("")}</table></section>
+    <section class="card"><h2 class="section-title">분류표</h2><p class="sub">영어 › 영역 · 시험 대비 › 시리즈 › 권 (교재 조판 화면의 짜임)</p>
+      <table class="table"><tr><th>갈래</th><th>칸</th><th>시리즈</th></tr>${row.join("")}</table></section>
+    <section class="card"><h2 class="section-title">줄 나눔 규칙</h2><p class="sub">판짜기 공통 규칙 (모든 책 같은 엔진 규칙)</p>
+      ${layout.map(([nameText, z]) => `<table class="table"><tr><th>${esc(nameText)}</th><th>값</th></tr>${Object.entries(z).filter(([k]) => !k.startsWith("_")).map(([k, v]) => `<tr><td>${esc(layoutName[k] || k)}</td><td>${esc(typeof v === "boolean" ? (v ? "켬" : "끔") : v)}</td></tr>`).join("")}</table>`).join("")}</section>`;
+})();
+</script>
+</body>
+</html>

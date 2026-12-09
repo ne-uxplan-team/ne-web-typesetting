@@ -1,0 +1,460 @@
+{
+ "_": "도구/seoche_mokrok.py 가 만듦 — 손으로 고치지 않는다 (서체 더하기 = 그 파일 FAMILIES). 시스템 설정 › 서체 › 서체 역할마다 고르는 목록",
+ "_글자": "라틴 = A~z · 한글 = 가~힣 · 원문자 = ①~⑤ — 파일 cmap 에서 잼. 원문자 역할은 원문자 있는 서체만, 한글 역할은 한글 있는 서체만 고를 수 있음",
+ "서체": {
+  "Times New Roman": {
+   "갈래": "영문 바탕",
+   "파일": {
+    "보통": "Times New Roman.ttf",
+    "굵게": "Times New Roman Bold.ttf",
+    "기울임": "Times New Roman Italic.ttf",
+    "굵은기울임": "Times New Roman Bold.ttf"
+   },
+   "글자": [
+    "라틴"
+   ],
+   "공유": false,
+   "라이선스": "상용 · 공유 금지 (이름표에 무료 표시 없음)",
+   "메모": "SYNC 원본 영어 본문"
+  },
+  "Tinos": {
+   "갈래": "영문 바탕",
+   "파일": {
+    "보통": "Tinos-Regular.ttf",
+    "굵게": "Tinos-Bold.ttf",
+    "기울임": "Tinos-Italic.ttf",
+    "굵은기울임": "Tinos-BoldItalic.ttf"
+   },
+   "글자": [
+    "라틴"
+   ],
+   "공유": true,
+   "라이선스": "무료 (Open Font License)",
+   "메모": "Times New Roman 과 글자 폭이 같음"
+  },
+  "Roboto": {
+   "갈래": "영문 고딕",
+   "파일": {
+    "보통": "Roboto-Regular.ttf",
+    "가늘게": "Roboto-Light.ttf",
+    "굵게": "Roboto-Bold.ttf",
+    "기울임": "Roboto-Italic.ttf",
+    "굵은기울임": "Roboto-BoldItalic.ttf"
+   },
+   "글자": [
+    "라틴"
+   ],
+   "공유": true,
+   "라이선스": "무료 (Open Font License)"
+  },
+  "Univers": {
+   "갈래": "영문 고딕",
+   "파일": {
+    "보통": "UniversLTStd.otf",
+    "가늘게": "UniversLTStd-Light.otf",
+    "굵게": "HelveticaNeueLTStd-Bd.otf",
+    "기울임": "UniversLTStd.otf",
+    "굵은기울임": "UniversLTStd-BoldObl.otf"
+   },
+   "글자": [
+    "라틴"
+   ],
+   "공유": false,
+   "라이선스": "상용 · 공유 금지 (이름표에 무료 표시 없음)",
+   "메모": "SYNC 원본 영문 고딕 (굵게 = Helvetica Neue)"
+  },
+  "DIN Pro": {
+   "갈래": "숫자",
+   "파일": {
+    "보통": "DINPro.otf",
+    "굵게": "DINPro-Bold.otf"
+   },
+   "글자": [
+    "라틴"
+   ],
+   "공유": false,
+   "라이선스": "상용 · 공유 금지 (이름표에 무료 표시 없음)",
+   "메모": "SYNC 원본 번호"
+  },
+  "Pretendard": {
+   "갈래": "한글 고딕",
+   "파일": {
+    "보통": "Pretendard-Regular.otf",
+    "가늘게": "Pretendard-Light.otf",
+    "굵게": "Pretendard-Bold.otf"
+   },
+   "글자": [
+    "라틴",
+    "한글",
+    "원문자"
+   ],
+   "공유": true,
+   "라이선스": "무료 (OFL)"
+  },
+  "Noto Sans KR": {
+   "갈래": "한글 고딕",
+   "파일": {
+    "보통": "NotoSansKR-Medium.otf",
+    "가늘게": "NotoSansKR-DemiLight.otf",
+    "굵게": "NotoSansKR-Bold.otf"
+   },
+   "글자": [
+    "라틴",
+    "한글",
+    "원문자"
+   ],
+   "공유": true,
+   "라이선스": "무료 (OFL)",
+   "메모": "보통 = Medium (SYNC 윤고딕 500 굵기에 맞춤)"
+  },
+  "윤고딕 500": {
+   "갈래": "한글 고딕",
+   "파일": {
+    "보통": "B19F6C37-423A-1C0B-21FE-6727A830D1CC.OTF",
+    "가늘게": "YoonGothic120.otf",
+    "굵게": "84DCD72A-493C-0575-C574-6D7824D7EBB9.OTF"
+   },
+   "글자": [
+    "라틴",
+    "한글",
+    "원문자"
+   ],
+   "공유": false,
+   "라이선스": "상용 · 공유 금지 (이름표에 무료 표시 없음)",
+   "메모": "SYNC 원본 한글 고딕"
+  },
+  "Paperlogy": {
+   "갈래": "한글 제목",
+   "파일": {
+    "보통": "Paperlogy-4Regular.ttf",
+    "가늘게": "Paperlogy-3Light.ttf",
+    "굵게": "Paperlogy-7Bold.ttf"
+   },
+   "글자": [
+    "라틴",
+    "한글",
+    "원문자"
+   ],
+   "공유": true,
+   "라이선스": "무료 (OFL)"
+  },
+  "a타이틀고딕": {
+   "갈래": "한글 제목",
+   "파일": {
+    "보통": "a타이틀고딕3.otf",
+    "가늘게": "0d16b295eff7b2968e4430c39e0f8617.otf",
+    "굵게": "C9E87D85-15CA-F209-7DDC-DAC5160BE2BD.OTF"
+   },
+   "글자": [
+    "라틴",
+    "한글",
+    "원문자"
+   ],
+   "공유": false,
+   "라이선스": "상용 · 공유 금지 (이름표에 무료 표시 없음)",
+   "메모": "SYNC 원본 제목"
+  },
+  "Noto Serif KR": {
+   "갈래": "한글 명조",
+   "파일": {
+    "보통": "NotoSerifKR-Regular.ttf",
+    "가늘게": "NotoSerifKR-Light.ttf",
+    "굵게": "NotoSerifKR-Bold.ttf"
+   },
+   "글자": [
+    "라틴",
+    "한글",
+    "원문자"
+   ],
+   "공유": true,
+   "라이선스": "무료 (Open Font License)",
+   "메모": "트루타입 (디자인틀 1차와 받음) — 전에는 OTF (PDF 에 Type3)"
+  },
+  "나눔명조": {
+   "갈래": "한글 명조",
+   "파일": {
+    "보통": "NanumMyeongjo.ttf",
+    "굵게": "NanumMyeongjoExtraBold.ttf"
+   },
+   "글자": [
+    "라틴",
+    "한글",
+    "원문자"
+   ],
+   "공유": true,
+   "라이선스": "무료 (OFL)",
+   "메모": "디자인틀 1차 서체 — 네이버 공식 배포판 3.011 트루타입 (hangeul.naver.com · SIL OFL 1.1 · ①~⑤ · ⓐ~ⓔ 있음). Google Fonts 판 2.032 는 ①~⑤ 없음"
+  },
+  "나눔고딕": {
+   "갈래": "한글 고딕",
+   "파일": {
+    "보통": "NanumGothic-Regular.ttf",
+    "굵게": "NanumGothic-Bold.ttf"
+   },
+   "글자": [
+    "라틴",
+    "한글"
+   ],
+   "공유": true,
+   "라이선스": "무료 (OFL)",
+   "메모": "디자인틀 1차 서체 — Google Fonts 판 트루타입 (OFL). 네이버 공식 판 3.021 은 크롬 PDF 에서 Type 3 가 되어 안 씀 (2026-11-17 시험) — 쓰는 글자 (영어 영역 · 부제 · 제 1 회) 는 두 판 모두 있음"
+  },
+  "나눔고딕 ExtraBold": {
+   "갈래": "한글 고딕",
+   "파일": {
+    "보통": "NanumGothic-ExtraBold.ttf"
+   },
+   "글자": [
+    "라틴",
+    "한글"
+   ],
+   "공유": true,
+   "라이선스": "무료 (OFL)",
+   "메모": "도비라 과목 · 회 (IDML section_영어영역 · section_tag_right) — Google Fonts 판 트루타입 (OFL)"
+  },
+  "Gothic A1 Bold": {
+   "갈래": "한글 고딕",
+   "파일": {
+    "보통": "GothicA1-Bold.ttf"
+   },
+   "글자": [
+    "라틴",
+    "한글",
+    "원문자"
+   ],
+   "공유": true,
+   "라이선스": "무료 (OFL)",
+   "메모": "도비라 안내 기호 ◯ (IDML section_안내문구_기호) — OFL"
+  },
+  "Gothic A1 ExtraBold": {
+   "갈래": "한글 고딕",
+   "파일": {
+    "보통": "GothicA1-ExtraBold.ttf"
+   },
+   "글자": [
+    "라틴",
+    "한글",
+    "원문자"
+   ],
+   "공유": true,
+   "라이선스": "무료 (OFL)",
+   "메모": "OMR 답안지 5의 배수 문번 (omr_문번_숫자볼드, 디자이너 master_v1_omr 12/2) — OFL"
+  },
+  "Noto Sans KR 트루타입": {
+   "갈래": "한글 고딕",
+   "파일": {
+    "보통": "NotoSansKR-Regular.ttf",
+    "굵게": "NotoSansKR-Bold.ttf"
+   },
+   "글자": [
+    "라틴",
+    "한글",
+    "원문자"
+   ],
+   "공유": true,
+   "라이선스": "무료 (OFL)",
+   "메모": "도비라 안내문 · 확인 문구 (IDML section_안내문구_내용 · section_확인문구) — 디자이너와 같은 Google TTF 판 (OFL)"
+  },
+  "Gothic A1": {
+   "갈래": "한글 고딕",
+   "파일": {
+    "보통": "GothicA1-Regular.ttf",
+    "가늘게": "GothicA1-Light.ttf",
+    "굵게": "GothicA1-SemiBold.ttf"
+   },
+   "글자": [
+    "라틴",
+    "한글",
+    "원문자"
+   ],
+   "공유": true,
+   "라이선스": "무료 (OFL)",
+   "메모": "디자인틀 1차 묶음 발문 (굵게 = SemiBold)"
+  },
+  "Inter": {
+   "갈래": "영문 고딕",
+   "파일": {
+    "보통": "Inter_18pt-Regular.ttf",
+    "굵게": "Inter_18pt-Black.ttf"
+   },
+   "글자": [
+    "라틴",
+    "원문자"
+   ],
+   "공유": true,
+   "라이선스": "무료 (Open Font License)",
+   "메모": "디자인틀 1차 안내문 제목 (굵게 = 18pt Black)"
+  },
+  "Noto Sans KR 트루타입 Medium": {
+   "갈래": "한글 고딕",
+   "파일": {
+    "보통": "NotoSansKR-Medium.ttf"
+   },
+   "글자": [
+    "라틴",
+    "한글",
+    "원문자"
+   ],
+   "공유": true,
+   "라이선스": "무료 (OFL)",
+   "메모": "해설 N행 라벨 「행」 (answer_행수_행) — Google TTF (OFL)"
+  },
+  "Noto Sans KR 트루타입 SemiBold": {
+   "갈래": "한글 고딕",
+   "파일": {
+    "보통": "NotoSansKR-SemiBold.ttf"
+   },
+   "글자": [
+    "라틴",
+    "한글",
+    "원문자"
+   ],
+   "공유": true,
+   "라이선스": "무료 (OFL)",
+   "메모": "해설 라벨 (answer_라벨) — Google TTF (OFL)"
+  },
+  "Inter 18pt": {
+   "갈래": "영문 고딕",
+   "파일": {
+    "보통": "Inter_18pt-Regular.ttf",
+    "굵게": "Inter_18pt-Bold.ttf",
+    "기울임": "Inter_18pt-Italic.ttf"
+   },
+   "글자": [
+    "라틴",
+    "원문자"
+   ],
+   "공유": true,
+   "라이선스": "무료 (Open Font License)",
+   "메모": "해설 영어 · 숫자 (answer_본문_영어숫자 · _영어B · _이탤릭) — OFL"
+  },
+  "Inter 18pt Medium": {
+   "갈래": "영문 고딕",
+   "파일": {
+    "보통": "Inter_18pt-Medium.ttf"
+   },
+   "글자": [
+    "라틴",
+    "원문자"
+   ],
+   "공유": true,
+   "라이선스": "무료 (Open Font License)",
+   "메모": "해설 N행 숫자 (answer_행수_숫자) — OFL"
+  },
+  "Inter 18pt SemiBold": {
+   "갈래": "영문 고딕",
+   "파일": {
+    "보통": "Inter_18pt-SemiBold.ttf"
+   },
+   "글자": [
+    "라틴",
+    "원문자"
+   ],
+   "공유": true,
+   "라이선스": "무료 (Open Font License)",
+   "메모": "해설 여러 문항 (answer_여러문제_* · 본문번호) — OFL"
+  },
+  "Gothic A1 Medium": {
+   "갈래": "한글 고딕",
+   "파일": {
+    "보통": "GothicA1-Medium.ttf"
+   },
+   "글자": [
+    "라틴",
+    "한글",
+    "원문자"
+   ],
+   "공유": true,
+   "라이선스": "무료 (OFL)",
+   "메모": "해설 문항 머리 정답 (answer_문제헤드_답) — OFL"
+  },
+  "D-DIN": {
+   "갈래": "번호",
+   "파일": {
+    "보통": "D-DIN.ttf",
+    "굵게": "D-DIN-Bold.ttf"
+   },
+   "글자": [
+    "라틴"
+   ],
+   "공유": true,
+   "라이선스": "무료 (OFL)",
+   "메모": "해설 문항 번호 · 정답표 번호 · 쪽 번호 · p.6 — OFL (고친 서체에 D-DIN 이름 못 씀)"
+  },
+  "엘리스 DX널리체": {
+   "갈래": "제목",
+   "파일": {
+    "가늘게": "EliceDXNeolli-Light.ttf",
+    "보통": "EliceDXNeolli-Medium.ttf"
+   },
+   "글자": [
+    "라틴",
+    "한글",
+    "원문자"
+   ],
+   "공유": false,
+   "라이선스": "상용 · 공유 금지 (이름표에 무료 표시 없음)",
+   "메모": "해설 회 머리 「파이널 모의고사」 · 하시라 책 이름 — 라이선스 확인 필요 (zip 에 문서 없음, 문서/서체_라이선스_해설.md)"
+  },
+  "평창체": {
+   "갈래": "제목",
+   "파일": {
+    "보통": "PyeongChang-Regular.ttf",
+    "굵게": "PyeongChang-Bold.ttf"
+   },
+   "글자": [
+    "라틴",
+    "한글",
+    "원문자"
+   ],
+   "공유": false,
+   "라이선스": "이름표 없음 — 확인 전 공유 금지",
+   "메모": "해설 회 머리 「01회」 — 웹은 TTF (디자이너 답). 라이선스 확인 필요 (평창군 · zip 에 문서 없음). SYNC 원본 OTF 와 PostScript 이름이 같아 파일 이름으로 고름"
+  },
+  "STIX Two Text": {
+   "갈래": "영문 바탕",
+   "파일": {
+    "보통": "STIXTwoText-Regular.ttf",
+    "굵게": "STIXTwoText-Bold.ttf",
+    "기울임": "STIXTwoText-Italic.ttf",
+    "굵은기울임": "STIXTwoText-BoldItalic.ttf"
+   },
+   "글자": [
+    "라틴"
+   ],
+   "공유": true,
+   "라이선스": "무료 (OFL)",
+   "메모": "디자인틀 1차 지문 기울임"
+  },
+  "마루부리": {
+   "갈래": "한글 명조",
+   "파일": {
+    "보통": "MaruBuri-Regular.otf",
+    "가늘게": "MaruBuri-Light.otf",
+    "굵게": "MaruBuri-Bold.otf"
+   },
+   "글자": [
+    "라틴",
+    "한글",
+    "원문자"
+   ],
+   "공유": false,
+   "라이선스": "이름표 없음 — 확인 전 공유 금지"
+  },
+  "윤명조 500": {
+   "갈래": "한글 명조",
+   "파일": {
+    "보통": "6CD58DA1-1E71-6088-C298-A924ECB21A65.OTF",
+    "가늘게": "FD997F5D-1F54-91ED-20E7-D7CDD0490B7F.OTF"
+   },
+   "글자": [
+    "라틴",
+    "한글",
+    "원문자"
+   ],
+   "공유": false,
+   "라이선스": "상용 · 공유 금지 (이름표에 무료 표시 없음)",
+   "메모": "SYNC 원본 한글 명조 · 원문자"
+  }
+ }
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/editor/">  <!-- 명진님 화면 부품 (ui/ · ../포맷/ · 머리 메뉴 링크) 이 그대로 풀리게. 우리 것은 /web/… · /login 처럼 절대 주소 -->
+<title>NE능률 교재 Web stack System</title>
+<link rel="stylesheet" href="ui/ne.css">
+<link rel="stylesheet" href="/web/admin.css">
+<!-- 내 계정 (2026-12-01, dev-hr — 화면 시안). 이름 칩 차림 › 내 계정. 내 정보 · 책별 역할 보기 · 비밀번호 바꾸기 (처음 받은 임시 비밀번호를 본인이 바꿈 — AX 1130 B1) · 로그아웃.
+     역할은 여기서 못 바꿈 (관리 › 사용자 · 권한). 가짜 데이터 mock/accounts.json -->
+</head>
+<body class="browse">
+<header class="head"></header>
+<div class="band-head"><div class="in"><h1 class="screen-title">내 계정</h1><button class="btn" id="exit">로그아웃</button></div></div>
+<main class="body-frame" id="body-text"></main>
+<div class="cover" id="cover" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" id="modal"></div></div>
+<script src="ui/header.js"></script>
+<script src="/web/header-addon.js"></script>
+<script src="/web/admin-common.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const {esc, J, 색: color, 책목록: bookCatalog, 시안알림: draftNotice} = window.adminKit;
+$("#exit").onclick = () => { try { localStorage.removeItem("사용자"); localStorage.removeItem("교정자"); } catch(e){} location.href = "/login"; };
+(async () => {
+  const account = ((await J("/web/mock/accounts.json")) || {}).계정 || [], bookList = await bookCatalog();
+  const bookTitle = book => (bookList.find(b => b.권 === book) || {}).이름 || book;
+  const me = account.find(a => a.이름 === (window.currentUser || {}).이름) || account[0];
+  $("#body-text").innerHTML = `
+    <div class="draft-band">화면 시안 — 가짜 데이터예요. 비밀번호를 바꿔도 저장되지 않아요.</div>
+    <section><h2 class="section-title">내 정보</h2>
+      <div class="card"><div class="person" style="margin-bottom:20px"><div><b style="font-size:20px">${esc(me.이름)}</b><small>${esc(me.소속)} · ${esc(me.직급)}</small></div></div>
+        <table class="table"><tbody>
+          <tr><th style="width:180px">아이디 (회사 이메일)</th><td>${esc(me.아이디)}</td></tr>
+          <tr><th>역할</th><td><div class="role-chips">${me.최고관리자 ? '<span class="role-chip"><b>최고관리자</b> 전체</span>' : ""}${me.책역할.map(r => `<span class="role-chip"><b>${esc(r.역할)}</b> ${esc(bookTitle(r.권))}</span>`).join("") || (me.최고관리자 ? "" : '<span class="sub">역할 없음</span>')}</div></td></tr>
+          <tr><th>비밀번호</th><td><div style="display:flex;align-items:center;gap:16px"><span aria-label="숨김">••••••••</span><button class="btn small faint" id="password-open">비밀번호 바꾸기</button></div></td></tr>
+          <tr><th>마지막 로그인</th><td>${esc(me.마지막로그인 || "—")}</td></tr>
+        </tbody></table>
+        <p class="sub" style="margin-top:12px">역할을 바꾸려면 담당 PM/팀장이나 최고관리자에게 요청하세요</p>
+      </div>
+    </section>`;
+  $("#password-open").onclick = passwordModal;
+})();
+
+// 비밀번호 바꾸기 — 팝업 (창). 목업: 지금 비밀번호는 맞대지 않음 (로그인처럼 무엇이든 됨). 새 비밀번호 규칙은 시안 값
+function modal(html){ $("#modal").innerHTML = html; $("#cover").hidden = false; document.querySelectorAll("#modal [data-close]").forEach(b => b.onclick = closeIt); const f = $("#modal input"); if(f) f.focus(); }
+function closeIt(){ $("#cover").hidden = true; $("#modal").innerHTML = ""; $("#password-open") && $("#password-open").focus(); }
+$("#cover").onclick = e => { if(e.target.id === "cover") closeIt(); };
+document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("#cover").hidden) closeIt(); });
+function passwordModal(){
+  modal(`<form id="password-form" novalidate style="display:contents">
+    <div class="modal-head"><h2 id="modal-title">비밀번호 바꾸기</h2></div>
+    <div class="modal-body">
+      <div class="cell-row"><label for="now">지금 비밀번호</label><input class="input" id="now" type="password" autocomplete="current-password"></div>
+      <div class="cell-row"><label for="new">새 비밀번호</label><input class="input" id="new" type="password" autocomplete="new-password"><span class="sub">8자 이상 (규칙은 정할 것 — 시안 값)</span></div>
+      <div class="cell-row"><label for="retry">새 비밀번호 다시</label><input class="input" id="retry" type="password" autocomplete="new-password"></div>
+      <div class="error-text" id="error" role="alert"></div>
+      <p class="sub">바꾸면 다른 PC 에서 로그인한 것은 모두 로그아웃돼요</p>
+    </div>
+    <div class="modal-foot"><button class="btn" type="button" data-close>닫기</button><button class="btn ink" type="submit">바꾸기</button></div></form>`);
+  $("#password-form").onsubmit = e => {
+    e.preventDefault();
+    const current = $("#now").value, fresh = $("#new").value, again = $("#retry").value, error = t => { $("#error").textContent = t; };
+    if(!current || !fresh || !again) return error("세 칸을 모두 넣어 주세요");
+    if(fresh.length < 8) return error("새 비밀번호는 8자 이상이에요");
+    if(fresh === current) return error("지금과 다른 비밀번호로 정해 주세요");
+    if(fresh !== again) return error("새 비밀번호 두 칸이 서로 달라요");
+    closeIt(); draftNotice("비밀번호를 바꿨어요");
+  };
+}
+</script>
+</body>
+</html>

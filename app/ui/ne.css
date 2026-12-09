@@ -1,0 +1,204 @@
+/* 회사 서체 (NE Tutor 와 같은 곳 — front.neungyule.com): 본문 Pretendard Variable · 제목 Paperlogy (2026-11-16 밤, netutor.neflow.ai/english 참고) */
+@import url("https://front.neungyule.com/css/pretendardvariable.css");
+@import url("https://front.neungyule.com/font/Paperlogy/subset/Paperlogy-subset.css");
+/* NE능률 교재 Web stack System — 화면(웹 앱) 공통 (2026-11-16 다시: 수능 연구소 짜임 · 먹과 회색 바탕, 포인트 금 · 능률 빨강. 저녁: 메뉴 교재 · 검수 · 틀 관리, 바탕 #F7F4F0 · 선 #E6DFD8 · 제목 32/800).
+   바탕 = 먹(검정) · 회색 — 고른 줄 · 고른 탭 · 켜진 토글 · 먹 단추.  포인트 금 = 지금 자리 밑줄 · 신간 딱지 · 3점 · 수.  능률 빨강 #C32E20 = 로고 + 화면마다 큰 단추 하나 + 경고만.
+   여백: 양옆 --옆 = 창 폭에 따라 (연구소처럼 넓은 창일수록 넓게) · 머리 로고 · MY 도 같은 선에. 선보다 면으로 나눔.
+   가독성: 본문 15~16px · 줄 간격 1.5 · 보조 13px 이상 · 굵기 400 / 500 / 700 · 대비 4.5:1 (보조 글 #6C6A64 는 흰 · 옅은 면 위에만).
+   책 쪽의 서체 · 색은 여기 값이 아니라 디자인틀(시스템 시트) 값 그대로. */
+@font-face{font-family:"NE 화면 대체";src:local("Noto Sans KR"),url("../포맷/기본_SYNC/fonts/NotoSansKR-Regular.otf");font-weight:400;}
+@font-face{font-family:"NE 화면 대체";src:local("Noto Sans KR Bold"),url("../포맷/기본_SYNC/fonts/NotoSansKR-Bold.otf");font-weight:700;}
+:root{
+  --바탕:#FFFFFF; --띠:#F6F6F6; --채움:#EDEDED; --선:#E1E1E1; --선-진함:#C8C8C8; --쪽바탕:#F3F3F3; --은:#D5D7DC;   /* 검정 + 회색(실버) 바탕 — 눈 편하게, 빨강은 포인트만 (2026-11-16 저녁) */
+  --제목:#1D1717; --본문:#323232; --보조:#6B6B6B;   /* NE Tutor 와 같은 글 색 */                                       /* 보조 글 대비 5.3:1 (흰 바탕) */
+  --먹:#1A1A1A; --회-옅음:#F3F3F1; --회-면:#E6E6E3;                                     /* 먹 = 고른 것 · 회-옅음 = 넓은 면 · 마우스 올림 · 회-면 = 고른 옅은 칸 */
+  --금:#C3A15A; --금-진함:#A9843A; --금-옅음:#F6F0E1; --금-글:#82621C;                    /* 금 = 포인트 (밑줄 · 딱지 면) · 금-글 = 흰 · 옅은 면 위 금 글 (대비 5.7:1) */
+  --빨강:#C32E20; --빨강-진함:#9F2419; --빨강-옅음:#FBEDEB; --빨강-면:#F6DAD5; --빨강-글:#A8261B;                                                  /* 로고 · 큰 단추 하나 · 경고만 */
+  --옆:clamp(16px,6vw,200px);                                                            /* 양옆 여백 — 1440 창 86px · 1920 창 115px · 3000 창 180px */
+  --회색단추:#4D4E4D; --먹단추:#1A1A1A;
+  --성공:#024409; --성공-바탕:#D1F5DE; --주의:#634900; --주의-바탕:#FFE8AA; --위험:#7A1A1A; --위험-바탕:#FFE4E4;
+  --둥글-단추:5px; --둥글-작은:10px; --둥글-카드:20px;   /* NE Tutor 실측: 단추 · 입력 5 · 카드 20 (2026-11-16 밤) */
+  --그림자-약:0 3px 6px rgba(0,0,0,.16); --그림자-중:0 8px 16px rgba(0,0,0,.16); --그림자-강:0 16px 24px rgba(0,0,0,.16);
+  --그림자:0 3px 6px rgba(0,0,0,.08);   /* 기본 카드 — 약 (회색 바탕이라 16% 는 진해 절반) · 큰 카드는 중 · 떠 있는 창은 강 */
+  --서체:"Pretendard Variable","Pretendard","Noto Sans KR","NE 화면 대체",sans-serif; --제목서체:"Paperlogy","Pretendard Variable","Pretendard",sans-serif;   /* 회사 CDN: front.neungyule.com — 경로는 프론트엔드 담당에게 받기 (물어볼_것 15) */
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+[hidden]{display:none!important;}
+html,body{height:100%;}
+body{background:var(--바탕);color:var(--본문);font:400 15px/1.5 var(--서체);letter-spacing:-.2px;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+button,input,select,textarea{font:inherit;color:inherit;}
+svg.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+:focus-visible{outline:2px solid var(--금-진함);outline-offset:2px;}
+
+/* 공통 머리 — 72px */
+.head{height:72px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--옆);background:var(--바탕);border-bottom:1px solid var(--선);position:sticky;top:0;z-index:20;}
+.head .logo{display:flex;align-items:baseline;gap:10px;white-space:nowrap;}
+.head .logo b{color:var(--빨강);font-size:20px;font-weight:800;letter-spacing:-.03em;}
+.head .logo span{color:var(--제목);font-weight:700;font-size:16px;letter-spacing:-.01em;}
+.head nav{display:flex;gap:36px;}
+.head nav a{height:72px;display:flex;align-items:center;gap:6px;font-size:18px;font-weight:500;letter-spacing:-.6px;color:var(--본문);border-bottom:3px solid transparent;padding-top:3px;white-space:nowrap;}
+.head nav a:hover{color:var(--제목);}
+.head nav a.on{color:var(--제목);font-weight:700;border-bottom-color:var(--빨강);}
+.head nav a .count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--빨강);color:#fff;font-size:12px;font-weight:700;}
+.head nav a .ic{width:16px;height:16px;color:var(--보조);}
+.head .right{justify-self:end;display:flex;align-items:center;gap:12px;}
+.head .right a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;line-height:1.2;color:var(--본문);min-width:52px;min-height:52px;border-radius:var(--둥글-단추);}
+.head .right a:hover{background:var(--회-옅음);color:var(--제목);}
+.head .bell{position:relative;min-width:44px!important;min-height:44px!important;border-radius:999px!important;}
+.head .bell i{position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:50%;background:var(--빨강);box-shadow:0 0 0 2px var(--바탕);}
+.head .me-chip{flex-direction:row!important;gap:10px!important;padding:4px 14px 4px 4px;border-radius:999px!important;background:var(--띠);font-size:14px!important;color:var(--제목)!important;}
+.head .me-chip b{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--먹);color:#fff;font-size:14px;}
+.head .me-chip em{font-style:normal;color:var(--보조);font-size:13px;}
+.head .together{display:flex;align-items:center;padding-left:8px;}   /* 함께 보는 사람 (교정 협업 11/25) — 겹친 동그라미 */
+.head .together .avatar{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;color:#fff;font-size:13px;font-weight:700;margin-left:-8px;box-shadow:0 0 0 2px var(--바탕);cursor:default;}
+.head .bell-wrap{position:relative;}
+.head button.bell{display:flex;align-items:center;justify-content:center;border:0;background:none;cursor:pointer;color:var(--본문);}
+.head button.bell:hover{background:var(--회-옅음);}
+.head .bell-menu{position:absolute;right:0;top:52px;width:320px;background:var(--바탕);border-radius:var(--둥글-작은);box-shadow:var(--그림자-강);padding:8px;z-index:30;}
+.head .bell-title,.head .menu-title{font-size:13px;font-weight:700;color:var(--보조);padding:6px 10px;}
+.head .menu-title small{font-weight:400;margin-left:4px;}
+.head .bell-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border-radius:var(--둥글-단추);}
+.head .bell-row:hover{background:var(--띠);}
+.head .bell-row div{display:flex;flex-direction:column;gap:1px;font-size:14px;color:var(--제목);}
+.head .bell-row span{font-size:13px;color:var(--본문);}
+.head .bell-row small{font-size:12px;color:var(--보조);}
+.head .right .bell-row a{min-height:36px;min-width:0;flex-direction:row;padding:0 12px;border:1px solid var(--선);font-weight:700;}
+.head .bell-empty{padding:10px;font-size:14px;color:var(--보조);margin:0;}
+.head .me-menu .user-row{flex-direction:row!important;align-items:center!important;gap:10px!important;}
+.head .me-menu .user-row .avatar b{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;color:#fff;font-size:12px;}
+.head .me-menu .user-row span:nth-child(2){display:flex;flex-direction:column;flex:1;}
+.head .me-menu .user-row em{font-style:normal;color:var(--빨강);font-weight:700;}
+.head .me-menu hr{border:0;border-top:1px solid var(--선);margin:6px 0;}
+.head .me-chip-wrap{position:relative;}
+.head button.me-chip{display:flex;align-items:center;min-height:44px;border:0;cursor:pointer;font:inherit;white-space:nowrap;}
+.head .me-chip .ic{width:16px;height:16px;color:var(--보조);}
+.head .me-menu{position:absolute;right:0;top:52px;min-width:220px;background:var(--바탕);border-radius:var(--둥글-작은);box-shadow:var(--그림자-강);padding:6px;display:flex;flex-direction:column;z-index:30;}
+.head .me-menu a,.head .me-menu button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:44px;justify-content:center;padding:6px 12px;border:0;border-radius:var(--둥글-단추);background:none;font:inherit;font-size:15px;color:var(--제목);text-align:left;cursor:pointer;min-width:0;}
+.head .me-menu a:hover,.head .me-menu button:hover{background:var(--띠);}
+.head .me-menu small{font-size:12px;color:var(--보조);}
+/* 책 띠 (ui/book-bar.js) — 교재 조판 안: 경로 (책 이름 = 조판으로) (2026-11-17) */
+.book-band{background:var(--바탕);border-bottom:1px solid var(--선);padding:0 var(--옆);}
+.book-band .in{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:56px;flex-wrap:wrap;}
+.book-band .path{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--보조);min-width:0;flex-wrap:wrap;}
+.book-band .path a{color:var(--보조);}
+.book-band .path a:hover{color:var(--제목);text-decoration:underline;}
+.book-band .path b,.book-band .path a.book-name{font-size:16px;font-weight:700;color:var(--제목);}
+.book-band .book-tab{display:flex;gap:4px;align-self:stretch;}
+.book-band .book-tab a{display:flex;align-items:center;padding:0 16px;font-size:15px;font-weight:500;color:var(--보조);border-bottom:3px solid transparent;}
+.book-band .book-tab a:hover{color:var(--제목);}
+.book-band .book-tab a.on{color:var(--제목);font-weight:700;border-bottom-color:var(--빨강);}
+
+/* 화면 제목 · 구역 제목 · 위치 표시 */
+.screen-title{font-family:var(--제목서체);font-size:44px;font-weight:700;color:var(--제목);letter-spacing:-.025em;line-height:1.2;}
+.section-title{line-height:1.2;font-size:24px;font-weight:800;color:var(--제목);letter-spacing:-.02em;}
+.position{font-size:14px;color:var(--보조);display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.position a:hover{color:var(--제목);text-decoration:underline;}
+.position b{color:var(--제목);font-weight:700;}
+.page-frame{padding:32px var(--옆) 64px;}
+
+/* 단추 — 높이 44 이상, 글 한 줄 */
+.btn{min-height:44px;padding:0 18px;border-radius:var(--둥글-단추);border:1px solid var(--선);background:var(--바탕);color:var(--제목);font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;cursor:pointer;transition:background .12s;}
+.btn:hover{background:var(--띠);}
+.btn:disabled{opacity:.45;cursor:default;}
+.btn.red{background:var(--빨강);border-color:var(--빨강);color:#fff;}
+.btn.red:hover{background:var(--빨강-진함);border-color:var(--빨강-진함);}
+.btn.ink{background:var(--먹단추);border-color:var(--먹단추);color:#fff;}
+.btn.ink:hover{background:#3a3333;}
+.btn.gray{background:var(--회색단추);border-color:var(--회색단추);color:#fff;}
+.btn.gray:hover{background:#3a3b3a;}
+.btn.faint-red,.btn.faint{background:var(--회-옅음);border-color:var(--회-면);color:var(--제목);}   /* 옛 이름 '옅은빨강' 도 같은 꼴 (회색) */
+.btn.faint-red:hover,.btn.faint:hover{background:var(--회-면);}
+.btn.large{min-height:56px;padding:0 24px;font-size:17px;border-radius:10px;}
+.btn.small{min-height:44px;padding:0 12px;font-size:14px;}
+.icon-btn{width:44px;height:44px;border-radius:var(--둥글-단추);border:0;background:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--제목);}
+.icon-btn:hover{background:var(--회-옅음);color:var(--금-글);}
+.icon-btn:disabled{opacity:.35;cursor:default;background:none;color:var(--제목);}
+
+/* 배지 */
+.badge{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;background:var(--채움);color:var(--본문);}
+.badge.red{background:var(--빨강);color:#fff;}
+.badge.faint-red,.badge.gold{background:var(--금-옅음);color:var(--금-글);}
+.badge.ink{background:var(--먹);color:#fff;}
+.badge.ok{background:var(--성공-바탕);color:var(--성공);}
+.badge.caution{background:var(--주의-바탕);color:var(--주의);}
+.badge.danger{background:var(--위험-바탕);color:var(--위험);}
+/* 상태 배지 — 화면 용어집 (문서/화면_용어.md) 하나로. 모든 화면이 같은 상태에 같은 색 (2026-11-19 수정제안 v2 16번) */
+.badge.progress{background:var(--주의-바탕);color:var(--주의);}   /* 제작 중 · 검수 중 · 확인 전 */
+.badge.confirmed{background:var(--먹);color:#fff;}                  /* 확정 */
+.badge.new-item{background:var(--성공-바탕);color:var(--성공);}     /* 도착 · 새 버전 */
+.badge.past{background:var(--채움);color:var(--본문);}         /* 출간 · 원고 없음 */
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:800;background:var(--금);color:var(--먹);letter-spacing:.02em;}
+
+/* 마디 고르기 (알약) */
+.node{display:inline-flex;background:var(--채움);border-radius:999px;padding:4px;gap:2px;}
+.node button{min-height:36px;padding:0 16px;border:0;border-radius:999px;background:none;font-weight:500;font-size:14px;color:var(--본문);cursor:pointer;white-space:nowrap;}
+.node button.on{background:var(--먹단추);color:#fff;font-weight:700;}
+.node button:disabled{opacity:.4;cursor:default;}
+
+/* 큰 탭 카드 (수능 연구소 Full · Mini · 유형 탭 꼴) */
+.tab-cards{display:flex;gap:0;background:var(--바탕);border-radius:var(--둥글-카드) var(--둥글-카드) 0 0;overflow-x:auto;scrollbar-width:none;}
+.tab-card{flex:1 0 auto;min-width:104px;white-space:nowrap;min-height:76px;padding:14px 20px;border:0;background:var(--바탕);text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:2px;border-bottom:3px solid var(--선);}
+.tab-card b{font-size:17px;color:var(--보조);font-weight:700;display:flex;justify-content:space-between;gap:8px;}
+.tab-card b em{font-style:normal;font-size:14px;color:var(--보조);font-weight:700;}
+.tab-card span{font-size:13px;color:var(--보조);}
+.tab-card:hover{background:var(--회-옅음);}
+.tab-card.on{background:var(--바탕);border-bottom-color:var(--빨강);}
+.tab-card.on b{color:var(--제목);}
+.tab-card.on b em{color:var(--금-글);}
+
+/* 카드 · 칸 · 입력 · 표 */
+.card{border-radius:var(--둥글-카드);background:var(--바탕);padding:24px;box-shadow:var(--그림자);}
+.cell-title{font-size:14px;font-weight:700;color:var(--제목);margin:0 0 8px;}
+.input{width:100%;min-height:48px;border:1px solid var(--선);border-radius:var(--둥글-단추);padding:0 14px;background:var(--바탕);color:var(--제목);font-size:15px;}
+.input:focus{outline:2px solid var(--먹);outline-offset:-1px;background:var(--바탕);}
+.sub{color:var(--보조);font-size:13px;}
+table.table{width:100%;border-collapse:collapse;font-size:15px;}
+table.table th,table.table td{height:44px;border-bottom:1px solid var(--선);padding:8px 12px;text-align:left;vertical-align:middle;}
+table.table th{color:var(--보조);font-weight:500;font-size:13px;white-space:nowrap;}
+
+/* 켜기 끄기 */
+.turn-on{position:relative;width:46px;height:28px;flex:none;}
+.turn-on input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1;}
+.turn-on span{position:absolute;inset:0;border-radius:999px;background:#CACAC7;transition:.15s;}
+.turn-on span::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 2px rgba(0,0,0,.2);}
+.turn-on input:checked+span{background:var(--먹);}
+.turn-on input:checked+span::after{left:21px;}
+.turn-on input:focus-visible+span{outline:2px solid var(--금-진함);outline-offset:2px;}
+
+/* 창 (모달) · 알림 */
+.cover{position:fixed;inset:0;background:rgba(29,23,23,.45);z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;}
+.modal{background:var(--바탕);border-radius:var(--둥글-카드);box-shadow:var(--그림자-강);width:min(560px,100%);max-height:calc(100vh - 48px);display:flex;flex-direction:column;overflow:hidden;}
+.modal .modal-head{padding:22px 24px 8px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.modal .modal-head h2{font-size:22px;font-weight:700;letter-spacing:-.4px;color:var(--제목);}
+.modal .modal-body{padding:8px 24px 16px;overflow:auto;}
+.modal .modal-foot{padding:16px 24px 22px;display:flex;gap:8px;justify-content:flex-end;}
+.notice{position:fixed;left:24px;bottom:96px;background:var(--먹단추);color:#fff;padding:14px 18px;border-radius:var(--둥글-카드);font-size:15px;z-index:70;max-width:420px;box-shadow:0 8px 24px rgba(0,0,0,.2);}
+.notice::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--금);margin-right:8px;vertical-align:2px;}
+
+/* 동그란 검정 화살 단추 (NE Tutor '공지사항 →' 꼴) */
+.round-arrow{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--먹);color:#fff;flex:none;transition:transform .12s;}
+.round-arrow svg{width:20px;height:20px;}
+a:hover > * > .round-arrow,a:hover .round-arrow,button:hover .round-arrow{transform:translateX(3px);}
+
+/* NE Tutor 결 (2026-11-16 밤) — 큰 굵은 글 자간 · 찾기 칸 알약 2px */
+h1,h2,h3,b,strong{letter-spacing:-.025em;}
+.search-field{border:2px solid var(--선)!important;border-radius:999px!important;min-height:48px;}
+.search-field:focus{outline:0;border-color:var(--먹)!important;}
+
+/* 둘러보는 화면 (교재 · 교재 › 칸 · 검수 · 시스템 설정) — '시원시원하게' (2026-11-16 밤): 위 옅은 띠 (큰 제목) · 콘텐츠 폭 1280 · 넉넉한 간격.
+   권 편집기는 일하는 화면이라 쓰지 않음 (머리만 같은 결) */
+body.browse{background:var(--바탕);--옆:max(32px,calc((100vw - 1280px) / 2 + 32px));}
+.band-head{background:var(--띠);min-height:200px;display:flex;align-items:flex-end;padding:40px var(--옆) 36px;}
+.band-head .in{width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+.band-head .position{margin-bottom:10px;}
+.band-head .one-line{margin-top:10px;font-size:15px;color:var(--보조);}
+.body-frame{padding:56px var(--옆) 112px;}
+.body-frame > section + section{margin-top:64px;}
+.body-frame .section-title{margin-bottom:24px;}
+body.browse .card{padding:32px;box-shadow:var(--그림자-중);border-radius:var(--둥글-카드);}
+@media (max-width:1100px){ .head .logo span{display:none;} .head nav{gap:24px;} .head .me-chip em{display:none;} }
+
+/* 교재 시스템 제목 줄 — 오른쪽 '조판으로 돌아가기' (2026-11-17) */
+.title-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.title-row .to-typeset{gap:6px;}

@@ -1,0 +1,40 @@
+/* 조판 디자인 글꼴 — 수능 SYNC 파이널 시안(해설·학생용) 기준.
+   이 CSS와 같은 폴더의 글꼴 파일을 상대 경로로 부른다 → 웹스택 조판에도 폴더째 넘기면 그대로 쓸 수 있다.
+   라이선스: licenses/ (전부 SIL OFL 1.1). 출처는 README.md.
+   시안에 쓰였지만 아직 없는 글꼴: Elice DX Neolli(꼬리말·회차 제목), PyeongChang(회차 번호) — 파일이 생기면 아래 자리에 추가. */
+
+/* 가변 글꼴(VF)은 PDF에 Type3로 박혀 인쇄소에서 문제가 될 수 있어, 쓰는 굵기만 고정 글꼴로 만들어 둠(fontTools instancer) */
+/* 해설: 한글 본문 */
+@font-face { font-family: "Noto Sans KR"; src: url("NotoSansKR-400.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Noto Sans KR"; src: url("NotoSansKR-500.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: "Noto Sans KR"; src: url("NotoSansKR-600.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: "Noto Sans KR"; src: url("NotoSansKR-700.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: block; }
+/* 해설: 영어 (시안은 Inter 18pt 광학 크기 → opsz 18로 고정) */
+@font-face { font-family: "Inter"; src: url("Inter-400.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Inter"; src: url("Inter-500.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: "Inter"; src: url("Inter-600.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: "Inter"; src: url("Inter-700.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "Inter"; src: url("Inter-Italic-400.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: "Inter"; src: url("Inter-Italic-700.ttf") format("truetype"); font-weight: 700; font-style: italic; font-display: block; }
+/* 해설: 문항 번호·쪽 번호 숫자 */
+@font-face { font-family: "D-DIN"; src: url("D-DIN.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "D-DIN"; src: url("D-DIN-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: block; }
+/* 해설: 원문자 ①~⑤ */
+@font-face { font-family: "Gothic A1"; src: url("GothicA1-Regular.ttf") format("truetype"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Gothic A1"; src: url("GothicA1-Medium.ttf") format("truetype"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Gothic A1"; src: url("GothicA1-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: block; }
+@font-face { font-family: "Gothic A1"; src: url("GothicA1-Bold.ttf") format("truetype"); font-weight: 700; font-display: block; }
+
+/* 학생용: 영어 지문 */
+@font-face { font-family: "Tinos"; src: url("Tinos-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Tinos"; src: url("Tinos-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "Tinos"; src: url("Tinos-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: "Tinos"; src: url("Tinos-BoldItalic.ttf") format("truetype"); font-weight: 700; font-style: italic; font-display: block; }
+/* 학생용: 한글 발문·선지 */
+@font-face { font-family: "Nanum Myeongjo"; src: url("NanumMyeongjo-Regular.ttf") format("truetype"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Nanum Myeongjo"; src: url("NanumMyeongjo-Bold.ttf") format("truetype"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Nanum Myeongjo"; src: url("NanumMyeongjo-ExtraBold.ttf") format("truetype"); font-weight: 800; font-display: block; }
+@font-face { font-family: "Noto Serif KR"; src: url("NotoSerifKR-400.ttf") format("truetype"); font-weight: 400; font-display: block; }
+/* 학생용: 머리글·표지 고딕 */
+@font-face { font-family: "NanumGothic"; src: url("NanumGothic-Bold.ttf") format("truetype"); font-weight: 700; font-display: block; }
+@font-face { font-family: "NanumGothic"; src: url("NanumGothic-ExtraBold.ttf") format("truetype"); font-weight: 800; font-display: block; }

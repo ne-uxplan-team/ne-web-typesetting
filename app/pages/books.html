@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NE능률 교재 Web stack System</title>
+<link rel="stylesheet" href="ui/ne.css">
+<style>
+/* 교재 — 첫 화면 (2026-11-16 밤 '시원시원하게'): 위 옅은 띠 (큰 제목 + 찾기) · 영역 다섯 → 시험 대비 둘.
+   카드는 꾸밈 없이 이름 · 상태 · 화살만. 진행 중인 수능은 검정 면 (금 배지, 가리키면 빨강) */
+.search{position:relative;width:min(440px,100%);}
+.search .input{padding-left:48px;}
+.search > svg{position:absolute;left:18px;top:14px;color:var(--보조);}
+.found{position:absolute;left:0;right:0;top:56px;background:var(--바탕);border-radius:var(--둥글-작은);box-shadow:var(--그림자-강);padding:6px;z-index:10;max-height:360px;overflow:auto;}
+.found a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:0 12px;border-radius:var(--둥글-단추);font-size:15px;color:var(--제목);}
+.found a:hover,.found a.on{background:var(--띠);}
+.found small{color:var(--보조);font-size:13px;white-space:nowrap;}
+.found .none{padding:14px 12px;color:var(--보조);font-size:14px;}
+.cells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;}
+.cells.pair{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;}
+.cell{display:flex;flex-direction:column;justify-content:flex-end;min-height:180px;border-radius:var(--둥글-카드);background:var(--바탕);box-shadow:var(--그림자-중);overflow:hidden;transition:transform .15s, box-shadow .15s;}
+.cell:hover{transform:translateY(-4px);box-shadow:var(--그림자-강);}
+.cell .main-body{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:28px;}
+.cell .main-body > div{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;}
+.cell b{font-size:22px;white-space:nowrap;font-weight:800;color:var(--제목);}
+.cell.verify .badge{background:var(--주의-바탕);color:var(--주의);}
+.cell.ready .badge{background:var(--채움);color:var(--보조);}
+.cell.progress{background:var(--먹);}
+.cell.progress b{color:#fff;font-size:30px;}
+.cell.progress .badge{background:var(--금);color:var(--먹);transition:background .12s,color .12s;}
+.cell.progress:hover .badge,.cell.progress:focus-visible .badge,.cell.progress:active .badge{background:var(--빨강);color:#fff;}   /* 평소 금 · 누르려 할 때 빨강 */
+.cell.progress .round-arrow{background:#fff;color:var(--먹);}
+.trial .cell{min-height:220px;}
+@media (max-width:1100px){ .cells{grid-template-columns:repeat(3,minmax(0,1fr));} }
+@media (max-width:760px){ .cells,.cells.pair{grid-template-columns:1fr;} .cell,.trial .cell{min-height:0;} }
+</style>
+</head>
+<body class="browse">
+<header class="head" data-on="교재 조판"></header>
+<div class="band-head"><div class="in">
+  <h1 class="screen-title">교재 조판</h1>
+  <div class="search"><svg class="ic" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/></svg>
+    <input class="input search-field" id="search" placeholder="시리즈 · 교재 이름으로 찾기" aria-label="시리즈 · 교재 이름으로 찾기" autocomplete="off"><div class="found" id="found" hidden></div></div>
+</div></div>
+<main class="body-frame">
+  <section><h2 class="section-title">영역</h2><div class="cells" id="area"></div></section>
+  <section class="trial"><h2 class="section-title">시험 대비</h2><div class="cells pair" id="trial"></div></section>
+</main>
+<script src="ui/header.js"></script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const text = {진행: "진행", 검증: "검증", 준비: "준비"};
+const SERIES = {"수능 SYNC": "수능 SYNC 시리즈"};   // 연도는 빼 둠 (나중에 정함 — 수정제안 v2 15번)
+const arrow = '<span class="round-arrow"><svg class="ic" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>';
+let allBooks = [];
+(async () => {
+  const E = (await fetch("../포맷/분류표.json", {cache: "no-store"}).then(r => r.json())).영어;
+  const cell = (o, branch) => Object.entries(o).map(([k, v]) => {
+    const series = Object.entries(v.시리즈 || {}).filter(([n]) => !n.startsWith("_"));
+    const book = series.flatMap(([n, s]) => (s.권 || []).map(b => ({...b, 시리즈: n, 칸: k, 갈래: branch})));
+    allBooks.push(...book);
+    const making = book.filter(b => b.제작 === "제작 중");
+    const badge = making.length ? "제작 중" : text[v.상태] || "";
+    return `<a class="cell ${making.length ? "progress" : ({진행: "progress", 검증: "verify", 준비: "ready"}[v.상태] || "")}" href="series.html?field=${encodeURIComponent(k)}"><div class="main-body"><div><b>${esc(k)}</b><span class="badge${making.length ? " progress" : ""}">${badge}</span></div>${arrow}</div></a>`;   // 꾸밈 없이 이름 · 상태 · 화살만 (2026-11-16 밤)
+  }).join("");
+  $("#area").innerHTML = cell(E.영역, "영역");
+  $("#trial").innerHTML = cell(E["시험 대비"], "시험 대비");
+})();
+/* 찾기 — 시리즈 · 교재 이름 */
+let picked = 0;
+function search(){
+  const w = $("#search").value.trim().toLowerCase(), box = $("#found");
+  if(!w){ box.hidden = true; return; }
+  const L = allBooks.filter(b => (b.이름 + " " + b.시리즈 + " " + (SERIES[b.시리즈] || "")).toLowerCase().includes(w)).slice(0, 12);
+  picked = 0;
+  box.innerHTML = L.length ? L.map((b, i) => `<a href="series.html?field=${encodeURIComponent(b.칸)}&book=${encodeURIComponent(b.이름)}"${i === 0 ? ' class="on"' : ""}><span>${esc(b.이름)}</span><small>${esc(b.갈래)} › ${esc(b.칸)} · ${esc(b.제작 || "")}</small></a>`).join("")
+    : '<div class="none">찾는 교재가 없어요</div>';
+  box.hidden = false;
+}
+$("#search").addEventListener("input", search);
+$("#search").addEventListener("keydown", e => {
+  const L = $$("#found a"); if(!L.length) return;
+  if(e.key === "ArrowDown" || e.key === "ArrowUp"){ e.preventDefault(); picked = (picked + (e.key === "ArrowDown" ? 1 : L.length - 1)) % L.length; L.forEach((a, i) => a.classList.toggle("on", i === picked)); }
+  if(e.key === "Enter") location.href = L[picked].href;
+  if(e.key === "Escape") $("#found").hidden = true;
+});
+document.addEventListener("click", e => { if(!e.target.closest(".search")) $("#found").hidden = true; });
+</script>
+</body>
+</html>
