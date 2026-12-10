@@ -184,6 +184,60 @@ def 교보관(회차, n, 이름, 누가=''):
     return p
 
 
+def _코멘트파일(회차):
+    return os.path.join(SIDE, 'comments', f'{회차}.json')                # 교정툴 server.py comment_path 와 같은 자리
+
+
+def _메모빼기(ex):
+    """옆 파일 덩어리 하나 (top · items 의 값 · problems 아래) 에서 _report.edits 를 빼고 뺀 건수. 빈 _report 는 지움"""
+    n = 0
+    if not isinstance(ex, dict):
+        return 0
+    rp = ex.get('_report')
+    if isinstance(rp, dict) and 'edits' in rp:
+        n += len(rp.get('edits') or [])
+        del rp['edits']
+        if not rp:
+            del ex['_report']
+    for v in (ex.get('problems') or {}).values() if isinstance(ex.get('problems'), dict) else []:
+        n += _메모빼기(v)
+    return n
+
+
+def 기록수(회차):
+    """12/10 다시 넣기 확인 창 — 교정툴 지난 교정 메모 (옆 파일 _report.edits) · 코멘트 건수 {메모, 코멘트}. 읽기만"""
+    import copy as _c
+    side = _c.deepcopy(_옆읽기(회차))
+    메모 = _메모빼기(side.get('top') or {}) + sum(_메모빼기(v) for v in (side.get('items') or {}).values())
+    cp = _코멘트파일(회차)
+    코멘트 = len(json.load(open(cp, encoding='utf-8')).get('comments') or []) if os.path.isfile(cp) else 0
+    return {'메모': 메모, '코멘트': 코멘트}
+
+
+def 기록비우기(회차, 보관폴더):
+    """12/10 원고 다시 넣기 [교정 기록 비우기] — 옆 파일 (_work/교정툴/<회차>.json) · 코멘트 (comments/<회차>.json) 를 보관폴더에 복사한 뒤
+    옆 파일의 _report.edits (top · items · 하위 문항) 를 지우고 코멘트를 빈 목록으로. 다른 교정툴 칸 · 교 보관 (교/) 은 그대로.
+    복사가 실패하면 아무것도 안 바꿈 (예외). 돌려줌 = 비운 건수 {메모, 코멘트}"""
+    n = 기록수(회차)
+    p, cp = 옆파일(회차), _코멘트파일(회차)
+    os.makedirs(보관폴더, exist_ok=True)
+    if os.path.isfile(p):
+        shutil.copy2(p, os.path.join(보관폴더, f'교정툴_{회차}.json'))
+    if os.path.isfile(cp):
+        shutil.copy2(cp, os.path.join(보관폴더, f'교정툴_코멘트_{회차}.json'))
+    with _LOCK:
+        if os.path.isfile(p):
+            side = _옆읽기(회차)
+            _메모빼기(side.get('top') or {})
+            for v in (side.get('items') or {}).values():
+                _메모빼기(v)
+            _옆쓰기(회차, side)
+        if os.path.isfile(cp):
+            t = cp + '.tmp'
+            json.dump({'file': os.path.basename(cp), 'comments': []}, open(t, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(t, cp)
+    return n
+
+
 def 최초본(name):
     """교 대조 '최초본' (교정툴 1208 판 n=0, 12/9) — 원고팀에게 받은 그대로 (BB_DB/<회차>/받은_본문 · 받은_해설) 를 교정툴 회차 꼴로.
     교정툴 서버는 _work/교정툴/교/<회차>_최초본.json 이 있으면 그것을 먼저 씀. 받은 파일이 없거나 합칠 수 없으면 None (파일은 만들지 않음)"""
@@ -385,6 +439,39 @@ def _얹기(지금, 전, 후, 이름):
     return 새
 
 
+def _칸열쇠(p):
+    """칸 경로의 첫 열쇠 (세트 하위 문항이면 problems.<n> 다음) — 교정툴 경로와 조판 원고 경로를 칸 단위로 맞춰 보려고"""
+    p = list(p or [])
+    while len(p) >= 2 and p[0] == 'problems' and isinstance(p[1], int):
+        p = p[2:]
+    return str(p[0]) if p else ''
+
+
+def _claude새칸(env, old):
+    """12/10 이번 저장에서 새로 생긴 [Claude로 맞추기] 고침 → [(칸 열쇠, 칸 이름)].
+    교정툴 _report.edits 중 by 'claude' (app/ui/proofing-design.js 가 넣음) 이고 옆 파일 (지난 저장) 에 아직 없던 것"""
+    out = []
+    def eds(x):
+        r = x.get('_report') if isinstance(x, dict) else None
+        return [e for e in (r.get('edits') or []) if isinstance(e, dict)] if isinstance(r, dict) else []
+    def 표(x):
+        return str(x.get('at')), json.dumps(x.get('path'), ensure_ascii=False)
+    def walk(e, o):
+        seen = {표(x) for x in eds(o)}
+        for x in eds(e):
+            if x.get('by') != 'claude' or 표(x) in seen:
+                continue
+            p = x.get('path')
+            p = p if isinstance(p, list) else [int(s) if s.isdigit() else s for s in str(p or '').split('.') if s]
+            out.append((_칸열쇠(p), TC.field_name(e, p) if p else '문항'))
+        subs = o.get('problems') if isinstance(o, dict) else None
+        for s in (e.get('problems') or []) if isinstance(e, dict) else []:
+            if isinstance(s, dict):
+                walk(s, subs.get(str(s.get('q_number'))) if isinstance(subs, dict) else None)
+    walk(env, old)
+    return out
+
+
 def _고친원고(회차, doc, base):
     """교정툴 문서 → (고친 본문 A, 고친 해설 H, 바뀐 문항 recs, 옆 파일 side). 저장 · 미리 보기가 같이 씀 — 여기서는 아무것도 쓰지 않음 (_LOCK 안에서 부를 것)"""
     A, H = bbdb.읽기(회차)
@@ -400,10 +487,13 @@ def _고친원고(회차, doc, base):
     side = {'top': {k: v for k, v in (doc.items() if isinstance(doc, dict) else []) if str(k).startswith('_')}, 'items': {}}
     recs, 검사 = [], []
     kh = 권회(회차)
+    옛옆 = _옆읽기(회차).get('items') or {}                                 # 12/10 지난 저장 기록 — 이번에 새로 생긴 Claude 제안 고침을 가리려고
     for env in items:
         k = _key(env)
         if k not in bi:
             raise ValueError(f'{_ks(k)}번: 조판 원고에 없는 문항이에요')
+        cl = _claude새칸(env, 옛옆.get(_ks(k)))
+        n0 = len(recs)
         i, j = bi[k], hi.get(k)
         b, h = SA['items'][i], (SH['items'][j] if j is not None else None)
         bn, hn, ex = _나눔(env, b, h)
@@ -422,7 +512,25 @@ def _고친원고(회차, doc, base):
                 D['items'][차례] = 새
                 검사 += TC.item_issues(cur, 새, 판, 'human', (kh or {}).get('권'))   # 12/9 글 검사 — 이번 고침이 새로 만든 문제만 (pipeline/text_check.py)
                 recs.append({'경로': [판, 차례], **_이력글(q, 판, TC.changes(cur, 새)), '전체전': cur, '전체후': 새})
+        _claude표시(recs[n0:], cl)
     return A, H, recs, side, 검사
+
+
+def _claude표시(rs, cl):
+    """12/10 이 문항의 이력 줄에 Claude 제안 칸 — 'Claude' = 칸 이름들 (활동 기록 'Claude 제안 n칸'), 'Claude키' = 칸 열쇠 (교정 목록 줄마다 표시).
+    칸 열쇠로 본문 · 해설 줄을 고르고, 못 맞춘 것은 첫 줄에"""
+    if not cl or not rs:
+        return
+    남음 = list(cl)
+    for r in rs:
+        ks = {_칸열쇠(c.get('경로')) for c in r.get('칸들') or []}
+        mine = [x for x in 남음 if x[0] in ks]
+        남음 = [x for x in 남음 if x not in mine]
+        if mine:
+            r['Claude'] = [n for _, n in mine]; r['Claude키'] = sorted({kk for kk, _ in mine})
+    if 남음:
+        r = rs[0]
+        r['Claude'] = r.get('Claude', []) + [n for _, n in 남음]; r['Claude키'] = sorted(set(r.get('Claude키', [])) | {kk for kk, _ in 남음})
 
 
 def _이력글(q, 판, 칸들):

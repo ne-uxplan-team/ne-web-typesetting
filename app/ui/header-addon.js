@@ -26,6 +26,34 @@
   // · 다시 넣기 (이미 원고가 있는 회) = PM (관리자) 만 — 아니면 막고 안내
   // · 다시 넣기면 '고친 곳 N개가 원고에서 빠지고 기록만 남아요' 확인 · 파일 회차가 지금 보는 회와 다르면 확인
   // 조판 화면 (book-editor.html) 코드는 안 고치고 fetch 한 곳에서
+  // 12/10 확인은 window.confirm 대신 작은 확인 창 (neDialog) — PM 이 다시 넣을 때 '교정 기록 비우기' 체크 상자 (기본 해제)를 넣으려고.
+  // 창 꼴 = 관리 › 사용자 추가 창 (ne.css .cover · .modal, admin.css .check 꼴). Esc 취소 · Enter 확인 · Tab 은 창 안에서만 돎 · 닫으면 원래 자리로 초점
+  window.neDialog = ({제목 = "확인", 글 = "", 체크 = "", 확인만 = false, 확인글 = "확인"} = {}) => new Promise(done => {
+    const back = document.activeElement, cover = document.createElement("div");
+    const escT = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+    cover.className = "cover"; cover.id = "ne-dialog";
+    cover.innerHTML = `<div class="modal" role="${확인만 ? "alertdialog" : "dialog"}" aria-modal="true" aria-labelledby="ne-dialog-title" aria-describedby="ne-dialog-text">`
+      + `<div class="modal-head"><h2 id="ne-dialog-title">${escT(제목)}</h2></div>`
+      + `<div class="modal-body"><p id="ne-dialog-text" style="margin:0;white-space:pre-line;line-height:1.65;font-size:15px">${escT(글)}</p>`
+      + (체크 ? `<label class="check" style="display:flex;align-items:flex-start;gap:10px;font-size:15px;margin-top:18px;cursor:pointer"><input type="checkbox" id="ne-dialog-check" style="width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--먹)"><span>${escT(체크)}</span></label>` : "")
+      + `</div><div class="modal-foot">${확인만 ? "" : '<button class="btn" type="button" data-no>취소</button>'}<button class="btn ink" type="button" data-yes>${escT(확인글)}</button></div></div>`;
+    document.body.appendChild(cover);
+    const box = cover.querySelector(".modal"), chk = cover.querySelector("#ne-dialog-check");
+    const close = ok => { document.removeEventListener("keydown", key, true); cover.remove(); try { back && back.focus && back.focus(); } catch(e){} done({확인: ok, 체크: !!(ok && chk && chk.checked)}); };
+    const key = e => {
+      if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); close(false); }
+      else if(e.key === "Enter" && !(e.target && e.target.matches && e.target.matches("[data-no]"))){ e.preventDefault(); e.stopPropagation(); close(true); }
+      else if(e.key === "Tab"){                                              // 초점 가두기
+        const f = [...box.querySelectorAll("button, input")], i = f.indexOf(document.activeElement);
+        e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      }
+    };
+    document.addEventListener("keydown", key, true);
+    cover.querySelector("[data-yes]").onclick = () => close(true);
+    if(!확인만) cover.querySelector("[data-no]").onclick = () => close(false);
+    cover.onclick = e => { if(e.target === cover) close(false); };
+    cover.querySelector("[data-yes]").focus();
+  });
   {
     const original2 = window.fetch.bind(window);
     const fake = j => Promise.resolve(new Response(JSON.stringify(j), {headers: {"Content-Type": "application/json; charset=utf-8"}}));
@@ -47,8 +75,16 @@
                 if(m.고친수) msg.push(`지금 원고에 고친 곳 ${m.고친수}개 (${(m.고친문항 || []).slice(0, 8).map(n => n + "번").join(", ")}${(m.고친문항 || []).length > 8 ? " …" : ""})`
                   + (m.반영교정 ? ` · 반영된 교정 ${m.반영교정}건` : "") + `이 있어요.\n새 원고로 바꾸면 이 고침은 원고에서 빠지고 기록 (보관) 만 남아요.`);
               }
-              if(msg.length && !window.confirm(msg.join("\n\n") + "\n\n계속할까요?")) return fake({오류: "원고 넣기를 취소했어요"});
-              o = {...o, body: JSON.stringify({...q, 확인: true})};
+              // 12/10 PM 이 다시 넣을 때만 '교정 기록 비우기' (교정 목록 · 팀원 진행 · 교정툴 지난 교정 메모 · 코멘트 — 서버가 보관한 뒤 비움, 단계는 그대로)
+              const k = m.기록있음 || {}, 메모 = (k.메모 || 0) + (k.코멘트 || 0);
+              const 체크 = m.다시 && m.관리자 && (k.교정 || k.팀원 || 메모) ? `교정 기록 비우기 (교정 ${k.교정 || 0} · 팀원 ${k.팀원 || 0} · 메모 ${메모} — 옛 기록은 보관돼요)` : "";
+              let clear = false;
+              if(msg.length){
+                const a = await window.neDialog({제목: m.다시 ? "원고 다시 넣기" : "원고 넣기", 글: msg.join("\n\n") + "\n\n계속할까요?", 체크});
+                if(!a.확인) return fake({오류: "원고 넣기를 취소했어요"});
+                clear = a.체크;
+              }
+              o = {...o, body: JSON.stringify({...q, 확인: true, ...(clear ? {기록비우기: true} : {})})};
             }
           }
         }

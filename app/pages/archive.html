@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/editor/">  <!-- 명진님 화면 부품 (ui/ · ../포맷/ · 머리 메뉴 링크) 이 그대로 풀리게. 우리 것은 /web/… · /archive 처럼 절대 주소 -->
+<title>NE능률 교재 Web stack System</title>
+<link rel="stylesheet" href="ui/ne.css">
+<link rel="stylesheet" href="/web/admin.css">
+<!-- 보관 기록 (12/10, dev-hr) — 원고 다시 넣기 · 교정 기록 비우기 · 교 확정 때 보관한 옛 교정 기록을 보기만 (되살리기 없음).
+     주소 /admin/archive?book=<권>&round=<회>&at=<보관 이름>. 서버 /api/archive-list · /api/archive-read (server/serve_parts/archive.py). PM/팀장 · 최고관리자만 (서버도 막음).
+     여는 곳 (12/10 박혜련 — 관리에서만): 관리 2depth 탭 '보관 기록' (책 · 회 · 보관 고르기) · 관리 › 활동 기록 '원고 넣기' 줄 · 보관에서 온 '원고 수정' 줄 -->
+<style>
+.ar-pick{display:flex;flex-wrap:wrap;align-items:center;gap:12px;}
+.ar-pick select.input{width:auto;min-width:280px;max-width:100%;}
+.ar-sum{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:14px;color:var(--본문);}
+.ar-sum b{color:var(--제목);}
+.ar-q + .ar-q{margin-top:20px;}
+.ar-q h2{font-size:18px;font-weight:700;color:var(--제목);margin:0 0 12px;}
+.ar-q h2 small{font-size:14px;font-weight:500;color:var(--보조);margin-left:8px;}
+.ar-wrap{overflow-x:auto;}
+.ar-wrap table.table td{vertical-align:top;}
+.ar-diff{line-height:1.6;word-break:break-word;}
+.ar-diff .ctx{color:var(--보조);}
+.ar-diff del{background:var(--위험-바탕);color:var(--위험);text-decoration:line-through;padding:0 2px;border-radius:3px;}
+.ar-diff ins{background:var(--성공-바탕);color:var(--성공);text-decoration:none;padding:0 2px;border-radius:3px;}
+.ar-diff .arrow{margin:0 6px;color:var(--보조);}
+.ar-quote{color:var(--보조);border-left:3px solid var(--선);padding-left:8px;margin-bottom:4px;}
+.ar-full td{background:var(--회-옅음);}
+.ar-full pre{margin:4px 0 10px;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:14px;line-height:1.6;}
+.ar-full .lab{font-size:12.5px;font-weight:700;color:var(--보조);}
+.ar-why{display:block;margin-top:4px;font-size:13px;color:var(--주의);}
+.ar-reply{margin-top:6px;font-size:13.5px;color:var(--본문);}
+.btn.small.ar-open{min-height:28px;padding:0 10px;font-size:13px;}
+@media (max-width:720px){
+  .ar-pick select.input,.toolbar select.input{min-width:0;width:100%;}
+  .toolbar .node{flex-wrap:wrap;border-radius:20px;}
+}
+</style>
+</head>
+<body class="browse">
+<header class="head" data-on="관리"></header>
+<div class="band-head"><div class="in"><h1 class="screen-title">관리</h1></div></div>
+<div id="tab-slot"></div>
+<main class="body-frame">
+  <div class="range-band" role="note"><span><b>보기 전용</b> — 원고 다시 넣기 · 교정 기록 비우기 · 교 확정 때 보관한 옛 교정 기록을 볼 수만 있어요 (되살리기 없음). 칸 · 문항은 보관 직전 원고 기준이라 지금 원고와 다를 수 있어요.</span></div>
+  <section><div class="card" id="picker"></div></section>
+  <div id="body-text"></div>
+</main>
+<script src="ui/header.js"></script>
+<script src="/web/header-addon.js"></script>
+<script src="/web/admin-common.js"></script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const {esc, 탭: tab, 막기: guard} = window.adminKit;
+const me = window.currentUser || {};
+const params = new URLSearchParams(location.search);
+// 관리 탭에서 바로 열면 책 · 회 · 보관을 고르는 첫 화면 (보관이 있는 첫 회) · 활동 기록 줄에서 오면 ?book · round · at 그대로
+let book = params.get("book") || "", round = params.get("round") ? String(+params.get("round")).padStart(2, "0") : "";
+let at = params.get("at") || "", rounds = [], list = [], data = null, filters = {누가: "", 갈래: "모두"};
+const api = (p, q) => fetch("/api/" + p, {method: "POST", body: JSON.stringify({권: book, 회: round, 누가: me.이름 || "", ...q})}).then(r => r.json()).catch(e => ({오류: String(e)}));
+const kindBadge = {수정: "ink", 코멘트: "progress"};   // 12/10 교정 목록 · 교정툴 메모 · 이력이 같은 고침을 두세 번 보여 줘서 '수정' 하나로 (서버 archive.py _수정들)
+const stateBadge = {"반영됨": "ok", "반영 안 함": "danger", "대기": "caution", 열림: "caution", 해결: "past"};
+const count = c => [["수정", c.수정], ["코멘트", c.코멘트], ["팀원", c.팀원], ["이력", c.이력]].filter(([, n]) => n).map(([k, n]) => `${k} ${n}`).join(" · ") || "기록 없음";
+const label = b => `${b.시각 || b.이름} · ${b.종류}${b.손이름 ? ` (${b.손이름})` : ""}${b.종류 === "교 확정" ? ` — ${b.교}` : ""}`;
+
+(async () => {
+  if(me.역할 !== "관리자") return guard("보관 기록", "PM/팀장 · 최고관리자");   // 화면 막기 — 서버도 따로 막음 (/api/archive-*)
+  $("#tab-slot").innerHTML = tab("보관 기록", me);
+  const r = await api("archive-list", {전체: true});
+  if(r.오류) return fail(r.오류 === "없는 창구" ? "보관 기록을 불러오지 못했어요 — 서버가 이 기능을 넣기 전에 켜져 있어요. 서버를 다시 켜면 보여요." : `보관 기록을 불러오지 못했어요 (${r.오류})`);
+  rounds = r.회들 || [];
+  if(!rounds.length) return fail("원고가 들어간 회가 없어요 — 보관 기록도 없어요.");
+  const pick = rounds.find(x => x.권 === book && x.회 === round) || rounds.find(x => x.보관수) || rounds[0];
+  await pickRound(pick.권, pick.회);
+})();
+
+function fail(t){ $("#body-text").innerHTML = `<div class="range-band" style="margin-top:24px"><span>${esc(t)}</span></div>`; }
+
+/* 위쪽 고르기 — 책 · 회 (보관 수) 와 그 회 보관 */
+function drawPicker(){
+  $("#picker").innerHTML = `<div class="ar-pick">
+      <label for="round-pick" class="sub">책 · 회</label>
+      <select class="input" id="round-pick">${rounds.map(x => `<option value="${esc(x.권 + "|" + x.회)}"${x.권 === book && x.회 === round ? " selected" : ""}>${esc(x.교재명)} · ${+x.회}회 (${esc(x.회차)}) — 보관 ${x.보관수}개</option>`).join("")}</select>
+      ${list.length ? `<label for="pick" class="sub">보관</label>
+      <select class="input" id="pick">${list.map(x => `<option value="${esc(x.이름)}"${x.이름 === at ? " selected" : ""}>${esc(label(x))} — ${esc(count(x.건수 || {}))}</option>`).join("")}</select>` : ""}
+    </div><div class="ar-sum" id="summary"></div>`;
+  $("#round-pick").onchange = e => { const [b, n] = e.target.value.split("|"); at = ""; pickRound(b, n); };
+  if($("#pick")) $("#pick").onchange = e => open(e.target.value);
+}
+
+async function pickRound(b, n){
+  book = b; round = n; list = []; data = null;
+  const r = await api("archive-list");
+  if(r.오류){ drawPicker(); return fail(`보관 목록을 불러오지 못했어요 (${r.오류})`); }
+  list = r.보관 || [];
+  if(!list.some(x => x.이름 === at)) at = list.length ? list[0].이름 : "";
+  drawPicker();
+  if(!list.length){
+    history.replaceState(null, "", location.pathname + "?" + new URLSearchParams({book, round}));
+    return fail(`${+round}회에는 보관한 기록이 없어요 — 원고 다시 넣기 · 교정 기록 비우기 · 교 확정 때 생겨요.`);
+  }
+  await open(at);
+}
+
+async function open(name){
+  at = name;
+  history.replaceState(null, "", location.pathname + "?" + new URLSearchParams({book, round, at}));
+  const r = await api("archive-read", {보관: name});
+  if(r.오류) return fail(`이 보관을 읽지 못했어요 (${r.오류})`);
+  data = r; filters = {누가: "", 갈래: "모두"};
+  render();
+}
+
+function render(){
+  const b = data.보관, c = b.건수 || {};
+  const rows = data.문항들.flatMap(g => [...g.수정, ...g.코멘트]);
+  const people = [...new Set([...rows.map(x => x.누가), ...data.이력.map(x => x.누가)].filter(Boolean))].sort();
+  const empty = !b.기록 ? (b.이력있음 ? "이 보관에는 원고 이력만 있어요 — 교정 목록 · 교정툴 메모 · 코멘트는 그때 비우지 않아서 지금 기록에 그대로 있어요." : "이 보관에는 볼 기록이 없어요 (그때 원고 · 엔진 입력 파일만 있어요).") : "";
+  $("#summary").innerHTML = `<span>보관 시각 <b>${esc(b.시각 || "—")}</b></span><span>종류 <b>${esc(b.종류)}${b.손이름 ? ` (${esc(b.손이름)})` : ""}</b></span>
+        <span>보관 직전 단계 <b>${esc(b.단계 || "—")}</b></span>${b.누가 ? `<span>확정 <b>${esc(b.누가)}</b></span>` : ""}
+        <span>건수 <b>${esc(count(c))}</b></span><span class="sub">보관 이름 ${esc(b.이름)} · 회차 ${esc(data.회차)}</span>`;
+  $("#body-text").innerHTML = `
+    ${empty ? `<div class="range-band" style="margin-top:24px"><span>${esc(empty)}</span></div>` : ""}
+    ${rows.length || data.이력.length ? `<section style="margin-top:32px">
+      <div class="toolbar">
+        <select class="input" id="who" aria-label="사람"><option value="">모든 사람</option>${people.map(n => `<option${n === filters.누가 ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>
+        ${rows.length ? `<div class="node" role="radiogroup" aria-label="종류">${["모두", "수정", "코멘트"].map(v => `<button role="radio" aria-checked="${v === filters.갈래}" class="${v === filters.갈래 ? "on" : ""}" data-kind="${v}">${v === "모두" ? "모든 종류" : v}</button>`).join("")}</div>` : ""}
+      </div>
+      <div id="groups"></div>
+    </section>` : ""}
+    ${data.팀원.length ? `<section style="margin-top:48px"><h2 class="section-title" style="font-size:20px">팀원 진행 <small class="sub" style="font-size:14px;font-weight:400">— ${esc(b.시각 || "")} 보관 직전</small></h2><div class="card ar-wrap">
+      <table class="table"><thead><tr><th>이름</th><th>상태</th><th>본 쪽</th><th>제출</th><th>마지막</th></tr></thead><tbody>
+      ${data.팀원.map(t => `<tr><td><b>${esc(t.이름)}</b></td><td>${esc(t.상태)}</td><td>${t.본쪽}쪽</td><td>${esc(t.제출 || "—")}</td><td class="sub">${esc(t.마지막 || "—")}</td></tr>`).join("")}</tbody></table></div></section>` : ""}
+    ${data.이력.length ? `<section style="margin-top:48px"><h2 class="section-title" style="font-size:20px">원고 수정 이력 <small class="sub" style="font-size:14px;font-weight:400">— ${esc(b.시각 || "")} 보관 직전까지</small></h2><div class="card ar-wrap" id="history"></div></section>` : ""}`;
+  if($("#who")) $("#who").onchange = e => { filters.누가 = e.target.value; draw(); };
+  $$("[data-kind]").forEach(x => x.onclick = () => { filters.갈래 = x.dataset.kind; $$("[data-kind]").forEach(y => { y.classList.toggle("on", y === x); y.setAttribute("aria-checked", String(y === x)); }); draw(); });
+  draw();
+}
+
+const diff = x => x.서식 ? `<span class="sub">서식만 바뀜 (굵게 · 기울임 등)</span>`
+  : `<span class="ar-diff">${x.앞 ? `<span class="ctx">…${esc(x.앞)}</span>` : ""}<del>${esc(x.전)}</del><span class="arrow" aria-label="에서">→</span><ins>${esc(x.후)}</ins></span>`;
+
+function line(x, i){
+  const full = x.전체 || x.칸들 ? `<button class="btn small ar-open" type="button" aria-expanded="false" aria-controls="full-${i}" data-open="${i}">펼치기</button>` : "";
+  const body = x.갈래 === "코멘트"
+    ? `${x.인용 ? `<div class="ar-quote">${esc(x.인용)}</div>` : ""}<div>${esc(x.글)}</div>${(x.답글 || []).map(r => `<div class="ar-reply">↳ <b>${esc(r.누가)}</b> ${esc(r.글)} <span class="sub">${esc(r.시각)}</span></div>`).join("")}`
+    : x.칸들 ? `<span class="sub">${esc(x.전)} → ${esc(x.후)} (${x.칸들.length}칸)</span>` : diff(x);
+  const state = x.상태 ? `<span class="badge ${stateBadge[x.상태] || ""}">${esc(x.상태)}</span>${x.사유 ? `<span class="ar-why">사유: ${esc(x.사유)}${x.처리 ? ` (${esc(x.처리)})` : ""}</span>` : ""}` : '<span class="sub">—</span>';
+  const fullRow = x.전체 || x.칸들 ? `<tr class="ar-full" id="full-${i}" hidden><td colspan="7">${x.칸들
+      ? x.칸들.map(k => `<div class="lab">${esc(k.칸)}</div><pre>${diff(k)}</pre>`).join("")
+      : `<div class="lab">고치기 전 (칸 전체)</div><pre>${esc(x.전체.전)}</pre><div class="lab">고친 뒤 (칸 전체)</div><pre>${esc(x.전체.후)}</pre>`}</td></tr>` : "";
+  return `<tr><td><span class="badge ${kindBadge[x.갈래] || ""}">${esc(x.갈래)}</span>${x.도구 ? `<div class="sub" style="margin-top:4px">${esc(x.도구)}</div>` : ""}</td>
+    <td>${esc(x.칸 || "—")}</td><td>${body} ${full}</td><td style="white-space:nowrap"><b>${esc(x.누가 || "—")}</b></td>
+    <td class="sub" style="white-space:nowrap">${esc(x.시각)}</td><td style="white-space:nowrap">${esc(x.교 || "—")}</td><td>${state}</td></tr>${fullRow}`;
+}
+
+function draw(){
+  const pass = x => (!filters.누가 || x.누가 === filters.누가) && (filters.갈래 === "모두" || x.갈래 === filters.갈래);
+  let i = 0;
+  const groups = data.문항들.map(g => ({...g, 수정: g.수정.filter(pass), 코멘트: g.코멘트.filter(pass)})).filter(g => g.수정.length + g.코멘트.length);
+  if($("#groups")) $("#groups").innerHTML = !data.문항들.length ? "" : groups.length ? groups.map(g => `<div class="card ar-q ar-wrap">
+      <h2>${g.문항 === "머리" ? "회 전체" : `${esc(g.문항)}번`}<small>수정 ${g.수정.length} · 코멘트 ${g.코멘트.length}</small></h2>
+      <table class="table"><thead><tr><th>종류</th><th>칸</th><th>바뀐 곳</th><th>누가</th><th>때</th><th>교</th><th>상태</th></tr></thead>
+      <tbody>${[...g.수정, ...g.코멘트].map(x => line(x, i++)).join("")}</tbody></table></div>`).join("")
+    : '<div class="card"><p class="blank">맞는 기록이 없어요</p></div>';
+  $$("[data-open]").forEach(btn => btn.onclick = () => { const row = $("#full-" + btn.dataset.open), on = row.hidden; row.hidden = !on; btn.setAttribute("aria-expanded", String(on)); btn.textContent = on ? "접기" : "펼치기"; });
+  if($("#history")){
+    const hs = data.이력.filter(x => !filters.누가 || x.누가 === filters.누가);
+    $("#history").innerHTML = `<table class="table"><thead><tr><th>때</th><th>누가</th><th>종류</th><th>칸</th><th>바뀐 곳</th></tr></thead><tbody>${hs.length ? hs.map(x => `<tr>
+      <td class="sub" style="white-space:nowrap">${esc(x.시각)}</td><td style="white-space:nowrap"><b>${esc(x.누가 || "—")}</b></td><td>${esc(x.종류)}</td><td>${esc(x.이름)}</td>
+      <td>${x.칸.map(k => `<div class="ar-diff">${k.칸 ? `<span class="sub">${esc(k.칸)}: </span>` : ""}<del>${esc(k.전)}</del><span class="arrow" aria-label="에서">→</span><ins>${esc(k.후)}</ins></div>`).join("")}</td></tr>`).join("")
+      : '<tr><td colspan="5" class="blank">맞는 기록이 없어요</td></tr>'}</tbody></table>`;
+  }
+}
+</script>
+</body>
+</html>

@@ -18,7 +18,7 @@ Claude 는 읽기 도구만 쓰고 고칠 안 (JSON) 만 답함 → 여기서 �
   구문 해설은 안 고침 (팀 결정 12/1) — 걸리면 메모로. 정답 · 번호 · 배점 안 고침
 - 답 검사 (제안마다): 고칠 수 있는 칸 (허용칸) · 화면 문항에 있는 글 칸 · 글 검사 (pipeline/text_check.py, Claude 규칙 — 꾸밈 태그 등 막음이면 그 제안을 뺌)
 - 시간 제한 5분 (NE_CLAUDE_RUN_TIMEOUT 초 — 시험용) — 넘으면 프로세스 (자식 포함, 윈도 taskkill /T) 끔. 끝나면 임시 폴더 · MCP 설정 지움
-- 활동 기록: 원고 고침이 아니므로 일 'Claude' ('Claude 맞춤 안 — 18번 (박혜련 요청, 저장 전)'). 원고에 들어가는 것은 사람이 [저장] 할 때 (그때는 교정툴 고침으로 남음)
+- 활동 기록: 남기지 않음 (12/10 박혜련 — 12/9 엔 일 'Claude' 'Claude 맞춤 안' 으로 남겼음). 원고에 들어가는 것은 사람이 [저장] 할 때 — 그때 '원고 수정 … · Claude 제안 n칸' (pipeline/proofing_link.py _claude표시)
 """
 import json, os, pathlib, re, shutil, subprocess, sys, tempfile, threading, time, uuid
 
@@ -407,8 +407,7 @@ def _돌림(id_, 권, 회, n, 누가, port):
             time.sleep(1)
         s["_tmp"] = str(tmp)
         s.pop("_봉투", None)
-        if s["상태"] == "끝":                                                 # 원고 고침이 아니므로 일 'Claude' (활동 기록 화면 'Claude 맞춤 안')
-            activity.남기기("Claude", 누가, f"Claude 맞춤 안 — {s['문항']}번 ({누가} 요청, 저장 전) · 고칠 칸 {len(s.get('제안') or [])}", 권, 회, 문항=[str(n)])
+        # 12/10 활동 기록에 남기지 않음 (박혜련) — 저장 전 제안이라 원고 · 책에 생긴 일이 아님. 사람이 받아 [저장] 하면 '원고 수정 … · Claude 제안 n칸' 으로 남음
         with _L:
             if _도는회.get((권, int(회))) == id_:
                 _도는회.pop((권, int(회)), None)

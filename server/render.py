@@ -79,7 +79,8 @@ PAGES = ROOT / "app" / "pages"
 WEB = ROOT / "app" / "ui"
 화면길 = {"/login": "login.html", "/account": "account.html", "/admin/users": "admin-users.html",
          "/admin/activity": "admin-activity.html", "/no-access": "no-access.html",
-         "/proofing": "proofing.html"}                             # 교정 (교정툴 1208 판 (12/9) 을 띄움, 12/2 편집기/교정.html 에서 옮김)
+         "/proofing": "proofing.html",                             # 교정 (교정툴 1208 판 (12/9) 을 띄움, 12/2 편집기/교정.html 에서 옮김)
+         "/admin/archive": "archive.html"}                         # 12/10 관리 › 보관 기록 (보기만 — PM · 최고관리자, /api/archive-*)
 WEB_파일 = re.compile(r"(mock/)?[^/]+\.(js|css|json)", re.I)          # /web/ 아래 내보낼 것 (html 은 짧은 주소로만)
 덧붙임 = '<script src="/web/header-addon.js"></script>\n'.encode("utf-8")
 글꼴 = {".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json"}
@@ -192,6 +193,8 @@ class 처리(serve.Quiet):
 
     def do_GET(self):
         if self._교정툴_길(): return self._교정툴로()
+        if 길(self.path) == "/api/proof-status":                             # 12/10 교정 화면 — 교정툴이 켜는 중이면 스피너 · 멈췄으면 안내 (전엔 Render 에서 502 JSON 이 그대로 보였음)
+            return self._json(200, 교정툴_상태())
         if 길(self.path) == "/":
             self.send_response(302); self.send_header("Location", urllib.parse.quote(첫화면)); self.end_headers(); return
         return super().do_GET()
@@ -220,16 +223,39 @@ class 처리(serve.Quiet):
         return super().do_POST()
 
 
+교정툴_켬 = {"p": None, "시작": None}                                   # 12/10 교정툴 상태 (/api/proof-status) — 이 서버가 띄운 프로세스 · 띄운 때
+교정툴_기다림 = 120                                                    # 띄운 뒤 이 초까지는 '켜는 중' (Render 는 깨어날 때 원고를 읽느라 수십 초)
+
+
+def 교정툴_상태():
+    """12/10 교정 화면이 교정툴을 열기 전에 물음 — 켜짐 · 켜는중 · 멈춤 (프로세스가 꺼짐) · 안켜짐 (기다려도 안 열림) · 없음 (교정툴 파일 없음)"""
+    import socket, time
+    with socket.socket() as s:
+        s.settimeout(1)
+        if s.connect_ex(("127.0.0.1", 교정툴_포트)) == 0:
+            return {"상태": "켜짐"}
+    if not 교정툴.is_file():
+        return {"상태": "없음"}
+    p, t = 교정툴_켬["p"], 교정툴_켬["시작"]
+    if p is None:                                                      # 이 서버가 띄우지 않음 (켤 때 이미 다른 교정툴이 있었는데 꺼짐)
+        return {"상태": "멈춤"}
+    if p.poll() is not None:
+        return {"상태": "멈춤", "끝코드": p.returncode}
+    지남 = int(time.time() - t)
+    return {"상태": "켜는중" if 지남 < 교정툴_기다림 else "안켜짐", "초": 지남}
+
+
 def 교정툴_켜기():
     """8780 이 비어 있으면 교정툴 서버를 띄우고, 이 서버가 꺼질 때 같이 끔. 12/9 Render 도 켬 (안쪽 127.0.0.1 만 · 바깥은 /proof/ 로 넘김)."""
-    import socket, subprocess, atexit
+    import socket, subprocess, atexit, time
     if not 교정툴.is_file():
         return
     with socket.socket() as s:
         if s.connect_ex(("127.0.0.1", 교정툴_포트)) == 0:
             print(f"교정툴: 이미 켜져 있음 (포트 {교정툴_포트})", flush=True)
             return
-    p = subprocess.Popen([sys.executable, str(교정툴), "--typeset", str(ROOT), "--port", str(교정툴_포트)] + (["--edge", "none"] if RENDER else []),   # 12/7 사본 (proofing/data) 대신 조판 원고 (pipeline/proofing_link.py)
+    교정툴_켬["시작"] = time.time()
+    p = 교정툴_켬["p"] = subprocess.Popen([sys.executable, str(교정툴), "--typeset", str(ROOT), "--port", str(교정툴_포트)] + (["--edge", "none"] if RENDER else []),   # 12/7 사본 (proofing/data) 대신 조판 원고 (pipeline/proofing_link.py)
                          cwd=str(ROOT), env={**os.environ, "PYTHONIOENCODING": "utf-8", "NE_SITE": f"http://127.0.0.1:{PORT}"})   # 12/8 NE_SITE = 교정툴이 저장 전에 회 편집 잠금을 물을 곳
     atexit.register(p.terminate)
     print(f"교정툴: 같이 켬 (포트 {교정툴_포트})", flush=True)
