@@ -100,3 +100,6 @@ html.ne-ui #finalBtn{display:none !important;}
 
 /* 12/9 배율 — 교정툴은 본문 (main) 에만 걸어 교 대조 · 모아보기 (#altView) 는 그대로였음 → 우리 화면에서는 같이 */
 @media screen{html.ne-ui #altView{zoom:var(--vz,1);}}
+
+/* 12/10 교 대조 · 모아보기 (보기 전용) 에서는 고치기 단추를 숨김 — proofing-design.js 가 html.ne-alt-view 를 붙임 */
+html.ne-ui.ne-alt-view #expBtn,html.ne-ui.ne-alt-view #bodyBtn,html.ne-ui.ne-alt-view #undoBtn,html.ne-ui.ne-alt-view #redoBtn,html.ne-ui.ne-alt-view header.top .fmt{display:none !important;}

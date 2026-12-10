@@ -11,6 +11,9 @@
   const me = document.currentScript; if(!me) return;
   const SITE = new URL(me.src).origin;
   document.documentElement.classList.add("ne-ui");
+  /* 12/10 교 대조 · 모아보기 (보기 전용 화면 #altView) 에서는 고치기 단추 ([해설 교정] · [지문 교정] · 되돌리기 · B I U 형광) 를 숨김 — 눌러도 고쳐지지 않는데 켜져 보였음 */
+  const alt = document.getElementById("altView");
+  if(alt){ const sync = () => document.documentElement.classList.toggle("ne-alt-view", !alt.hidden); new MutationObserver(sync).observe(alt, {attributes: true, attributeFilter: ["hidden"]}); sync(); }
   if(!document.getElementById("proofing-ui")){
     const l = document.createElement("link"); l.id = "proofing-ui"; l.rel = "stylesheet"; l.href = SITE + "/web/proofing-ui.css";
     document.head.appendChild(l);
