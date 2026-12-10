@@ -22,11 +22,11 @@ const {esc, J, 색: color, 책목록: bookCatalog} = window.adminKit;
   const q = new URLSearchParams(location.search), screenKey = q.get("screen") || "이 화면", need = q.get("need") || "";
   const account = ((await J("/web/mock/accounts.json")) || {}).계정 || [], bookList = await bookCatalog();
   const bookTitle = book => (bookList.find(b => b.권 === book) || {}).이름 || book;
-  const me = account.find(a => a.이름 === (window.currentUser || {}).이름) || {이름: (window.currentUser || {}).이름 || "", 책역할: []};
-  const myRole = me.최고관리자 ? "최고관리자" : (me.책역할 || []).map(r => `${r.역할} (${bookTitle(r.권)})`).join(" · ") || "역할 없음";
-  // 요청할 곳: 내 책의 PM/팀장 + 최고관리자 (켠 계정만)
-  const myBooks = (me.책역할 || []).map(r => r.권);
-  const request = account.filter(a => a.켬 && a !== me && (a.최고관리자 || a.책역할.some(r => r.역할 === "PM/팀장" && myBooks.includes(r.권))));
+  const cu = window.currentUser || {};
+  const me = account.find(a => a.이름 === cu.이름) || {이름: cu.이름 || ""};
+  const myRole = cu.최고관리자 ? "최고관리자" : cu.역할이름 || me.역할 || "역할 없음";   // 12/10 역할 하나 (users.json) — 책마다 역할 없음 (POL-AUTH-01 규칙 2)
+  // 요청할 곳: PM/팀장 + 최고관리자 (켠 계정만 · 맡은 교재로 묶기는 OPEN-13)
+  const request = account.filter(a => a.켬 && a !== me && (a.최고관리자 || a.역할 === "PM/팀장"));
   document.getElementById("body-text").innerHTML = `
     <div class="blocked-box">
       <div class="mark"><svg class="ic" viewBox="0 0 20 20"><rect x="4.5" y="9" width="11" height="8" rx="1.5"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg></div>
@@ -35,7 +35,7 @@ const {esc, J, 색: color, 책목록: bookCatalog} = window.adminKit;
       <div class="request-to card">
         <div class="cell-title">권한이 필요하면 이분들에게 요청하세요</div>
         <table class="table"><tbody>${request.length ? request.map(a => `<tr><td><div class="person"><div><b>${esc(a.이름)}</b><small>${esc(a.소속)} · ${esc(a.직급)}</small><small>${esc(a.아이디)}</small></div></div></td>
-          <td>${a.최고관리자 ? '<span class="role-chip"><b>최고관리자</b></span>' : a.책역할.filter(r => r.역할 === "PM/팀장" && myBooks.includes(r.권)).map(r => `<span class="role-chip"><b>PM/팀장</b> ${esc(bookTitle(r.권))}</span>`).join(" ")}</td></tr>`).join("") : '<tr><td class="blank">요청할 사람을 찾지 못했어요 — 최고관리자에게 문의하세요</td></tr>'}</tbody></table>
+          <td>${a.최고관리자 ? '<span class="role-chip"><b>최고관리자</b></span>' : '<span class="role-chip"><b>PM/팀장</b></span>'}</td></tr>`).join("") : '<tr><td class="blank">요청할 사람을 찾지 못했어요 — 최고관리자에게 문의하세요</td></tr>'}</tbody></table>
         <p class="sub" style="margin-top:10px">사람 · 역할은 PM/팀장 (담당 교재) 과 최고관리자가 관리 › 사용자 · 권한에서 바꿔요</p>
       </div>
       <div class="btns"><button class="btn" onclick="history.length > 1 ? history.back() : location.href = 'books.html'">이전 화면으로</button><a class="btn ink" href="books.html">교재 조판으로</a></div>

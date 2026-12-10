@@ -22,6 +22,7 @@ body{display:flex;flex-direction:column;height:100vh;overflow:hidden;background:
 .list-head{display:flex;align-items:baseline;justify-content:space-between;padding:4px 18px 8px;}
 .list-head b{font-size:18px;font-weight:700;color:var(--제목);letter-spacing:-.4px;}
 .list-head em{font-style:normal;color:var(--금-글);margin-left:4px;}
+.list-head .stage-chip{display:inline-block;vertical-align:3px;margin:0 2px 0 6px;padding:1px 8px;border-radius:999px;background:var(--먹);color:#fff;font-size:12px;font-weight:700;letter-spacing:0;}   /* 12/10 지금 교 */
 .items{flex:1;overflow:auto;padding:0 10px 12px;}
 .item{display:grid;grid-template-columns:34px 1fr auto;align-items:center;column-gap:8px;width:100%;min-height:56px;padding:6px 10px;border:0;border-radius:10px;background:none;text-align:left;cursor:pointer;}
 .item:hover{background:#F5F5F4;}
@@ -116,6 +117,8 @@ body{display:flex;flex-direction:column;height:100vh;overflow:hidden;background:
 .memo-card.on,.proof-row.on{box-shadow:0 0 0 2px var(--먹) inset;}
 .memo-card{cursor:pointer;transition:background .12s;}
 .memo-card:hover{background:#EFEFEC;}   /* 12/8 카드 어디를 눌러도 그 문항으로 — .on (안쪽 검은 테두리) 과 안 겹치게 바탕만 */
+.memo-scope{margin:0 0 10px;align-self:flex-start;}                      /* 12/10 메모 [모든 교 | 이번 교만] */
+.memo-card .gyo{font-weight:600;font-size:12px;color:var(--보조);margin-left:2px;white-space:nowrap;}
 .memo-card .head-row,.proof-row .head-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
 .memo-card .head-row b,.proof-row .head-row button{font-weight:700;color:var(--제목);font-size:14px;border:0;background:none;padding:0;cursor:pointer;text-align:left;}
 .memo-card .who{font-size:13px;color:var(--보조);}
@@ -281,6 +284,7 @@ a.pill-text:hover{background:#000;}
     </div>
     <div class="inner" id="proof" hidden>
       <div class="section"><div class="cell-title"><span style="display:flex;align-items:center;gap:8px">메모 표시<button class="pill" id="pin-btn" role="switch" aria-checked="true" aria-label="지면에 메모 아이콘 보이기" title="지면에 메모 아이콘 보이기 · 숨기기"></button></span><span hidden style="display:flex;align-items:center;gap:6px;font-weight:500;color:var(--보조)">남기는 사람 <select id="me" aria-label="남기는 사람"></select></span></div>
+        <div class="node memo-scope" id="memo-scope" role="radiogroup" aria-label="메모 교" hidden></div><!-- 12/10 [모든 교 | 이번 교만] — 교정 협업이 있을 때만 -->
         <div id="memos" style="display:flex;flex-direction:column;gap:8px"></div>
       <div id="typo-section" hidden><div id="typos"></div></div>   <!-- 원고 수정 기록은 화면에 안 보임 (11/24 명진) — 기록은 BB DB 이력에 남고 [한 단계 되돌리기] 가 씀 -->
       <div class="section" id="change-section" hidden><div class="cell-title">바꾼 문항</div><div id="change-list" style="display:flex;flex-direction:column;gap:6px"></div></div>
@@ -390,7 +394,7 @@ const isAdmin = () => (window.currentUser || {}).역할 === "관리자";
 /* 교정 협업 (시연 11/25, 만들기/hyeobeop.py · /api/collab) — PM = 지금처럼 바로 반영 · 교정자 = 올리기 (원고는 그대로, 승인 대기에 쌓임) */
 const isProofer = () => !!(window.currentUser || {}).교정자;
 let collab = null;
-async function loadCollab(){ try { collab = await api("collab", {일: "읽기", 권: S.권, 회: S.회, 누가: me()}); } catch(e){ collab = null; } renderFooter(); return collab; }
+async function loadCollab(){ try { collab = await api("collab", {일: "읽기", 권: S.권, 회: S.회, 누가: me()}); } catch(e){ collab = null; } renderFooter(); try { renderMemos(); renderListTitle(); } catch(e){} return collab; }   // 12/10 메모 교 표시 · [이번 교만] 은 협업 단계를 앎
 const currentStage = () => collab ? collab.요약.지금단계 : "1교";
 const finalized = () => !!collab && (collab.단계.find(x => x.이름 === "최종") || {}).상태 === "확정";
 function renderFooter(){
@@ -414,7 +418,7 @@ $("#stage-confirm").onclick = async () => {                                     
   if(!confirm(editing + (n ? `확인 안 한 메모 ${n}개가 있어요.\n` : "") +`그래도 ${which}${isFinal ? "을" : "를"} 확정할까요?\n확정하면 ${which}에 반영된 교정은 [반영 안 함]으로 되돌릴 수 없어요.${next ? ` (다시 고칠 일은 ${next}에서 고치면 돼요)` : ""}`)) return;
   try {
     await save();
-    const r = await api("collab", {일: isFinal ? "최종확정" : "단계확정", 권: S.권, 회: S.회, 누가: me()}); collab = r;
+    const r = await api("collab", {일: isFinal ? "최종확정" : "단계확정", 권: S.권, 회: S.회, 누가: me()}); collab = r; try { renderMemos(); renderListTitle(); } catch(e){}
     renderVersions(); renderFooter();
     toast(isFinal ? "최종 확정했어요 — [PDF 출력하기]에서 최종 PDF 를 만들어요" : `${which}를 확정했어요 — 이제 ${currentStage()}`, 6000);
   } catch(e){ toast("확정하지 못했어요: " + e.message, 6000); }
@@ -460,9 +464,15 @@ function confirmModal(){                                                        
     catch(e){ modal(`<div class="modal-head"><h2>확정 안 됨</h2></div><div class="modal-body"><div class="reason">${esc(e.message)}</div></div><div class="modal-foot"><button class="btn ink" data-close>닫기</button></div>`); }
   };
 }
+/* 12/10 목록 제목에 지금 교 — '1회 · 1교 시험지 28문항'. 상태 카드 (#version) 는 숨겨져 있어 조판 화면에서 몇 교인지 볼 곳이 없었음 (편집자 · 디자이너는 [n교 확정] 도 안 보임) */
+function renderListTitle(){
+  if(!BB) return;
+  const stage = collab ? (finalized() ? "최종 확정" : currentStage()) : "";
+  $("#list-title").innerHTML = `${+S.회}회${stage ? `<span class="stage-chip" title="지금 교정 단계">${esc(stage)}</span>` : ""} 시험지<em>${BB.items.length}문항</em>`;
+}
 async function loadMs(){
   BB = await json("../" + S.원고);
-  $("#list-title").innerHTML = `${+S.회}회 시험지<em>${BB.items.length}문항</em>`;
+  renderListTitle();
   $("#list-msg").textContent = BB.바꿈 && Object.keys(BB.바꿈).length ? "바꾼 문항 있음" : "";
   renderVersions(); renderStages();
   renderItems();
@@ -869,26 +879,44 @@ function memoModal(q, text){
   $("#memo-send").onclick = async () => {
     const t = $("#memo-text").value.trim(); if(!t) return;
     const id = "m" + Date.now();
-    S.메모[id] = {번호: nextMemoNo(), 문항: q, 판: panel, 쪽: (typeset.문항쪽 || {})[q] || "", 글: text || "", 작성자: me(), 시각: Date.now(), 내용: t, 상태: "열림", 답글: []};
+    S.메모[id] = {번호: nextMemoNo(), 문항: q, 판: panel, 쪽: (typeset.문항쪽 || {})[q] || "", 글: text || "", 작성자: me(), 시각: Date.now(), 내용: t, 상태: "열림", 답글: [], ...(collab ? {교: currentStage()} : {})};   // 12/10 교 = 남긴 때 교정 단계
     closeIt(); pickedMemo = id; const r = await saveMemos(); tab("교정"); if(!(r && r.메모못함)) toast(`${q}번에 메모를 남겼어요`);   // 12/8 저장 못 했으면 '남겼어요' 를 안 띄움 (save 가 띄운 안내가 남음)
   };
 }
 async function saveMemos(){ const r = await save(); api("edit-log", {권: S.권, 회: S.회, 단계: S.단계}).catch(() => {}); renderMemos(); renderItems(); renderPins(); return r; }   // 12/8 저장 결과를 돌려줌 (메모못함)
 const timeText = t => { const d = new Date(t), p = n => String(n).padStart(2, "0"); return `${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+/* 12/10 메모 교 — 새 메모는 남긴 때 단계 (교) 를 적음. 옛 메모 (교 없음) 는 남긴 날 이후 처음 확정된 교, 없으면 지금 교로 짐작.
+   1·2·3교를 탭으로 나누지 않음 (안 끝난 메모가 다음 교로 넘어가므로) — 카드에 교 표시 + [모든 교 | 이번 교만] (교정툴 '이번 교만' 과 같은 생각) */
+const dayText = t => { const d = new Date(t), p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+function memoStage(m){
+  if(m.교) return m.교;
+  if(!collab) return "";
+  const day = dayText(m.시각);
+  return (collab.단계.find(s => s.상태 === "확정" && s.날 && day <= s.날) || {}).이름 || currentStage();
+}
+let memoScope = "모두"; try { memoScope = localStorage.getItem("메모교") === "이번" ? "이번" : "모두"; } catch(e){}
+function renderMemoScope(){
+  const box = $("#memo-scope"); box.hidden = !collab; if(!collab) return;
+  const now = currentStage();
+  box.innerHTML = [["모두", "모든 교"], ["이번", `이번 교만 (${esc(now)})`]].map(([v, t]) => `<button role="radio" aria-checked="${v === memoScope}" class="${v === memoScope ? "on" : ""}" data-scope="${v}">${t}</button>`).join("");
+  $$("#memo-scope [data-scope]").forEach(b => b.onclick = () => { memoScope = b.dataset.scope; try { localStorage.setItem("메모교", memoScope); } catch(e){} renderMemos(); });
+}
 function renderMemos(){
-  const L = Object.entries(S.메모).filter(([, m]) => !m.지움)               // 탭 없이 전체 (남긴 사람 이름이 카드에 있음 — 11/24 명진)
+  renderMemoScope();
+  const onlyNow = collab && memoScope === "이번", now = collab ? currentStage() : "";
+  const L = Object.entries(S.메모).filter(([, m]) => !m.지움 && (!onlyNow || memoStage(m) === now))   // 탭 없이 전체 (남긴 사람 이름이 카드에 있음 — 11/24 명진) · 12/10 '이번 교만' 이면 그 교
     .sort((a, b) => isChecked(a[1]) - isChecked(b[1]) || b[1].시각 - a[1].시각);   // 확인 전 먼저 (메일 안 읽은 것처럼) · 그 안은 새것 먼저
   const openCount = Object.values(S.메모).filter(m => !m.지움 && !isChecked(m)).length;
   $("#proof-tab").innerHTML = `메모${openCount ? `<span class="new-notice">${openCount}</span>` : ""}`;
   $("#notice-bell").innerHTML = $("#notice-bell").innerHTML.replace(/<span class="new-notice">.*?<\/span>/, "") + (openCount ? `<span class="new-notice">${openCount}</span>` : "");
   $("#notice-bell").title = openCount ? `확인 안 된 메모 ${openCount}개` : "열린 메모 없음";
   $("#memos").innerHTML = L.length ? L.map(([id, m]) => `<div class="memo-card${isChecked(m) ? " confirm" : ""}${id === pickedMemo ? " on" : ""}" data-id="${id}"${inThisPanel(m) ? "" : ` title="누르면 ${memoPanel(m)}로 바꿔서 가요"`}>
-      <div class="head-row"><b>${esc(m.번호)} · ${memoPanel(m)} ${m.문항}번</b><button class="confirm-btn${isChecked(m) ? " done" : ""}" data-confirm="${id}" aria-pressed="${isChecked(m)}" title="${isChecked(m) ? "확인 취소" : "확인했어요"}"><svg class="ic" viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>${isChecked(m) ? "확인됨" : "확인"}</button></div>
+      <div class="head-row"><b>${esc(m.번호)} · <span style="white-space:nowrap">${memoPanel(m)} ${m.문항}번</span>${memoStage(m) ? `<span class="gyo"> · ${esc(memoStage(m))}</span>` : ""}</b><button class="confirm-btn${isChecked(m) ? " done" : ""}" data-confirm="${id}" aria-pressed="${isChecked(m)}" title="${isChecked(m) ? "확인 취소" : "확인했어요"}"><svg class="ic" viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>${isChecked(m) ? "확인됨" : "확인"}</button></div>
       <div class="who">${esc(m.작성자)} · ${timeText(m.시각)}</div>
       ${m.글 ? `<div class="quote">${esc(m.글)}</div>` : ""}<div class="msg">${esc(m.내용)}</div>
       ${(m.답글 || []).map(x => `<div class="answer"><b>${esc(x.작성자)}</b> ${esc(x.내용)}</div>`).join("")}
       <div class="btn-row"><button class="btn" data-answer="${id}">답글</button>${m.작성자 === me() ? `<button class="btn" data-delete="${id}">지우기</button>` : ""}</div></div>`).join("")
-    : '<div class="is-empty">메모가 없어요</div>';
+    : `<div class="is-empty">${onlyNow ? `${esc(now)} 메모가 없어요` : "메모가 없어요"}</div>`;
   $$("#memos .memo-card").forEach(c => c.onclick = e => {               // 12/8 카드 어디를 눌러도 그 문항으로 — 단추 · 입력칸은 빼고 (두 번 안 불리게 제목 data-go 는 뺌)
     if(e.target.closest("button, textarea, input, a")) return;
     pickedMemo = c.dataset.id; const m = S.메모[pickedMemo], q = +m.문항;

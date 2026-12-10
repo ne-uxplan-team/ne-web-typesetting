@@ -138,8 +138,10 @@ function render(){
   draw();
 }
 
-const diff = x => x.서식 ? `<span class="sub">서식만 바뀜 (굵게 · 기울임 등)</span>`
-  : `<span class="ar-diff">${x.앞 ? `<span class="ctx">…${esc(x.앞)}</span>` : ""}<del>${esc(x.전)}</del><span class="arrow" aria-label="에서">→</span><ins>${esc(x.후)}</ins></span>`;
+// 12/10 바뀐 곳 조각은 꾸밈 태그 (<b> <br> <mark> …) 를 빼고 글만 — 교정 목록 조각은 태그가 그대로라 '<br>' 같은 글자가 보였음. 칸 전체 ([펼치기]) 는 원문 그대로
+const plain = s => String(s ?? "").replace(/<br\s*\/?>/gi, " ").replace(/<\/?(b|i|u|mark|sup|sub|span|em|strong)\b[^>]*>/gi, "");
+const diff = x => x.서식 || (plain(x.전) === plain(x.후) && x.전 !== x.후) ? `<span class="sub">서식만 바뀜 (굵게 · 기울임 등)</span>`
+  : `<span class="ar-diff">${x.앞 ? `<span class="ctx">…${esc(plain(x.앞))}</span>` : ""}<del>${esc(plain(x.전))}</del><span class="arrow" aria-label="에서">→</span><ins>${esc(plain(x.후))}</ins></span>`;
 
 function line(x, i){
   const full = x.전체 || x.칸들 ? `<button class="btn small ar-open" type="button" aria-expanded="false" aria-controls="full-${i}" data-open="${i}">펼치기</button>` : "";
@@ -169,7 +171,7 @@ function draw(){
     const hs = data.이력.filter(x => !filters.누가 || x.누가 === filters.누가);
     $("#history").innerHTML = `<table class="table"><thead><tr><th>때</th><th>누가</th><th>종류</th><th>칸</th><th>바뀐 곳</th></tr></thead><tbody>${hs.length ? hs.map(x => `<tr>
       <td class="sub" style="white-space:nowrap">${esc(x.시각)}</td><td style="white-space:nowrap"><b>${esc(x.누가 || "—")}</b></td><td>${esc(x.종류)}</td><td>${esc(x.이름)}</td>
-      <td>${x.칸.map(k => `<div class="ar-diff">${k.칸 ? `<span class="sub">${esc(k.칸)}: </span>` : ""}<del>${esc(k.전)}</del><span class="arrow" aria-label="에서">→</span><ins>${esc(k.후)}</ins></div>`).join("")}</td></tr>`).join("")
+      <td>${x.칸.map(k => `<div class="ar-diff">${k.칸 ? `<span class="sub">${esc(k.칸)}: </span>` : ""}<del>${esc(plain(k.전))}</del><span class="arrow" aria-label="에서">→</span><ins>${esc(plain(k.후))}</ins></div>`).join("")}</td></tr>`).join("")
       : '<tr><td colspan="5" class="blank">맞는 기록이 없어요</td></tr>'}</tbody></table>`;
   }
 }

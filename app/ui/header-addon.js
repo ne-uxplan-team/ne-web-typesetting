@@ -146,7 +146,7 @@
     "PM/팀장": {탭: ["교정", "조판", "교재 시스템"], 처음: "조판"},          // 최고관리자도 이 줄
   };
   if(SHOW_BOOK_TABS) (async () => {
-    // 역할 = 시안 계정 (mock/accounts.json) 의 그 책 역할 — 이름 칩 사용자 이름으로 찾음. 없으면 이름 칩 역할 (관리자 → PM/팀장 · 나머지 → 편집자).
+    // 역할 = 이름 칩 역할 (users.json — 관리자 → PM/팀장 · 디자이너 · 나머지 → 편집자). 시안 계정 (mock/accounts.json) 은 최고관리자만 봄 (12/10 책마다 역할 뺌).
     // 시연 · 확인용: 주소 ?view=editor|designer|pm|superadmin 이면 그 역할로
     const accounts = await fetch("/web/mock/accounts.json", {cache: "no-store"}).then(r => r.ok ? r.json() : {}).then(D => Object.values(D).find(Array.isArray) || []).catch(() => []);
     const myAccount = accounts.find(a => a.이름 === me.이름);
@@ -155,11 +155,7 @@
       if(views === "PM" || views === "최고관리자") return "PM/팀장";
       if(tabTable[views]) return views;
       if(me.역할 === "디자이너") return "디자이너";                        // 12/7 이름 칩 역할 디자이너 (header.js 가 관리자 · 디자이너 · 편집자 셋으로 앎) 가 먼저
-      if(myAccount){
-        if(myAccount.최고관리자) return "PM/팀장";
-        const r = (myAccount.책역할 || []).find(x => x.권 === book);
-        if(r && tabTable[r.역할]) return r.역할;
-      }
+      if(myAccount && myAccount.최고관리자) return "PM/팀장";              // 12/10 책마다 역할 없음 (POL-AUTH-01 규칙 2 · GAP-44) — 이름 칩 역할 (users.json) 하나로
       return me.역할 === "관리자" ? "PM/팀장" : "편집자";
     };
     const params = (tab, book) => {

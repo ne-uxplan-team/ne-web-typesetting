@@ -29,15 +29,16 @@ $("#exit").onclick = () => { try { localStorage.removeItem("사용자"); localSt
   const band = '<div class="range-band"><span>로그인 전 시안이에요 — 비밀번호 바꾸기는 저장되지 않고, 역할은 관리 › 사용자 · 권한에서 정해요.</span></div>';   // 12/9 관리 화면 '로그인 전 임시 운영' 띠와 같은 꼴 (옛 노란 draft-band 대신)
   if(cu.선택안함){ $("#body-text").innerHTML = band + '<div class="range-band"><span>누구인지 먼저 골라 주세요 — 오른쪽 위 이름 칩</span></div>'; return; }
   // 12/9 시안 계정 (mock) 에 없는 사람은 이름 칩 사용자 (users.json) 로 채움 — 전엔 첫 계정 (김명진) 을 보여 줘 남의 정보가 '내 계정' 에 떴음
-  const me = account.find(a => a.이름 === cu.이름) || {이름: cu.이름, 소속: cu.소속 || "—", 직급: cu.역할이름 || "", 아이디: cu.계정 || "—", 최고관리자: !!cu.최고관리자,
-    책역할: cu.최고관리자 ? [] : [{역할: cu.역할이름 || "편집자", 권: "전체"}], 마지막로그인: ""};
+  const me = account.find(a => a.이름 === cu.이름) || {이름: cu.이름, 소속: cu.소속 || "—", 직급: cu.역할이름 || "", 아이디: cu.계정 || "—", 마지막로그인: ""};
+  // 12/10 역할 = users.json 역할 하나 · 모든 책 (POL-AUTH-01 규칙 2 — 책마다 역할 없음). 시안 계정 역할은 이름 칩 사용자를 모를 때만
+  const roleName = cu.최고관리자 ? "최고관리자" : cu.역할이름 || me.역할 || "";
   $("#body-text").innerHTML = `
     ${band}
     <section><h2 class="section-title">내 정보</h2>
       <div class="card"><div class="person" style="margin-bottom:20px"><div><b style="font-size:20px">${esc(me.이름)}</b><small>${esc(me.소속)} · ${esc(me.직급)}</small></div></div>
         <table class="table"><tbody>
           <tr><th style="width:180px">아이디 (회사 이메일)</th><td>${esc(me.아이디)}</td></tr>
-          <tr><th>역할</th><td><div class="role-chips">${me.최고관리자 ? '<span class="role-chip"><b>최고관리자</b> 전체</span>' : ""}${me.책역할.map(r => `<span class="role-chip"><b>${esc(r.역할)}</b> ${esc(bookTitle(r.권))}</span>`).join("") || (me.최고관리자 ? "" : '<span class="sub">역할 없음</span>')}</div></td></tr>
+          <tr><th>역할</th><td><div class="role-chips">${roleName ? `<span class="role-chip"><b>${esc(roleName)}</b> 모든 책</span>` : '<span class="sub">역할 없음</span>'}</div></td></tr>
           <tr><th>비밀번호</th><td><div style="display:flex;align-items:center;gap:16px"><span aria-label="숨김">••••••••</span><button class="btn small faint" id="password-open">비밀번호 바꾸기</button></div></td></tr>
           <tr><th>마지막 로그인</th><td>${esc(me.마지막로그인 || "—")}</td></tr>
         </tbody></table>

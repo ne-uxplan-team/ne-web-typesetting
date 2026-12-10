@@ -48,7 +48,7 @@ docs/spec/
 | 04_Policies.md | L4 | 권한 · 넣기 · 교정 · 출고 결정표 · 정책 하나씩 · 서버가 안 지키는 규칙 | POL |
 | 05_Data.md | L5 | 객체 맵 · 논리 ERD · 항목 명세 · 상태 전이 · 객체-액션 매트릭스 | ENT |
 | 06_Acceptance.md | L6 | Given · When · Then (정상 · 경계 · 중복 · 연동 실패 · 권한) | AC |
-| 07_Open-Issues.md | — | 미결 질문 · 이유 · 선택지 · 담당 · 기한 (AX 전달 전 / 베타 전 / 나중) | OPEN |
+| 07_Open-Issues.md | — | 미결 질문 · 이유 · 선택지 · 담당 · 기한 (AX 전달 전 / 실사용 전 ('27.1) / 나중) | OPEN |
 | 08_Change-Log.md | — | CHG 목록 · 반영한 결정 (날짜순) · Delta Spec 꼴 | CHG |
 | 09_구현_차이.md | — | 결정과 다르게 도는 코드 · 위험 · 단순 / 기능 수정 | GAP |
 | AI_협업_지침.md | — | 명세 우선순위 · 수정 구분 · DoD · 금지 · 동시 작업 | — |
