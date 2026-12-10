@@ -134,18 +134,44 @@ def 기록비우기(회차):
     return 짓기(회차)
 
 
+class 보관실패(RuntimeError):
+    """다시 넣기 전 보관 (_옛/<시각>/) 을 못 함 — 아무것도 쓰지 않았음 (12/10 GAP-28)"""
+
+
+보관할 = r'본문\.json|해설\.json|받은_(본문|해설)\.json|옮김_(본문|해설)\.json|도표_[^/\\]+\.svg|BB_r\d+\.json|이력\.jsonl'
+
+
+def 새보관폴더(회차):
+    """_옛/<시각>/ — 같은 초에 두 번이면 _2 · _3 … (만들어서 돌려줌). 못 만들면 OSError"""
+    base = os.path.join(폴더(회차), '_옛', time.strftime('%m%d_%H%M%S'))
+    p, n = base, 2
+    while os.path.exists(p):
+        p = f'{base}_{n}'; n += 1
+    os.makedirs(p)
+    return p
+
+
 def 넣기(본문p, 해설p):
+    """원고 넣기 · 다시 넣기 → (회차, 엔진 입력, 보관 폴더 | None).
+    12/10 보관 먼저 (GAP-28): 회 폴더에 지금 파일이 있으면 전부 (본문 · 해설 · 받은_* · 옮김_* · 도표_*.svg · BB_r* · 이력) 를 _옛/<시각>/ 에 복사한 뒤에 새로 씀.
+    복사가 실패하면 보관실패 — 아무것도 쓰지 않음. 그 뒤 BB_r* · 이력은 지금처럼 치움 (같은 <시각> 폴더에 이미 있음)"""
     A, H = (json.load(open(p, encoding='utf-8')) for p in (본문p, 해설p))
     if not (SS.is_new(A) and SS.is_new(H)): raise ValueError('원고팀 새 형식 (set · items · q_number) 이 아니에요')
     회차 = A.get('set') or H.get('set')
     d = 폴더(회차); os.makedirs(d, exist_ok=True)
+    있는 = [f for f in os.listdir(d) if re.fullmatch(보관할, f) and os.path.isfile(os.path.join(d, f))]
+    keep = None
+    if 있는:
+        try:
+            keep = 새보관폴더(회차)
+            for f in 있는: shutil.copy2(os.path.join(d, f), os.path.join(keep, f))
+        except OSError as e:
+            raise 보관실패(str(e)) from e
     쓰기(회차, A, H)
     for f in ('본문', '해설'): shutil.copy(본문p if f == '본문' else 해설p, os.path.join(d, f'받은_{f}.json'))   # 받은 그대로 (되돌리기용)
     old = [f for f in os.listdir(d) if re.fullmatch(r'BB_r\d+\.json|이력\.jsonl', f)]
-    if old:                                                              # 다시 넣기 = 새 출발 — 예전 엔진 입력 · 이력은 _옛/<시각>/ 으로 치움 (지우지 않음)
-        keep = os.path.join(d, '_옛', time.strftime('%m%d_%H%M%S')); os.makedirs(keep, exist_ok=True)
-        for f in old: shutil.move(os.path.join(d, f), os.path.join(keep, f))
-    return 회차, 짓기(회차)
+    for f in old: os.remove(os.path.join(d, f))                          # 다시 넣기 = 새 출발 — 예전 엔진 입력 · 이력은 위에서 _옛/<시각>/ 에 보관함 (지우지 않음과 같음)
+    return 회차, 짓기(회차), keep
 
 
 # ---------- 글 칸 모으기 · 맞추기 ----------
@@ -386,6 +412,6 @@ def 되돌리기(회차, 누가=''):
 if __name__ == '__main__':
     for _s in (sys.stdout, sys.stderr): hasattr(_s, 'reconfigure') and _s.reconfigure(errors='replace')
     if len(sys.argv) == 4 and sys.argv[1] == '--넣기':
-        print(json.dumps(dict(zip(('회차', '엔진입력'), 넣기(sys.argv[2], sys.argv[3]))), ensure_ascii=False))
+        print(json.dumps(dict(zip(('회차', '엔진입력', '보관'), 넣기(sys.argv[2], sys.argv[3]))), ensure_ascii=False))
     else:
         print(__doc__)

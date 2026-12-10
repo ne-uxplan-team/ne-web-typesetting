@@ -26,21 +26,9 @@
    "mc_sa": null,
    "footnote": null,
    "vocabulary": {
-    "supporter": "후원자",
-    "director": "대표, 책임자",
-    "foundation": "재단",
-    "illness": "질병",
     "treatment": "치료",
-    "campaign": "(모금) 캠페인, 운동",
-    "raise": "(돈을) 모으다",
-    "on behalf of": "~을 대신하여",
-    "kindness": "친절",
-    "cover": "(비용을) 충당하다",
-    "wig": "가발",
-    "attach": "첨부하다",
-    "figure": "수치"
-   },
-   "points": null
+    "on behalf of": "···을 대신하여"
+   }
   },
   {
    "type": "problem",
@@ -53,7 +41,7 @@
    "engine_type": "Type 1 - Skill",
    "origin_passage": null,
    "stem": "다음 글에 드러난 Nadia의 심경 변화로 가장 적절한 것은?",
-   "passage": "The ferry to Gull Isle was supposed to arrive at six, but a storm had delayed it by more than an hour. Nadia's grandmother had promised to meet her at the dock. Nadia had sent her a message about the delay, but the signal kept cutting out. Standing at the rail, she checked her phone again. The message still showed \"Not delivered.\" What if Grandma had given up and gone home? Nadia's fingers tightened around the strap of her bag. When the ferry finally pulled in, she was the first to step onto the ramp. In the yellow light from the ticket booth, a small figure in a familiar red scarf was waving both arms. Nadia's shoulders dropped. She let out a long breath and hurried down the ramp into her grandmother's arms.",
+   "passage": "The ferry to Gull Isle was supposed to arrive at six, but a storm had delayed it by more than an hour. Nadia's grandmother had promised to meet her at the dock. Nadia had tried to send her a message about the delay, but the signal kept cutting out. Standing at the rail, she checked her phone again. The message still showed \"Not delivered.\" What if her grandma had given up and gone home? Nadia's fingers tightened around the strap of her bag. When the ferry finally pulled in, she was the first to step onto the ramp. In the yellow light from the ticket booth, a small figure in a familiar red scarf was waving both arms. Nadia's shoulders dropped. She let out a long breath and hurried down the ramp into her grandmother's arms.",
    "choices": [
     "anxious → glad",
     "excited → disappointed",
@@ -74,27 +62,15 @@
    "mc_sa": null,
    "footnote": null,
    "vocabulary": {
-    "ferry": "여객선, 페리",
-    "delay": "지연시키다; 지연",
-    "dock": "부두",
-    "signal": "신호",
     "cut out": "(신호·소리가) 끊기다",
-    "rail": "난간",
-    "give up": "포기하다",
-    "tighten": "꽉 쥐다, 단단해지다",
-    "strap": "끈",
     "pull in": "(배·차가) 들어오다, 도착하다",
-    "ramp": "(배의) 승강 통로, 경사로",
-    "ticket booth": "매표소",
-    "figure": "(사람의) 형체, 모습",
-    "let out a breath": "숨을 내쉬다"
-   },
-   "points": null
+    "ramp": "(배의) 승강 통로, 경사로"
+   }
   },
   {
    "type": "problem",
    "q_number": 20,
-   "q_type": "주장",
+   "q_type": "필자의 주장",
    "q_type_code": "claim",
    "genre": "Computers, Information, Media",
    "band": "수능 HARD",
@@ -102,7 +78,7 @@
    "engine_type": "Type 1 - Skill",
    "origin_passage": null,
    "stem": "다음 글에서 필자가 주장하는 바로 가장 적절한 것은?",
-   "passage": "A consumer may encounter a product in an online video, research it days later, and finally spot it on a store shelf. Since each platform imposes its own constraints, tailoring an advertisement to each is sensible. When the ads are planned separately, however, one may highlight the product's appearance and another its price, leaving consumers aware of the product but unsure what makes it worth choosing. A travel mug promoted as leakproof illustrates the alternative. Its video might show the mug upside down in a bag without spilling a drop; a search ad might say that the mug won't leak even on its side; a shelf sign might depict it lying flat beside a laptop. Firms must decide what they want consumers to remember about a product and let that choice guide how they present it in each setting. A shopper glancing at that sign may recall the demonstration when deciding which mug to buy.",
+   "passage": "A consumer may encounter a product in an online video, decide to research it, and later find it on a store shelf. Since each platform imposes its own constraints, tailoring an advertisement to each may seem sensible. When the ads are planned separately, however, one may highlight the product's appearance and another its price, leaving consumers aware of the product but unsure what makes it worth choosing. A travel mug promoted as leakproof illustrates the alternative approach. Its video might show the mug upside down in a bag without spilling a drop; a search ad might say that the mug won't leak even on its side; a shelf sign might depict it lying flat beside a laptop. Firms must decide what they want consumers to remember about a product and let that choice guide how they present it in each setting. A shopper glancing at that shelf sign may recall the video demonstration when deciding which mug to buy.",
    "choices": [
     "광고는 제품의 외관보다 구체적 수치를 먼저 부각해야 한다.",
     "광고는 소비자의 하루 일과를 분석해 노출 시간을 정해야 한다.",
@@ -116,85 +92,54 @@
    "mc_sa": null,
    "footnote": null,
    "vocabulary": {
-    "encounter": "접하다, 마주치다",
-    "research": "조사하다",
-    "platform": "플랫폼",
-    "impose": "부과하다",
-    "constraint": "제약",
     "tailor": "(필요에) 맞추다",
     "sensible": "합리적인, 타당한",
-    "highlight": "강조하다",
-    "appearance": "외관",
-    "worth -ing": "~할 가치가 있는",
-    "promote": "홍보하다",
     "leakproof": "새지 않는",
     "illustrate": "보여 주다, 예증하다",
-    "alternative": "대안",
-    "upside down": "거꾸로",
-    "spill": "흘리다, 쏟다",
-    "leak": "새다",
-    "depict": "보여 주다, 묘사하다",
-    "glance at": "~을 흘끗 보다",
-    "demonstration": "시연"
-   },
-   "points": null
+    "alternative": "대안이 되는, 대체 가능한",
+    "demonstration": "시위; *(방법 등의) 시연"
+   }
   },
   {
    "type": "problem",
    "q_number": 21,
-   "q_type": "함축 의미",
+   "q_type": "함축 의미 추론",
    "q_type_code": "implied_meaning",
    "genre": "Politics, Economics, Society",
    "band": "수능 HARD",
    "topic_phrase": "A view that equates rationality with choosing the single best option treats every other reasonable choice as irrational.",
    "engine_type": "Type 1 - Skill",
    "origin_passage": null,
-   "stem": "밑줄 친 <u>a piano with a single key</u>가 다음 글에서 의미하는 바로 가장 적절한 것은?",
-   "passage": "It is widely assumed that rationality simply means selecting the best available option. On this view, a careful mind catalogs the alternatives, ranks them by expected payoff, and settles on the winner. Few would dispute it, since the rule sounds like common sense. The trouble lies in what it implies about every other option. Consider two students seeking a part-time job. One compares the wages and hours of every opening in town and takes whichever ranks highest. The other stops searching once she finds a position that pays adequately and accommodates her classes. In 1956, the economist Herbert Simon labeled this second approach \"satisficing,\" settling for what is good enough rather than pursuing the optimal choice. A job that would have ranked higher was still open when she stopped looking. Having already secured workable hours and sufficient pay, she saw little reason to prolong her search. By the rule's measure, however, her choice counts as a failure, no matter how well it serves her. For all its tidiness, this view <u>turns human choosing into a piano with a single key</u>.",
+   "stem": "밑줄 친 <u>a single-key piano</u>가 다음 글에서 의미하는 바로 가장 적절한 것은?",
+   "passage": "It is widely assumed that rationality simply means selecting the best available option. On this view, a careful mind catalogs the options, ranks them by expected payoff, and settles on the winner. Few would dispute this view, since it sounds like common sense. The trouble lies in what it implies about every other option. Consider two students seeking a part-time job. One compares the wages and hours of every opening in town and takes whichever ranks highest. The other stops searching once she finds a position that pays adequately and accommodates her classes. In 1956, the economist Herbert Simon labeled this second approach \"satisficing,\" settling for what is good enough rather than pursuing the optimal choice. A job that ranked higher may still have been open when she stopped looking. But having already secured workable hours and sufficient pay, she saw little reason to prolong her search. Based on the accepted view of rationality, her choice counts as a failure, no matter how well it serves her. For all its tidiness, this view turns decision-making into <u>a single-key piano</u>.",
    "choices": [
-    "leaves people with too few real options to choose from",
-    "treats only the top-ranked option as a rational choice",
-    "forces people to search far longer than their needs require",
-    "lets people settle on an option without comparing the others",
-    "applies the same ranking criteria to everyone's choices"
+    "a situation with too few available alternatives",
+    "a system that accepts only the top-ranked choice",
+    "a process requiring more searching than necessary",
+    "a strategy permitting choices without comparing options",
+    "a standard applied equally to everyone’s decisions"
    ],
    "choice_translations": [
-    "사람들에게 선택할 수 있는 실제 선택지를 너무 적게 남긴다",
-    "순위가 가장 높은 선택지만을 합리적인 선택으로 취급한다",
-    "사람들이 필요 이상으로 훨씬 오래 탐색하도록 강요한다",
-    "사람들이 다른 선택지와 비교하지 않고 하나로 정하게 한다",
-    "모든 사람의 선택에 같은 순위 기준을 적용한다"
+    "선택할 수 있는 대안이 너무 적은 상황",
+    "순위가 가장 높은 선택만을 받아들이는 체계",
+    "필요 이상의 탐색을 요구하는 과정",
+    "선택지를 비교하지 않고 선택하도록 허용하는 전략",
+    "모든 사람의 결정에 똑같이 적용되는 기준"
    ],
-   "answer": "treats only the top-ranked option as a rational choice",
+   "answer": "a system that accepts only the top-ranked choice",
    "answer_index": 2,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": null,
    "vocabulary": {
     "rationality": "합리성",
-    "available": "이용 가능한",
-    "catalog": "목록으로 정리하다",
-    "alternative": "대안",
-    "rank": "순위를 매기다; 순위를 차지하다",
-    "expected payoff": "예상 이득",
-    "settle on": "~으로 정하다",
-    "dispute": "반박하다, 이의를 제기하다",
-    "imply": "함축하다, 암시하다",
+    "payoff": "혜택, 이득",
+    "settle on": "···으로 정하다",
     "opening": "(일자리의) 빈자리",
-    "adequately": "충분히, 적절히",
-    "accommodate": "(일정 등에) 맞추다, 수용하다",
-    "economist": "경제학자",
-    "label": "~라고 부르다",
-    "settle for": "~에 만족하다",
-    "pursue": "추구하다",
-    "optimal": "최적의",
-    "secure": "확보하다",
-    "workable": "실행 가능한",
-    "prolong": "연장하다",
-    "tidiness": "깔끔함",
-    "measure": "기준, 척도",
-    "count as": "~로 간주되다",
-    "serve": "~에게 도움이 되다"
+    "label": "···에 라벨을 붙이다; *···로 규정짓다",
+    "settle for": "···에 만족하다",
+    "workable": "실행 가능한, 실용적인",
+    "count": "세다 ; * ···로(서) 인정되다"
    },
    "points": 3
   },
@@ -209,43 +154,27 @@
    "engine_type": "Type 1 - Skill",
    "origin_passage": null,
    "stem": "다음 글의 요지로 가장 적절한 것은?",
-   "passage": "Beside the shoulder of a figure in an old painting, a faint second outline sometimes appears, showing where the artist first placed an arm. Traces of a pentimento, a change made during painting, may become visible as an upper layer of paint grows more transparent with age or may be detected through infrared or X-ray imaging. The outline indicates more than the arm's former position. Shifting the arm may have opened a gap between two figures or exposed a face that had been partly concealed, redirecting the viewer's attention. In other canvases, an entire figure has been painted out, altering which part of the scene the eye settles on first. Once a picture hangs on a gallery wall, its arrangement can appear so inevitable that it is difficult to imagine the scene composed any other way. But the unity of the finished picture may owe much to arrangements that the artist tried and then abandoned.",
+   "passage": "Beside the shoulder of a figure in an old painting, a faint second outline sometimes appears, showing where the artist first placed  the figure’s arm. Traces of a pentimento, a change made during painting, may become visible as an upper layer of paint grows more transparent with age or may be detected through infrared or X-ray imaging. The outline indicates more than the arm's former position. Shifting the arm may have opened a gap between two figures or exposed a face that had been partly concealed, redirecting the viewer's attention. In other canvases, an entire figure has been painted out, altering which part of the scene the eye settles on first. Once a picture hangs on a gallery wall, its arrangement can appear so inevitable that it is difficult to imagine the scene composed any other way. But the unity of the finished picture may owe much to arrangements that the artist tried and then abandoned.",
    "choices": [
     "그림의 수정 흔적은 초기 구도의 문제점을 드러낸다.",
-    "숨은 수정 흔적을 찾는 기술은 제작 과정의 이해를 돕는다.",
-    "완성된 그림의 구도에는 제작 중 화가의 선택이 담겨 있다.",
+    "수정 흔적을 찾는 기술은 제작 과정의 이해를 돕는다.",
+    "완성된 그림의 구도는 제작 과정의 화가의 선택을 담고 있다.",
     "그림의 요소를 덜어 내면 관람객의 시선이 달라질 수 있다.",
-    "완성된 그림의 구도는 초기 구상을 복원할 때 비로소 이해된다."
+    "완성된 그림의 구도는 초기 구상을 복원해야 이해할 수 있다."
    ],
-   "answer": "완성된 그림의 구도에는 제작 중 화가의 선택이 담겨 있다.",
+   "answer": "완성된 그림의 구도는 제작 과정의 화가의 선택을 담고 있다.",
    "answer_index": 3,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": null,
    "vocabulary": {
-    "faint": "희미한",
-    "outline": "윤곽선",
-    "trace": "흔적",
-    "pentimento": "펜티멘토(제작 중 화가가 고친 부분)",
-    "transparent": "투명한",
-    "detect": "감지하다",
+    "transparent": "투명한, 속이 비치는",
     "infrared": "적외선의",
-    "imaging": "영상 촬영",
-    "indicate": "보여 주다, 나타내다",
-    "former": "이전의",
-    "conceal": "숨기다, 가리다",
-    "redirect": "다른 곳으로 향하게 하다",
-    "canvas": "(유화) 그림, 캔버스",
-    "paint out": "덧칠해 지우다",
-    "settle on": "~에 머물다",
-    "arrangement": "배치, 배열",
-    "inevitable": "필연적인",
-    "compose": "구성하다",
-    "unity": "통일감",
-    "owe A to B": "A를 B에 힘입다",
-    "abandon": "버리다, 포기하다"
-   },
-   "points": null
+    "redirect": "돌려쓰다; *다른 방향으로 돌리다",
+    "paint out": "(낙서 등)을 페인트칠해서 없애다",
+    "inevitable": "불가피한, 필연적인",
+    "owe A to B": "A를 B 덕분에 얻게 되다"
+   }
   },
   {
    "type": "problem",
@@ -258,7 +187,7 @@
    "engine_type": "Type 1 - Skill",
    "origin_passage": null,
    "stem": "다음 글의 주제로 가장 적절한 것은?",
-   "passage": "A child learning the word leaf encounters objects that differ in shape, size, and color, but soon learns to apply the same word to leaves she has never seen. This ability depends on overlooking differences that would matter if she were identifying a particular leaf. Friedrich Nietzsche suggests that a curious reversal can follow from such acts of classification. Once a general term becomes familiar, we may begin to imagine that the category existed before the individual things it names, as though actual leaves were imperfect versions of a single ideal leaf. Yet what appears to be a natural unity was produced by setting aside distinctions among things that were never entirely alike. As words circulate through repeated use, the choices involved in forming their meanings become increasingly difficult to recognize. Nietzsche likens accepted truths to coins whose stamped images have worn away: no longer recognized as coins, they are taken for plain metal, as if they had never been shaped by human hands.",
+   "passage": "A child learning the word <i>leaf </i>encounters objects that differ in shape, size, and color, but soon learns to apply the same word to leaves she has never seen. This ability depends on overlooking differences that would matter if she were identifying a particular leaf. Friedrich Nietzsche suggests that a curious reversal can follow from such acts of classification. Once a general term becomes familiar, we may begin to imagine that the category existed before the individual things it names, as though actual leaves were imperfect versions of a single ideal leaf. Yet what appears to be a natural unity was produced by setting aside distinctions among things that were never entirely alike. As words circulate through repeated use, the choices involved in forming their meanings become increasingly difficult to recognize. Nietzsche likens such concepts, and the truths built on them, to coins whose stamped images have worn away: no longer recognized as coins, they are taken for plain metal, as if they had never been shaped by human hands.",
    "choices": [
     "the significance of individual differences in the formation of concepts",
     "the concealment of conceptual origins through habitual language use",
@@ -279,34 +208,12 @@
    "mc_sa": null,
    "footnote": null,
    "vocabulary": {
-    "encounter": "접하다, 마주치다",
-    "apply A to B": "A를 B에 적용하다",
-    "overlook": "무시하다, 간과하다",
-    "identify": "식별하다",
-    "particular": "특정한",
-    "curious": "기묘한",
-    "reversal": "역전, 뒤바뀜",
+    "curious": "호기심이 강한; *기묘한",
     "classification": "분류",
-    "general term": "일반 용어",
-    "category": "범주",
-    "individual": "개별의",
-    "imperfect": "불완전한",
-    "ideal": "이상적인",
-    "unity": "통일체, 단일성",
-    "set aside": "제쳐 두다",
-    "distinction": "차이, 구별",
-    "entirely": "완전히",
-    "circulate": "유통되다, 돌다",
-    "involved in": "~에 관여된",
-    "increasingly": "점점 더",
-    "recognize": "알아차리다, 인식하다",
     "liken A to B": "A를 B에 비유하다",
-    "accepted": "받아들여진, 인정된",
-    "stamped": "새겨진, 찍힌",
-    "wear away": "닳아 없어지다",
-    "plain": "그저 ~인, 평범한"
-   },
-   "points": null
+    "wear away": "닳아 없어지게 하다, 파멸시키다",
+    "plain": "분명한; *보통의[평범한]"
+   }
   },
   {
    "type": "problem",
@@ -319,7 +226,7 @@
    "engine_type": "Type 1 - Skill",
    "origin_passage": null,
    "stem": "다음 글의 제목으로 가장 적절한 것은?",
-   "passage": "Robert Siegler and his colleague Eric Jenkins followed the same children, aged four and five, as they solved addition problems over roughly eleven weeks, recording how each child arrived at an answer rather than simply marking it right or wrong. A child might count from one on a given problem and begin from the larger number on the next. Even after discovering the more efficient method, children did not apply it consistently; they occasionally returned to an older one, and the newer approach became more prevalent only gradually over a series of sessions. Imagine observing a child on just two occasions, once before the new method emerged and again after it had become routine. Those two snapshots could make the change resemble an abrupt leap from one mode of thinking to another. The intervening sessions, however, would reveal the child alternating between methods. What appears to be a distinct stage in development may therefore depend partly on how much of the transition the observer happens to witness.",
+   "passage": "Robert Siegler and his colleague Eric Jenkins  tracked a group of eight children, aged four and five, as they solved addition problems over roughly eleven weeks, recording how each child arrived at an answer rather than simply marking it right or wrong. A child might count from one on a given problem and begin from the larger number on the next. Even after discovering the more efficient method, children did not apply it consistently; they occasionally returned to an older one, and the newer approach became more prevalent only gradually over a series of sessions. Imagine observing a child on just two occasions, once before the new method emerged and again after it had become routine. Those two snapshots could make the change resemble an abrupt leap from one mode of thinking to another. The intervening sessions, however, would reveal the child alternating between methods. What appears to be a distinct stage in development may therefore depend partly on how much of the transition the observer happens to witness.",
    "choices": [
     "Can Repeated Testing Make Children Learn Faster?",
     "Learning to Add: Finding a Faster Way to Count",
@@ -329,7 +236,7 @@
    ],
    "choice_translations": [
     "반복된 시험이 아이들을 더 빨리 배우게 할 수 있을까?",
-    "덧셈 배우기: 더 빨리 세는 방법 찾기",
+    "덧셈 배우기: 더 빨리 수를 세는 방법 찾기",
     "더 빠른 답이 학습에 대해 말해 주지 않는 것",
     "새로운 방법이 등장해도 옛 습관은 남는다",
     "학습 곡선이 계단처럼 보일 때"
@@ -340,33 +247,12 @@
    "mc_sa": null,
    "footnote": null,
    "vocabulary": {
-    "colleague": "동료",
-    "addition": "덧셈",
-    "arrive at": "~에 도달하다",
-    "efficient": "효율적인",
-    "apply": "적용하다, 쓰다",
-    "consistently": "일관되게",
-    "occasionally": "때때로",
-    "approach": "방법, 접근법",
-    "prevalent": "널리 퍼진",
-    "gradually": "서서히",
-    "session": "(활동의) 회, 시간",
-    "emerge": "나타나다",
-    "routine": "일상적인",
-    "snapshot": "순간의 모습, 단편",
-    "resemble": "~와 닮다",
-    "abrupt": "갑작스러운",
-    "leap": "도약",
-    "mode": "방식",
-    "intervening": "사이에 있는",
+    "prevalent": "보편화된, 유행하는",
+    "abrupt": "갑작스러운, 느닷없는",
+    "intervening": "(두 사건) 사이에 있는",
     "alternate": "번갈아 하다",
-    "distinct": "뚜렷한",
-    "stage": "단계",
-    "development": "발달",
-    "transition": "전환",
-    "witness": "목격하다"
-   },
-   "points": null
+    "transition": "전환"
+   }
   },
   {
    "type": "problem",
@@ -379,7 +265,7 @@
    "engine_type": "Type 1 - Skill",
    "origin_passage": null,
    "stem": "다음 도표의 내용과 일치하지 <u>않는</u> 것은?",
-   "passage": "The graph above compares the percentages of people aged 16–74 in five European countries who took an online course in the three months before the survey in each of two years, 2020 and 2024. ① Ireland had the highest percentage in 2024, which was more than twice its percentage in 2020. ② Italy recorded the lowest percentage among the five countries in both years, although its percentage was higher in 2024 than in 2020. ③ In 2020, the percentage for the Netherlands was lower than that for Spain, but in 2024 the Netherlands overtook Spain with a percentage of over 30%. ④ Spain, which ranked first in 2020, saw its percentage increase by more than five percentage points from 2020 to 2024. ⑤ Sweden was the only country whose percentage decreased from 2020 to 2024, but its percentage in 2024 was still higher than Italy's.",
+   "passage": "The graph above compares the percentages of people  in five European countries who took an online course in the three months before the survey in 2020 and 2024. ①Ireland had the highest percentage in 2024, which was more than twice its 2020 figure. ② Italy recorded the lowest percentage among the five countries in both years, although its percentage was higher in 2024 than in 2020. ③ In 2020, the Netherlands trailed Spain, but in 2024 it overtook Spain with a percentage of over 30%.  ④ Spain, which ranked first in 2020, saw its percentage increase by more than five percentage points from 2020 to 2024. ⑤Sweden was the only country whose percentage decreased from 2020 to 2024, but its 2024 figure still surpassed Italy's.",
    "choices": [],
    "answer": "4",
    "answer_index": 4,
@@ -387,16 +273,9 @@
    "mc_sa": null,
    "footnote": null,
    "vocabulary": {
-    "compare": "비교하다",
-    "percentage": "비율",
-    "aged": "~세의",
-    "online course": "온라인 강좌",
-    "survey": "설문 조사",
-    "record": "기록하다",
     "overtake": "앞지르다",
-    "rank": "(순위를) 차지하다",
-    "percentage point": "퍼센트포인트",
-    "decrease": "감소하다"
+    "trail": "뒤처지다, 지고 있다",
+    "surpass": "능가하다, ···보다 뛰어나다"
    },
    "source_data": {
     "chart_data_csv": "label,2020,2024\nIreland,16.2,35.2\nItaly,13.4,18.0\nNetherlands,17.5,31.3\nSpain,26.4,30.2\nSweden,22.7,20.3\n",
@@ -451,13 +330,12 @@
     "fig = render(CHART_CSV, CFG)",
     "```"
    ],
-   "chart_image": "q25_25.png",
-   "points": null
+   "chart_image": "assets/FINAL-01_q25.png"
   },
   {
    "type": "problem",
    "q_number": 26,
-   "q_type": "인물 일치",
+   "q_type": "내용 불일치",
    "q_type_code": "bio_match",
    "genre": "Arts",
    "band": "수능",
@@ -465,39 +343,26 @@
    "engine_type": "Type 1 - Skill",
    "origin_passage": null,
    "stem": "José Limón에 관한 다음 글의 내용과 일치하지 <u>않는</u> 것은?",
-   "passage": "José Limón was a dancer and choreographer who helped shape American modern dance. He was born in Culiacán, Mexico, in 1908. His family moved to the United States in 1915 and eventually settled in Los Angeles, California. Limón briefly studied art at what is now UCLA before moving to New York in 1928 to pursue painting. There, a dance performance he happened to see led him to train with Doris Humphrey and Charles Weidman. After serving in the U.S. Army during World War II, he founded his own dance company, with Humphrey serving as its artistic director. In 1949, he created his best-known work, <i>The Moor's Pavane</i>, drawing on William Shakespeare's <i>Othello</i>. In 1950, his company performed in Mexico City. Limón went on to teach dance at the Juilliard School and continued to choreograph until his death in New Jersey in 1972.",
+   "passage": "José Limón was a dancer and choreographer who helped shape American modern dance. He was born in Culiacán, Mexico, in 1908. His family moved to the United States in 1915 and eventually settled in Los Angeles, California. Limón briefly studied art at what is now UCLA before moving to New York in 1928 to pursue painting. There, a dance performance he happened to see led him to train with Doris Humphrey and Charles Weidman. After serving in the U.S. Army during World War II, he founded his own dance company, with Humphrey serving as its artistic director. In 1949, he created his best-known work, <i>The Moor's Pavane</i>, drawing on William Shakespeare's <i>Othello</i>. In 1950, his company became the first American modern dance company to perform in Europe. Limón went on to teach dance at the Juilliard School and continued to choreograph until his death in New Jersey in 1972.",
    "choices": [
     "1915년에 가족과 함께 미국으로 이주했다.",
-    "UCLA에서 잠시 미술을 공부한 뒤 뉴욕으로 건너갔다.",
+    "현재의 UCLA에서 미술을 공부한 뒤 뉴욕으로 건너갔다.",
     "Doris Humphrey는 그가 창단한 무용단에서 예술 감독을 맡았다.",
     "그의 대표작은 Shakespeare의 희곡을 바탕으로 했다.",
-    "Juilliard School에서 가르치며 안무 활동을 중단했다."
+    "Juilliard School에서 무용을 가르치게 되며 안무 활동을 중단했다."
    ],
-   "answer": "Juilliard School에서 가르치며 안무 활동을 중단했다.",
+   "answer": "Juilliard School에서 무용을 가르치게 되며 안무 활동을 중단했다.",
    "answer_index": 5,
    "sample_answer": null,
    "mc_sa": null,
    "footnote": null,
    "vocabulary": {
     "choreographer": "안무가",
-    "shape": "형성하다",
-    "settle": "정착하다",
-    "briefly": "잠시",
-    "pursue": "추구하다",
-    "painting": "그림 (그리기)",
-    "performance": "공연",
-    "train": "훈련을 받다",
-    "serve": "복무하다; (직책을) 맡다",
-    "found": "창단하다, 설립하다",
-    "artistic director": "예술 감독",
-    "best-known": "가장 잘 알려진",
-    "draw on": "~을 바탕으로 하다",
-    "go on to": "이어서 ~하다",
-    "choreograph": "안무하다"
+    "serve": "식사를 내다; *근무하다, 복무하다",
+    "draw on": "···을 바탕으로 하다"
    },
    "source_url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Lim%C3%B3n",
-   "source_title": "José Limón",
-   "points": null
+   "source_title": "José Limón"
   },
   {
    "type": "problem",
@@ -510,13 +375,13 @@
    "engine_type": "Type 1 - Skill",
    "origin_passage": null,
    "stem": "Winter Constellation Night에 관한 다음 안내문의 내용과 일치하지 <u>않는</u> 것은?",
-   "passage": "<b>Winter Constellation Night</b><br>Join us at Harlow Observatory to learn how to identify star patterns in the winter sky!<br>∙ Date and Time: December 12, 8:00–10:30 p.m.<br>∙ Place: Outdoor Observation Deck, Harlow Observatory<br>∙ If it rains, the event will be held in the observatory's planetarium.<br>Ticket Price Includes<br>Individual $5 Access to the viewing area<br>Individual Plus $12 Access to the viewing area and telescope use<br>Family (up to 4 people) $18 Access to the viewing area, telescope use, and complimentary hot drinks<br>∙ Telescopes are available exclusively during outdoor viewing.<br>∙ Registration is online only and closes on December 4.<br>∙ Children under 10 must be accompanied by an adult.<br>∙ Only red flashlights are permitted on the deck. Participants can borrow one at the event.",
+   "passage": "<b>Winter Constellation Night</b><br>Join us at Harlow Observatory to learn how to identify star patterns in the winter sky!<br>∙ Date and Time: December 12, 8:00–10:30 p.m.<br>∙ Place: Outdoor Observation Deck, Harlow Observatory<br>∙ If it rains, the event will be held in the observatory's planetarium.<table><tr><th>Ticket</th><th>Price</th><th>Includes</th></tr><tr><td>Individual</td><td>$5</td><td>Access to the viewing area</td></tr><tr><td>Individual Plus</td><td>$12</td><td>Access to the viewing area and telescope use</td></tr><tr><td>Family (up to 4 people)</td><td>$18</td><td>Access to the viewing area, telescope use, and complimentary hot drinks</td></tr></table>∙ Telescopes are available exclusively during outdoor viewing.<br>∙ Registration is online only and closes on December 4.<br>∙ Children under 10 must be accompanied by an adult.<br>∙ Only red flashlights are permitted on the deck. Participants can borrow one at the event.",
    "choices": [
-    "비가 오면 천체 투영관에서 열린다.",
+    "비가 오면 행사는 천체 투영관에서 열린다.",
     "망원경 이용이 포함된 가장 저렴한 입장권은 12달러이다.",
-    "가족 입장권에는 따뜻한 음료가 포함된다.",
+    "가족 입장권에는 따뜻한 무료 음료가 포함된다.",
     "행사 전날까지 온라인으로 참가 신청을 할 수 있다.",
-    "행사에서 붉은빛을 내는 손전등을 빌릴 수 있다."
+    "행사 현장에서 붉은빛을 내는 손전등을 빌릴 수 있다."
    ],
    "answer": "행사 전날까지 온라인으로 참가 신청을 할 수 있다.",
    "answer_index": 4,
@@ -524,22 +389,11 @@
    "mc_sa": null,
    "footnote": null,
    "vocabulary": {
-    "observatory": "천문대",
-    "identify": "알아보다, 식별하다",
-    "observation deck": "관측대",
+    "observatory": "(천체·기상 등의) 관측소, 기상대",
     "planetarium": "천체 투영관",
-    "access": "입장, 이용",
-    "telescope": "망원경",
     "complimentary": "무료의",
-    "exclusively": "오로지",
-    "registration": "등록, 신청",
-    "accompany": "동반하다",
-    "flashlight": "손전등",
-    "permit": "허용하다",
-    "participant": "참가자",
-    "borrow": "빌리다"
-   },
-   "points": null
+    "exclusively": "독점적으로, 전적으로"
+   }
   },
   {
    "type": "problem",
@@ -552,7 +406,7 @@
    "engine_type": "Type 1 - Skill",
    "origin_passage": null,
    "stem": "Maple Ridge Trail Run에 관한 다음 안내문의 내용과 일치하는 것은?",
-   "passage": "<b>Maple Ridge Trail Run</b><br>Explore the hills and forest paths of Cedar Hollow this spring! Take a walk through the forest or join one of two trail runs.<br><b>Event Details</b><br>∙ Date and Time: May 15, 9:00 a.m.–1:00 p.m.<br>∙ Location: Cedar Hollow Forest<br>∙ Free shuttle buses run from Elmwood Station to the forest before the event and back to the station afterward.<br><b>Courses</b><br>Course Distance Who Can Join Start Time<br>Forest Walk 4 km All ages 9:30 a.m.<br>Hill Trail 8 km Ages 14 and older 9:15 a.m.<br>Ridge Challenge 15 km Ages 16 and older 9:00 a.m.<br><b>Registration and Check-in</b><br>∙ Register in advance. The $25 entry fee includes a reusable water bottle, which participants receive at check-in.<br>∙ Check in at the forest entrance from 8:00 to 8:45 a.m.<br>∙ Requests to switch to a shorter course must be made at check-in.",
+   "passage": "<b>Maple Ridge Trail Run</b><br>Explore the hills and forest paths of Cedar Hollow this spring! Take a walk through the forest or join one of two trail runs.<br><b>Event Details</b><br>∙ Date and Time: May 15, 9:00 a.m.–1:00 p.m.<br>∙ Location: Cedar Hollow Forest<br>∙ Free shuttle buses run from Elmwood Station to the forest before the event and back to the station afterward.<br><b>Courses</b><table><tr><th>Course</th><th>Distance</th><th>Who Can Join</th><th>Start Time</th></tr><tr><td>Forest Walk</td><td>4 km</td><td>All ages</td><td>9:30 a.m.</td></tr><tr><td>Hill Trail</td><td>8 km</td><td>Ages 14 and older</td><td>9:15 a.m.</td></tr><tr><td>Ridge Challenge</td><td>15 km</td><td>Ages 16 and older</td><td>9:00 a.m.</td></tr></table><b>Registration and Check-in</b><br>∙ Register in advance. The $25 entry fee includes a reusable water bottle, which participants receive at check-in.<br>∙ Check in at the forest entrance from 8:00 to 8:45 a.m.<br>∙ Requests to switch to a shorter course must be made at check-in.",
    "choices": [
     "무료 셔틀버스는 행사장으로 가는 편만 운행한다.",
     "Hill Trail 코스는 Ridge Challenge 코스보다 먼저 출발한다.",
@@ -566,24 +420,11 @@
    "mc_sa": null,
    "footnote": null,
    "vocabulary": {
-    "explore": "탐험하다",
-    "path": "길",
-    "trail run": "트레일 런(산길·숲길 달리기)",
-    "shuttle bus": "셔틀버스",
-    "afterward": "그 후에",
-    "distance": "거리",
-    "register": "등록하다",
-    "in advance": "사전에, 미리",
+    "trail": "시골길, 오솔길",
     "entry fee": "참가비",
-    "include": "포함하다",
     "reusable": "재사용할 수 있는",
-    "participant": "참가자",
-    "check in": "(도착을 알리고) 수속하다",
-    "entrance": "입구",
-    "request": "요청",
-    "switch": "바꾸다, 전환하다"
-   },
-   "points": null
+    "check in": "탑승 수속; 탑승 수속 장소"
+   }
   },
   {
    "type": "problem",
@@ -596,7 +437,7 @@
    "engine_type": "Type 1 - Skill",
    "origin_passage": null,
    "stem": "다음 글의 밑줄 친 부분 중, 어법상 <u>틀린</u> 것은?",
-   "passage": "Counter-illumination is a kind of camouflage ①<u>in which</u> an animal gives off light from its underside to match the brighter water above. Light usually draws attention, but here glowing helps an animal go unnoticed. A predator looking up would normally see the Hawaiian bobtail squid as a dark shape against the moonlit surface. However, the bacterial cells that the squid keeps in a special organ on its underside ②<u>emit</u> a soft light that makes this silhouette harder to see. The squid can adjust this light to match the moonlight filtering down through the waves, making ③<u>its</u> outline almost invisible. ④<u>Kept</u> inside the organ, the bacteria receive the nutrients they need to multiply. Each morning, the squid releases most of the bacteria, and those left behind multiply again by nightfall. The light that the bacteria produce and that the squid adjusts as the brightness of the water above it changes ⑤<u>allowing</u> the animal to blend into a background that is itself far from constant.",
+   "passage": "Counter-illumination is a kind of camouflage ①<u>in which</u> a sea animal gives off light from its underside to match the brighter water above. Light usually draws attention, but here glowing helps an animal go unnoticed. For instance, a predator looking up would normally see the Hawaiian bobtail squid as a dark shape against the moonlit surface. However, the bacterial cells that the squid hosts in a special organ on its underside ②<u>emit</u> a soft light that makes this silhouette harder to see. The squid can adjust this light to match the moonlight filtering down through the waves, making ③<u>its</u> outline almost invisible. While inside the organ, the bacteria④<u>are provided</u> with the nutrients they need to multiply. Each morning, the squid releases most of the bacteria, and those left behind multiply again by nightfall. The light that the bacteria produce and that the squid adjusts as the brightness of the water above it changes ⑤<u>allowing</u> the animal to blend into a background that is itself far from constant.",
    "choices": [],
    "answer": "5",
    "answer_index": 5,
@@ -614,28 +455,11 @@
    ],
    "vocabulary": {
     "camouflage": "위장",
-    "give off": "(빛·열 등을) 내다",
-    "underside": "아랫면",
-    "draw attention": "주의를 끌다",
-    "go unnoticed": "눈에 띄지 않다",
-    "predator": "포식자",
+    "give off": "(냄새·빛·열 등을) 내뿜다, 발산하다",
     "moonlit": "달빛이 비치는",
-    "bacterial": "세균의",
-    "organ": "(생물의) 기관",
-    "emit": "(빛·열 등을) 내뿜다",
     "silhouette": "실루엣, 윤곽",
-    "adjust": "조절하다",
-    "filter": "(빛 등이) 새어 들어오다",
-    "outline": "윤곽",
-    "nutrient": "영양분",
-    "multiply": "증식하다",
-    "release": "내보내다",
-    "nightfall": "해 질 녘",
-    "brightness": "밝기",
-    "blend into": "~에 섞여 들다",
-    "constant": "일정한"
-   },
-   "points": null
+    "filter": "여과하다; *(빛 등이) 새어 들어오다"
+   }
   },
   {
    "type": "problem",
@@ -648,7 +472,7 @@
    "engine_type": "Type 1 - Skill",
    "origin_passage": null,
    "stem": "다음 글의 밑줄 친 부분 중, 문맥상 낱말의 쓰임이 적절하지 <u>않은</u> 것은?",
-   "passage": "Put a heavy ball on a soft mattress, and the surface beneath it sinks while the area around it bulges upward. During the last ice age, thick sheets of ice pressed down on the land beneath them and ①<u>raised</u> some of the land just beyond their edges. Unlike a mattress, the Earth changes shape so slowly that the adjustment ②<u>continues</u> thousands of years after the weight has been removed. Along parts of the Gulf of Bothnia, where thick ice once pressed down, stretches of land formerly covered by water now ③<u>emerge</u> as the ground rises. A gauge attached to a pier measures the height of the water relative to the pier. If the sea surface itself rose along this coast, the movement of the land would ④<u>amplify</u> the rise recorded by the gauge. Around Chesapeake Bay, by contrast, land that was once pushed upward beyond the edge of an ice sheet is now sinking. That downward movement ⑤<u>intensifies</u> the local effects of rising sea levels.",
+   "passage": "If you put something heavy on a soft mattress, the surface beneath it will sink while the area around it will bulge upward. If you remove the object, the mattress will return to its original form. The Earth’s crust responds in much the same way. During the last ice age, thick sheets of ice pressed down on the land beneath them and ①<u>raised</u> some of the land just beyond their edges. Unlike a mattress, however, the Earth changes shape so slowly that the adjustment ②<u>continues</u> thousands of years after the weight has been removed. Along parts of the Gulf of Bothnia, where thick ice once pressed down, stretches of land formerly covered by water now ③<u>emerge</u> as the ground rises. The rise of the land ④<u>amplifies</u> the effects of rising sea levels in the area. Around Chesapeake Bay, by contrast, land that was once pushed upward beyond the edge of an ice sheet is now sinking. That downward movement ⑤<u>intensifies</u> the local effects of rising sea levels.",
    "choices": [],
    "answer": "4",
    "answer_index": 4,
@@ -657,23 +481,12 @@
    "footnote": null,
    "vocabulary": {
     "bulge": "불룩해지다",
-    "ice age": "빙하기",
-    "sheet": "(얼음 등의) 넓은 층",
-    "press down": "내리누르다",
-    "edge": "가장자리",
-    "adjustment": "조정",
-    "remove": "제거하다",
+    "crust": "(지구 등 행성의) 지각",
+    "ice sheet": "(육지를 덮고 있는) 빙상, 대륙빙하",
+    "adjustment": "수정[조정]",
     "stretch": "(땅의) 구간, 지대",
-    "formerly": "이전에",
-    "emerge": "드러나다, 나타나다",
-    "gauge": "계기, 측정기",
-    "attach": "부착하다",
-    "pier": "부두",
-    "relative to": "~을 기준으로",
     "amplify": "증폭시키다",
-    "by contrast": "대조적으로",
-    "intensify": "심화시키다",
-    "sea level": "해수면"
+    "intensify": "심화시키다"
    },
    "points": 3
   },
@@ -719,27 +532,15 @@
    ],
    "vocabulary": {
     "setting": "환경, 상황",
-    "clarify": "분명히 하다",
-    "trait": "형질",
-    "pass on": "전하다, 물려주다",
-    "independently": "독립적으로",
     "rediscover": "재발견하다",
-    "organism": "생물, 유기체",
     "pollen": "꽃가루",
     "inherit": "물려받다, 유전되다",
-    "predict": "예측하다",
     "fruit fly": "초파리",
     "pairing": "짝지어짐, 짝",
     "chromosome": "염색체",
-    "tend to": "~하는 경향이 있다",
-    "whereas": "~인 반면",
-    "frequency": "빈도",
-    "linked": "연관된",
-    "work out": "알아내다",
-    "relative": "상대적인",
-    "laboratory": "실험실"
-   },
-   "points": null
+    "whereas": "···인 반면",
+    "work out": "알아내다"
+   }
   },
   {
    "type": "problem",
@@ -762,10 +563,10 @@
    ],
    "choice_translations": [
     "다른 사람들의 판단을 자신의 것처럼 취급하다",
-    "그녀 자신의 노동이 만들어 낸 것을 보호하다",
-    "그녀가 벌 것으로 예상했던 수입을 확보하다",
+    "그녀의 노동으로 생산한 것을 보호하다",
+    "그녀가 얻을 것으로 기대했던 수입을 확보하다",
     "고객들에게 자신들의 주장이 사실임을 입증하게 하다",
-    "그녀에게 자신의 빵에 대한 비판을 통제할 권한을 주다"
+    "그녀에게 자신의 빵에 대한 비판을 통제할 권한을 부여하다"
    ],
    "answer": "treat other people's judgments as her own",
    "answer_index": 1,
@@ -773,28 +574,16 @@
    "mc_sa": null,
    "footnote": null,
    "vocabulary": {
-    "rival": "경쟁자",
-    "circulate": "퍼뜨리다",
-    "rumor": "소문",
+    "circulate": "(공기·혈액 등을) 순환시키다; *(소문·이야기 등이) 퍼지다",
     "regular customer": "단골손님",
-    "desert": "떠나다, 버리다",
-    "disprove": "틀렸음을 입증하다",
-    "theory": "이론",
-    "property": "재산",
-    "labor": "노동",
-    "legitimately": "정당하게",
-    "claim": "자기 것이라고 주장하다",
-    "purchase": "구매하다",
-    "reputation": "평판",
-    "by contrast": "그에 반해",
-    "reside in": "~에 존재하다",
+    "desert": "사막; *떠나다",
+    "disprove": "오류를 입증하다, 논박하다",
+    "legitimately": "합법적으로, 정당하게",
+    "reside in": "(권력·권리 등이) ···에(게) 있다, 속하다",
     "assessment": "평가",
-    "permit": "허용하다",
     "sue": "고소하다",
-    "regard A as B": "A를 B로 여기다",
-    "effectively": "사실상"
-   },
-   "points": null
+    "effectively": "효과적으로; *사실상"
+   }
   },
   {
    "type": "problem",
@@ -809,17 +598,17 @@
    "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
    "passage": "A scientific model is commonly conceived as a miniature, simplified replica of the world, made by eliminating details a given inquiry does not demand. Yet some simplifications follow a different logic, in which __________________. When U.S. Army engineers built a model of San Francisco Bay in the 1950s, they did not need to reproduce details such as the colors of rooftops along the shore; leaving them out rendered the model less comprehensive, but the features it retained, such as the contour of the shoreline, still corresponded faithfully to the actual bay. The depth, however, was handled differently: at the bay's genuine proportions, the water over its mudflats would have been too shallow to measure, so the engineers used a larger scale for depth than for horizontal distances. Because this change made the water flow too fast, they added small copper pieces to the floor to slow it down and bring the flow closer to that of the actual bay.",
    "choices": [
-    "every feature that influences the water is kept",
+    "every feature that influences the outcome is kept",
     "whatever the question does not need is left out",
     "accuracy is given up wherever it costs too much",
     "what matters is enlarged so that it is more visible",
     "one aspect is altered to improve accuracy elsewhere"
    ],
    "choice_translations": [
-    "물에 영향을 미치는 모든 특징이 유지된다",
-    "질문에 필요하지 않은 것은 무엇이든 생략된다",
-    "비용이 너무 많이 드는 곳에서는 정확성을 포기한다",
-    "중요한 부분을 더 잘 볼 수 있도록 확대한다",
+    "결과에 영향을 미치는 모든 특성이 유지된다",
+    "탐구에 필요하지 않은 것은 무엇이든 생략된다",
+    "비용이 너무 많이 드는 경우 정확성을 포기한다",
+    "중요한 부분은 더 잘 보이도록 확대된다",
     "한 측면을 바꾸어 다른 측면의 정확도를 높인다"
    ],
    "answer": "one aspect is altered to improve accuracy elsewhere",
@@ -834,25 +623,14 @@
    ],
    "vocabulary": {
     "conceive": "여기다, 생각하다",
-    "miniature": "축소된",
-    "replica": "복제품",
     "eliminate": "제거하다",
-    "inquiry": "탐구, 연구",
-    "demand": "요구하다",
-    "logic": "논리",
-    "reproduce": "재현하다",
-    "render": "~하게 만들다",
+    "render": "···하게 만들다",
+    "faithfully": "(사실, 원본 등에) 충실하게, 정확하게",
     "comprehensive": "포괄적인",
     "retain": "유지하다",
     "contour": "윤곽",
-    "correspond to": "~와 일치하다",
-    "faithfully": "충실하게",
     "genuine": "실제의, 진짜의",
-    "proportion": "비율",
-    "shallow": "얕은",
-    "scale": "축척",
-    "horizontal": "수평의",
-    "copper": "구리"
+    "scale": "축척"
    },
    "points": 3
   },
@@ -867,17 +645,17 @@
    "engine_type": "Type 1 - Skill",
    "origin_passage": null,
    "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
-   "passage": "The assumption that cultural influence can be measured by resemblance, by how closely a borrowed practice still mirrors its source, underlies much of the anxiety about one culture absorbing another. On this view, a custom thoroughly reworked by its new hosts testifies to the weakening, rather than the persistence, of the exporting society's reach. Cricket in Bermuda would seem to confirm the point: British troops played the game on the island in the nineteenth century, but today the annual Cup Match is a central part of the island's public celebrations commemorating the end of slavery in 1834. Yet this standard presupposes that influence resides in fidelity, as though a custom could matter only as long as it remains unaltered. Without its annual match, the celebration would lose one of its defining traditions, whether or not those who crowd the grounds recall where the sport came from. What the measure overlooks, then, is that a borrowed practice may __________________.",
+   "passage": "The assumption that cultural influence can be measured by how closely a borrowed practice still resembles its source underlies much of the anxiety about one culture absorbing another. On this view, a custom thoroughly reworked by its new hosts testifies to the weakening, rather than the persistence, of the exporting society's reach. Cricket in Bermuda would seem to confirm the point: British troops played the game on the island in the nineteenth century, but today the annual Cup Match is a central part of the island's public celebrations commemorating the end of slavery in 1834. Yet this standard presupposes that influence resides in fidelity, as though a custom could matter only as long as it remains unaltered. Without its annual match, the celebration would lose one of its defining traditions, whether or not those who crowd the grounds recall where the sport came from. What the measure overlooks, then, is that a borrowed practice may __________________.",
    "choices": [
     "carry its source's influence while changing roles",
-    "draw its force solely from the hosts who adopt it",
+    "draw its significance solely from the hosts who adopt it",
     "lose its cultural ties as its local role grows",
     "gain importance only after losing its original form",
     "depend on its hosts remembering its origins"
    ],
    "choice_translations": [
     "원래 문화의 영향을 지닌 채 역할을 바꾸다",
-    "오로지 그것을 받아들인 주인들에게서만 힘을 얻다",
+    "그것을 받아들인 사람들에게서만 그 중요성을 얻다",
     "현지에서의 역할이 커지면서 원래 문화와의 연결을 잃다",
     "원래 형태를 잃은 뒤에야 중요성을 얻다",
     "받아들인 사람들이 그 기원을 기억하는 데 달려 있다"
@@ -893,31 +671,21 @@
     }
    ],
    "vocabulary": {
-    "assumption": "가정",
-    "resemblance": "닮음, 유사성",
-    "mirror": "반영하다",
-    "underlie": "~의 바탕에 깔려 있다",
-    "absorb": "흡수하다",
+    "assumption": "가정, (확증이 없는) 전제",
     "thoroughly": "철저히",
-    "rework": "개작하다",
-    "testify to": "~을 입증하다",
-    "persistence": "지속",
-    "reach": "영향력이 미치는 범위",
-    "troops": "군대",
-    "commemorate": "기념하다",
-    "slavery": "노예제",
+    "rework": "개작하다, 대폭 수정하다",
+    "testify": "증언을 하다; 증명하다",
+    "persistence": "끈기; *지속",
+    "reach": "도달하다; *힘[능력]이 미치는 범위",
     "presuppose": "전제하다",
-    "reside in": "~에 있다",
-    "unaltered": "변하지 않은",
-    "defining": "규정하는, 결정적인",
-    "overlook": "간과하다"
+    "unaltered": "(건물·정책 등이) 변하지 않은"
    },
    "points": 3
   },
   {
    "type": "problem",
    "q_number": 35,
-   "q_type": "무관한 문장",
+   "q_type": "흐름과 무관한 문장",
    "q_type_code": "irrelevant_sentence",
    "genre": "Environment, Resources & Recycling",
    "band": "수능 HARD",
@@ -933,28 +701,14 @@
    "mc_sa": null,
    "footnote": null,
    "vocabulary": {
-    "environmental impact": "환경 영향",
-    "basis": "기준",
-    "grocery": "식료품, 장 본 물건",
-    "resource": "자원",
-    "lightweight": "가벼운",
-    "load": "짐",
-    "production": "생산",
-    "burden": "부담",
-    "spread": "나누다, 분산시키다",
+    "basis": "근거; *기준(단위)",
+    "spread": "확산되다; * 분산시키다",
     "additional": "추가의",
-    "share": "몫",
-    "assign": "할당하다",
-    "estimate": "추정하다",
-    "conventional": "일반적인, 재래식의",
-    "reuse": "재사용",
-    "reference": "기준, 참조",
-    "take ~ seriously": "~을 진지하게 여기다",
-    "disposal": "폐기",
-    "litter": "쓰레기",
-    "overall": "전반적인"
-   },
-   "points": null
+    "assign": "부여하다, 할당하다",
+    "estimate": "추정하다, 어림잡다",
+    "reference": "언급; *기준",
+    "disposal": "폐기, 처리"
+   }
   },
   {
    "type": "problem",
@@ -970,7 +724,7 @@
    "passage_blocks": [
     {
      "label": "anchor",
-     "passage": "A simple way to think about fullness is to picture a car's fuel gauge whose needle rises with every bite. If appetite worked that way, every food on the table would lose its pull to the same degree, whatever a person had eaten.",
+     "passage": "It is easy to imagine that fullness works like a car’s fuel gauge whose needle rises with every bite. But if appetite worked that way, every food on the table would lose its pull to the same degree, whatever a person had eaten.",
      "added_marker": ""
     },
     {
@@ -980,7 +734,7 @@
     },
     {
      "label": "B",
-     "passage": "Volunteers first rated several foods, ate as much as they wanted of one of them, and subsequently rated all the foods again. Liking declined noticeably for the food they had eaten at lunch, whereas liking for the other foods declined less.",
+     "passage": "In one experiment, volunteers first rated several foods, then ate as much as they wanted of one of them, and subsequently rated all the foods again. Liking declined noticeably for the food they had eaten, whereas liking for the other foods declined less.",
      "added_marker": ""
     },
     {
@@ -1002,31 +756,16 @@
    "mc_sa": null,
    "footnote": null,
    "vocabulary": {
-    "fullness": "배부름",
-    "picture": "떠올리다, 상상하다",
     "fuel gauge": "연료 게이지",
-    "needle": "바늘",
-    "appetite": "식욕",
-    "pull": "끌림, 매력",
-    "degree": "정도",
-    "volunteer": "자원자",
-    "overall": "전체적인",
-    "appeal": "매력",
-    "stated": "말로 밝힌, 명시된",
+    "appetite": "*식욕; 욕구",
     "preference": "선호",
-    "rate": "평가하다",
-    "decline": "떨어지다, 감소하다",
-    "related": "관련된",
     "unexpectedly": "예상치 못하게",
-    "course": "(식사의) 코스",
     "evaluate": "평가하다",
-    "noticeably": "눈에 띄게",
-    "whereas": "~인 반면",
-    "intake": "섭취량",
+    "noticeably": "눈에 띄게, 확연하게",
+    "intake": "*(음식·음료 등의) 섭취(량); 채용자(수)",
     "subsequently": "이어서, 그 후에",
-    "assortment": "여러 가지, 모음"
-   },
-   "points": null
+    "assortment": "(다양한 종류의) 구색, 모음"
+   }
   },
   {
    "type": "problem",
@@ -1042,7 +781,7 @@
    "passage_blocks": [
     {
      "label": "anchor",
-     "passage": "One theory treats an emotion as a kind of judgment: to fear something is to judge it dangerous. On a strict version of this view, once someone no longer judges a situation to be threatening, the fear should vanish.",
+     "passage": "According to one theory, emotion is a kind of   judgment: to fear something is to judge it dangerous. On a strict version of this view, once someone no longer judges a situation to be threatening, the fear should vanish.",
      "added_marker": ""
     },
     {
@@ -1074,34 +813,20 @@
    "mc_sa": null,
    "footnote": null,
    "vocabulary": {
-    "emotion": "감정",
-    "judgment": "판단",
-    "strict": "엄격한",
-    "threatening": "위협적인",
-    "vanish": "사라지다",
-    "resemble": "닮다",
-    "perception": "지각",
-    "reassurance": "안심, 확신을 주는 말",
-    "merely": "단지",
-    "confirm": "확인해 주다",
-    "uneventful": "별일 없는",
-    "encounter": "만남",
-    "ease": "누그러뜨리다",
-    "anxiety": "불안",
-    "confident": "확신하는",
+    "perception": "지각, 감각",
+    "reassurance": "안심시키기, 안심시키는 말[행동]",
+    "uneventful": "(별일 없이) 특별한 일이 없는",
     "reasonably": "합리적으로",
-    "harshly": "혹독하게",
-    "uneasy": "불안한",
-    "split": "분열",
-    "illusion": "착시, 환상",
-    "likewise": "마찬가지로"
+    "harshly": "혹독하게, 가혹하게",
+    "uneasy": "불안한, 걱정스러운",
+    "split": "분열; *차이, 격차"
    },
    "points": 3
   },
   {
    "type": "problem",
    "q_number": 38,
-   "q_type": "문장 삽입",
+   "q_type": "주어진 문장의 위치",
    "q_type_code": "insertion",
    "genre": "Physics, Chemistry, Biology",
    "band": "수능 HARD",
@@ -1128,34 +853,18 @@
    "mc_sa": null,
    "footnote": null,
    "vocabulary": {
-    "position": "위치",
-    "satellite": "위성",
-    "signal": "신호",
-    "lightning": "번개",
-    "thunder": "천둥",
-    "record": "기록",
-    "accurate": "정확한",
-    "rate": "속도, 빠르기",
-    "motion": "운동",
-    "gravity": "중력",
-    "orbit": "궤도",
-    "pull": "끌어당기는 힘",
-    "uncorrected": "보정하지 않은",
-    "estimate": "추정치",
-    "drift": "어긋나다, 표류하다",
-    "archer": "궁수",
-    "launch": "발사",
-    "monitor": "감시하다",
-    "transmit": "전송하다",
-    "compensate for": "~을 보정하다, 보상하다",
+    "pull": "당기기; *당기는 힘, 인력",
+    "estimate": "추산(치), 추정(치)",
+    "drift": "표류하다; *(서서히) 이동하다[움직이다]",
+    "transmit": "(전파·데이터 등을) 송신하다, 방송하다",
+    "compensate for": "보완하다, 상쇄하다",
     "microsecond": "마이크로초(백만분의 1초)"
-   },
-   "points": null
+   }
   },
   {
    "type": "problem",
    "q_number": 39,
-   "q_type": "문장 삽입",
+   "q_type": "주어진 문장의 위치",
    "q_type_code": "insertion",
    "genre": "Psychology",
    "band": "수능 HARD",
@@ -1183,40 +892,15 @@
    "footnote": null,
    "vocabulary": {
     "presume": "추정하다",
-    "solely": "오로지",
-    "merit": "장점",
-    "striking": "인상적인, 눈에 띄는",
-    "successor": "뒤에 오는 것",
-    "dull": "따분한, 재미없는",
-    "test": "검증하다",
-    "judge": "판단하다, 평가하다",
-    "assumption": "가정",
-    "perception": "지각",
+    "merit": "장점; *가치, 우수함",
+    "successor": "후임자; *후속 제품",
     "observer": "관찰자",
-    "landscape": "풍경화",
     "still life": "정물화",
-    "random": "무작위의",
     "arrangement": "방식, 배치",
     "examine": "살펴보다, 검토하다",
-    "depend on": "~에 따라 달라지다",
-    "precede": "~에 앞서다",
-    "appeal": "매력",
-    "be drawn toward": "~ 쪽으로 끌리다",
-    "unappealing": "매력 없는",
-    "cast ~ into shadow": "~을 그늘지게 하다, ~을 빛바래게 하다",
-    "lend": "(성질 등을) 더하다, 빌려주다",
-    "transfer": "전이, 이동",
-    "wholly": "전적으로",
-    "contain": "담다, 포함하다",
-    "canvas": "캔버스, 유화",
-    "stable": "안정적인",
-    "preference": "선호",
-    "carry over": "넘어오다, 이어지다",
-    "exhibition": "전시",
-    "organizer": "기획자",
-    "exploit": "활용하다",
-    "carry-over": "이월, 넘어옴",
-    "highlight": "가장 중요한 부분"
+    "precede": "···앞에 있다[오다], ···에 앞서 발생하다",
+    "exploit": "착취하다; *(기회·이점을) 활용하다",
+    "carry-over": "이월, 이월 효과"
    },
    "points": 3
   },
@@ -1231,7 +915,7 @@
    "engine_type": "Type 1 - Skill",
    "origin_passage": null,
    "stem": "다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?",
-   "passage": "Officials sometimes announce that a region's average income has increased, only for subsequent analysis to reveal that income declined within every category of workers. Such results are frequently dismissed as errors, but nothing in the arithmetic is mistaken. An average does more than summarize how each group is performing; it also reflects how many members each group contributes. If more workers shift into well-paid occupations, the average can climb even while every occupation pays slightly less than before. The figure may then reflect not only changes in what people earn but also changes in how workers are distributed across occupations. The same trap emerges when hospitals, schools, or treatments are ranked by a single rate, since whatever determines how many cases fall into each group also shapes the final number. We tend to trust such rates precisely because they appear straightforward. On closer inspection, the hospital or school that seems inferior may turn out to be the one performing better with every type of case it handles.",
+   "passage": "Officials sometimes announce that a region's average income has increased, only for subsequent analysis to reveal that income declined within every category of workers. Such results are frequently dismissed as errors, but there are no mistakes in the arithmetic. An average does more than summarize how each group is performing; it also reflects how many members each group contributes. If more workers shift into well-paid occupations, the average can climb even while every occupation pays slightly less than before. The figure may then reflect not only changes in what people earn but also changes in how workers are distributed across occupations. The same trap emerges when hospitals, schools, or treatments are ranked by a single rate, since whatever determines how many cases fall into each group also shapes the final number. We tend to trust such rates precisely because they appear straightforward. On closer inspection, the hospital or school that seems inferior may turn out to be the one performing better with every type of case it handles.",
    "summary_passage": "Because a single overall figure depends on the (A) of the groups it combines, it can (B) the trend that appears within the separate groups when each is examined on its own.",
    "choices": [
     "proportions …… reverse",
@@ -1243,7 +927,7 @@
    "choice_translations": [
     "비율 …… 뒤집다",
     "구성 …… 과장하다",
-    "질 …… 예측하다",
+    "품질 …… 예측하다",
     "강도 …… 확인하다",
     "위치 …… 반영하다"
    ],
@@ -1254,26 +938,13 @@
    "footnote": null,
    "vocabulary": {
     "subsequent": "뒤이은",
-    "reveal": "드러내다",
-    "category": "범주",
-    "dismiss": "무시하다, 치부하다",
+    "dismiss": "무시하다, 일축하다",
     "arithmetic": "계산, 산수",
-    "summarize": "요약하다",
-    "contribute": "보태다, 기여하다",
-    "shift": "옮기다, 이동하다",
-    "occupation": "직업, 직종",
-    "distribute": "분포시키다, 분배하다",
-    "emerge": "나타나다",
-    "rank": "순위를 매기다",
-    "rate": "비율",
-    "straightforward": "간단한, 명확한",
-    "inspection": "조사, 검토",
-    "inferior": "열등한",
-    "handle": "다루다",
-    "proportion": "비율",
-    "reverse": "뒤집다"
-   },
-   "points": null
+    "occupation": "직업; *업(종)",
+    "straightforward": "간단한, 쉬운",
+    "on inspection": "조사해보니",
+    "exaggerate": "과장하다, 부풀려 말하다"
+   }
   },
   {
    "type": "set",
@@ -1290,81 +961,42 @@
    "passage": "When two languages come into contact, the most conspicuous change is the emergence of new words, as speakers borrow terms for (a) <u>unfamiliar</u> objects or notions. Much research on language contact has accordingly scrutinized such visible changes in linguistic form, often leaving unresolved whether the concepts underlying words are also transformed. A language can, however, be altered without importing a single word, as a study of Tsimane', spoken in the Bolivian Amazon, suggests. Tsimane' has two common terms for the range of colors that English divides into blue and green, and speakers who know only Tsimane' use the two (b) <u>interchangeably</u> across much of that range. Researchers presented colored chips one at a time to Tsimane'-only speakers and to Tsimane'-Spanish bilinguals, asking each participant to label the colors. The bilingual speakers, even when answering in Tsimane', used one of the two terms predominantly for green and the other for blue. They also applied the language's other color words in a more (c) <u>consistent</u> manner.<br>Counting borrowed words, one means of estimating the influence of language contact, would (d) <u>capture</u> this change. This shift did not involve adopting Spanish color words; the bilinguals had instead drawn sharper boundaries around words their own language already (e) <u>possessed</u>. The vocabulary of a language can thus remain apparently intact while the concepts its words convey are being restructured from within. What crosses the boundary between languages, then, need not be a word at all but a way of dividing the world.",
    "footnote": null,
    "vocabulary": {
-    "come into contact": "접촉하다",
-    "conspicuous": "눈에 띄는",
-    "emergence": "출현",
-    "borrow": "빌려 오다",
-    "term": "용어, 낱말",
-    "unfamiliar": "낯선",
-    "notion": "개념, 생각",
-    "accordingly": "그에 따라",
+    "conspicuous": "눈에 띄는, 두드러진",
     "scrutinize": "면밀히 살펴보다",
-    "visible": "눈에 보이는",
-    "linguistic form": "언어 형태",
-    "unresolved": "해결되지 않은",
-    "underlying": "바탕에 있는",
-    "concept": "개념",
-    "transform": "변형시키다",
-    "alter": "바꾸다",
-    "import": "들여오다",
-    "range": "범위",
-    "divide A into B": "A를 B로 나누다",
-    "interchangeably": "서로 바꿔서, 구별 없이",
-    "present": "제시하다",
-    "chip": "(색) 칩",
-    "participant": "참가자",
-    "label": "이름을 붙이다",
     "bilingual": "이중 언어를 쓰는; 이중 언어 사용자",
-    "predominantly": "주로",
-    "consistent": "일관된",
-    "manner": "방식",
-    "means": "수단",
-    "estimate": "추정하다",
-    "influence": "영향",
-    "shift": "변화",
-    "involve": "~과 관련되다",
-    "adopt": "받아들이다",
-    "draw": "(선을) 긋다",
-    "boundary": "경계",
-    "possess": "가지다",
-    "vocabulary": "어휘",
-    "apparently": "겉보기에",
-    "intact": "온전한",
-    "convey": "전달하다",
-    "restructure": "재구성하다",
-    "from within": "내부에서",
-    "cross": "건너다",
-    "need not": "~할 필요가 없다"
+    "predominantly": "대부분, 주로",
+    "consistent": "일관된, 변함없는",
+    "means": "수단, 방법",
+    "intact": "온전한, 손상되지 않은"
    },
    "problems": [
     {
      "type": "problem",
      "q_number": 41,
-     "q_type": "장문 - 제목",
+     "q_type": "단일 장문",
      "q_type_code": "long_set_title",
      "stem": "윗글의 제목으로 가장 적절한 것은?",
      "choices": [
       "The Hidden Cost of Learning a Second Language",
-      "Same Words, New Lines: How Contact Redraws Meaning",
+      "Same Words, New Boundaries: How Contact Redraws Meaning",
       "Can Color Terms Reveal a Universal Way of Seeing?",
       "How Spanish Color Words Spread Through the Amazon",
       "How a Second Language Sharpens the Perception of Color"
      ],
      "choice_translations": [
       "제2언어 학습의 숨은 대가",
-      "같은 낱말, 새로운 경계선: 언어 접촉은 어떻게 의미를 다시 그리는가",
-      "색채어는 보편적인 보는 방식을 드러낼 수 있을까?",
+      "같은 낱말, 새로운 경계: 언어 접촉은 어떻게 의미를 다시 그리는가",
+      "색채어는 보편적인 보기 방식을 드러낼 수 있는가?",
       "스페인어 색채어는 어떻게 아마존에 퍼졌는가",
-      "제2언어는 어떻게 색 지각을 날카롭게 하는가"
+      "제2언어는 어떻게 색 지각을 예리하게 하는가"
      ],
-     "answer": "Same Words, New Lines: How Contact Redraws Meaning",
-     "answer_index": 2,
-     "points": null
+     "answer": "Same Words, New Boundaries: How Contact Redraws Meaning",
+     "answer_index": 2
     },
     {
      "type": "problem",
      "q_number": 42,
-     "q_type": "장문 - 어휘",
+     "q_type": "단일 장문",
      "q_type_code": "long_set_vocab",
      "stem": "밑줄 친 (a)~(e) 중에서 문맥상 낱말의 쓰임이 적절하지 <u>않은</u> 것은?",
      "choices": [
@@ -1417,46 +1049,15 @@
    "footnote": null,
    "vocabulary": {
     "recollection": "기억, 회상",
-    "shared": "함께 한, 공유된",
-    "seldom": "좀처럼 ~ 않는",
-    "agree": "일치하다",
-    "note": "주목하다, 알아차리다",
-    "precise": "정확한",
-    "whereas": "~인 반면",
-    "recall": "떠올리다",
-    "impression": "인상",
-    "disagreement": "의견 충돌, 불일치",
-    "twin": "쌍둥이",
-    "snack bar": "매점",
-    "count ~ on one's fingers": "손가락으로 ~을 꼽다",
-    "suggest": "제안하다",
-    "lift": "들어 올리다",
-    "stool": "(등받이 없는) 의자",
-    "all right": "틀림없이, 확실히",
-    "instead of": "~하는 대신에",
-    "fridge": "냉장고",
-    "admit": "인정하다",
-    "freezing": "몹시 추운, 꽁꽁 언",
-    "spread": "펼치다",
-    "sheet": "(종이) 한 장",
-    "stove": "(조리용) 스토브, 레인지",
-    "twice its real size": "실제 크기의 두 배인",
-    "reach for": "~로 손을 뻗다",
-    "eraser": "지우개",
+    "reach for": "···로 손을 뻗다",
     "rub out": "지우다",
-    "flour": "밀가루",
-    "hand": "건네다",
-    "arise": "일어나다, 생기다",
-    "weekly": "매주",
-    "be willing to": "기꺼이 ~하다",
-    "back down": "물러서다, 주장을 굽히다",
-    "point to": "~을 가리키다"
+    "back down": "물러서다, 주장을 굽히다"
    },
    "problems": [
     {
      "type": "problem",
      "q_number": 43,
-     "q_type": "장문 - 순서",
+     "q_type": "순서 장문",
      "q_type_code": "narrative_order",
      "stem": "주어진 글 (A)에 이어질 내용을 순서에 맞게 배열한 것으로 가장 적절한 것은?",
      "choices": [
@@ -1467,13 +1068,12 @@
       "(D) - (C) - (B)"
      ],
      "answer": "(C) - (D) - (B)",
-     "answer_index": 3,
-     "points": null
+     "answer_index": 3
     },
     {
      "type": "problem",
      "q_number": 44,
-     "q_type": "장문 - 지칭",
+     "q_type": "순서 장문",
      "q_type_code": "narrative_reference",
      "stem": "밑줄 친 (a)~(e) 중에서 가리키는 대상이 나머지 넷과 <u>다른</u> 것은?",
      "choices": [
@@ -1484,13 +1084,12 @@
       "(e)"
      ],
      "answer": "(a)",
-     "answer_index": 1,
-     "points": null
+     "answer_index": 1
     },
     {
      "type": "problem",
      "q_number": 45,
-     "q_type": "장문 - 내용 일치",
+     "q_type": "순서 장문",
      "q_type_code": "narrative_match",
      "stem": "윗글에 관한 내용으로 적절하지 <u>않은</u> 것은?",
      "choices": [
@@ -1501,8 +1100,7 @@
       "쌍둥이는 할머니께 두 그림 중 하나를 골라 달라고 부탁했다."
      ],
      "answer": "Tess의 그림에는 타일이 빠짐없이 그려져 있었다.",
-     "answer_index": 4,
-     "points": null
+     "answer_index": 4
     }
    ]
   }

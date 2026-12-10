@@ -77,6 +77,79 @@ def _글검사(회차, q, 통째=False, 오탈자=False):
     return TC.check_db_changes(회차, q.get("바뀜") or [], "human", 권, 통째=통째)
 
 
+_ID칸 = ("type", "q_number", "group_range")
+
+
+def _합본나누기(D):
+    """12/10 본문+해설 합본 하나 (교정툴 「조판용 JSON 받기」 · 회차 파일) → (본문, 해설) 원고팀 두 파일 꼴.
+    해설 = 번호 칸 + 해설 칸 (pipeline/proofing_link.py 해설칸 — 지금 BB DB 해설.json 과 같은 칸), 본문 = 나머지. 머리 guide 는 해설에.
+    같은 덩어리를 양쪽에 그대로 두면 교정툴 저장이 본문 쪽에만 써서 두 파일 값이 갈라짐 (merge_split '값이 두 파일에서 다름') → 나눠서 넣음.
+    교정툴만 쓰는 칸 (_report · _answer_key · graph_image · id …) 은 넣지 않음 — 3점 (_report.three_point) 만 points 로 옮김"""
+    import proofing_link as PL, suneung_sae as SS
+    def 칸(o, 세트=None, 해설=False):
+        out = {}
+        for k, v in o.items():
+            if k in _ID칸: out[k] = v
+            elif k == "problems" and isinstance(v, list): out[k] = [칸(p, o, 해설) for p in v]
+            elif str(k).startswith("_") or k in PL.교정툴칸: continue
+            elif (k in PL.해설칸) == 해설: out[k] = v
+        if not 해설 and "points" not in out and "배점" not in out and o.get("q_number") is not None and SS._pts(o, 세트) in (3, "3"):
+            out["points"] = 3
+        return out
+    items = D.get("items") or []
+    if not any(k in PL.해설칸 for o in items for x in [o] + list(o.get("problems") or []) for k in x):
+        raise ValueError("해설이 없어요 — 본문 · 해설 두 파일이나 교정툴 조판용 JSON 하나를 골라 주세요")
+    머리 = {k: v for k, v in D.items() if k != "items" and not str(k).startswith("_")}
+    A = {**{k: v for k, v in 머리.items() if k != "guide"}, "items": [칸(o) for o in items]}
+    H = {**머리, "items": [칸(o, 해설=True) for o in items]}
+    return A, H
+
+
+def _문항들(A):
+    """본문 문항 (세트 하위 문항 포함) [(문항, 세트 | None)]"""
+    out = []
+    for o in A.get("items") or []:
+        if o.get("type") == "set": out += [(p, o) for p in o.get("problems") or []]
+        else: out.append((o, None))
+    return out
+
+
+def _3점이어받기(A, 지금회차):
+    """12/10 넣을 본문 (A — 이 사본만 고침) 에 3점 정보 (points · 배점 · _report.three_point) 가 하나도 없으면 지금 원고 (BB_DB/<회차>/본문.json) 의 3점을 문항 번호대로 옮김.
+    → (경고 [], 이어받은 번호 [])"""
+    import bbdb, suneung_sae as SS
+    if any(SS._pts(o, s) for o, s in _문항들(A)):
+        return [], []
+    지금 = None
+    if 지금회차:
+        try: 지금 = bbdb.읽기(지금회차)[0]
+        except Exception: 지금 = None
+    if not 지금:
+        return ["3점 정보 없음 — [3점] 표시가 빠져요"], []
+    점 = {o.get("q_number"): SS._pts(o, s) for o, s in _문항들(지금) if SS._pts(o, s)}
+    if not 점:
+        return ["3점 정보 없음 — [3점] 표시가 빠져요 (지금 원고에도 3점이 없어요)"], []
+    새 = {o.get("q_number"): o for o, _ in _문항들(A)}
+    받음 = sorted(n for n in 점 if n in 새)
+    for n in 받음: 새[n]["points"] = 점[n]
+    경고 = [f"3점 정보 없음 — 지금 원고에서 이어받음 ({' · '.join(map(str, 받음))})"]
+    빠짐 = sorted(n for n in 점 if n not in 새)
+    if 빠짐: 경고.append(f"3점 이어받기 — 새 원고에 없는 번호는 건너뜀 ({' · '.join(map(str, 빠짐))})")
+    return 경고, 받음
+
+
+def _도표경고(A, 회차):
+    """12/10 도표 그림 파일 (chart_image) 이 그림 폴더에 없고 도표 데이터 (source_data) 가 있는 문항 — bbdb.짓기 가 CSV 로 SVG 를 그림"""
+    import bbdb
+    out = []
+    for o, _ in _문항들(A):
+        if o.get("chart_image") and o.get("source_data") and not os.path.exists(os.path.join(bbdb.그림폴더, o["chart_image"])):
+            n = o.get("q_number")
+            그림 = os.path.exists(os.path.join(bbdb.폴더(회차), f"도표_{n}.svg"))
+            out.append(f"{n}번 도표 그림 없음 — CSV 로 그림" if 그림 else f"{n}번 도표 그림 없음 — CSV 로도 그리지 못했어요")
+    return out
+
+
 def edit_api(path, q):
     if (path in _이름필요 or (path == "/api/ms-reset" and not q.get("미리"))) and not q.get("누가"):
         raise ValueError("누구인지 먼저 골라 주세요 — 오른쪽 위 이름 칩")
@@ -104,9 +177,18 @@ def edit_api(path, q):
         if next((u for u in H.사용자들 if u["이름"] == activity.누구(q)), {}).get("역할") != "관리자":
             raise ValueError("활동 기록은 PM/팀장 (관리자) 만 볼 수 있어요")
         return {"기록": activity.읽기()}
+    if path in ("/api/archive-list", "/api/archive-read"):                 # 12/10 보관 기록 보기 (보기만) — PM · 최고관리자만 (serve_parts/archive.py)
+        import hyeobeop as H
+        if not H.관리자인가(activity.누구(q)):                               # 최고관리자도 참 (hyeobeop 이 역할을 '관리자' 로 읽음)
+            raise ValueError("보관 기록은 PM/팀장 · 최고관리자만 볼 수 있어요")
+        from serve_parts import archive
+        return archive.목록(q) if path == "/api/archive-list" else archive.읽기(q)
     if path == "/api/ms-import" and q.get("새형식"):                     # 원고팀 새 형식 (본문 · 해설) → 그 회 BB DB 새로 · 권 설정 이음 (2026-11-24)
         import bbdb, suneung_sae as SS
         N = q["새형식"]; A, H = N.get("본문"), N.get("해설")
+        합본 = bool(N.get("합본"))                                       # 12/10 교정툴 「조판용 JSON 받기」 · 회차 파일 하나 (화면이 같은 내용을 본문 · 해설 양쪽에 실음)
+        if 합본 and SS.is_new(A):
+            A, H = _합본나누기(A)
         if not (SS.is_new(A) and SS.is_new(H)):
             raise ValueError("원고팀 새 형식 (set · items) 본문 · 해설 두 파일이 아니에요")
         if A.get("set") != H.get("set"):
@@ -126,17 +208,34 @@ def edit_api(path, q):
                 반영 = sum(1 for c in HB.읽기(q.get("권", "파이널"), r["회"]).get("교정", []) if c.get("상태") == "반영됨") if 다시 else 0
             except Exception:
                 반영 = 0
+            기록 = {"교정": 0, "팀원": 0, "메모": 0, "코멘트": 0}              # 12/10 [교정 기록 비우기] 체크 상자 옆 건수 (다시 넣기 · PM 일 때 화면이 보여 줌)
+            if 다시:
+                try:
+                    import proofing_link as PL
+                    h = HB.기록수(q.get("권", "파이널"), r["회"]); t = PL.기록수(r["BB_DB"])
+                    기록 = {"교정": h["교정"] + h["반영기록"], "팀원": h["팀원"], "메모": t["메모"], "코멘트": t["코멘트"]}
+                except Exception:
+                    pass
             return {"미리": True, "회": r["회"], "회차": r.get("회차"), "다시": 다시, "버전": r.get("버전"), "고친수": len(고침), "고친문항": 문항,
-                    "반영교정": 반영, "관리자": HB.관리자인가(activity.누구(q))}
+                    "반영교정": 반영, "관리자": HB.관리자인가(activity.누구(q)), "기록있음": 기록, "합본": 합본}
+        if q.get("기록비우기"):                                          # 12/10 교정 기록 비우기 = 다시 넣기 · PM 만 (화면도 PM 에게만 체크 상자를 보임)
+            if not HB.관리자인가(activity.누구(q)):
+                raise ValueError("교정 기록 비우기는 PM 만 할 수 있어요")
+            if not 다시:
+                raise ValueError("교정 기록 비우기는 원고 다시 넣기에서만 할 수 있어요")
         if 다시 and not HB.관리자인가(activity.누구(q)):
             raise ValueError(f"{r['회']}회는 이미 원고가 있어요 — 원고 다시 넣기는 PM (관리자) 만 할 수 있어요")
         if 다시 and not q.get("확인"):
             raise ValueError(f"{r['회']}회 원고를 새 원고로 바꾸려면 확인이 필요해요 — 다시 시도해 주세요")
+        경고, 이어받은 = _3점이어받기(A, r.get("BB_DB") if 다시 else None)   # 12/10 3점 정보가 하나도 없으면 지금 원고에서 (넣는 원고 사본에만)
         up = ne_paths.P("_work") / "원고" / "올림" / time.strftime("%m%d_%H%M%S"); up.mkdir(parents=True, exist_ok=True)
         ps = []
         for k, d in (("본문", A), ("해설", H)):
             p = up / f"{A['set']}_{k}.json"; p.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8"); ps.append(str(p))
-        회차, 엔진입력 = bbdb.넣기(*ps)
+        try:
+            회차, 엔진입력, 보관 = bbdb.넣기(*ps)                              # 12/10 보관 먼저 (GAP-28) — 못 하면 아무것도 안 씀
+        except bbdb.보관실패 as e:
+            raise ValueError(f"이전 원고를 보관하지 못해 넣지 않았어요 — {e}")
         dbr = f"_work/BB_DB/{회차}"
         r.update({"원고": {"본문": f"{dbr}/옮김_본문.json", "해설": f"{dbr}/옮김_해설.json"}, "약속": None, "엔진입력": 엔진입력, "BB_DB": 회차,
                   "상태": f"원고팀 새 형식 · BB DB ({time.strftime('%Y-%m-%d')})", "버전": int(r.get("버전") or 0) + 1, "받은날": time.strftime("%Y-%m-%d")})
@@ -145,8 +244,29 @@ def edit_api(path, q):
         f = EDIT / f"{q.get('권', '파이널')}_{r['회']:02d}.json"           # 새 원고 = 교체 풀림 (교체는 옛 원고 기준)
         if f.exists():
             E = json.loads(f.read_text(encoding="utf-8")); E.update(원고=엔진입력, 바꿈={}); f.write_text(json.dumps(E, ensure_ascii=False, indent=1), encoding="utf-8")
-        activity.남기기("원고", activity.누구(q), f"원고 넣기 — {회차} v{r['버전']} (문항 {len(B['items'])})", q.get("권", "파이널"), r["회"])
-        return {"원고": 엔진입력, "문항": len(B["items"]), "회차": 회차, "버전": r["버전"], "회들": K["회"], "경고": (B.get("BB_DB") or {}).get("경고", [])}
+        경고 += _도표경고(A, 회차)                                          # 12/10 도표 그림 파일이 없어 CSV 로 그린 문항
+        비움 = None
+        if q.get("기록비우기"):                                            # 12/10 원고 보관 폴더 안 기록/ 에 옛 기록을 복사한 뒤 비움 (단계는 그대로)
+            if not 보관: 보관 = bbdb.새보관폴더(회차)
+            기록폴더 = os.path.join(보관, "기록")
+            try:
+                import proofing_link as PL
+                h = HB.기록비우기(q.get("권", "파이널"), r["회"], 기록폴더); t = PL.기록비우기(회차, 기록폴더)
+                비움 = {"교정": h["교정"] + h["반영기록"], "팀원": h["팀원"], "메모": t["메모"], "코멘트": t["코멘트"]}
+                경고.append(f"교정 기록 비움 — 보관: {ne_paths.rel(기록폴더)}/")
+            except Exception as e:  # noqa: BLE001 — 원고는 이미 들어감. 기록만 그대로 (복사 실패면 비우지 않음)
+                경고.append(f"교정 기록을 비우지 못했어요 — {e} (원고는 넣었어요 · 교정 기록은 그대로)")
+        note = (B.get("BB_DB") or {}).get("경고", [])
+        if any(x.startswith("3점 정보 없음") for x in 경고):                  # 같은 말 두 번 안 하게 (suneung_sae 의 '배점(3점) 칸 없음')
+            note = [x for x in note if not x.startswith("배점(3점) 칸 없음")]
+        경고 += note
+        덧 = (" · 합본 1개 파일" if 합본 else " · 본문 · 해설 두 파일") + (f" · 3점 이어받음 ({len(이어받은)}문항)" if 이어받은 else "") \
+            + (f" · 교정 기록 비움 (교정 {비움['교정']} · 팀원 {비움['팀원']} · 메모 {비움['메모']} · 코멘트 {비움['코멘트']})" if 비움 else "") \
+            + (f" · 보관: {ne_paths.rel(보관)}/" if 보관 else "")
+        activity.남기기("원고", activity.누구(q), f"원고 넣기 — {회차} v{r['버전']} (문항 {len(B['items'])}){덧}", q.get("권", "파이널"), r["회"],
+                       보관=os.path.basename(보관) if 보관 else "")   # 12/10 보관 이름 칸 — 활동 기록 줄 → 보관 기록 화면
+        return {"원고": 엔진입력, "문항": len(B["items"]), "회차": 회차, "버전": r["버전"], "회들": K["회"], "경고": 경고,
+                "보관": ne_paths.rel(보관) if 보관 else None, "합본": 합본, "기록비움": 비움}
     if path == "/api/ms-import":                                          # 원고 JSON (BB 꼴) — 검사 후 _work/원고/올림/
         B = q["내용"]
         if not isinstance(B, dict) or not isinstance(B.get("items"), list) or not B["items"]:

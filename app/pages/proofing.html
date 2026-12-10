@@ -53,8 +53,7 @@ body{display:flex;flex-direction:column;margin:0;background:var(--쪽바탕);}
 .proof-tool .more-menu .why{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:var(--주의);}
 .proof-tool .more-menu .why:empty{display:none;}
 .proof-tool .more-menu .info{margin:2px 0 0;padding:8px 12px 6px;border-top:1px solid var(--선);font-size:12.5px;line-height:1.6;color:var(--보조);}
-.proof-tool .more-menu .info b{color:var(--본문);}
-/* 원고가 없는 회 — 지면 · 교정툴 자리에 안내 */
+.proof-tool .more-menu .info b{color:var(--본문);}/* 원고가 없는 회 — 지면 · 교정툴 자리에 안내 */
 .split{position:relative;}
 .split .empty-round{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--쪽바탕);color:var(--보조);text-align:center;padding:24px;}
 .split .empty-round[hidden]{display:none;}
@@ -77,6 +76,11 @@ body{display:flex;flex-direction:column;margin:0;background:var(--쪽바탕);}
 .off h2{margin:0 0 12px;font-size:19px;color:var(--제목);}
 .off p{margin:0 0 8px;color:var(--보조);line-height:1.6;}
 .off code{background:var(--쪽바탕);padding:2px 6px;border-radius:4px;}
+.off.starting{text-align:center;}                                          /* 12/10 교정툴 켜는 중 — 스피너 */
+.off .spin{width:32px;height:32px;margin:4px auto 16px;border:3px solid var(--선);border-top-color:var(--제목);border-radius:50%;animation:ne-spin .8s linear infinite;}
+@keyframes ne-spin{to{transform:rotate(360deg);}}
+@media (prefers-reduced-motion:reduce){.off .spin{animation-duration:2.4s;}}
+.off .btn{margin-top:8px;}
 @media (max-width:900px){.split{grid-template-columns:1fr;grid-template-rows:1fr 1fr;} .handle{display:none;}}
 /* 12/7 B안: 기본은 교정툴 (예전 UI) 화면 가득 — [조판 지면] 을 켜면 왼쪽에 엔진 지면 (고치면 미리 보기) */
 .lock-bar{display:inline-flex;align-items:center;gap:10px;padding-left:12px;margin-left:2px;border-left:1px solid var(--선);min-height:var(--높이);}   /* 12/8 회 편집 잠금 · 12/9 점 + 글 + 단추 한 덩어리 */
@@ -117,8 +121,7 @@ body{display:flex;flex-direction:column;margin:0;background:var(--쪽바탕);}
       <button class="btn" id="more-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="more-menu" aria-label="더 보기" title="더 보기 — 원고 넣기">⋯</button>
       <div class="more-menu" id="more-menu" role="menu" aria-label="더 보기" hidden>
         <button type="button" role="menuitem" id="ms-import" aria-describedby="ms-import-why ms-import-hint"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M6 9l4 4 4-4M4 16h12"/></svg><span><span class="t" id="ms-import-label">원고 넣기</span><span class="why" id="ms-import-why"></span></span></button>
-        <div class="info" id="ms-import-hint">한 회에 <b>본문 · 해설 두 파일</b>을 같이 넣어 주세요. 어느 회로 들어갈지는 <b>파일 안의 회차 (set)</b> 가 정해요 (예: FINAL-02 → 2회).<br>원고가 이미 있는 회에 다시 넣으면 새 원고로 바뀌고, 지금까지 고친 기록은 보관돼요 — <b>다시 넣기는 PM (관리자) 만</b>.</div><!-- id ms-import-hint 가 있으면 header-addon.js 가 단추에 ⓘ 를 덧달지 않음 -->
-      </div>
+        <div class="info" id="ms-import-hint">한 회에 <b>본문 · 해설 두 파일</b> 또는 <b>교정툴 조판용 JSON 하나</b>를 넣어 주세요. 어느 회로 들어갈지는 <b>파일 안의 회차 (set)</b> 가 정해요 (예: FINAL-02 → 2회).<br>원고가 이미 있는 회에 다시 넣으면 새 원고로 바뀌고, 지금까지 고친 기록은 보관돼요 — <b>다시 넣기는 PM (관리자) 만</b>.</div><!-- id ms-import-hint 가 있으면 header-addon.js 가 단추에 ⓘ 를 덧달지 않음 -->      </div>
     </div>
   </div>
 </div>
@@ -132,7 +135,7 @@ body{display:flex;flex-direction:column;margin:0;background:var(--쪽바탕);}
       <p>교정툴은 이 PC 에서만 열려요.</p>
     </div>
   </section>
-  <div class="empty-round" id="empty-round" hidden><h2 id="empty-title">이 회는 아직 원고가 없어요</h2><p>위쪽 [원고 넣기] 로 원고팀 원고 JSON (본문 · 해설 두 파일) 을 넣어 주세요.<span id="empty-step"><br>먼저 [편집하기] 를 눌러야 넣을 수 있어요.</span></p></div><!-- 12/9 원고 (BB DB) 가 없는 회 -->
+  <div class="empty-round" id="empty-round" hidden><h2 id="empty-title">이 회는 아직 원고가 없어요</h2><p>위쪽 [원고 넣기] 로 원고 JSON (본문 · 해설 두 파일 또는 교정툴 조판용 JSON 하나) 을 넣어 주세요.<span id="empty-step"><br>먼저 [편집하기] 를 눌러야 넣을 수 있어요.</span></p></div><!-- 12/9 원고 (BB DB) 가 없는 회 -->
 </div>
 <div class="cover" id="end-cover" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="end-title" id="end-modal"></div></div><!-- 12/8 [편집 끝내기] 묻는 창 -->
 <div class="cover" id="claude-cover" hidden><div class="modal claude-modal" role="dialog" aria-modal="true" aria-labelledby="claude-title" id="claude-modal"></div></div><!-- 12/9 [Claude로 맞추기] 결과 창 -->
@@ -206,7 +209,7 @@ async function changeRound(n){
   if(!roundId()){ clearRound(); msg(""); return; }                        // 12/9 원고 없는 회 — 안내 + [원고 넣기] (renderEmpty)
   realMs = (await api("edit-read", {권: bookInfo.권, 회: String(round).padStart(2, "0")}).catch(() => ({}))).원고 || "";
   buildPage(realMs);
-  openPanelView();
+  if(proofOn) openPanelView();                                              // 12/10 교정툴이 아직 켜는 중이면 켜진 뒤 waitProof 가 엶
 }
 function clearRound(){                                                     // 12/9 앞 회 지면 · 교정툴을 치움 (원고 없는 회로 갔을 때)
   realMs = viewedMs = ""; frameNo++;
@@ -382,7 +385,7 @@ function renderImport(){                                                   // �
   const me = window.currentUser || {}, has = !!(book && roundId()), pm = me.역할 === "관리자";
   const why = !lockMine ? "[편집하기] 를 누른 뒤 원고를 넣을 수 있어요"
     : has && !pm ? `${round}회에는 이미 원고가 있어요 — 다시 넣기는 PM (관리자) 만 할 수 있어요` : "";
-  const tip = why || "원고팀 원고 JSON (본문 · 해설 두 파일) 을 넣어요 — 회는 파일 안 회차 (set) 가 정해요";
+  const tip = why || "원고 JSON (본문 · 해설 두 파일 또는 교정툴 조판용 JSON 하나) 을 넣어요 — 회는 파일 안 회차 (set) 가 정해요";
   $("#ms-import-label").textContent = has ? "원고 다시 넣기" : "원고 넣기";
   $("#ms-import-why").textContent = why;
   for(const b of [$("#ms-import"), $("#ms-import-bar")]){ b.setAttribute("aria-disabled", String(!!why)); b.title = tip; }
@@ -407,16 +410,33 @@ $("#ms-file").onchange = async e => {
   try {
     const loadedFiles = await Promise.all(fs.map(async x => ({이름: x.name, 내용: JSON.parse(await x.text())})));
     const newShape = d => d && Array.isArray(d.items) && d.items.length && typeof d.set === "string" && !d.schema_version;   // 원고팀 새 형식 (조판 화면과 같은 판정)
-    const explanation = loadedFiles.find(x => newShape(x.내용) && x.내용.items.some(o => "interpretation" in o || "explanation" in o)), bodyText = loadedFiles.find(x => newShape(x.내용) && x !== explanation);
-    if(!bodyText || !explanation) throw new Error("원고팀 새 형식 본문 · 해설 두 파일을 같이 골라 주세요");
+    // 12/10 칸 판정은 문항과 세트 하위 문항까지 (세트는 선지 · 해설이 하위 문항에 있음)
+    const has = (d, keys) => d.items.some(o => [o, ...(Array.isArray(o.problems) ? o.problems : [])].some(x => x && keys.some(k => k in x)));
+    const expKeys = ["interpretation", "explanation"], bodyKeys = ["passage", "passage_blocks", "choices"];
+    let 새형식;
+    if(loadedFiles.length === 1){                                            // 12/10 파일 하나 = 교정툴 조판용 JSON (본문+해설 합본) — 같은 내용을 양쪽에 싣고 합본 표시 (서버가 나눔)
+      const one = loadedFiles[0];
+      if(!newShape(one.내용)) throw new Error("원고팀 새 형식 (set · items) 이 아니에요 — 본문 · 해설 두 파일이나 교정툴 조판용 JSON 하나를 골라 주세요");
+      if(!has(one.내용, expKeys)) throw new Error("해설이 없어요 — 본문 · 해설 두 파일이나 교정툴 조판용 JSON 하나를 골라 주세요");
+      if(!has(one.내용, bodyKeys)) throw new Error("본문 (지문 · 선지) 이 없어요 — 본문 · 해설 두 파일이나 교정툴 조판용 JSON 하나를 골라 주세요");
+      새형식 = {본문: one.내용, 해설: one.내용, 이름: [one.이름], 합본: true};
+    } else {
+      const explanation = loadedFiles.find(x => newShape(x.내용) && x.내용.items.some(o => "interpretation" in o || "explanation" in o)), bodyText = loadedFiles.find(x => newShape(x.내용) && x !== explanation);
+      if(!bodyText || !explanation) throw new Error("원고팀 새 형식 본문 · 해설 두 파일을 같이 골라 주세요 (또는 교정툴 조판용 JSON 하나)");
+      새형식 = {본문: bodyText.내용, 해설: explanation.내용, 이름: [bodyText.이름, explanation.이름]};
+    }
     notify("원고를 넣는 중…", 3000);
-    const r = await api("ms-import", {권: bookInfo.권, 회: String(round).padStart(2, "0"), 새형식: {본문: bodyText.내용, 해설: explanation.내용, 이름: [bodyText.이름, explanation.이름]}});
+    const r = await api("ms-import", {권: bookInfo.권, 회: String(round).padStart(2, "0"), 새형식});
     book.회 = r.회들 || book.회;                                                  // 권 설정 (BB DB · 버전) 이 바뀜
     const imported = (book.회 || []).find(x => x.BB_DB === r.회차 || x.회차 === r.회차);
     preview = false;
     if(imported && +imported.회 !== +round) await changeRound(+imported.회);
-    else { renderRounds(); realMs = r.원고 || realMs; buildPage(realMs, true); openPanelView(); renderImport(); }
-    stateText(); notify(`원고를 넣었어요 — ${r.회차} v${r.버전} · ${r.문항}문항${r.경고 && r.경고.length ? " · " + r.경고.join(" · ") : ""}`, 6000);
+    else { renderRounds(); realMs = r.원고 || realMs; buildPage(realMs, true); if(proofOn) openPanelView(); renderImport(); }
+    // 12/10 넣은 뒤 알림 — 버전 · 경고 + 조판 확인 안내. 경고가 여러 줄이면 알림 대신 내용 창 (header-addon.js neDialog)
+    const warns = r.경고 || [], head = `원고를 넣었어요 — ${r.회차} v${r.버전} · ${r.문항}문항${r.합본 ? " (조판용 JSON 하나)" : ""}`, after = "[조판 지면] 에서 쪽 수 · 넘침을 확인해 주세요";
+    stateText();
+    if(warns.length > 1 && window.neDialog) window.neDialog({제목: "원고를 넣었어요", 글: `${head}\n\n${warns.map(w => "· " + w).join("\n")}\n\n${after}`, 확인만: true});
+    else notify(`${head}${warns.length ? " · " + warns[0] : ""} · ${after}`, 8000);
   } catch(err){ msg("원고를 넣지 못했어요: " + err.message, "오류"); }
 };
 
@@ -576,6 +596,49 @@ setInterval(async () => {
 }, 5000);
 addEventListener("resize", () => { clearTimeout(window._fitTimer); window._fitTimer = setTimeout(fit, 200); });
 
+/* ---------- 12/10 교정툴 상태 — 켜는 중이면 스피너 + 저절로 열기 · 멈췄으면 안내 ----------
+   전엔 교정툴 주소에 닿기만 하면 '켜짐' 으로 봐서 Render 가 깨어나는 동안 (/proof/ → 502) JSON 오류가 교정툴 자리에 그대로 보였음.
+   상태는 웹조판 서버가 앎 (server/render.py 교정툴_상태 — 자기가 띄운 프로세스 · 띄운 때). 옛 서버 (창구 없음) 면 전처럼 주소로 확인 */
+async function proofStatus(){
+  try {
+    const r = await fetch("/api/proof-status", {cache: "no-store"});
+    if(r.ok) return await r.json();
+  } catch(e){}
+  const up = await fetch(proofTool + "/", {mode: "no-cors", cache: "no-store"}).then(() => true).catch(() => false);
+  return {상태: up ? "켜짐" : "없음"};
+}
+function showProofOff(st){
+  const off = $("#off"), 서버 = onRender ? "목업 서버" : "웹조판 서버 (<code>start.bat</code> · <code>server/render.py</code>)";
+  off.hidden = false; off.classList.toggle("starting", st.상태 === "켜는중");
+  if(st.상태 === "켜는중"){
+    off.innerHTML = `<div class="spin" role="status" aria-label="교정툴을 켜는 중"></div><h2>교정툴을 켜는 중이에요</h2><p>잠시만요 — 켜지면 저절로 열려요.${st.초 >= 10 ? ` (${st.초}초)` : ""}</p>`;
+  } else if(st.상태 === "멈춤" || st.상태 === "안켜짐"){
+    off.innerHTML = `<h2>${st.상태 === "멈춤" ? "교정툴이 멈췄어요" : "교정툴이 켜지지 않아요"}</h2><p>${서버} 를 다시 켜면 교정툴도 같이 켜져요.</p><button class="btn" type="button" id="proof-retry">다시 확인</button>`;
+    $("#proof-retry").onclick = async () => { const s = await proofStatus(); if(s.상태 === "켜짐") proofReady(); else { showProofOff(s); if(s.상태 === "켜는중") waitProof(); } };
+  } else if(onRender){                                                       // '없음' — 주소로도 안 닿음
+    off.innerHTML = "<h2>교정툴이 꺼져 있어요</h2><p>목업 서버가 막 켜졌다면 잠시 뒤 새로고침해 주세요.</p>";
+  }                                                                          // 로컬 '없음' 은 처음 글 (start.bat 안내) 그대로
+}
+let proofOn = false;                                                         // 교정툴이 켜져 패널을 열어도 되는지 (회 바꾸기 · 원고 넣은 뒤도 이것을 봄)
+function proofReady(){
+  proofOn = true;
+  $("#off").hidden = true; $("#off").classList.remove("starting");
+  if(roundId()) openPanelView();
+}
+let proofWaiting = false;
+async function waitProof(){
+  if(proofWaiting) return; proofWaiting = true;
+  try {
+    for(;;){
+      await new Promise(ok => setTimeout(ok, 2000));
+      const s = await proofStatus();
+      if(s.상태 === "켜짐"){ proofReady(); return; }
+      showProofOff(s);
+      if(s.상태 !== "켜는중") return;
+    }
+  } finally { proofWaiting = false; }
+}
+
 /* ---------- 시작 ---------- */
 (async () => {
   bookInfo = await window.bookInfo; book = bookInfo.K;
@@ -583,13 +646,15 @@ addEventListener("resize", () => { clearTimeout(window._fitTimer); window._fitTi
   renderPanel();
   const pickedRound = +params.get("round"), first = (book.회 || []).find(r => r.BB_DB) || (book.회 || [])[0];
   round = (book.회 || []).some(r => +r.회 === pickedRound) ? pickedRound : first ? +first.회 : 1;   // 12/9 원고 없는 회도 주소로 열 수 있게 (안내 + [원고 넣기])
-  const enabled = await fetch(proofTool + "/", {mode: "no-cors", cache: "no-store"}).then(() => true).catch(() => false);
-  if(!enabled){ $("#off").hidden = false; if(onRender) $("#off").innerHTML = "<h2>교정툴이 꺼져 있어요</h2><p>목업 서버가 막 켜졌다면 잠시 뒤 새로고침해 주세요.</p>"; }
+  const st = await proofStatus();
+  const enabled = proofOn = st.상태 === "켜짐";
+  if(!enabled) showProofOff(st);
   renderRounds();
   if(!roundId()){ renderLock(); pollLock(); return; }                       // 12/9 원고 없는 회 — 안내 (renderEmpty) + [편집하기] → [원고 넣기]
   realMs = (await api("edit-read", {권: bookInfo.권, 회: String(round).padStart(2, "0")}).catch(() => ({}))).원고 || "";
   buildPage(realMs);
   if(enabled) openPanelView();
+  else if(st.상태 === "켜는중") waitProof();
   renderLock(); pollLock();                                                // 12/8 회 편집 잠금 — 처음엔 보기만
 })().catch(e => msg("교정 화면을 열지 못했어요: " + e.message, "오류"));
 </script>

@@ -28,6 +28,7 @@
     ["디자인 값 반영 · 되돌리기 · 피그마 판", "-", "o", "o", "o"],                // 화면이 관리자 + 디자이너 허용
     ["사람 추가 · 역할 보기", "-", "책", "-", "o"],                               // 12/8 [사용자 추가] (admin-users.html)
     ["활동 기록 보기", "-", "o", "-", "o"],                                       // 모든 책
+    ["보관 기록 보기 (옛 교정 기록 — 보기만)", "-", "o", "-", "o"],                // 12/10 /archive · 서버 /api/archive-* 도 PM · 최고관리자만 (POL-AUTH-06)
   ];
   const taskKinds = {확정: "confirmed", 출고: "progress", 디자인: "gold", 원고: "new-item", 권한: "caution", 로그인: "ink"};   // 활동 기록 일 → 배지 꼴 (ne.css .badge.*)
   const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
@@ -56,7 +57,7 @@
 
   // 관리 2depth 탭 (띠머리 아래) — on = 사용자 · 권한 | 활동 기록 (12/2: '설정' 탭 뺌 — 사용자 요청)
   function tab(on, me){
-    const tabs = [["사용자 · 권한", "/admin/users"], ["활동 기록", "/admin/activity"]];
+    const tabs = [["사용자 · 권한", "/admin/users"], ["활동 기록", "/admin/activity"], ["보관 기록", "/admin/archive"]];   // 12/10 보관 기록 (보기만 — PM · 최고관리자)
     const q = new URLSearchParams(location.search).get("view"), suffixQuery = q ? `?view=${encodeURIComponent(q)}` : "";
     return `<nav class="admin-tab" aria-label="관리">${tabs.map(([t, u]) => `<a href="${u}${suffixQuery}"${t === on ? ' class="on" aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
   }

@@ -1,6 +1,6 @@
 """serve.py 조각 — 활동 기록 (12/7, dev-hr). 관리 › 활동 기록 화면 (app/pages/admin-activity.html) 이 읽음.
 
-- 남기는 일: 확정 · 출고 · 디자인 적용 · 원고 넣기 (서버 켬은 12/7 뺌 — 누가 비고 다시 켤 때마다 쌓여 진짜 기록이 묻힘). 원고 고침 (교정 반영 포함) 은 따로 남기지 않고 BB DB 이력 (_work/BB_DB/<회차>/이력.jsonl) 을 그대로 읽음
+- 남기는 일: 확정 · 출고 · 디자인 적용 · 원고 넣기 (서버 켬은 12/7 뺌 — 누가 비고 다시 켤 때마다 쌓여 진짜 기록이 묻힘). 원고 수정 (교정 반영 포함) 은 따로 남기지 않고 BB DB 이력 (_work/BB_DB/<회차>/이력.jsonl) 을 그대로 읽음
 - 파일: _work/활동/<PC 이름>.jsonl — PC 마다 제 파일에만 한 줄씩 덧붙임. 공유 폴더에서 여러 PC 가 한 파일에 같이 쓰면 줄이 섞일 수 있어서 나눔 (잠금 없이)
 - 누가 = 화면 이름 칩에서 고른 이름 (header-addon.js 가 모든 POST 에 _누가 로 실어 보냄) → 없으면 켜기 파일의 NE_USER. 로그인 전이라 스스로 고른 이름
 - 기록이 안 써져도 (폴더 권한 등) 하던 일은 막지 않음
@@ -21,11 +21,13 @@ def 누구(q):
     return (q or {}).get("누가") or (q or {}).get("_누가") or os.environ.get("NE_USER", "").strip()
 
 
-def 남기기(일, 누가, 내용, 권="", 회="", 문항=None):
-    """일 = 확정 | 출고 | 디자인 | 원고 | 권한 | Claude (12/9 교정 [Claude로 맞추기] 안 — 저장 전이라 원고 고침 아님, serve_parts/claude_run.py). 문항 = ['18'] (활동 기록 줄 → 교정 화면 그 문항)"""
+def 남기기(일, 누가, 내용, 권="", 회="", 문항=None, 보관=""):
+    """일 = 확정 | 출고 | 디자인 | 원고 | 권한 | Claude (12/9 교정 [Claude로 맞추기] 안 — 저장 전이라 원고 수정 아님, serve_parts/claude_run.py). 문항 = ['18'] (활동 기록 줄 → 교정 화면 그 문항).
+    보관 = 원고 넣기 때 옛 원고 · 기록을 옮겨 둔 _옛/<이름> 의 이름 (12/10 — 활동 기록 줄 → 보관 기록 화면)"""
     try:
         회 = f"{int(회):02d}" if str(회).strip().isdigit() else (회 or "")
-        rec = {"시각": time.strftime("%Y-%m-%d %H:%M:%S"), "누가": 누가 or "", "일": 일, "권": 권 or "", "회": 회, "내용": 내용, "PC": PC(), **({"문항": 문항} if 문항 else {})}
+        rec = {"시각": time.strftime("%Y-%m-%d %H:%M:%S"), "누가": 누가 or "", "일": 일, "권": 권 or "", "회": 회, "내용": 내용, "PC": PC(), **({"문항": 문항} if 문항 else {}),
+               **({"보관": 보관} if 보관 else {})}
         d = _폴더(); d.mkdir(parents=True, exist_ok=True)
         with open(d / f"{PC()}.jsonl", "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -100,8 +102,9 @@ def _원고고침():
                     g = 묶음.get(k)
                     if not g:
                         g = 묶음[k] = {"시각": x.get("시각", ""), "누가": x.get("누가") or "", "일": "고침", "권": 권, "회": f"{int(r['회']):02d}",
-                                     "종류": x.get("되돌린묶음") and "되돌리기" or x.get("종류") or "원고 수정", "문항": [], "_칸수": 0, "_칸": {}, "_모름": False, "_미리": []}
+                                     "종류": x.get("되돌린묶음") and "되돌리기" or x.get("종류") or "원고 수정", "문항": [], "_칸수": 0, "_칸": {}, "_모름": False, "_미리": [], "_claude": 0}
                     g["_칸수"] += 1
+                    g["_claude"] += len(x.get("Claude") or [])                # 12/10 교정툴 [Claude로 맞추기] 제안을 받아 저장한 칸 수 (pipeline/proofing_link.py _claude표시)
                     n = str(x.get("이름", "")).split("번")[0]
                     if n and n not in g["문항"]:
                         g["문항"].append(n)
@@ -131,6 +134,9 @@ def _원고고침():
                     else:
                         g["내용"] = f"{g.pop('종류')} — " + " · ".join(f"{n}번 {이름들(칸.get(n, []))}".rstrip() for n in 문항[:5]) + (f" 외 {len(문항) - 5}문항" if len(문항) > 5 else "")
                     g["칸"] = sorted({k for L in 칸.values() for k in L})
+                    cn = g.pop("_claude")
+                    if cn:
+                        g["내용"] += f" · Claude 제안 {cn}칸"; g["Claude"] = cn
                     if 미리:
                         잘라 = lambda s: s if len(s) <= 120 else s[:119] + "…"
                         g["미리"] = "\n".join(잘라(s) for s in 미리[:4]) + (f"\n… 외 {len(미리) - 4}곳" if len(미리) > 4 else "")
@@ -151,6 +157,10 @@ def 읽기():
             except Exception:
                 pass
     out = [r for r in out if r.get("일") != "켬"]                     # 12/7 '서버 켬' 은 남기지 않기로 함 — 전에 쌓인 줄도 안 보임
+    for r in out:                                                      # 12/10 보관 칸이 없는 옛 '원고 넣기' 줄 — 내용 끝 '보관: …/_옛/<이름>/' 에서 뽑음
+        if r.get("일") == "원고" and not r.get("보관"):
+            m = re.search(r"보관: \S*?/_옛/([^/\s]+)/", str(r.get("내용") or ""))
+            if m: r["보관"] = m.group(1)
     try:
         out += _원고고침()
     except Exception:

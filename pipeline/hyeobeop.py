@@ -110,6 +110,31 @@ def 초기화(권='파이널', 회='01', 원고는그대로=False):
     return 쓰기(D, 권, 회)
 
 
+def 기록수(권='파이널', 회='01'):
+    """12/10 다시 넣기 확인 창 — 이 회 협업 기록 건수 {교정, 반영기록, 팀원}. 읽기만 (파일이 없으면 0 · 새로 만들지 않음)"""
+    p = 파일(권, 회)
+    if not os.path.exists(p):
+        return {'교정': 0, '반영기록': 0, '팀원': 0}
+    D = json.load(open(p, encoding='utf-8'))
+    return {'교정': len(D.get('교정') or []), '반영기록': len(D.get('반영기록') or []), '팀원': len(D.get('팀원') or {})}
+
+
+def 기록비우기(권, 회, 보관폴더):
+    """12/10 원고 다시 넣기 [교정 기록 비우기] — 협업 파일을 보관폴더/협업_<권>_<회>.json 에 복사한 뒤 교정 · 반영기록 = [] · 팀원 = {}.
+    단계 (1교 진행 중 등) · 판쪽수 · 다른 칸은 그대로. 복사가 실패하면 아무것도 안 바꿈 (예외). 돌려줌 = 비운 건수 (기록수 꼴)"""
+    import shutil
+    p = 파일(권, 회)
+    if not os.path.exists(p):
+        return {'교정': 0, '반영기록': 0, '팀원': 0}
+    n = 기록수(권, 회)
+    os.makedirs(보관폴더, exist_ok=True)
+    shutil.copy2(p, os.path.join(보관폴더, f"협업_{권}_{int(회):02d}.json"))
+    D = json.load(open(p, encoding='utf-8'))
+    D.update(교정=[], 반영기록=[], 팀원={})
+    쓰기(D, 권, 회)
+    return n
+
+
 def 처음메모(권='파이널', 회='01'):
     """초기화 때 편집 상태 › 메모 — 12/7 시연 메모 2건 (김OO · 박OO) 뺌 (사용자 — 시안 데이터 정리). 빈 메모로 시작"""
     return {}
@@ -267,12 +292,27 @@ def 직접수정기록(D, recs, 누가):
                     k = 앞[-12:].split(' ', 1)[-1] if ' ' in 앞[-12:] else 앞[-12:]; 전, 후 = k + 전, k + 후
                 이름 = bbdb.이름(D['회차'], p); 칸 = 이름.split(' · ', 2)[-1] if 이름.count(' · ') >= 2 else 이름
                 칸 = re.sub(r'^선지 ([1-5])$', lambda m: '선지 ' + '①②③④⑤'[int(m[1]) - 1], 칸)
-                새.append({**공통, 'id': f'c{n}', '종류': '글', '칸이름': 칸, '전': 전 or '(없음)', '후': 후 or '(지움)', '경로': p, '전체전': a, '전체후': b})
+                c = {**공통, 'id': f'c{n}', '종류': '글', '칸이름': 칸, '전': 전 or '(없음)', '후': 후 or '(지움)', '경로': p, '전체전': a, '전체후': b}
+                if _claude칸(r, p[2:]):
+                    c['Claude제안'] = True                                # 12/10 교정툴 [Claude로 맞추기] 제안을 받아 저장한 칸 (pipeline/proofing_link.py _claude표시)
+                새.append(c)
         else:
             n += 1
-            새.append({**공통, 'id': f'c{n}', '종류': '문항', '칸이름': '문항 JSON', '전': '(문항 JSON)', '후': '(칸 · 값 고침)', '경로': [판, i], '전체전': r['전체전'], '전체후': r['전체후']})
+            새.append({**공통, 'id': f'c{n}', '종류': '문항', '칸이름': '문항 JSON', '전': '(문항 JSON)', '후': '(칸 · 값 고침)', '경로': [판, i], '전체전': r['전체전'], '전체후': r['전체후'],
+                       **({'Claude제안': True} if r.get('Claude') else {})})
     D['교정'] += 새
     return 새
+
+
+def _claude칸(r, p):
+    """12/10 이력 줄 r 의 Claude 제안 칸 열쇠 (Claude키) 에 이 칸 경로 p (문항 안) 가 드는지 — 세트 하위 문항은 problems.<n> 다음 열쇠로"""
+    ks = r.get('Claude키') or []
+    if not ks:
+        return False
+    p = list(p)
+    while len(p) >= 2 and p[0] == 'problems' and isinstance(p[1], int):
+        p = p[2:]
+    return bool(p) and str(p[0]) in ks
 
 
 def 묶음되돌림(D, 묶음들, 누가):
